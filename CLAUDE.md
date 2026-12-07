@@ -2,7 +2,7 @@
 
 > A 24 h AI hackathon by Global Records Group · HALO Events, Bucharest · 12 to 13 Dec 2026 · team of 3.
 > Brief: build anything that grows audience, engagement or views, or gives artists, talents and clients a better service. Our focus: **NIBIRU** and **Beach, Please!**
-> **Goal (D-002):** a 2D crowd simulation of NIBIRU on its official map; AI finds crowd patterns and recommends rearrangements before and after events. See `hackstage-brain/03-Ideas/goal-nibiru-crowd-twin.md`.
+> **Goal (D-002, refocused in D-008):** CROWD PILOT, an AI digital twin of NIBIRU that predicts crowd hotspots before they form and recommends subtle, tested fixes to the event team. See `hackstage-brain/overview.md` and `hackstage-brain/PLAN (WIP).md`.
 > Status and decisions live in the vault. Start every session by reading `hackstage-brain/00-Home.md`.
 
 ## 1. Hard rules

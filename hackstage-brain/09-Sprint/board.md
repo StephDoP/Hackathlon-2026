@@ -20,7 +20,9 @@ kanban-plugin: basic
 - [ ] Share the repo link with the team
 - [ ] Join Discord; post the open questions, including D-006 (code before the event?) and a request for the vector map
 - [ ] Choose a captain (D-004) and team name
-- [ ] Submit the application with text v3 by Mon 7 Dec, 21:59 UK
+- [ ] Submit the application with the final text (588 characters, NIBIRU-only) by Mon 7 Dec, 21:59 UK
+- [ ] Read [[overview]] and [[PLAN (WIP)]]; pick owners for streams A, B and C (by Wed 9 Dec)
+- [ ] Agree the interfaces in [[PLAN (WIP)#Interfaces]]: zone table, twin step, replay file, card
 
 
 ## Doing
@@ -33,5 +35,7 @@ kanban-plugin: basic
 - [x] Repo, vault and skills set up (2026-12-05)
 - [x] Idea decided: CROWD PILOT, a 2D crowd twin of NIBIRU (D-002, 2026-12-06)
 - [x] Private GitHub repo created and vault pushed (2026-12-06)
+- [x] Focus refined (D-008) and application text final (2026-12-06)
+- [x] Overview and PLAN (WIP) written (2026-12-07)
 
 

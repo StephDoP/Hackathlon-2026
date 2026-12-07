@@ -11,6 +11,8 @@ builds-on: "[[idea-C-crowd-pilot-expanded]]"
 
 > **Goal (D-002, 2026-12-06):** build a 2D crowd simulation of NIBIRU on the official site map, then run many simulations with AI to (1) find crowd patterns (hotspots, bottlenecks, queues, flows) and (2) recommend rearrangements. Recommendations come before an event (layout, staffing, schedule, transport) and after it (what to change next time).
 
+> **Direction update (2026-12-06):** the focus is **proactive hotspot prevention**. When several parties run at once and one starts to overflow its physical or logistic capacity, the AI predicts it before it forms. It then recommends subtle fixes to event managers, each tested in the twin first: sponsor offers (no alcohol), surprise sets, flash mobs, artist meet-and-greets, a live screen elsewhere. Safety escalates to firm measures near the red level. The twin is **modular** (venue map, line-up, visitor behaviour and interventions are separate layers) and **scalable** to other events. **AI core:** a spatio-temporal forecaster plus a reinforcement-learning agent trained on thousands of simulated nights (D-008). **The current summary is [[overview]] and the plan is [[PLAN (WIP)]].** The sections below describe the earlier planning-first version; the map, engine options and calibration details still apply.
+
 "Before/after" covers two things: the planning cycle (plan before an event, review after it) and the two flows that matter most (arrivals before the shows, egress after them).
 Working name: **CROWD PILOT**. This note builds on [[idea-C-crowd-pilot-expanded]], whose calibration numbers, scenarios, fact check and evidence rules still apply. One thing changes: the core is now **planning and review**, and live RL control ("during" the event) becomes a stretch goal on the same twin.
 
@@ -126,7 +128,7 @@ Novelty is modest (simulation for event planning is established practice). The h
 - [ ] Licence checks with `repo-scout` (JuPedSim LGPL, PedPy, pymoo, Optuna)
 - [ ] Specs as prose: agent types and behaviour, KPI definitions, scenarios, rearrangement menu with candidate slots
 - [ ] UI wireframe (map playback, before/after slider, recommendation cards); demo script; pitch skeleton
-- [ ] Submit the application (v3 below) by **Mon 7 Dec, 21:59 UK**
+- [ ] Submit the application (the final text below) by **Mon 7 Dec, 21:59 UK**
 
 ## Team split
 
@@ -138,9 +140,19 @@ Novelty is modest (simulation for event planning is established practice). The h
 
 Proposed code layout once code is allowed: `sim/` (geometry, scenarios, simulators), `ai/` (calibration, patterns, search, brief), `app/` (viewer), `scripts/`, `tests/`.
 
-## Application text (v3)
+## Application text (final)
 
-Challenge: *Live & Festivals* · 827 characters. It uses only figures from the [[idea-C-crowd-pilot-expanded#Fact check (2026-12-06)]].
+Challenge: *Live & Festivals* · 588 characters (the team's limit is 600; plain ASCII, so any counter agrees) · NIBIRU-only, 2026-12-06. It combines a scene opener with the three-step explanation.
+
+> It's midnight at NIBIRU. Four parties are running, and one is filling up faster than it can handle. CROWD PILOT, our AI digital twin of the resort, sees it coming. It works in three steps. First, a forecasting model predicts the hotspot before it forms. Second, a reinforcement-learning agent, trained on thousands of simulated nights, tests fixes in the twin: free soft drinks at a partner stand, a surprise set or an artist meet-and-greet in a quieter area. Third, it recommends the best fix to the event team, who make the call. The result: people stay spread out, safe and having fun.
+
+Previous NIBIRU-only version (590 characters, denser; mentions the official map, calibration and modular layers): "CROWD PILOT is an AI digital twin of NIBIRU, built on the official resort map and calibrated to its own numbers. Modular layers (venues, line-up, visitor behaviour, interventions) scale from one party to the whole resort. …"
+
+General version (586 characters, for the pitch's "what's next" slide): "CROWD PILOT is an AI digital twin for live events. Modular layers (venue map, line-up, visitor behaviour, interventions) scale it from one stage to a whole resort and to any festival, stadium or city event. … First deployment: NIBIRU and Beach, Please!, calibrated to their numbers."
+
+Earlier planning-focused version (591 characters): "CROWD PILOT is an AI digital twin of NIBIRU and Beach, Please!: a 2D crowd simulation on the resort's official map. …ranks the best changes before each event… replays the night to learn what to change."
+
+Longer version (v3, 827 characters, for the pitch or README). It uses only figures from the [[idea-C-crowd-pilot-expanded#Fact check (2026-12-06)]]:
 
 > CROWD PILOT is a digital twin of NIBIRU: a 2D crowd simulation on the resort's official map, where AI tests hundreds of layouts and schedules before an event and replays it afterwards to learn what to change. Simulated visitors arrive by bus, train and on foot, pass the gates and move between the Arena, Central Stage, Berăria, food corners, bars and toilets, following the real line-up. Calibrated on the festivals' own numbers (42,000 visitors a day, 120,000+ on a Beach, Please! night, a 30,000 Arena), the AI finds the hotspots (entry rushes, Arena egress, queues) and recommends concrete changes: where to place bars, toilets and top-up points, how many gate lanes to open, how to stagger set times and time the shuttles. Each recommendation shows its simulated effect on waiting and crowd density against today's layout.
 

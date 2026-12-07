@@ -2,7 +2,7 @@
 tags: [home, dashboard]
 type: dashboard
 date: 2026-12-05
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Hackstage 2026: team brain
@@ -20,14 +20,15 @@ updated: 2026-12-06
 
 ## Now / Next / Blocked
 
-- **Now:** submit the application with text v3 ([[goal-nibiru-crowd-twin#Application text (v3)]]) by Mon 7 Dec, 21:59 UK. Add the teammates to the private GitHub repo.
+- **Now:** submit the application with the final text ([[goal-nibiru-crowd-twin#Application text (final)]], 588 characters, NIBIRU-only) by Mon 7 Dec, 21:59 UK. Everyone reads [[overview]] and [[PLAN (WIP)]], then we pick owners for streams A, B and C. Add the teammates to the private GitHub repo.
 - **Next:** ask the organisers about code before the event (D-006) and for the vector map; digitise the map to GeoJSON; time JuPedSim on the laptop ([[goal-nibiru-crowd-twin#Work before H0 (allowed under the strict reading)]]); book travel.
 - **Blocked:** project code, until D-006 is answered.
 
-## Goal (D-002, decided 2026-12-06)
+## Goal (D-002, refocused in D-008)
 
-**[[goal-nibiru-crowd-twin|CROWD PILOT: a 2D crowd twin of NIBIRU]]** (Live & Festivals): a simulation on the official map, where AI finds crowd patterns (hotspots, bottlenecks, queues) and recommends rearrangements before an event (layout, staffing, schedule, transport) and after it.
-Background: [[idea-C-crowd-pilot-expanded]] (calibration, scenarios, fact check). Not chosen: [[idea-A-encore|ENCORE]] and [[idea-B-afterglow|AFTERGLOW]].
+**CROWD PILOT** (Live & Festivals): an AI digital twin of NIBIRU that predicts crowd hotspots before they form and recommends subtle, tested fixes (partner-stand offers, surprise sets, artist meet-and-greets) to the event team.
+**Start here: [[overview]] (goal, approach, outcome, deliverables) and [[PLAN (WIP)]] (steps, three work streams, timeline).**
+Background: [[goal-nibiru-crowd-twin]] (map, engine options) and [[idea-C-crowd-pilot-expanded]] (calibration, RL design, fact check). Not chosen: [[idea-A-encore|ENCORE]] and [[idea-B-afterglow|AFTERGLOW]].
 
 ## Map
 
@@ -35,7 +36,7 @@ Background: [[idea-C-crowd-pilot-expanded]] (calibration, scenarios, fact check)
 |---|---|
 | Brief | [[hackstage-brief]] · [[jury]] · [[organizer-ecosystem]] |
 | Research | [[2026-12-05-deep-research]] |
-| Goal | [[goal-nibiru-crowd-twin]] |
+| Goal | [[overview]] · [[PLAN (WIP)]] · [[goal-nibiru-crowd-twin]] |
 | Ideas | [[idea-board]] · [[idea-A-encore]] · [[idea-B-afterglow]] · [[idea-C-crowd-pilot]] · [[idea-C-crowd-pilot-expanded]] |
 | Tech | [[repo-catalog]] · [[data-sources]] |
 | Decisions | [[decision-log]] |

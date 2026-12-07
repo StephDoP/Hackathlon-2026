@@ -2,7 +2,9 @@
 
 A 24 h AI hackathon by Global Records Group · HALO Events, Bucharest · 12 to 13 Dec 2026.
 
-> **Goal (decided 2026-12-06):** CROWD PILOT, a 2D crowd simulation of the NIBIRU resort on its official map. AI finds crowd patterns (hotspots, bottlenecks, queues) and recommends rearrangements before and after events. See `hackstage-brain/03-Ideas/goal-nibiru-crowd-twin.md`.
+> **Goal:** CROWD PILOT, an AI digital twin of the NIBIRU resort. It predicts crowd hotspots before they form and recommends subtle, tested fixes to the event team.
+>
+> **Start here:** [overview](hackstage-brain/overview.md) (goal, approach, outcome, deliverables) · [PLAN (WIP)](hackstage-brain/PLAN%20%28WIP%29.md) (steps, three work streams, timeline)
 >
 > **Status:** preparation. Project code is written during the hackathon, as the published rules require, unless the organisers confirm otherwise (decision D-006 in `hackstage-brain/06-Decisions/decision-log.md`).
 
@@ -10,7 +12,7 @@ A 24 h AI hackathon by Global Records Group · HALO Events, Bucharest · 12 to 1
 
 1. Clone the repo (the private GitHub link is in the team chat).
 2. Open `hackstage-brain/` in Obsidian: vault switcher → **Open folder as vault**.
-3. Read `hackstage-brain/00-Home.md`.
+3. Read `hackstage-brain/overview.md` and `hackstage-brain/PLAN (WIP).md`, then `hackstage-brain/00-Home.md` for status.
 4. If you use Claude Code, start it **from the repo root** so `CLAUDE.md` and the skills in `.claude/skills/` load. For other AI tools, point them at `CLAUDE.md`.
 5. Create `.env` with your own keys. Never commit it.
 
