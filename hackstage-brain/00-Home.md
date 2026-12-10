@@ -42,7 +42,7 @@ Background: [[goal-nibiru-crowd-twin]] (map, engine options) and [[idea-C-crowd-
 | Decisions | [[decision-log]] |
 | Pitch | [[qa-bank]] |
 | Team | [[team]] |
-| Sprint | [[prep-week-plan]] · [[24h-runbook]] · [[board]] |
+| Sprint | [[24h-team-plan]] · [[prep-week-plan]] · [[24h-runbook]] · [[board]] |
 | Daily | [[2026-12-05]] |
 
 ## Rules we must not break
