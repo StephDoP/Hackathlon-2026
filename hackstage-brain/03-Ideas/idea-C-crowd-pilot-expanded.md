@@ -256,7 +256,7 @@ $$r_t = -v\,Q_t \;-\; w_r R_t \;-\; P\,\mathbf{1}[\text{any zone red}] \;+\; S_t
 
 ## Prep tasks before H0 (allowed: no project code)
 
-- [ ] Trace the NIBIRU site into a zone table (name, type, area in m², capacity, neighbours, walking distance) from the official map and satellite view, saved as `05-Tech/nibiru-zone-map.md`
+- [ ] Trace the NIBIRU site into a zone table (name, type, area in m², capacity, neighbours, walking distance) from the official map and OpenStreetMap distances, saved as `05-Tech/nibiru-zone-map.md`
 - [ ] Transcribe the BP 2026 night schedules and one normal NIBIRU day (stage, artist, start, end) into a CSV in `hack-data`
 - [ ] Add the calibration assumptions and their sources to [[data-sources]]: service times, gate throughput, bus capacity, density limits, push benchmarks
 - [ ] Post the C-specific questions to the organisers (below) on Discord

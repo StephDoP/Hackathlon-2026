@@ -4,9 +4,9 @@ A 24 h AI hackathon by Global Records Group · HALO Events, Bucharest · 12 to 1
 
 > **Goal:** CROWD PILOT, an AI digital twin of the NIBIRU resort. It predicts crowd hotspots before they form and recommends subtle, tested fixes to the event team.
 >
-> **Start here:** [overview](hackstage-brain/overview.md) (goal, approach, outcome, deliverables) · [PLAN (WIP)](hackstage-brain/PLAN%20%28WIP%29.md) (steps, three work streams, timeline)
+> **Start here:** [PLAN (WIP)](hackstage-brain/PLAN%20%28WIP%29.md) (the 24 h plan with each person's checklist) · [overview](hackstage-brain/overview.md) (goal, approach, outcome, deliverables)
 >
-> **Status:** preparation. Project code is written during the hackathon, as the published rules require, unless the organisers confirm otherwise (decision D-006 in `hackstage-brain/06-Decisions/decision-log.md`).
+> **Status:** build from **Sat 12 Dec 10:00 to Sun 13 Dec 10:00** (Bucharest), first draft demo at 22:00. Project code is written during the hackathon, as the published rules require.
 
 ## Getting started (teammates)
 
@@ -23,7 +23,7 @@ A 24 h AI hackathon by Global Records Group · HALO Events, Bucharest · 12 to 1
 | `CLAUDE.md` | Rules and conventions for AI assistants (and humans) |
 | `.claude/skills/` | 7 team skills: vault, sprint, ideas, repos, data, experiments, pitch |
 | `hackstage-brain/` | Obsidian vault: brief, research, ideas, decisions, plans |
-| `app/`, `pipeline/`, `ml/`, ... | Created when the hackathon starts |
+| `twin/`, `ml/`, `app/`, `pitch/`, `contracts/`, `scripts/`, `tests/` | Created at the 10:00 kick-off (see `CLAUDE.md` §7) |
 
 ## Third-party components
 

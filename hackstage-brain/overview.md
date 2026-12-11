@@ -9,6 +9,7 @@ status: current (D-002, refocused in D-008)
 
 > An AI digital twin of NIBIRU that spots crowd hotspots before they form and recommends subtle, tested fixes to the event team. Challenge: **Live & Festivals**.
 > How we build it: [[PLAN (WIP)]]. Background: [[goal-nibiru-crowd-twin]] (map, engine options) · [[idea-C-crowd-pilot-expanded]] (calibration, RL design, fact check).
+> **Update 2026-12-11 (D-009):** the AI core is now a LightGBM forecaster. Solutions are picked from the knowledge base `solutionCrowdSpread.md` and tested by roll-outs in the twin; RL is a stretch goal. [[PLAN (WIP)]] is current; the AI table below predates this change.
 
 ## Goal
 

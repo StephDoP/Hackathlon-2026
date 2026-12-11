@@ -87,6 +87,13 @@ method: GitHub REST API via `gh api repos/OWNER/REPO` (stars, licence SPDX, last
 
 | Repo | ★ | Licence | Last push | Use | Notes |
 |---|---|---|---|---|---|
+| **WaimenMak/PedNStream** | 4 | MIT | 2026-12-04 | **Twin base (2026-12-11):** pedestrian network-flow simulator (TU Delft) | Alpha; smoke-tested on Windows; see [[pednstream]] |
+| crest-cassia/CrowdWalk | 27 | MIT | 2026-06-23 | Network pedestrian simulator with festival samples | Java + Ruby: avoid |
+| toruseo/UXsim | 267 | MIT | 2026-11-10 | Mesoscopic vehicle traffic simulator | Cars, not people |
+| scikit-learn-contrib/MAPIE | 1.7k | BSD-3 | 2026-12-09 | Conformal prediction intervals for the forecaster | |
+| shap/shap | 26k | MIT | 2026-12-11 | Reasons for each alert | |
+| optuna/optuna | 15k | MIT | 2026-12-11 | Layout search | |
+| visgl/deck.gl | 15k | MIT | 2026-12-11 | Map animation (moving dots, polygons, image background) | |
 | mesa/mesa | 4.0k | Apache-2.0 | 2026-12-05 | Agent-based simulation | Renamed from projectmesa |
 | PedestrianDynamics/jupedsim | 104 | LGPL (API: NOASSERTION) | 2026-12-04 | Pedestrian dynamics | |
 | DLR-RM/stable-baselines3 | 14.1k | MIT | 2026-11-28 | PPO and friends | |

@@ -7,6 +7,8 @@ status: draft (start time TBA; H0 = official start)
 
 # 24 h runbook
 
+> **2026-12-11:** this timeline was written for an earlier idea. Follow the clock times and checklists in [[PLAN (WIP)]]. The stand-up format, scope-cut rules and sleep rules below still apply.
+
 > **Demo spine first.** Protect the single end-to-end flow shown on stage. Everything else is optional. Stand-ups follow the `hack-sprint` skill; log everything with the `hack-brain` skill in `09-Sprint/hour-log.md`.
 
 ## Timeline

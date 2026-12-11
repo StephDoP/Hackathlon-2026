@@ -122,7 +122,7 @@ Novelty is modest (simulation for event planning is established practice). The h
 ## Work before H0 (allowed under the strict reading)
 
 - [ ] **D-006:** ask on Discord today, and also ask for the vector or CAD map, path widths, gate lanes, toilet units and bar tills
-- [ ] **Digitise the map** by hand (QGIS or Inkscape): walkable areas, obstacles, entrances, POIs with type and capacity, path widths. Set the scale from satellite imagery (check 2 or 3 distances). Export GeoJSON to `hack-data/map/`. This is data, not code
+- [ ] **Digitise the map** by hand (QGIS or Inkscape): walkable areas, obstacles, entrances, POIs with type and capacity, path widths. Set the scale from OpenStreetMap distances (check 2 or 3). Export GeoJSON to `hack-data/map/`. This is data, not code
 - [ ] Calibration table: attendance by hour, dwell times, service times, **CFR train times at Costinești** (barrier closures), weather (Open-Meteo); extend [[data-sources]]
 - [ ] Environment: install `jupedsim`, `pedpy`, `shapely`, `optuna`, `pymoo` and `lightgbm` in `hack26`; time JuPedSim's own examples at 5k and 20k agents
 - [ ] Licence checks with `repo-scout` (JuPedSim LGPL, PedPy, pymoo, Optuna)

@@ -2,7 +2,7 @@
 tags: [home, dashboard]
 type: dashboard
 date: 2026-12-05
-updated: 2026-12-07
+updated: 2026-12-11
 ---
 
 # Hackstage 2026: team brain
@@ -15,19 +15,20 @@ updated: 2026-12-07
 |---|---|---|---|
 | **Mon 7 Dec, 23:59** | **Mon 7 Dec, 21:59** | **Application closes**: team, ONE challenge, idea (at least 100 characters), captain details, up to 3 "something you built" links | [ ] |
 | Tue 8 Dec, 23:59 | Tue 8 Dec, 21:59 | Team places final; captain confirms the invitation | [ ] |
-| Sat 12 Dec (start TBA) | 2 h earlier | 24 h build, in person | [ ] |
-| Sun 13 Dec | 2 h earlier | Finalists demo live; winners announced | [ ] |
+| **Sat 12 Dec, 10:00** | Sat 12 Dec, 08:00 | **24 h build starts**, in person ([[PLAN (WIP)]]) | [ ] |
+| **Sat 12 Dec, 22:00** | Sat 12 Dec, 20:00 | **First draft demo** | [ ] |
+| **Sun 13 Dec, 10:00** | Sun 13 Dec, 08:00 | **Build ends**; finalists demo live; winners announced | [ ] |
 
 ## Now / Next / Blocked
 
-- **Now:** submit the application with the final text ([[goal-nibiru-crowd-twin#Application text (final)]], 588 characters, NIBIRU-only) by Mon 7 Dec, 21:59 UK. Everyone reads [[overview]] and [[PLAN (WIP)]], then we pick owners for streams A, B and C. Add the teammates to the private GitHub repo.
-- **Next:** ask the organisers about code before the event (D-006) and for the vector map; digitise the map to GeoJSON; time JuPedSim on the laptop ([[goal-nibiru-crowd-twin#Work before H0 (allowed under the strict reading)]]); book travel.
-- **Blocked:** project code, until D-006 is answered.
+- **Now (Fri 11 Dec, evening):** everyone reads their checklist in [[PLAN (WIP)]] (M1 AI brain, M2 twin, M3 product); confirm owners and the captain in the chat; fill in [[solutionCrowdSpread]]; M2 drafts the zone and walkway table. AI core: LightGBM (D-009). Twin base: PedNStream ([[pednstream]], D-007 default).
+- **Next (Sat 12 Dec):** 10:00 kick-off (skeleton, installs, `contracts/`); 13:00 walking skeleton; 18:00 go/no-go; **22:00 first draft demo**.
+- **Blocked:** project code until 10:00 on Sat (CLAUDE.md rule 1).
 
-## Goal (D-002, refocused in D-008)
+## Goal (D-002, refocused in D-008; AI core in D-009)
 
 **CROWD PILOT** (Live & Festivals): an AI digital twin of NIBIRU that predicts crowd hotspots before they form and recommends subtle, tested fixes (partner-stand offers, surprise sets, artist meet-and-greets) to the event team.
-**Start here: [[overview]] (goal, approach, outcome, deliverables) and [[PLAN (WIP)]] (steps, three work streams, timeline).**
+**Start here: [[PLAN (WIP)]] (the 24 h plan with each person's checklist) and [[overview]] (goal, approach, outcome, deliverables).**
 Background: [[goal-nibiru-crowd-twin]] (map, engine options) and [[idea-C-crowd-pilot-expanded]] (calibration, RL design, fact check). Not chosen: [[idea-A-encore|ENCORE]] and [[idea-B-afterglow|AFTERGLOW]].
 
 ## Map
@@ -35,14 +36,14 @@ Background: [[goal-nibiru-crowd-twin]] (map, engine options) and [[idea-C-crowd-
 | Area | Notes |
 |---|---|
 | Brief | [[hackstage-brief]] · [[jury]] · [[organizer-ecosystem]] |
-| Research | [[2026-12-05-deep-research]] |
-| Goal | [[overview]] · [[PLAN (WIP)]] · [[goal-nibiru-crowd-twin]] |
+| Research | [[2026-12-05-deep-research]] · [[2026-12-11-algorithm-literature-review]] · [[2026-12-11-cctv-pilot]] |
+| Goal | [[PLAN (WIP)]] · [[overview]] · [[solutionCrowdSpread]] · [[goal-nibiru-crowd-twin]] |
 | Ideas | [[idea-board]] · [[idea-A-encore]] · [[idea-B-afterglow]] · [[idea-C-crowd-pilot]] · [[idea-C-crowd-pilot-expanded]] |
-| Tech | [[repo-catalog]] · [[data-sources]] |
+| Tech | [[repo-catalog]] · [[pednstream]] · [[data-sources]] |
 | Decisions | [[decision-log]] |
 | Pitch | [[qa-bank]] |
 | Team | [[team]] |
-| Sprint | [[24h-team-plan]] · [[prep-week-plan]] · [[24h-runbook]] · [[board]] |
+| Sprint | [[PLAN (WIP)]] · [[24h-team-plan]] (merged; corrections) · [[24h-runbook]] · [[board]] · [[prep-week-plan]] |
 | Daily | [[2026-12-05]] |
 
 ## Rules we must not break

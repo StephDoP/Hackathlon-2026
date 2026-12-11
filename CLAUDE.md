@@ -68,11 +68,15 @@ Teammates' machines: see `08-Team/team.md`.
 
 ## 7. Build-time layout (create at H0, not before)
 
+One owner per folder (see `hackstage-brain/PLAN (WIP).md`):
+
 ```
-app/        UI (stack decided in D-003)
-pipeline/   media and audio processing
-ml/         models, training, simulation, evaluation
-scripts/    one-off runnable scripts
+twin/       digital twin: PedNStream network, behaviour layer, scenarios, roll-outs (M2)
+ml/         forecaster, matcher, evaluation, layout search (M1)
+app/        dashboard (M3; stack in D-003)
+pitch/      slides, demo script, video assets (M3)
+contracts/  shared formats all three agree on: zones, links, knowledge base, card, replay
+scripts/    runnable scripts: run a night, make nights, build the demo
 tests/      smoke tests for the demo spine
 ```
 
@@ -82,4 +86,4 @@ Install third-party code as dependencies; don't copy it. If a repo must be vendo
 
 - Application: **Mon 7 Dec, 23:59 Bucharest (21:59 UK)**.
 - Team places final: Tue 8 Dec, 23:59 Bucharest.
-- Build: Sat 12 Dec (start TBA); demo Sun 13 Dec.
+- Build: **Sat 12 Dec 10:00 to Sun 13 Dec 10:00** (Bucharest); first draft demo **Sat 22:00**; final demos Sun 13 Dec.

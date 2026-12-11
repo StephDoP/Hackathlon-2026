@@ -14,8 +14,9 @@ date: 2026-12-05
 | D-004 | due 2026-12-07 | Captain (receives the invitation; their details go on the form) | OPEN |
 | D-005 | before 2026-12-10 | API providers and budget caps | OPEN |
 | D-006 | ASAP | May we write project code before the event? | **OPEN** (ask the organisers; rule 1 applies until then) |
-| D-007 | before 2026-12-12 | Simulation engine | OPEN (leaning: zone model for training, JuPedSim 2D close-up as a stretch) |
-| D-008 | 2026-12-06 | Focus: proactive hotspot prevention with subtle, tested fixes; AI = forecaster + RL agent ([[overview]]) | **Decided** |
+| D-007 | before 2026-12-12 | Simulation engine | OPEN (default from 2026-12-11: PedNStream network model, [[pednstream]]; confirm at the 10:00 kick-off) |
+| D-008 | 2026-12-06 | Focus: proactive hotspot prevention with subtle, tested fixes; AI = forecaster + RL agent ([[overview]]) | **Decided** (AI core updated by D-009) |
+| D-009 | 2026-12-11 | AI core: LightGBM hotspot forecaster; twin roll-outs test solutions from the knowledge base; graph network as challenger; RL a stretch ([[2026-12-11-algorithm-literature-review]]) | **Decided** (M1; team to confirm tonight) |
 
 ---
 
@@ -62,6 +63,7 @@ date: 2026-12-05
 - **Options:** (A) JuPedSim, a 2D microscopic library with queues built in and Windows wheels; (B) our own floor-field grid model on the GPU; (C) a count-based zone model. Trade-offs are in [[goal-nibiru-crowd-twin#Simulation engine (D-007, OPEN)]].
 - **Recommendation:** A for 2D runs and the showcase, plus C to screen candidates quickly; consider B if D-006 allows code before the event. Decide after timing JuPedSim on the laptop.
 - **Update (2026-12-07, after D-008):** RL training needs thousands of fast nights, so C becomes the training engine; A is a stretch for a 2D close-up of one hotspot.
+- **Update (2026-12-11, default unless the team objects at kick-off):** **PedNStream** (TU Delft, MIT), a Python pedestrian network-flow simulator ([[pednstream]]), replaces writing C from scratch. It has walkway queues, spillback, congestion-aware routing, gates and route guidance. Smoke test on our laptop: about 1 min per NIBIRU night per core (estimated), so we generate 500 nights. Fallback: our own count-based zone model if PedNStream can't change destination shares over time or copy its state. JuPedSim stays a stretch for a 2D close-up.
 
 ## D-008: Focus on proactive hotspot prevention
 
@@ -70,3 +72,17 @@ date: 2026-12-05
 - **Decision:** CROWD PILOT predicts hotspots 10 to 30 minutes ahead and recommends fixes from a pre-agreed playbook (partner-stand soft-drink offers, surprise sets, flash mobs, artist meet-and-greets, live screens), each tested in the twin first. The event team approves every recommendation. The AI core is a forecaster plus an RL agent trained on thousands of simulated nights. Layout and schedule advice (the planning mode in D-002) becomes a by-product: pre-event insights. The application text is NIBIRU-only ([[goal-nibiru-crowd-twin#Application text (final)]]).
 - **Why:** it is more novel than layout planning, it suits the jury (sponsors, artists, fan experience) and it plays to the team's RL strength.
 - **Consequences:** live RL moves from stretch to core; the zone model becomes the training engine (D-007). Summary in [[overview]], plan in [[PLAN (WIP)]].
+
+## D-009: AI core is a LightGBM hotspot forecaster
+
+- **Date:** 2026-12-11 · **Status:** decided by M1; the team confirms at the Phase 0 call
+- **Context:** the goal now asks for live hotspot forecasts on an unseen simulated night, solutions picked from a knowledge base the team writes (`solutionCrowdSpread.md`), and offline layout tips. A review of 33 papers ([[2026-12-11-algorithm-literature-review]]) scored three candidates: gradient-boosted trees 3.95, twin roll-outs 3.80, spatio-temporal graph network 3.70.
+- **Decision:**
+  - **Core:** LightGBM, one model per horizon (+10, +20 and +30 min), with calibrated intervals (conformalised quantile regression) giving P(amber), and SHAP reasons.
+  - **Partner:** twin roll-outs test each candidate solution, with and without it, and join the forecast as an ensemble.
+  - **Challenger:** a spatio-temporal graph network, only if the core is on track at H8.
+  - **Solutions:** rules match each alert to entries in the knowledge base, and roll-outs rank them. An LLM may write the card text, with every number checked.
+  - **Layout:** simulated variants, then a stand-in model and an optimiser; the top 3 are confirmed in the twin.
+  - **RL:** a stretch goal (learning which solution works best).
+- **Why:** it has the best evidence on real event data (SAIL2025, Scheveningen), trains in minutes on a laptop and can be explained to managers. Roll-outs add physics and test solutions. The review's three findings are built into the evaluation protocol in [[PLAN (WIP)]].
+- **Consequences:** this replaces D-008's "forecaster + RL agent" core. [[PLAN (WIP)]] is rewritten in phases, with proposed owners. The AI table in [[overview]] is out of date until revised. MaskablePPO work moves to stretch. Satellite imagery is ruled out as a data source. CCTV comes only in a pilot after a win ([[2026-12-11-cctv-pilot]]).

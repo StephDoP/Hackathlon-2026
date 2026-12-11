@@ -23,6 +23,9 @@ kanban-plugin: basic
 - [ ] Submit the application with the final text (588 characters, NIBIRU-only) by Mon 7 Dec, 21:59 UK
 - [ ] Read [[overview]] and [[PLAN (WIP)]]; pick owners for streams A, B and C (by Wed 9 Dec)
 - [ ] Agree the interfaces in [[PLAN (WIP)#Interfaces]]: zone table, twin step, replay file, card
+- [ ] Tonight (Fri 11 Dec): read your checklist in [[PLAN (WIP)]]; confirm owners and captain; fill in [[solutionCrowdSpread]] (at least 15 rows); M2: zone and walkway table
+- [ ] Sat 10:00 kick-off: skeleton, installs (PedNStream pinned, see [[pednstream]]), `contracts/`
+- [ ] Sat 22:00: first draft demo (tag `v-demo-1`)
 
 
 ## Doing
@@ -37,5 +40,7 @@ kanban-plugin: basic
 - [x] Private GitHub repo created and vault pushed (2026-12-06)
 - [x] Focus refined (D-008) and application text final (2026-12-06)
 - [x] Overview and PLAN (WIP) written (2026-12-07)
+- [x] Algorithm literature review (33 papers); AI core decided: LightGBM (D-009, 2026-12-11)
+- [x] Coworker's 24 h plan merged into PLAN (WIP) and corrected; base repo chosen: PedNStream (2026-12-11)
 
 
