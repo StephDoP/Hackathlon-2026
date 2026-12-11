@@ -23,7 +23,9 @@ build/
 
 # --- Data, media, weights (keep in C:\Users\s419784\hack-data, outside OneDrive) ---
 data/
+!hackstage-brain/05-Tech/data/
 outputs/
+.cache/
 renders/
 *.mp4
 *.mov
@@ -40,6 +42,13 @@ renders/
 *.pth
 *.onnx
 *.gguf
+
+# --- CROWD PILOT build (added 2026-12-11; see PLAN (WIP)) ---
+*.parquet
+*.joblib
+*.pkl
+/models/
+app/public/map/
 
 # --- Obsidian per-user state ---
 hackstage-brain/.obsidian/workspace*.json

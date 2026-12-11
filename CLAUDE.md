@@ -58,7 +58,7 @@ Details: `hackstage-brain/08-Team/team.md`.
 |---|---|
 | OS | Windows 11 Enterprise |
 | CPU / RAM / GPU | i7-13700H / 64 GB / RTX 4060 Laptop 8 GB (driver 621.14) |
-| Python | Anaconda (`C:\Users\s419784\Anaconda3`); project env `hack26` (Python 3.12), created in the prep week |
+| Python | Anaconda (`conda` on PATH: `C:\Users\s419784\AppData\Local\anaconda3`); project env `hack26` (Python 3.12) not created yet (checked 2026-12-11): create it with step 0.3 in `hackstage-brain/PLAN (WIP).md` |
 | Node | v26 |
 | ffmpeg | `C:\ffmpeg\bin\ffmpeg.exe` (2025-02 build) |
 | GitHub | `gh` CLI authenticated |

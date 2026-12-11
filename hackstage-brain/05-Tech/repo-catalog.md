@@ -87,7 +87,11 @@ method: GitHub REST API via `gh api repos/OWNER/REPO` (stars, licence SPDX, last
 
 | Repo | ★ | Licence | Last push | Use | Notes |
 |---|---|---|---|---|---|
-| **WaimenMak/PedNStream** | 4 | MIT | 2026-12-04 | **Twin base (2026-12-11):** pedestrian network-flow simulator (TU Delft) | Alpha; smoke-tested on Windows; see [[pednstream]] |
+| **WaimenMak/PedNStream** | 4 | MIT | 2026-12-04 | **Twin base (2026-12-11):** pedestrian network-flow simulator (TU Delft) | Alpha; pin `4a85236` (od-tracking, 3× faster than `main` in our test); see [[pednstream]] |
+| WaimenMak/pednstream-workshop | 0 | MIT (pyproject; no LICENSE file) | 2026-11-18 | The author's workshop: how to use PedNStream (OD weights over time, arrivals per gate, gates, `make_network`) | Our how-to; source of the pin |
+| ofer-geo/sdes-oversupply | 0 | MIT | 2026-11-13 | LightGBM vs ST-GNN hotspot forecasting (e-scooter pile-ups), with baselines, AP and "new pile-ups caught" | Reference for M1's evaluation; see [[2026-12-11-lightgbm-crowd-repos]] |
+| jawherkhalifa-drugit/transit-demand-twin | 0 | MIT | 2026-11-29 | LightGBM quantile vs STGCN forecasts + SimPy simulation as the test bed | Reference for structure |
+| Marius0G/clarion | 1 | MIT | 2026-11-24 | Romanian hackathon (Craiova): airport cameras, per-zone LightGBM count correction, Unity twin | Prior art; its vision part uses YOLO11 (AGPL) |
 | crest-cassia/CrowdWalk | 27 | MIT | 2026-06-23 | Network pedestrian simulator with festival samples | Java + Ruby: avoid |
 | toruseo/UXsim | 267 | MIT | 2026-11-10 | Mesoscopic vehicle traffic simulator | Cars, not people |
 | scikit-learn-contrib/MAPIE | 1.7k | BSD-3 | 2026-12-09 | Conformal prediction intervals for the forecaster | |

@@ -8,7 +8,7 @@ kanban-plugin: basic
 - [ ] Digitise the NIBIRU map to GeoJSON in hack-data: walkable areas, obstacles, entrances, POIs, scale ([[goal-nibiru-crowd-twin]])
 - [ ] Calibration table: attendance by hour, service times, CFR train times at Costinești, weather
 - [ ] API accounts and budget caps for the LLM planning brief (D-005)
-- [ ] conda env `hack26`: jupedsim, pedpy, shapely, optuna, pymoo, lightgbm; time JuPedSim's own examples at 5k and 20k agents (D-007)
+- [ ] conda env `hack26` (Python 3.12) on every laptop: step 0.3 in [[PLAN (WIP)]] (pinned list tested on 2026-12-11)
 - [ ] ~~Download SnapUGC; request SMP-Video access~~ (dropped: idea A not chosen)
 - [ ] Architecture diagram and UI wireframe (no code)
 - [ ] Pitch skeleton and demo script (prose)
@@ -42,5 +42,7 @@ kanban-plugin: basic
 - [x] Overview and PLAN (WIP) written (2026-12-07)
 - [x] Algorithm literature review (33 papers); AI core decided: LightGBM (D-009, 2026-12-11)
 - [x] Coworker's 24 h plan merged into PLAN (WIP) and corrected; base repo chosen: PedNStream (2026-12-11)
+- [x] Second repo search (LightGBM crowd repos): PedNStream stays the base, pinned to `4a85236`, with gate queue walkways (2026-12-11)
+- [x] PLAN (WIP) v2: phases 0 to 6 with step-by-step checklists, contracts, design specs; install commands tested on Python 3.12.8 and Node 26.4 (2026-12-11)
 
 

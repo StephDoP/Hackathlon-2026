@@ -10,11 +10,11 @@ date: 2026-12-05
 |---|---|---|---|
 | D-001 | 2026-12-05 | The hackathon has its own repo and Obsidian vault; the PhD workspace is untouched | **Decided** |
 | D-002 | 2026-12-06 | Challenge and idea: Live & Festivals, CROWD PILOT as a 2D crowd twin of NIBIRU ([[goal-nibiru-crowd-twin]]) | **Decided** |
-| D-003 | before 2026-12-12 | UI stack | OPEN |
+| D-003 | before 2026-12-12 | UI stack | OPEN (default in [[PLAN (WIP)]]: Vite + React + deck.gl + Recharts with offline replays, tested 2026-12-11; M3 decides at kick-off) |
 | D-004 | due 2026-12-07 | Captain (receives the invitation; their details go on the form) | OPEN |
 | D-005 | before 2026-12-10 | API providers and budget caps | OPEN |
 | D-006 | ASAP | May we write project code before the event? | **OPEN** (ask the organisers; rule 1 applies until then) |
-| D-007 | before 2026-12-12 | Simulation engine | OPEN (default from 2026-12-11: PedNStream network model, [[pednstream]]; confirm at the 10:00 kick-off) |
+| D-007 | before 2026-12-12 | Simulation engine | OPEN (default: PedNStream at `4a85236` with a queue walkway at each entrance, [[pednstream]]; M1 confirmed it on 2026-12-11; the team confirms at the 10:00 kick-off) |
 | D-008 | 2026-12-06 | Focus: proactive hotspot prevention with subtle, tested fixes; AI = forecaster + RL agent ([[overview]]) | **Decided** (AI core updated by D-009) |
 | D-009 | 2026-12-11 | AI core: LightGBM hotspot forecaster; twin roll-outs test solutions from the knowledge base; graph network as challenger; RL a stretch ([[2026-12-11-algorithm-literature-review]]) | **Decided** (M1; team to confirm tonight) |
 
@@ -64,6 +64,8 @@ date: 2026-12-05
 - **Recommendation:** A for 2D runs and the showcase, plus C to screen candidates quickly; consider B if D-006 allows code before the event. Decide after timing JuPedSim on the laptop.
 - **Update (2026-12-07, after D-008):** RL training needs thousands of fast nights, so C becomes the training engine; A is a stretch for a 2D close-up of one hotspot.
 - **Update (2026-12-11, default unless the team objects at kick-off):** **PedNStream** (TU Delft, MIT), a Python pedestrian network-flow simulator ([[pednstream]]), replaces writing C from scratch. It has walkway queues, spillback, congestion-aware routing, gates and route guidance. Smoke test on our laptop: about 1 min per NIBIRU night per core (estimated), so we generate 500 nights. Fallback: our own count-based zone model if PedNStream can't change destination shares over time or copy its state. JuPedSim stays a stretch for a 2D close-up.
+- **Update (2026-12-11 evening):** a second search, focused on LightGBM crowd-forecasting repos, found no better base ([[2026-12-11-lightgbm-crowd-repos]]). We pin PedNStream to `4a85236`, the `od-tracking` commit that the author's own workshop uses. On our laptop it ran 3× faster than `main` (Delft example 18 s vs 56 s). The workshop shows destination shares changing over time and arrivals per gate. Still to check at kick-off: copying the state.
+- **Update (2026-12-11 night, M1 confirmed):** keep PedNStream at `4a85236`, **with a queue walkway at each entrance**. PedNStream drops arrivals that don't fit into an entrance's first walkway, so each entrance becomes: outside node → queue walkway (about 120 m × 6 m, holding about 4,300 people) → gate link whose width sets the scanning rate → inside. "Turned away" must be 0 on the busiest night. The same rule applies to people leaving venues: our layer keeps in the venue's stock anyone who doesn't fit onto the walkway. The full pinned stack (Python 3.12.8, Node 26.4) was installed and tested together on 2026-12-11. [[PLAN (WIP)]] now holds the phases and the step-by-step build guide.
 
 ## D-008: Focus on proactive hotspot prevention
 
