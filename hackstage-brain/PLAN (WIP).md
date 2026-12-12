@@ -20,7 +20,7 @@ status: in use (build started Sat 12 Dec 10:00); v2.1 adds the night schedule te
 | **1 Walking skeleton** | 11:00 to 13:00 (H1 to H3) | One simulated night flows: twin → night table → features → map | **13:00:** one night plays on the map |
 | **2 Core** | 13:00 to 18:00 (H3 to H8) | Behaviour layer, 100 nights, LightGBM v1 with P(amber) and alerts, cards view | **18:00 go/no-go:** LightGBM warns earlier than the threshold alarm |
 | **3 Integration** | 18:00 to 22:00 (H8 to H12) | Roll-outs, matcher, cards, with/without replays; the demo spine is clickable | **22:00 first draft demo**, tag `v-demo-1` |
-| **4 Scale and proof** | 22:00 to 02:00 (H12 to H16) | 500 nights, final evaluation over 5 seeds, one layout tip, slides v1 | **02:00 feature freeze**; numbers frozen |
+| **4 Scale and proof** | 22:00 to 02:00 (H12 to H16) | Final evaluation on the 100 nights over 5 seeds (D-014), one layout tip, slides v1 | **02:00 feature freeze**; numbers frozen |
 | **5 Polish and video** | 02:00 to 05:00 (H16 to H19) | Fixes only; every number checked; backup video | **05:00:** video saved on two laptops and a USB stick |
 | **6 Rehearse and present** | 05:00 to 10:00 (H19 to H24) | Final slides and README; three rehearsals | **10:00 ready for judging**, tag `v-final` |
 
@@ -30,7 +30,7 @@ Merges and 5-minute stand-ups happen at 13:00, 16:00, 18:00, 21:00 and 02:00 (fo
 
 | | **M1: AI brain** | **M2: Twin** | **M3: Product and story** |
 |---|---|---|---|
-| Builds | Features, baselines, LightGBM forecaster, P(amber) and alerts, SHAP reasons, matcher, cards, evaluation, layout search | NIBIRU network in PedNStream with gate queues, data generation on the 2D map: the night schedule template (artists, stages, set times, impact factors) and its randomisation into 500 nights, behaviour layer (line-up → movement), calibration, solutions in the twin, roll-outs, data card | The 2D map, with every building classified into 7 movability classes (`buildings.csv`); dashboard (map, moving dots, timeline, cards, proof), demo replays, demo script, slides, backup video, README |
+| Builds | Features, baselines, LightGBM forecaster, P(amber) and alerts, SHAP reasons, matcher, cards, evaluation, layout search | NIBIRU network in PedNStream with gate queues, data generation on the 2D map: the night schedule template (artists, stages, set times, impact factors) and its randomisation into about 100 nights (D-014), behaviour layer (line-up → movement), calibration, solutions in the twin, roll-outs, data card | The 2D map, with every building classified into 7 movability classes (`buildings.csv`); dashboard (map, moving dots, timeline, cards, proof), demo replays, demo script, slides, backup video, README |
 | Folder (one owner each) | `ml/` | `twin/` | `app/`, `pitch/` |
 | Also | `scripts/build_demo.py` (with M2 and M3), `tests/`, `requirements.txt`, `.gitignore` | `scripts/run_night.py`, `scripts/make_nights.py` | The demo laptop |
 | Laptop | **Core machine** (Windows i7, 20 threads, 64 GB): training, evaluation and interpretation; receives every delivery; can also generate the nights ([[plan-core-machine]]) | Own laptop: twin work, also generates nights | Demo laptop |
@@ -43,7 +43,7 @@ Everyone checks the others' work at each checkpoint and rehearses. `contracts/` 
 - **The colleagues cover the rest:** [[solutionCrowdSpread]] and every map task.
 - **M2 owns data generation on the 2D map:**
   - a one-night schedule template (artists, stages, set times, crowds per stage and other factors);
-  - randomising that template into 500 different nights, so the crowd flows differ from night to night.
+  - randomising that template into about 100 different nights (D-014), so the crowd flows differ from night to night.
   - Each artist has an **impact factor** that sets how many people find the act interesting and queue for its stage. See [[#Night schedule template]].
 - **No weather.** Rain and temperature are removed from the twin, the night table, `nights.csv`, the range table and the features.
 - **M3 creates the 2D map** and classifies every building on it into **7 movability classes**: from class 1, the hardest to move (stages and entrance gates), to class 7, the easiest. Anything can move, but stages and entrances should stay put because that infrastructure is already built. The layout search and the matcher follow these classes (D-011, [[#Building classes]]).
@@ -66,7 +66,7 @@ Everyone checks the others' work at each checkpoint and rehearses. `contracts/` 
 
 ```mermaid
 flowchart LR
-  TW["Twin<br/>PedNStream network of NIBIRU<br/>+ gate queues + our behaviour layer"] -->|500 nights, then the live night| F["LightGBM forecaster<br/>+10, +20, +30 min · P(amber) · reasons"]
+  TW["Twin<br/>PedNStream network of NIBIRU<br/>+ gate queues + our behaviour layer"] -->|about 100 nights, then the live night| F["LightGBM forecaster<br/>+10, +20, +30 min · P(amber) · reasons"]
   F -->|alert| MA["Matcher<br/>rules over solutionCrowdSpread.md"]
   MA --> RO["Roll-outs in the twin<br/>with vs without each solution"]
   RO --> C["Card to the event team"]
@@ -226,7 +226,7 @@ The page opens at http://localhost:5173. Commit `package.json` and `package-lock
   - Run 100 nights on 4 worker processes.
   - Done when: 100 nights exist by 16:00. Note the time per night.
 - [ ] **2.3 16:00 to 17:15 · Calibration:** totals and peaks within ±10% of the public figures (42k a night, Arena 30k, open 18:00 to 03:00), in a table in `twin/calibration.md`.
-  - Then freeze twin v2 and merge it to `main`, so M1's laptop runs the same code. Start 500 nights in the background, splitting the seeds between M1's laptop and yours (done by about 19:00).
+  - Then freeze twin v2 and merge it to `main`, so M1's laptop runs the same code. Generate the final 100 nights (D-014) with twin v2 in the background, splitting the seeds between M1's laptop and yours (about 1 h on both laptops at 262 s a night).
   - Copy your Parquet files to M1's `HACK_DATA\nights\` with the USB stick.
 - [ ] **2.4 17:15 to 18:00 · `twin/solutions.py`:** each `kb.csv` row becomes a change in the twin that starts after its set-up time and respects its cap ([[#Twin design]]).
   - Done when: S01 visibly pulls people towards its stand in a test night.
@@ -280,11 +280,11 @@ Then re-rate the demo spine and apply the [[#If we fall behind|cut order]] if ne
 
 ## Phase 4: Scale and proof (22:00 to 02:00)
 
-**Goal:** final numbers on 500 nights, one layout tip, slides v1.
+**Goal:** final numbers on the 100 nights (D-014), one layout tip, slides v1.
 **Exit check (02:00, feature freeze):** `pitch/numbers.json` and the three charts are final, everything is merged, and only fixes happen from here on.
 
 - [ ] **4.1 [M1] 22:00 to 00:00 · Final training and evaluation.**
-  - Retrain on 500 nights (350/75/75) and evaluate on test nights over 5 seeds.
+  - Retrain on the 100 nights (70/15/15 by night) and evaluate on the test nights over 5 seeds, each seed with its own split (D-014).
   - Write `pitch/numbers.json`, the single source of every number on slides and cards.
   - Make three charts in `pitch/charts/`: warning minutes, recall at the false-alert budget, and people-minutes above amber with and without. Each is labelled SIMULATED and shows its baselines.
 - [ ] **4.2 [M2] 22:00 to 23:30 · Stress night and response sweep:** one night outside the ranges, reported separately; a chart of the roll-out effect for response rates from 0 to 20%.
@@ -359,7 +359,7 @@ Fixed at kick-off.
 
 | Item | Rule |
 |---|---|
-| Nights | 500, each the night schedule template randomised with its own seed: line-up (which artist plays when and where), set times, impact factors, attendance, arrival profile, behaviour settings. No weather |
+| Nights | About 100 (D-014), each the night schedule template randomised with its own seed: line-up (which artist plays when and where), set times, impact factors, attendance, arrival profile, behaviour settings. No weather |
 | Split | By night: 70% train, 15% validation, 15% test. Validation nights set early stopping, the conformal band and the alert thresholds |
 | Demo night | A new combination inside the ranges, with settings sealed by M2. Roll-outs sample settings from the ranges, never the true ones |
 | Stress night | One night outside the ranges, reported separately |
@@ -511,7 +511,7 @@ Owner: M2 (data generation on the 2D map). M2 chooses the file name and format, 
 |---|---|
 | Template (one night) | The stages and music spots (zones from `zones.csv`); time slots with set times from 18:00 to 03:30; artists with generic names ("Headliner A") and an **impact factor** each; other factors M2 needs, such as stage capacity and the arrival curve |
 | Impact factor | How many people find the act interesting and head for its stage, and so how long the stage queue gets. It drives the act pull in the [[#Twin design\|choice model]]. Example scale: 0 (nobody) to 1 (everyone on site would like to see it) |
-| 500 nights | Each night randomises the template with its own seed. Examples: which artist plays in which slot and on which stage, set times ± 30 min, impact factors within a range, attendance, arrival profile, behaviour settings. The headliner and its stage and start time go in `nights.csv` |
+| About 100 nights (D-014) | Each night randomises the template with its own seed. Examples: which artist plays in which slot and on which stage, set times ± 30 min, impact factors within a range, attendance, arrival profile, behaviour settings. The headliner and its stage and start time go in `nights.csv` |
 | What M1 sees | In the night table: `stage_on`, `min_to_set_start`, `min_to_set_end` and `act_impact`, as written in that night's schedule, which organisers would know in advance. If the twin also varies how strongly people actually respond to an act on a given night, that value is a `hidden_*` column, never a feature |
 | What M3 shows | `meta.lineup` in the replay, with the impact factor per act |
 
@@ -529,7 +529,7 @@ Owner: M2 (data generation on the 2D map). M2 chooses the file name and format, 
 | Range table | Starting values; M2 owns them: attendance 34k to 46k; arrival peak 20:30 to 22:30; line-up randomised from the schedule template ([[#Night schedule template]]); behaviour weights ± 30%; response rate 0 to 20%. No weather |
 | Roll-outs | `copy.deepcopy` of the network and our layer; copy `np.random.get_state()` into both branches so they see the same random numbers; apply the solution in one branch; run 30 min (180 steps); 5 sampled settings per candidate. Fallback: re-run from 18:00 with the same seed |
 | Solutions | pull: raise a venue's utility for a share (the response rate) of people nearby, up to the cap (S01 to S05). info: shift bar choice to a named bar (S06). gate: `back_gate_width` 0 or lower on a venue entry for N min (S07); wider exits (S08). route: stewards widen a walkway's effective width or close one direction (S09). schedule: shift a set (S10). Each starts after `setup_min` and lasts `duration_min` |
-| Speed | Measure at 11:30 with OD tracking on. Expect about 20 s a night on one core (Delft example: 18 s at the pin, 56 s on `main`), so 500 nights take under an hour on 4 workers. Over 60 s: 20 s steps and `k_paths` 2 |
+| Speed | **Measured 12 Dec, 11:30** (M1's laptop, OD tracking on, 3,420 steps): 15 s a night with 12 OD pairs, but **262 s with 182 OD pairs** (12 venues that send and receive, plus 2 gates). Run time grows with the number of OD pairs, n × (n − 1) for n origin-and-destination nodes. At this speed the 100 nights (D-014) take about 1.5 h on M1's 8 workers or 2.2 h on 4. A speed-up is optional ([[plan-core-machine]] step E5: route choice once a minute, caches, numpy); other options are 20 s steps (links at least 22 m) or fewer venue nodes |
 | Windows | `make_nights.py` needs `if __name__ == "__main__":` and a top-level worker function. Seed numpy in each worker: PedNStream draws from numpy's global random generator |
 | Layout variants | `twin/layouts.py`: 3 to 6 parameters for M1's search, built from `buildings.csv`: the spot of a few class 3 to 7 buildings (each among a few candidate spots), a bottleneck's width. Class 2 only with emergency access kept; class 1 (a stage's position, a third entrance) only as a separate infrastructure option ([[#Building classes]]) |
 
@@ -539,7 +539,7 @@ Flowcharts of this design, next to the author's original pipeline: [[lightgbm-fl
 
 | Part | Design |
 |---|---|
-| Rows | One per night, zone and minute, from 18:15 (15 min of history) to 03:00. About 1.3 M rows for 100 nights and 7 M for 500 |
+| Rows | One per night, zone and minute, from 18:15 (15 min of history) to 03:00. About 1.3 M rows for the 100 nights (D-014) |
 | Features (about 40) | Zone now: density, people, queue, inflow, outflow. History in the same night: density 1, 2, 5, 10 and 15 min ago; mean and max over 5 and 15 min; slope over 5 and 15 min; inflow over 5 and 15 min. Neighbours (zone adjacency from `links.csv`): inflow into adjacent zones over 5 min; highest neighbour density. Line-up: stage_on, min_to_set_start, min_to_set_end and act_impact for the zone, plus the Arena's min_to_set_end and act_impact. Context: t_min, people entered so far, attendance expected, zone type (categorical), area. No weather |
 | Never as features | `hidden_*` settings; anything after minute t; anything a real control room couldn't see |
 | Labels | Density at t+10, t+20 and t+30 (regression); density ≥ 4 at t+h (classification, fallback only) |

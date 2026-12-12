@@ -57,7 +57,7 @@ flowchart TD
     TPL["Night schedule template (M2)<br/>artists, stages, set times,<br/>impact factor per artist"] --> RNG["Randomised per night with a seed<br/>line-up, set times, impact factors,<br/>attendance, arrivals, behaviour (hidden_*)"]
     RNG --> TWIN["NIBIRU twin: PedNStream 4a85236<br/>+ queue walkway and gate at each entrance<br/>+ stage queues, venue stocks, dwell times,<br/>logit venue choice"]
     TWIN --> NT["Night table per minute and zone<br/>people, density, inflow, outflow, queue,<br/>line-up timing, act impact"]
-    NT --> NIGHTS["500 nights + nights.csv<br/>split by night 70/15/15<br/>+ sealed demo night + stress night"]
+    NT --> NIGHTS["About 100 nights + nights.csv<br/>split by night 70/15/15<br/>+ sealed demo night + stress night"]
   end
 
   subgraph FEAT["2 · Features · ml/features.py"]
@@ -104,7 +104,7 @@ flowchart TD
 
 | Step | Author's benchmark (XGBoost) | Ours (LightGBM, NIBIRU) | Why |
 |---|---|---|---|
-| Data | Train-station simulation; 35 sensors | PedNStream twin of NIBIRU with gate and stage queues and venue stocks; 500 nights randomised from one night schedule template | Our venue, our line-up, our scenarios |
+| Data | Train-station simulation; 35 sensors | PedNStream twin of NIBIRU with gate and stage queues and venue stocks; about 100 nights (D-014) randomised from one night schedule template | Our venue, our line-up, our scenarios |
 | Target | Next 12 steps of flows (3 per sensor) | Zone density at +10, +20 and +30 min | Amber and red are densities (4 and 5 people/m²); 10 to 30 min leaves time to act |
 | Inputs | The last 12 raw steps, flattened | Engineered features: lags, trends, neighbours, line-up timing and each act's impact factor (no weather) | Festival crowds follow the line-up; trees need lags and trends spelled out |
 | Model layout | One global multi-output model, or one model per sensor | One model per horizon, all zones pooled, zone type as a category | More rows per model; zones share patterns; 3 models instead of one per zone |

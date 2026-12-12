@@ -2,7 +2,7 @@
 tags: [home, dashboard]
 type: dashboard
 date: 2026-12-05
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Hackstage 2026: team brain
@@ -21,10 +21,10 @@ updated: 2026-12-11
 
 ## Now / Next / Blocked
 
-- **Now (Sat 12 Dec, 10:50, build running):** M1's laptop is the core machine (training, evaluation, interpretation; D-012) and follows [[plan-core-machine]] until it is ready to receive the data (gate B2, 17:00); the handover is in [[workshop-to-nibiru]]. Done: `hack26`, skeleton, `ml/data.py` with tests, on branch `Stefan`. D-013: PedNStream and its workshop are copied into `third_party/` and modified directly (change log in `third_party/README.md`). A colleague does [[solutionCrowdSpread]] and the map. D-010: no weather; M2 generates 500 nights from one night schedule template with an impact factor per artist. D-011: M3's 2D map puts every building into one of 7 movability classes; stages and gates stay put. Progress: [[hour-log]].
+- **Now (Sat 12 Dec, 14:15, build running):** M1's laptop is the core machine (training, evaluation, interpretation; D-012) and follows [[plan-core-machine]] step by step, without clock targets (the build runs overnight): first track E adapts the engine to NIBIRU (E1 done: the network builder handles venues and refuses links shorter than one step of walking; E2 done: people queue at a full entrance instead of being lost; E3 done: bars, toilets and stages serve at a set rate and people queue in front, plus a fix for an upstream bug where a lone walker never left a walkway; next a per-step hook and gate widths per direction), then track C gets ready for the data and trains. Global parameters live in `params.txt` in the repo root: change values there, not in the code. **D-014: about 100 nights** in total for training, validation and testing; at 262 s a night (182 OD pairs) they take about 1.5 h on 8 workers, so the engine speed-up is optional. The handover is in [[workshop-to-nibiru]]. Done: `hack26`, skeleton, `ml/data.py` with tests, on branch `Stefan`. D-013: PedNStream and its workshop are copied into `third_party/` and modified directly (change log in `third_party/README.md`). A colleague does [[solutionCrowdSpread]] and the map. D-010: no weather; M2 generates the nights from one night schedule template with an impact factor per artist. D-011: M3's 2D map puts every building into one of 7 movability classes; stages and gates stay put. Progress: [[hour-log]].
 - **Before the build (Fri 11 Dec, night):** [[PLAN (WIP)]] is ready to follow. It has seven phases (0 Setup to 6 Rehearse and present), each with step-by-step checklists per person; install commands tested on 11 Dec (Python 3.12.8, Node 26.4); and the contracts, twin design and forecaster design. Before 10:00: add M2 and M3 to the repo; create the conda env `hack26` (step 0.3; it doesn't exist yet); fill in [[solutionCrowdSpread]]; M2 drafts the zone and walkway table. AI core: LightGBM (D-009). Twin base: PedNStream at `4a85236` with a queue walkway at each entrance ([[pednstream]], D-007; M1 confirmed); a second search found no better base ([[2026-12-11-lightgbm-crowd-repos]]).
-- **Next (Sat 12 Dec):** 10:00 Phase 0 (installs, skeleton, `contracts/`); 13:00 walking skeleton; 18:00 go/no-go; **22:00 first draft demo**; 02:00 feature freeze; 05:00 backup video; 10:00 ready for judging.
-- **Blocked:** project code until 10:00 on Sat (CLAUDE.md rule 1).
+- **Next:** M1: **E4**, `run(seed=, on_step=, gate_widths=)`, the checks and the message to M2 and M3 (push point), then a check that runs on the map files when they land (proposed), then track C ([[plan-core-machine]]). Fixed by the organisers: **22:00 first draft demo**; Sun 10:00 build ends.
+- **Blocked:** nothing. Work stays local on branch `Stefan` until M1 says push, so M2 and M3 get the engine changes only then.
 
 ## Goal (D-002, refocused in D-008; AI core in D-009)
 
