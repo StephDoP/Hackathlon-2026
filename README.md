@@ -27,11 +27,23 @@ A 24 h AI hackathon by Global Records Group · HALO Events, Bucharest · 12 to 1
 
 ## Third-party components
 
-Filled in during the build: every library, model and dataset we use, with its licence and link.
+Every library, model and dataset we use, with its licence and link. Python 3.12 versions are pinned in `requirements.txt`.
 
 | Component | Use | Licence | Link |
 |---|---|---|---|
-| | | | |
+| PedNStream (TU Delft), commit `4a85236` | Pedestrian network simulator; the base of the twin | MIT | https://github.com/WaimenMak/PedNStream |
+| pednstream-workshop | Setup check and examples (not imported) | MIT in `pyproject.toml`; no LICENSE file | https://github.com/WaimenMak/pednstream-workshop |
+| LightGBM | Hotspot forecaster | MIT | https://github.com/microsoft/LightGBM |
+| MAPIE | Conformal intervals | BSD-3-Clause | https://github.com/scikit-learn-contrib/MAPIE |
+| SHAP | Reasons for each alert | MIT | https://github.com/shap/shap |
+| Optuna | Layout search | MIT | https://github.com/optuna/optuna |
+| scikit-learn, NumPy, SciPy, pandas, NetworkX, joblib, ipykernel, ipywidgets | Data and ML tooling | BSD-3-Clause | https://scikit-learn.org · https://numpy.org · https://scipy.org · https://pandas.pydata.org · https://networkx.org · https://joblib.readthedocs.io · https://ipython.org · https://ipywidgets.readthedocs.io |
+| PyArrow | Parquet files | Apache-2.0 | https://arrow.apache.org |
+| Matplotlib | Charts | Matplotlib licence (PSF-based) | https://matplotlib.org |
+| PyYAML, pytest | Config, tests | MIT | https://pyyaml.org · https://pytest.org |
+| tqdm | Progress bars | MPL-2.0 and MIT | https://github.com/tqdm/tqdm |
+| React, Vite, deck.gl, Recharts | Dashboard | MIT | https://react.dev · https://vite.dev · https://deck.gl · https://recharts.org |
+| NIBIRU map | Background image; not redistributed | © NIBIRU | https://nibiru.net/harta |
 
 ## Team
 

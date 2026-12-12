@@ -21,7 +21,8 @@ updated: 2026-12-11
 
 ## Now / Next / Blocked
 
-- **Now (Fri 11 Dec, night):** [[PLAN (WIP)]] is ready to follow. It has seven phases (0 Setup to 6 Rehearse and present), each with step-by-step checklists per person; install commands tested on 11 Dec (Python 3.12.8, Node 26.4); and the contracts, twin design and forecaster design. Before 10:00: add M2 and M3 to the repo; create the conda env `hack26` (step 0.3; it doesn't exist yet); fill in [[solutionCrowdSpread]]; M2 drafts the zone and walkway table. AI core: LightGBM (D-009). Twin base: PedNStream at `4a85236` with a queue walkway at each entrance ([[pednstream]], D-007; M1 confirmed); a second search found no better base ([[2026-12-11-lightgbm-crowd-repos]]).
+- **Now (Sat 12 Dec, 10:15, build running):** Phase 0. M1 (LightGBM only on this laptop): `hack26` ready, skeleton made, `ml/data.py` done with tests, on branch `Stefan`. A colleague does [[solutionCrowdSpread]] and the map. D-010: no weather; M2 generates 500 nights from one night schedule template with an impact factor per artist. D-011: M3's 2D map puts every building into one of 7 movability classes; stages and gates stay put. Progress: [[hour-log]].
+- **Before the build (Fri 11 Dec, night):** [[PLAN (WIP)]] is ready to follow. It has seven phases (0 Setup to 6 Rehearse and present), each with step-by-step checklists per person; install commands tested on 11 Dec (Python 3.12.8, Node 26.4); and the contracts, twin design and forecaster design. Before 10:00: add M2 and M3 to the repo; create the conda env `hack26` (step 0.3; it doesn't exist yet); fill in [[solutionCrowdSpread]]; M2 drafts the zone and walkway table. AI core: LightGBM (D-009). Twin base: PedNStream at `4a85236` with a queue walkway at each entrance ([[pednstream]], D-007; M1 confirmed); a second search found no better base ([[2026-12-11-lightgbm-crowd-repos]]).
 - **Next (Sat 12 Dec):** 10:00 Phase 0 (installs, skeleton, `contracts/`); 13:00 walking skeleton; 18:00 go/no-go; **22:00 first draft demo**; 02:00 feature freeze; 05:00 backup video; 10:00 ready for judging.
 - **Blocked:** project code until 10:00 on Sat (CLAUDE.md rule 1).
 
@@ -39,7 +40,7 @@ Background: [[goal-nibiru-crowd-twin]] (map, engine options) and [[idea-C-crowd-
 | Research | [[2026-12-05-deep-research]] · [[2026-12-11-algorithm-literature-review]] · [[2026-12-11-lightgbm-crowd-repos]] · [[2026-12-11-cctv-pilot]] |
 | Goal | [[PLAN (WIP)]] · [[overview]] · [[solutionCrowdSpread]] · [[goal-nibiru-crowd-twin]] |
 | Ideas | [[idea-board]] · [[idea-A-encore]] · [[idea-B-afterglow]] · [[idea-C-crowd-pilot]] · [[idea-C-crowd-pilot-expanded]] |
-| Tech | [[repo-catalog]] · [[pednstream]] · [[data-sources]] |
+| Tech | [[repo-catalog]] · [[pednstream]] · [[lightgbm-flowcharts]] · [[data-sources]] |
 | Decisions | [[decision-log]] |
 | Pitch | [[qa-bank]] |
 | Team | [[team]] |
