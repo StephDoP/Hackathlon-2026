@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pednstream-workshop"
+version = "1.12.0"
+description = "Workshop: how OD weights shape pedestrian flows, using PedNStream"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+  # PedNStream: our copy in third_party/pednstream (upstream commit 4a85236), installed
+  # from requirements.txt. Hackstage change W1: was a git URL, which pip can't combine
+  # with the local copy.
+  "pednstream",
+  # used by pednstream but not (yet) declared in its pyproject.toml
+  "pyyaml",
+  "pandas",
+  "tqdm",
+  "matplotlib",
+]
+
+[project.optional-dependencies]
+# Live sliders in the playground. Not a hard dependency: Colab ships its own
+# ipywidgets version, and upgrading it there breaks widget rendering.
+widgets = ["ipywidgets"]
+
+[project.urls]
+Repository = "https://github.com/WaimenMak/pednstream-workshop"
+PedNStream = "https://github.com/WaimenMak/PedNStream"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pednstream_workshop"]

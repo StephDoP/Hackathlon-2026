@@ -1,5 +1,9 @@
 # CROWD PILOT: Python 3.12 (conda env hack26). Tested together on 2026-12-11.
-pednstream @ git+https://github.com/WaimenMak/PedNStream.git@4a85236b3c47b17f25c2bfe8d5c0ef35651900a7
+# Run from the repo root. PedNStream (upstream 4a85236) and the workshop (upstream 5747607)
+# are our own modified copies in third_party/ (see third_party/README.md), installed
+# editable so that changes there take effect without reinstalling.
+-e ./third_party/pednstream
+-e ./third_party/pednstream-workshop
 numpy==2.5.5
 scipy==1.18.1
 pandas==3.1.2

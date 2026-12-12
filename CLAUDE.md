@@ -78,9 +78,10 @@ pitch/      slides, demo script, video assets (M3)
 contracts/  shared formats all three agree on: zones, links, knowledge base, card, replay
 scripts/    runnable scripts: run a night, make nights, build the demo
 tests/      smoke tests for the demo spine
+third_party/  our modified copies of PedNStream (4a85236) and pednstream-workshop (5747607)
 ```
 
-Install third-party code as dependencies; don't copy it. If a repo must be vendored, put it in `third_party/` with its LICENSE and list it in the README.
+Install third-party code as dependencies; don't copy it. If a repo must be vendored, put it in `third_party/` with its LICENSE and list it in the README. PedNStream and its workshop are vendored this way (D-013) and installed editable from `requirements.txt`: mark every edit there `Hackstage change <id>` and log it in `third_party/README.md`.
 
 ## 8. Key dates
 

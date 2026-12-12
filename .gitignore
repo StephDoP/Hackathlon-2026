@@ -61,3 +61,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# --- Vendored upstream repos (third_party/, see third_party/README.md): keep their own data and test files ---
+!third_party/**/data/
+!third_party/**/*.pkl
