@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+outputs/
+.DS_Store
+
+# Facilitator answer key: keep private
+FACILITATOR.md
+
+# OSM download cache for tools/build_amsterdam.py
+tools/.cache/

@@ -1,0 +1,3 @@
+# Local (non-Colab) setup:  pip install -r requirements.txt
+-e .[widgets]
+jupyterlab
