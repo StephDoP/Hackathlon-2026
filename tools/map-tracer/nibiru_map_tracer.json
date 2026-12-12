@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIBIRU map tracer</title>
+<style>
+:root{--bg:#111318;--p1:#181b22;--p2:#20242d;--p3:#2a2f3a;--ln:#2c323d;--tx:#e8eaef;--mu:#8c95a5;--acc:#e6007e;--pur:#7b2cbf;--err:#ff5370;--warn:#ffb020;--ok:#3ddc84}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:12.5px/1.4 "Segoe UI",system-ui,sans-serif}
+#app{display:grid;height:100vh;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:320px minmax(0,1fr) 340px}
+header,#toolbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 10px;background:var(--p1);border-bottom:1px solid var(--ln)}
+.brand{font-weight:700;letter-spacing:.5px}.brand b{color:var(--acc);font-weight:600}
+.grp{display:flex;gap:4px;flex-wrap:wrap}
+#toolOpts{display:flex;align-items:center;gap:8px}
+.grow{flex:1}
+#left,#right{background:var(--p1);overflow:auto;min-height:0}
+#left{border-right:1px solid var(--ln)}#right{border-left:1px solid var(--ln);padding:8px 10px}
+#stage{position:relative;overflow:hidden;background:#0b0d11;min-height:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(123,44,191,.92);padding:6px 14px;border-radius:6px;pointer-events:none;font-weight:600}
+footer{grid-column:1/-1;display:flex;gap:18px;padding:3px 10px;background:var(--p1);border-top:1px solid var(--ln);color:var(--mu);white-space:nowrap;overflow:hidden}
+#hint{color:var(--tx);overflow:hidden;text-overflow:ellipsis;flex:1}
+button{background:var(--p2);color:var(--tx);border:1px solid var(--ln);border-radius:5px;padding:4px 9px;font:inherit;cursor:pointer}
+button:hover{border-color:#566075;background:var(--p3)}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button.pri{background:var(--pur);border-color:#9a4fe0}
+kbd{font:10px Consolas,monospace;opacity:.75;margin-left:4px;padding:0 3px;border:1px solid currentColor;border-radius:3px}
+input,select,textarea{background:#0e1015;color:var(--tx);border:1px solid var(--ln);border-radius:4px;padding:3px 6px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--acc);border-color:var(--acc)}
+input[readonly],textarea[readonly]{color:var(--mu);background:#14171d}
+.sec{border-bottom:1px solid var(--ln);padding:6px 10px}
+.sec>summary{cursor:pointer;font-weight:600;padding:3px 0;color:#cfd4dd}
+.row{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.muted{color:var(--mu)}.warn{color:var(--warn)}.ok{color:var(--ok)}.err{color:var(--err)}
+.pair{display:flex;align-items:center;gap:5px;margin:3px 0}.pair button{padding:1px 6px;margin-left:auto}
+.sz{width:42px;padding:1px 4px;text-align:right}
+.layers label{display:inline-flex;align-items:center;gap:4px;margin:2px 8px 2px 0}
+.key{display:flex;flex-wrap:wrap;gap:3px 8px;margin-top:6px;color:var(--mu);font-size:11px}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+#lgHead{display:flex;align-items:center;gap:8px;padding:8px 10px 4px;position:sticky;top:0;background:var(--p1);z-index:1;font-weight:600}
+#lgSearch{flex:1;min-width:0}
+#legend details{border-bottom:1px solid var(--ln)}
+#legend summary{cursor:pointer;padding:5px 10px;font-weight:600;display:flex;gap:6px}
+#legend summary .cnt{margin-left:auto;color:var(--mu);font-weight:400}
+.li{display:flex;align-items:center;gap:6px;padding:2px 10px;cursor:pointer}
+.li:hover{background:var(--p2)}.li.sel{background:#4a1238;outline:1px solid var(--acc)}
+.li.done .nm{color:var(--mu);text-decoration:line-through}
+.li .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li i{color:var(--mu);font-style:normal}
+.li .st{min-width:22px;text-align:right;color:var(--ok)}
+.li .pg{color:var(--mu);font-size:11px}
+.bd{min-width:24px;height:18px;padding:0 4px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#fff}
+.bd.purple{background:#6a1b9a}.bd.pink{background:#e6007e}.bd.icon{background:#455a64}.bd.zone{border-radius:3px;font-weight:400;color:#111}
+h3{margin:4px 0 6px;font-size:13px;display:flex;align-items:center;gap:6px}h3 small{color:var(--mu);font-weight:400}
+.f{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:6px;margin:3px 0}.f>span{color:var(--mu);font-size:11.5px}
+.f.col{grid-template-columns:1fr}.f textarea{width:100%;resize:vertical;font:11px Consolas,monospace}
+.ovr{color:#111;background:var(--warn);border-radius:3px;padding:0 4px;font-size:10px}
+.calc{font-size:11.5px;color:var(--mu);margin:4px 0;padding:4px 6px;background:var(--p2);border-radius:4px}
+#props,#counters{border-bottom:1px solid var(--ln);padding-bottom:8px;margin-bottom:8px}
+#counters div{display:flex;justify-content:space-between;gap:8px}#counters b{font-weight:600}
+.cnt.e{color:var(--err);font-weight:400}.cnt.w{color:var(--warn);font-weight:400}
+.iss{border-left:3px solid;padding:4px 7px;margin:5px 0;background:var(--p2);border-radius:0 4px 4px 0}
+.iss.error{border-color:var(--err)}.iss.warn{border-color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.chip{padding:0 5px;font-size:11px;border-radius:3px}
+#toasts{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:20;pointer-events:none}
+#toasts .t{background:#262b36;border-left:4px solid #5c6bc0;padding:7px 12px;border-radius:5px;box-shadow:0 4px 18px rgba(0,0,0,.5);max-width:680px}
+#toasts .ok{border-color:var(--ok)}#toasts .warn{border-color:var(--warn)}#toasts .error{border-color:var(--err)}
+dialog{background:var(--p1);color:var(--tx);border:1px solid var(--ln);border-radius:8px;min-width:400px;padding:14px 16px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog label{display:flex;flex-direction:column;gap:3px;margin:8px 0;color:var(--mu)}
+dialog input,dialog select{width:100%}
+.btns{display:flex;flex-direction:row-reverse;gap:6px;margin-top:12px}
+#help{position:fixed;top:70px;left:50%;transform:translateX(-50%);width:min(900px,94vw);max-height:80vh;overflow:auto;background:var(--p1);border:1px solid var(--ln);border-radius:8px;padding:12px 18px;z-index:15;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#help .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+#help h4{margin:6px 0}#help ol{padding-left:18px;margin:0}#help li{margin:3px 0}
+#help table{border-collapse:collapse;width:100%}#help td{padding:2px 6px;border-bottom:1px solid var(--ln)}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="brand">NIBIRU <b>map tracer</b></div>
+  <div class="grp">
+    <button data-act="newProject">New</button>
+    <button data-act="loadImage" title="Official 2D map screenshot — read locally, never stored or uploaded">Load map image</button>
+    <button data-act="saveProject" title="Ctrl+S">Save project (.json)</button>
+    <button data-act="loadProject">Load project</button>
+    <button data-act="importCsv" title="Select zones.csv, buildings.csv, nodes.csv, links.csv (+ map_calibration.json if this project has no scale)">Import CSV</button>
+  </div>
+  <div class="grp">
+    <button class="pri" data-act="exportContracts" title="zones.csv, buildings.csv, nodes.csv, links.csv, map_calibration.json — Shift+click to pick another folder">Export contracts</button>
+    <button data-act="exportCrop">Export cropped map (PNG)</button>
+    <button data-act="exportPreview">Export preview PNG</button>
+  </div>
+  <div class="grp">
+    <button data-act="undo" title="Ctrl+Z">Undo</button>
+    <button data-act="redo" title="Ctrl+Y">Redo</button>
+    <button data-act="help" title="?">Help <kbd>?</kbd></button>
+  </div>
+  <input type="file" id="fImage" accept="image/*" hidden>
+  <input type="file" id="fOverlay" accept="image/*" hidden>
+  <input type="file" id="fProject" accept=".json,application/json" hidden>
+  <input type="file" id="fCsv" accept=".csv,.json" multiple hidden>
+</header>
+<nav id="toolbar">
+  <div class="grp">
+    <button data-tool="select">Select<kbd>V</kbd></button>
+    <button data-tool="crop">Crop</button>
+    <button data-tool="calib">Scale pair</button>
+    <button data-tool="stamp">Stamp<kbd>S</kbd></button>
+    <button data-tool="poly">Polygon<kbd>P</kbd></button>
+    <button data-tool="rect">Rectangle<kbd>B</kbd></button>
+    <button data-tool="node">Node<kbd>N</kbd></button>
+    <button data-tool="link">Link<kbd>L</kbd></button>
+    <button data-tool="entrance">Entrance<kbd>E</kbd></button>
+    <button data-tool="align">Align overlay</button>
+  </div>
+  <div id="toolOpts"></div>
+  <div class="grow"></div>
+  <button data-act="fit">Fit to screen<kbd>F</kbd></button>
+</nav>
+<aside id="left">
+  <details class="sec" open><summary>Step 0 · Map &amp; crop</summary>
+    <div class="row"><button data-act="loadImage">Load map image</button><button data-tool="crop">Draw crop</button></div>
+    <div id="imgInfo" class="muted"></div>
+    <div id="cropInfo" class="muted"></div>
+  </details>
+  <details class="sec" open><summary>Scale calibration</summary>
+    <div class="row"><button data-tool="calib">Add pair</button><span class="muted">click 2 points, type metres (OSM)</span></div>
+    <div id="pairs"></div>
+    <div id="scaleInfo"></div>
+  </details>
+  <details class="sec"><summary>Reference overlay (never exported)</summary>
+    <div class="row"><button data-act="loadOverlay">Load overlay</button><button data-tool="align">Align (2 points)</button><button data-act="resetOverlay">Reset</button></div>
+    <div class="row"><label>Opacity <input type="range" id="ovOpacity" min="0" max="1" step="0.05" value="0.5"></label></div>
+  </details>
+  <details class="sec" open><summary>Layers</summary>
+    <div class="layers" id="layers"></div>
+    <div class="key" id="classKey"></div>
+    <div class="key" id="nodeKey"></div>
+  </details>
+  <details class="sec"><summary>Export options</summary>
+    <label><input type="checkbox" id="optClosed"> Repeat the first vertex at the end of every polygon</label>
+  </details>
+  <div id="lgHead">Legend <input id="lgSearch" placeholder="Filter…"></div>
+  <div id="legend"></div>
+</aside>
+<main id="stage"><canvas id="cv"></canvas><div id="banner" hidden></div></main>
+<aside id="right">
+  <section id="props"></section>
+  <section id="counters"></section>
+  <section id="issues"></section>
+</aside>
+<footer><span id="hint"></span><span id="pos"></span><span id="zoom"></span><span id="scale"></span></footer>
+</div>
+
+<div id="help" hidden>
+  <h3>NIBIRU map tracer — help<button data-act="help" style="margin-left:auto">Close</button></h3>
+  <div class="cols">
+    <div>
+      <h4>Workflow</h4>
+      <ol>
+        <li><b>Load map image</b>, then drag the <b>crop</b> around the festival site (no legend panel, no buttons). Its top-left corner is the origin (x →, y ↓, metres).</li>
+        <li><b>Export cropped map (PNG)</b>: that file is the dashboard background.</li>
+        <li><b>Scale pair</b>: click two points, type the real distance measured on OpenStreetMap. Up to 3 pairs; keep the spread under 10%.</li>
+        <li><b>Entrance</b> (E): click the gate, then click away from the site. Do it for both entrances.</li>
+        <li><b>Buildings</b>: click a legend item, then click its marker on the map (Stamp). R / Shift+R rotate, corner handles resize. LOC, SPT, Hospital and VIP are drawn with the polygon tool.</li>
+        <li><b>Zones</b>: pick a name in the zone checklist, draw with Polygon / Rectangle. Vertices snap to other zones so they don't overlap (hold Alt to disable).</li>
+        <li><b>Nodes</b> (N): a venue node in every destination zone, junctions on the walkways, an exit node at each entrance. <b>Links</b> (L): click node → node; the chain continues until Esc.</li>
+        <li>Fix the <b>Issues</b> list, then <b>Export contracts</b> (pick the output folder once; files are overwritten with the exact names).</li>
+      </ol>
+      <p class="muted">The map image is read from your disk only: it is never saved in the project, in localStorage or in any CSV.</p>
+    </div>
+    <div>
+      <h4>Shortcuts</h4>
+      <table>
+        <tr><td>V</td><td>Select / move</td></tr>
+        <tr><td>S</td><td>Stamp legend item</td></tr>
+        <tr><td>P</td><td>Polygon (zone or footprint)</td></tr>
+        <tr><td>B</td><td>Rectangle (zone or footprint)</td></tr>
+        <tr><td>N</td><td>Node</td></tr>
+        <tr><td>L</td><td>Link</td></tr>
+        <tr><td>E</td><td>Entrance wizard</td></tr>
+        <tr><td>R / Shift+R</td><td>Rotate footprint ±15°</td></tr>
+        <tr><td>Del</td><td>Delete selection</td></tr>
+        <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / Redo</td></tr>
+        <tr><td>F</td><td>Fit to screen</td></tr>
+        <tr><td>Arrows (+Shift)</td><td>Nudge selection</td></tr>
+        <tr><td>Enter / Backspace</td><td>Close polygon / remove last vertex</td></tr>
+        <tr><td>Esc</td><td>Cancel drawing / deselect</td></tr>
+        <tr><td>Wheel</td><td>Zoom at cursor</td></tr>
+        <tr><td>Space+drag, middle drag</td><td>Pan</td></tr>
+        <tr><td>Double-click edge / vertex</td><td>Insert / remove vertex</td></tr>
+        <tr><td>Ctrl+S</td><td>Save project</td></tr>
+        <tr><td>?</td><td>This help</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg"><form method="dialog">
+  <h3 id="dlgTitle"></h3>
+  <div id="dlgBody"></div>
+  <p id="dlgInfo" class="muted"></p>
+  <div class="btns"><button value="ok" class="pri">OK</button><button value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+<div id="toasts"></div>
+
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RAD = Math.PI / 180;
+const ZONE_TYPES = ['venue', 'music_spot', 'bar', 'food', 'shop', 'toilets', 'safety', 'fun_sport', 'other', 'entrance', 'walkway', 'junction', 'exit'];
+const DEST_TYPES = new Set(['venue', 'music_spot', 'bar', 'food', 'shop', 'toilets', 'fun_sport']);
+const NODE_KINDS = ['entrance_outside', 'gate', 'junction', 'venue', 'exit'];
+const LINK_KINDS = ['walkway', 'queue', 'gate'];
+const CATEGORY = {1: 'stage_gate', 2: 'safety', 3: 'food', 4: 'shop', 5: 'wc', 6: 'fun_sport', 7: 'other'};
+const CLASS_COLOR = {1: '#8e0000', 2: '#d32f2f', 3: '#f57c00', 4: '#fbc02d', 5: '#c0ca33', 6: '#7cb342', 7: '#2e7d32'};
+const ZONE_COLOR = {venue: '#e91e63', music_spot: '#ab47bc', bar: '#ff9800', food: '#ff7043', shop: '#ffca28', toilets: '#26c6da', safety: '#ef5350', fun_sport: '#66bb6a', other: '#9e9e9e', entrance: '#5c6bc0', walkway: '#b0bec5', junction: '#78909c', exit: '#8d6e63'};
+const NODE_COLOR = {entrance_outside: '#2979ff', gate: '#d500f9', junction: '#eceff1', venue: '#ffd600', exit: '#00e676'};
+const LINK_COLOR = {walkway: '#80deea', queue: '#ffab40', gate: '#ea80fc'};
+const QUEUE_M = 120, QUEUE_W = 6, GATE_M = 12, ZONE_MARGIN_M = 5;
+const SNAP_LINK = 12, HIT_NODE = 9, HIT_LINK = 6, HIT_HANDLE = 8, SNAP_ZONE = 10, DRAG_START = 3;
+const HISTORY_MAX = 200, STORE_KEY = 'nibiru-map-tracer/v1';
+const CSV_HEAD = {
+  zones: ['zone_id', 'name', 'type', 'area_m2', 'amber_people', 'red_people', 'x_m', 'y_m', 'polygon', 'node_ids', 'link_ids'],
+  buildings: ['building_id', 'name', 'move_class', 'category', 'zone_id', 'node_id', 'x_m', 'y_m', 'polygon'],
+  nodes: ['node_id', 'name', 'kind', 'x_m', 'y_m', 'zone_id'],
+  links: ['link_id', 'from_node', 'to_node', 'length_m', 'width_m', 'kind', 'gate_width_m', 'zone_id'],
+};
+
+const LEGEND_DEF = [
+  ['LOC', 'LOC – NIBIRU locations', 'purple', '', 1, 'poly', 'A Nibiru Arena|B Nibiru Central Stage|C Berăria Nibiru by Ursus|D The Fool Stand-Up Comedy'],
+  ['MUS', 'MUS – Music spots', 'purple', '', 1, '8x6', 'R Eclipse Music Spot|S Domeniile Mitroi|T The Bus|V Piațeta Nibiru|17 Pizza Mafia'],
+  ['EXP', 'EXP – Experiences', 'purple', '', 6, '10x10', 'E Hype Play|F Parc de Distracții|G Muzeul Planetelor|H Roata Panoramică|I Nibiru Space Theatre|J Tiroliana Lidl|K Internet Cafe: Aryo Gaming / No Name Lounge|L Expo Reptile|M Soundwaves Tattoo {7 6x4}|N Codițe Afro by Nazra {7 6x4}'],
+  ['SPT', 'SPT – Sport', 'purple', '', 6, 'poly', 'O Teren de Basket by BT|P Terenuri de Padel by Lidl|Q Roller Rink by Energy Games'],
+  ['F', 'F – Food Corner', 'purple', 'num', 3, '6x4', '1 American Ice Cream|2 Eat Here Donuts|3 Famous Waffles|4 Pizza Vibe|5 Nikos Greek Taverna|6 Burgr Factory|7 August Rumenit|8 Splendid Chicken|9 Cartofisserie|10 La Mici|11 Treevi & Bao House|12 The Food Story|13 Sea You Noodles|14 Dominos|15 Trenta Pizza|16 Shaormeria Băneasa|17 Pizza Mafia|18 Burgerini|19 Dabo|20 KFC|21 Taco Bell|22 Cannoleria|23 Macaroni|24 Reina|25 Bulevard Doner|26 Texas BBQ|27 Meat Inc|28 Panadrino|29 Vafe Obraznice|30 Pure Vibe|31 Pokka Churros|32 Buzz Over|33 Ruby|34 Kranz|35 Lotto|36 Dooz|37 Vitium Burgers|38 Boutique Sweet|39 La Balci|40 Galactic Popcorn|41 Japanos|42 Gold Baklava|43 Sombrero|44 Ikaria|45 Le Jambon|46 Transalpina|47 Krust|48 Plescavița'],
+  ['CAFE', 'CAFE – Cafés / bars', 'purple', 'num', 3, '6x4', '49 5 To Go|50 Pick Up Coffee|51 Tanz|52 Kaf|53 Daiana Dines|54 Book Zone + Cafenea|55 Domeniile Ostrov|56 Altos Bar'],
+  ['FASH', 'FASH – Fashion Street', 'pink', 'num', 4, '5x4', '1 Porc|2 Bogas|3 Neovista|4 Made by Society|5 Noriel|6 Young Rich White|7 Ice Concept|8 Eau Dubai|9 Flash Art|10 Secret Fashion Society|11 Signature by G|12 Modish|13 Lainer|14 FDA|15 Party Shop|16 Urban Brands|17 Maws Shop|18 Waves|19 Girl Code|20 Hamza|21 Miniso|22 Dahlia|23 Art Area|24 Southside|25 Barner|26 Grim|27 Miniso'],
+  ['P', 'P – Partners', 'pink', '', 7, '6x6', 'A Ursus Cooler {3}|B Ursus Sports Bar {3 10x6}|C Ursus Remix {3}|D Lidl|E Magazin Lidl {4 15x10}|F Coca Cola|G Glo Hilo Join the Circle|H BT|J eMAG|K Essence|L Sprite|M Bump App|N Takis|O Bumbu|P Oppo|Q Velo|R Head & Shoulders + Old Spice|S Jägermeister|T Stay Fit|U Red Bull|V Kent|Y Promotors'],
+  ['FAC', 'FAC – Facilities (multi-instance)', 'icon', 'multi', 7, '', 'Bar {3 8x4}|Toilet {5 12x3}|Tickets {1 6x3}|Check-in {1 6x3}|Locker – Fanbox {7 4x2}|Hospital {2 poly}|Medical caravan {2 8x3}|Sex Shop by Love Beach {4 5x4}|Top-up {7 3x2}|Help desk {7 4x3}|Cup deposit system {7 4x3}|ATM {7 2x2}|MAI / police {2 6x3}|VIP area {7 poly}'],
+];
+const LEGEND = LEGEND_DEF.flatMap(([gid, , color, mode, cls, shape, src]) => src.split('|').map(s => {
+  const m = s.match(/^(.*?)(?:\s*\{(\d)(?:\s+(poly|[\d.]+x[\d.]+))?\})?$/);
+  const text = m[1].trim(), multi = mode === 'multi', sp = text.indexOf(' ');
+  const code = multi ? '' : text.slice(0, sp), name = multi ? text : text.slice(sp + 1);
+  const label = multi ? name : mode === 'num' ? gid + code : `${gid}-${code}`, sh = m[3] || shape;
+  return {key: `${gid}:${multi ? name : code}`, gid, code, name, label, full: multi ? name : `${label} ${name}`, cls: m[2] ? +m[2] : cls, multi, color, size: sh === 'poly' ? null : sh.split('x').map(Number)};
+}));
+const GROUPS = LEGEND_DEF.map(([gid, title]) => ({gid, title, items: LEGEND.filter(i => i.gid === gid)}));
+const LEG = new Map(LEGEND.map(i => [i.key, i]));
+const ZONE_LIST = [
+  ['Entrance NW', 'entrance', 'fast access by the train and bus station — entrance wizard'], ['Entrance SE', 'entrance', 'Str. Henri Coandă — entrance wizard'],
+  ['Nibiru Arena', 'venue'], ['Nibiru Central Stage', 'venue'], ['Berăria Nibiru', 'venue'], ['The Fool', 'venue'],
+  ['Eclipse', 'music_spot'], ['Domeniile Mitroi', 'music_spot'], ['The Bus', 'music_spot'], ['Piațeta Nibiru', 'music_spot'], ['Pizza Mafia', 'music_spot'],
+  ['Food Corner North row', 'food'], ['Food Corner Central crescent', 'food'], ['Cafés/bars', 'bar'], ['Fashion Street', 'shop'],
+  ['Amusement park + Ferris wheel', 'fun_sport'], ['Sports courts', 'fun_sport'], ['Planet Museum park', 'fun_sport'], ['Space Theatre', 'fun_sport'], ['Hype Play', 'fun_sport'],
+  ['Toilet cluster', 'toilets', 'one zone per cluster', true], ['Hospital / medical', 'safety'],
+  ['North avenue', 'walkway'], ['Diagonal walkway', 'walkway'], ['Central ring', 'walkway'], ['East promenade', 'walkway'],
+].map(([name, type, note = '', multi = false]) => ({name, type, note, multi}));
+
+const pad2 = n => String(n).padStart(2, '0');
+const zid = i => 'Z' + pad2(i + 1);
+const bid = i => 'B' + pad2(i + 1);
+const f1 = v => Number.isFinite(v) ? (Math.round(v * 10) / 10).toFixed(1) : '';
+const i0 = v => Number.isFinite(v) ? String(Math.round(v)) : '';
+const num = v => parseFloat(String(v ?? '').trim().replace(',', '.'));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const norm360 = a => Math.round((((a % 360) + 360) % 360) * 1e6) / 1e6;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+function polyArea(p) {
+  let s = 0;
+  for (let i = 0, n = p.length; i < n; i++) { const a = p[i], b = p[(i + 1) % n]; s += a[0] * b[1] - b[0] * a[1]; }
+  return s / 2;
+}
+function centroid(p) {
+  if (!p.length) return [0, 0];
+  const A = polyArea(p);
+  if (Math.abs(A) < 1e-9) return [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length];
+  let x = 0, y = 0;
+  for (let i = 0, n = p.length; i < n; i++) {
+    const a = p[i], b = p[(i + 1) % n], f = a[0] * b[1] - b[0] * a[1];
+    x += (a[0] + b[0]) * f; y += (a[1] + b[1]) * f;
+  }
+  return [x / (6 * A), y / (6 * A)];
+}
+function inside(pt, p) {
+  let c = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const a = p[i], b = p[j];
+    if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c;
+  }
+  return c;
+}
+function bbox(pts) {
+  const b = {x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity};
+  for (const [x, y] of pts) { b.x0 = Math.min(b.x0, x); b.y0 = Math.min(b.y0, y); b.x1 = Math.max(b.x1, x); b.y1 = Math.max(b.y1, y); }
+  return b;
+}
+const inBB = (p, b) => p[0] >= b.x0 && p[0] <= b.x1 && p[1] >= b.y0 && p[1] <= b.y1;
+function segProj(p, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+  const t = l2 ? clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2, 0, 1) : 0, q = [a[0] + t * dx, a[1] + t * dy];
+  return {q, d: dist(p, q)};
+}
+function edgeDist(pt, p) {
+  let d = Infinity;
+  for (let i = 0; i < p.length; i++) d = Math.min(d, segProj(pt, p[i], p[(i + 1) % p.length]).d);
+  return d;
+}
+const sideDist = (p, q, r) => ((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])) / (dist(p, q) || 1);
+function segCross(a, b, c, d) {
+  const T = 0.5, d1 = sideDist(c, d, a), d2 = sideDist(c, d, b), d3 = sideDist(a, b, c), d4 = sideDist(a, b, d);
+  return d1 * d2 < 0 && d3 * d4 < 0 && Math.min(Math.abs(d1), Math.abs(d2), Math.abs(d3), Math.abs(d4)) > T;
+}
+function polysOverlap(A, B) {
+  const a = bbox(A), b = bbox(B);
+  if (a.x1 < b.x0 || b.x1 < a.x0 || a.y1 < b.y0 || b.y1 < a.y0) return false;
+  for (let i = 0; i < A.length; i++) for (let j = 0; j < B.length; j++)
+    if (segCross(A[i], A[(i + 1) % A.length], B[j], B[(j + 1) % B.length])) return true;
+  const deep = (p, P) => inside(p, P) && edgeDist(p, P) > 0.5;
+  if (A.some(p => deep(p, B)) || B.some(p => deep(p, A))) return true;
+  const ca = centroid(A), cb = centroid(B);
+  return (inside(ca, A) && deep(ca, B)) || (inside(cb, B) && deep(cb, A));
+}
+function rotPt(p, c, deg) {
+  const s = Math.sin(deg * RAD), k = Math.cos(deg * RAD), x = p[0] - c[0], y = p[1] - c[1];
+  return [c[0] + x * k - y * s, c[1] + x * s + y * k];
+}
+function rectPts(b) {
+  const c = Math.cos(b.rot * RAD), s = Math.sin(b.rot * RAD), w = b.w / 2, h = b.h / 2;
+  return [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => [b.cx + x * c - y * s, b.cy + x * s + y * c]);
+}
+const bPts = b => b.shape === 'rect' ? rectPts(b) : b.pts;
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const cdiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+const csub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const cadd = (a, b) => [a[0] + b[0], a[1] + b[1]];
+
+let D = blankDoc();
+const U = {tool: 'select', sel: null, legendSel: null, zoneTpl: -1, target: 'zone', nodeKind: 'junction', linkKind: 'walkway', linkW: 4, stampRot: 0,
+  draft: null, drag: null, view: {z: 1, ox: 0, oy: 0}, mouse: null, space: false, alt: false, help: false, refs: [], lgScroll: false,
+  layers: {map: true, overlay: true, zones: true, buildings: true, nodes: true, links: true, labels: true},
+  ovOpacity: 0.5, img: null, ovImg: null, closed: new Set()};
+const H = {undo: [], redo: [], key: '', t: 0};
+let rev = 0, cache = null, exportDir = null, saveTimer = 0, uiTimer = 0, saveWarned = false;
+
+function blankDoc() {
+  return {app: 'nibiru-map-tracer', v: 1, image: {name: '', w: 0, h: 0}, crop: null, pairs: [], overlayT: null, legendSize: {}, closedRings: false,
+    zones: [], buildings: [], nodes: [], links: [], uid: 1};
+}
+function normalizeDoc(p) {
+  if (!p || !Array.isArray(p.zones) || !Array.isArray(p.buildings) || !Array.isArray(p.nodes) || !Array.isArray(p.links)) throw new Error('not a project file');
+  const d = Object.assign(blankDoc(), p);
+  d.uid = Math.max(d.uid || 1, 1 + Math.max(0, ...[...d.zones, ...d.buildings, ...d.nodes, ...d.links].map(e => e.uid)));
+  d.buildings.forEach(b => { b.node ??= 'auto'; });
+  return d;
+}
+
+const snap = () => JSON.stringify(D);
+function pushUndo(s) {
+  H.undo.push(s);
+  if (H.undo.length > HISTORY_MAX) H.undo.shift();
+  H.redo.length = 0; H.key = '';
+}
+function mutate(fn, key = '') {
+  const now = Date.now();
+  if (!key || key !== H.key || now - H.t > 800) pushUndo(snap());
+  H.key = key; H.t = now;
+  fn(); changed();
+}
+function restore(from, to, what) {
+  if (!from.length) return toast(`Nothing to ${what}`, 'warn');
+  to.push(snap());
+  const img = D.image;
+  D = JSON.parse(from.pop()); D.image = img; H.key = '';
+  afterReplace();
+}
+const undo = () => restore(H.undo, H.redo, 'undo');
+const redo = () => restore(H.redo, H.undo, 'redo');
+function afterReplace() {
+  if (U.sel && !getEl(U.sel)) U.sel = null;
+  U.draft = null; U.drag = null;
+  changed();
+}
+function changed(light) {
+  rev++; requestRender();
+  clearTimeout(saveTimer); saveTimer = setTimeout(autosave, 600);
+  if (!light) { clearTimeout(uiTimer); uiTimer = setTimeout(refreshPanels, 80); }
+}
+function autosave() {
+  try { localStorage.setItem(STORE_KEY, snap()); }
+  catch (e) { if (!saveWarned) { saveWarned = true; toast(`Autosave failed (${e.message}) — use Save project`, 'warn'); } }
+}
+
+const LISTS = {zone: 'zones', building: 'buildings', node: 'nodes', link: 'links'};
+const getEl = s => s ? D[LISTS[s.t]].find(e => e.uid === s.uid) : null;
+const idxOf = s => D[LISTS[s.t]].findIndex(e => e.uid === s.uid);
+const nodeByUid = u => D.nodes.find(n => n.uid === u);
+const itemSize = it => D.legendSize[it.key] || it.size;
+const isPlaced = it => D.buildings.some(b => b.key === it.key);
+const zonePlaced = t => D.zones.some(z => z.name.toLowerCase().startsWith(t.name.toLowerCase()));
+const origin = () => D.crop ? [D.crop.x, D.crop.y] : [0, 0];
+
+function scaleOf(pairs) {
+  const list = pairs.map(p => p.px > 0 && p.m > 0 ? p.m / p.px : 0), ok = list.filter(Boolean);
+  const mpp = ok.length ? ok.reduce((a, b) => a + b, 0) / ok.length : 0;
+  return {list, mpp, n: ok.length, spread: ok.length > 1 ? (Math.max(...ok) - Math.min(...ok)) / mpp * 100 : 0};
+}
+
+function derive() {
+  if (cache && cache.rev === rev) return cache;
+  const cal = scaleOf(D.pairs), m = cal.mpp, m2 = m * m, [x0, y0] = origin();
+  const toM = p => [(p[0] - x0) * m, (p[1] - y0) * m];
+  const zs = D.zones.map(z => ({areaPx: Math.abs(polyArea(z.pts)), bb: bbox(z.pts)}));
+  const order = zs.map((_, i) => i).sort((a, b) => zs[a].areaPx - zs[b].areaPx);
+  const zoneAt = pt => order.find(i => D.zones[i].pts.length >= 3 && inBB(pt, zs[i].bb) && inside(pt, D.zones[i].pts)) ?? -1;
+  const nIdx = new Map(D.nodes.map((n, i) => [n.uid, i]));
+  const nZone = D.nodes.map(n => zoneAt([n.x, n.y]));
+  const links = D.links.map(l => {
+    const ia = nIdx.get(l.a), ib = nIdx.get(l.b);
+    if (ia === undefined || ib === undefined || ia === ib) return {ok: false};
+    const A = D.nodes[ia], B = D.nodes[ib], pa = [A.x, A.y], pb = [B.x, B.y], mid = [(A.x + B.x) / 2, (A.y + B.y) / 2];
+    const from = Math.min(ia, ib), to = Math.max(ia, ib), geo = dist(pa, pb) * m;
+    return {ok: true, from, to, id: `${from}_${to}`, pa, pb, mid, zone: zoneAt(mid), geo, len: l.kind === 'queue' && l.lenOv != null ? l.lenOv : geo};
+  });
+  const blds = D.buildings.map(b => { const pts = bPts(b), c = centroid(pts); return {pts, c, area: Math.abs(polyArea(pts)), zone: zoneAt(c)}; });
+  const zones = D.zones.map((z, i) => ({nodes: [], links: [], bArea: 0, polyM2: zs[i].areaPx * m2, c: centroid(z.pts)}));
+  nZone.forEach((zi, i) => { if (zi >= 0) zones[zi].nodes.push(i); });
+  links.forEach((l, i) => { if (l.ok && l.zone >= 0) zones[l.zone].links.push(i); });
+  blds.forEach(b => { if (b.zone >= 0) zones[b.zone].bArea += b.area * m2; });
+  zones.forEach((q, i) => { q.walk = Math.max(q.polyM2 - q.bArea, 0.1 * q.polyM2); q.area = D.zones[i].areaOv ?? q.walk; });
+  blds.forEach((q, i) => {
+    const b = D.buildings[i];
+    q.auto = b.cls === 2 || q.zone < 0 ? -1 : nearestVenue(q.c, zones[q.zone].nodes);
+    q.node = b.node === 'auto' ? q.auto : b.node === 'none' ? -1 : nIdx.get(b.node) ?? -1;
+  });
+  cache = {rev, cal, m, toM, zoneAt, nZone, links, blds, zones};
+  return cache;
+}
+function nearestVenue(c, idx) {
+  let best = -1, bd = Infinity;
+  for (const i of idx) { const n = D.nodes[i], d = dist(c, [n.x, n.y]); if (n.kind === 'venue' && d < bd) { bd = d; best = i; } }
+  return best;
+}
+
+function polyJSON(pts) {
+  const r = D.closedRings && pts.length ? [...pts, pts[0]] : pts;
+  return '[' + r.map(p => `[${f1(p[0])}, ${f1(p[1])}]`).join(', ') + ']';
+}
+function tables() {
+  const d = derive(), P = pts => polyJSON(pts.map(d.toM)), zoneId = i => i >= 0 ? zid(i) : '';
+  return {
+    zones: D.zones.map((z, i) => {
+      const q = d.zones[i], a = Math.round(q.area), c = d.toM(q.c);
+      return [zid(i), z.name, z.type, i0(a), i0(4 * a), i0(5 * a), f1(c[0]), f1(c[1]), P(z.pts), q.nodes.join(';'), q.links.map(j => d.links[j].id).join(';')];
+    }),
+    buildings: D.buildings.map((b, i) => {
+      const q = d.blds[i], c = d.toM(q.c);
+      return [bid(i), b.name, CATEGORY[b.cls] ? String(b.cls) : '', CATEGORY[b.cls] || '', zoneId(q.zone), q.node >= 0 ? String(q.node) : '', f1(c[0]), f1(c[1]), P(q.pts)];
+    }),
+    nodes: D.nodes.map((n, i) => { const c = d.toM([n.x, n.y]); return [String(i), n.name, n.kind, f1(c[0]), f1(c[1]), zoneId(d.nZone[i])]; }),
+    links: D.links.flatMap((l, i) => {
+      const q = d.links[i];
+      return q.ok ? [[q.id, String(q.from), String(q.to), f1(q.len), f1(l.w), l.kind, l.kind === 'gate' && l.gw != null ? f1(l.gw) : '', zoneId(q.zone)]] : [];
+    }),
+  };
+}
+const cell = v => { const s = v == null || (typeof v === 'number' && !Number.isFinite(v)) ? '' : String(v); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const toCsv = (head, rows) => [head, ...rows].map(r => r.map(cell).join(',')).join('\n') + '\n';
+function calibJSON() {
+  const d = derive(), c = D.crop || {x: 0, y: 0, w: D.image.w, h: D.image.h};
+  return {image_file: D.image.name, crop_px: [c.x, c.y, c.w, c.h], m_per_px: +d.m.toFixed(6), width_m: +f1(c.w * d.m), height_m: +f1(c.h * d.m),
+    pairs: D.pairs.map(p => ({px: +p.px.toFixed(1), m: p.m, m_per_px: p.px > 0 ? +(p.m / p.px).toFixed(6) : 0})), spread_pct: +d.cal.spread.toFixed(1)};
+}
+function contractFiles() {
+  const T = tables();
+  return [...Object.keys(CSV_HEAD).map(k => ({name: `${k}.csv`, data: toCsv(CSV_HEAD[k], T[k])})),
+    {name: 'map_calibration.json', data: JSON.stringify(calibJSON(), null, 2) + '\n'}];
+}
+
+function validate() {
+  const d = derive(), I = [], T = tables(), ni = new Map(D.nodes.map((n, i) => [n, i]));
+  const add = (sev, msg, refs = []) => I.push({sev, msg, refs});
+  const err = (m, r) => add('error', m, r), warn = (m, r) => add('warn', m, r);
+  const rN = n => ({t: 'node', uid: n.uid, label: String(ni.get(n))});
+  const rL = l => ({t: 'link', uid: l.uid, label: d.links[D.links.indexOf(l)].id || 'link'});
+  const rB = b => ({t: 'building', uid: b.uid, label: bid(D.buildings.indexOf(b))});
+  const rZ = z => ({t: 'zone', uid: z.uid, label: zid(D.zones.indexOf(z))});
+  if (!D.crop) err('No crop yet: load the map image and drag the crop (step 0).');
+  if (!d.m) err('Scale not calibrated: add a calibration pair (exports need metres).');
+  for (const [file, rows] of Object.entries(T)) {
+    const seen = new Set(), dup = new Set();
+    rows.forEach(r => seen.has(r[0]) ? dup.add(r[0]) : seen.add(r[0]));
+    if (dup.size) err(`Duplicate IDs in ${file}.csv: ${[...dup].join(', ')}`);
+  }
+  const okL = D.links.filter((l, i) => d.links[i].ok), lenOf = l => +f1(d.links[D.links.indexOf(l)].len);
+  const dangling = D.links.filter((l, i) => !d.links[i].ok);
+  if (dangling.length) err(`Links joining nodes that don't exist (${dangling.length})`, dangling.map(rL));
+  if (d.m) {
+    const s12 = okL.filter(l => lenOf(l) < 12);
+    if (s12.length) err(`Links shorter than 12 m (${s12.length})`, s12.map(rL));
+  }
+  const outN = D.nodes.filter((n, i) => d.nZone[i] < 0), outL = okL.filter(l => d.links[D.links.indexOf(l)].zone < 0), outB = D.buildings.filter((b, i) => d.blds[i].zone < 0);
+  if (outN.length) err(`Nodes outside every zone (${outN.length})`, outN.map(rN));
+  if (outL.length) err(`Links whose midpoint is outside every zone (${outL.length})`, outL.map(rL));
+  if (outB.length) err(`Buildings whose centroid is outside every zone (${outB.length})`, outB.map(rB));
+  const noCls = D.buildings.filter(b => !CATEGORY[b.cls]);
+  if (noCls.length) err(`Buildings without move_class 1–7 (${noCls.length})`, noCls.map(rB));
+  D.zones.forEach(z => {
+    if (z.pts.length < 3) err(`${rZ(z).label}: polygon is not closed (fewer than 3 vertices)`, [rZ(z)]);
+    else if (Math.abs(polyArea(z.pts)) < 1e-6) err(`${rZ(z).label}: polygon has zero area`, [rZ(z)]);
+  });
+  const ent = D.nodes.filter(n => n.kind === 'entrance_outside').length;
+  if (ent < 2) err(`${ent} entrance_outside node(s): at least 2 needed (entrance wizard, E)`);
+  networkWarnings(d, warn, rN);
+  const noVenue = D.zones.filter((z, i) => DEST_TYPES.has(z.type) && !d.zones[i].nodes.some(j => D.nodes[j].kind === 'venue'));
+  if (noVenue.length) warn(`Destination zones without a venue node (${noVenue.length})`, noVenue.map(rZ));
+  const noLink = D.zones.filter((z, i) => z.type === 'walkway' && !d.zones[i].links.length);
+  if (noLink.length) warn(`Walkway zones without links (${noLink.length})`, noLink.map(rZ));
+  if (D.nodes.length && !D.nodes.some(n => n.kind === 'exit')) warn('No node of kind exit: people leave from 01:30; add an exit node at each entrance.');
+  const ov = overlaps();
+  if (ov.length) warn(`Overlapping zones: ${ov.map(([a, b]) => `${zid(a)}↔${zid(b)}`).join(', ')}`, [...new Set(ov.flat())].map(i => rZ(D.zones[i])));
+  if (d.m) {
+    const s23 = okL.filter(l => lenOf(l) < 23);
+    if (s23.length) warn(`${s23.length} link(s) shorter than 23 m: they block the 20-second time-step fallback`, s23.map(rL));
+  }
+  if (d.cal.spread > 10) warn(`Scale spread ${d.cal.spread.toFixed(1)}% between calibration pairs (above 10%)`);
+  if (D.zones.length < 20 || D.zones.length > 30) warn(`${D.zones.length} zones (target 20–30)`);
+  const walk = D.links.filter(l => l.kind === 'walkway').length;
+  if (walk < 40 || walk > 60) warn(`${walk} walkway links (target 40–60, entrance chains not counted)`);
+  const un = LEGEND.filter(it => !it.multi && !isPlaced(it));
+  if (un.length) warn(`Legend items not yet placed (${un.length})`, un.map(it => ({t: 'legend', uid: it.key, label: it.label})));
+  return I.sort((a, b) => (a.sev === 'error' ? 0 : 1) - (b.sev === 'error' ? 0 : 1));
+}
+function networkWarnings(d, warn, rN) {
+  const adj = D.nodes.map(() => []);
+  d.links.forEach(q => { if (q.ok) { adj[q.from].push(q.to); adj[q.to].push(q.from); } });
+  const iso = D.nodes.filter((n, i) => !adj[i].length);
+  if (iso.length) warn(`Isolated nodes (${iso.length})`, iso.map(rN));
+  const start = D.nodes.flatMap((n, i) => n.kind === 'entrance_outside' ? [i] : []);
+  if (!start.length) return;
+  const seen = new Set(start), stack = [...start];
+  while (stack.length) for (const j of adj[stack.pop()]) if (!seen.has(j)) { seen.add(j); stack.push(j); }
+  const un = D.nodes.filter((n, i) => !seen.has(i) && adj[i].length);
+  if (un.length) warn(`Network not connected: ${un.length} node(s) not reachable from the entrances`, un.map(rN));
+}
+function overlaps() {
+  const r = [];
+  for (let i = 0; i < D.zones.length; i++) for (let j = i + 1; j < D.zones.length; j++) {
+    const a = D.zones[i].pts, b = D.zones[j].pts;
+    if (a.length >= 3 && b.length >= 3 && polysOverlap(a, b)) r.push([i, j]);
+  }
+  return r;
+}
+
+const cv = $('#cv'), cx = cv.getContext('2d');
+let raf = 0;
+const requestRender = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
+function render() {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  drawScene(cx, U.view, {w, h, dpr, bg: '#0b0d11', base: true, ui: true});
+}
+function drawScene(ctx, v, o) {
+  const S = p => [p[0] * v.z + v.ox, p[1] * v.z + v.oy];
+  const path = (pts, close = true) => {
+    ctx.beginPath();
+    pts.forEach((p, i) => { const [x, y] = S(p); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+    if (close) ctx.closePath();
+  };
+  const R = {ctx, v, o, d: derive(), S, path}, L = U.layers;
+  ctx.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
+  ctx.fillStyle = o.bg; ctx.fillRect(0, 0, o.w, o.h);
+  if (o.base) drawBase(R);
+  if (L.zones) drawZones(R);
+  if (L.buildings) drawBuildings(R);
+  if (L.links) drawLinks(R);
+  if (L.nodes) drawNodes(R);
+  if (L.labels) drawLabels(R);
+  if (o.ui) drawUi(R);
+}
+function drawBase({ctx, v, o, S}) {
+  const world = () => ctx.setTransform(o.dpr * v.z, 0, 0, o.dpr * v.z, o.dpr * v.ox, o.dpr * v.oy), T = D.overlayT;
+  if (U.img && U.layers.map) { ctx.save(); world(); ctx.imageSmoothingEnabled = v.z < 2; ctx.drawImage(U.img, 0, 0); ctx.restore(); }
+  if (U.ovImg && T && U.layers.overlay) {
+    ctx.save(); world(); ctx.transform(T.a[0], T.a[1], -T.a[1], T.a[0], T.b[0], T.b[1]);
+    ctx.globalAlpha = U.ovOpacity; ctx.drawImage(U.ovImg, 0, 0); ctx.restore();
+  }
+  if (!D.crop) return;
+  const [x, y] = S([D.crop.x, D.crop.y]), w = D.crop.w * v.z, h = D.crop.h * v.z;
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.rect(0, 0, o.w, o.h); ctx.rect(x, y, w, h); ctx.fill('evenodd');
+  ctx.strokeStyle = '#ff4fb0'; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5; ctx.strokeRect(x, y, w, h);
+  ctx.restore();
+}
+function drawZones({ctx, path}) {
+  for (const z of D.zones) {
+    if (z.pts.length < 2) continue;
+    const c = ZONE_COLOR[z.type] || '#9e9e9e';
+    path(z.pts); ctx.fillStyle = c + '33'; ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+}
+function drawBuildings({ctx, path, d}) {
+  D.buildings.forEach((b, i) => {
+    path(d.blds[i].pts);
+    ctx.fillStyle = (CLASS_COLOR[b.cls] || '#777777') + 'a6'; ctx.fill();
+    ctx.strokeStyle = '#000000cc'; ctx.lineWidth = 1; ctx.stroke();
+  });
+}
+const line = (ctx, a, b) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
+function drawLinks({ctx, S, d, v}) {
+  ctx.lineCap = 'round';
+  D.links.forEach((l, i) => {
+    const q = d.links[i];
+    if (!q.ok) return;
+    const a = S(q.pa), b = S(q.pb), col = d.m && +f1(q.len) < 12 ? '#ff5370' : LINK_COLOR[l.kind] || '#ffffff';
+    if (d.m) { ctx.strokeStyle = col + '40'; ctx.lineWidth = Math.max(2, l.w / d.m * v.z); line(ctx, a, b); }
+    ctx.strokeStyle = col; ctx.lineWidth = 1.6; line(ctx, a, b);
+  });
+  ctx.lineCap = 'butt';
+}
+function drawNodes({ctx, S}) {
+  for (const n of D.nodes) {
+    const [x, y] = S([n.x, n.y]);
+    ctx.beginPath(); ctx.arc(x, y, n.kind === 'junction' ? 4.5 : 6, 0, 2 * Math.PI);
+    ctx.fillStyle = NODE_COLOR[n.kind] || '#ffffff'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#111'; ctx.stroke();
+  }
+}
+const shortLabel = b => { const it = LEG.get(b.key); return it && !it.multi ? it.label : b.name; };
+function drawLabels({ctx, S, d, v}) {
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const txt = (s, p, font, col = '#ffffff') => {
+    ctx.font = font; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(s, p[0], p[1]);
+    ctx.fillStyle = col; ctx.fillText(s, p[0], p[1]);
+  };
+  if (U.layers.buildings) D.buildings.forEach((b, i) => {
+    const q = d.blds[i], bb = bbox(q.pts);
+    if ((bb.x1 - bb.x0) * v.z >= 16) txt(shortLabel(b), S(q.c), '10px Segoe UI, sans-serif');
+  });
+  if (U.layers.nodes) D.nodes.forEach((n, i) => { const [x, y] = S([n.x, n.y]); txt(String(i), [x + 9, y - 9], '10px Segoe UI, sans-serif', NODE_COLOR[n.kind]); });
+  if (U.layers.zones) D.zones.forEach((z, i) => { const c = S(d.zones[i].c); txt(`${zid(i)} ${z.name}`, [c[0], c[1] - 14], '600 12px Segoe UI, sans-serif'); });
+}
+function dot(ctx, p, col, r = 4) {
+  ctx.save(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 2 * Math.PI);
+  ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+}
+function tag(ctx, t, [x, y]) {
+  ctx.save(); ctx.setLineDash([]); ctx.font = '11px Segoe UI, sans-serif';
+  ctx.fillStyle = 'rgba(0,0,0,.78)'; ctx.fillRect(x + 8, y - 20, ctx.measureText(t).width + 8, 16);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(t, x + 12, y - 12); ctx.restore();
+}
+function drawUi(R) {
+  const {ctx} = R;
+  ctx.save();
+  if (U.tool === 'calib') drawPairs(R);
+  if (U.sel) drawSelection(R);
+  drawDraft(R);
+  ctx.restore();
+}
+function drawPairs({ctx, S}) {
+  ctx.strokeStyle = '#ffd600'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+  D.pairs.forEach((p, i) => {
+    if (!p.a) return;
+    const a = S(p.a), b = S(p.b);
+    line(ctx, a, b); dot(ctx, a, '#ffd600', 3); dot(ctx, b, '#ffd600', 3);
+    tag(ctx, `#${i + 1}  ${p.m} m`, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+  });
+  ctx.setLineDash([]);
+}
+function drawSelection({ctx, S, path, d}) {
+  const e = getEl(U.sel);
+  if (!e) return;
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]);
+  if (U.sel.t === 'node') { const [x, y] = S([e.x, e.y]); ctx.beginPath(); ctx.arc(x, y, 10, 0, 2 * Math.PI); ctx.stroke(); }
+  else if (U.sel.t === 'link') { const q = d.links[idxOf(U.sel)]; if (q.ok) line(ctx, S(q.pa), S(q.pb)); }
+  else { path(U.sel.t === 'zone' ? e.pts : bPts(e)); ctx.stroke(); }
+  ctx.setLineDash([]);
+  for (const h of handles()) {
+    const [x, y] = S(h.p);
+    if (h.kind === 'rot') dot(ctx, [x, y], '#e6007e', 5);
+    else { ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.fillRect(x - 4, y - 4, 8, 8); ctx.strokeRect(x - 4, y - 4, 8, 8); }
+  }
+}
+function drawDraft(R) {
+  const {ctx, S, path, d} = R, m = U.mouse, dr = U.draft, g = U.drag;
+  ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5;
+  if (g && (g.type === 'crop' || g.type === 'rect')) {
+    const [x0, y0] = S(g.a), [x1, y1] = S(g.b);
+    ctx.strokeStyle = g.type === 'crop' ? '#ff4fb0' : '#ffffff'; ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    if (g.type === 'crop') tag(ctx, `${Math.round(Math.abs(g.b[0] - g.a[0]))} × ${Math.round(Math.abs(g.b[1] - g.a[1]))} px`, [x1, y1]);
+  }
+  if (U.tool === 'stamp' && m && !g) drawGhost(R, m);
+  if (U.tool === 'poly' && U.target === 'zone' && m && !U.alt && !g) { const p = snapZone(m, null, false); if (p !== m) dot(ctx, S(p), '#00e5ff', 5); }
+  if (dr?.type === 'poly') {
+    const pts = m ? [...dr.pts, U.target === 'zone' ? snapZone(m, null, U.alt) : m] : dr.pts;
+    ctx.strokeStyle = '#00e5ff'; path(pts, false); ctx.stroke(); dr.pts.forEach(p => dot(ctx, S(p), '#00e5ff', 3.5));
+  } else if (dr?.type === 'calib') {
+    const b = dr.b || m;
+    dot(ctx, S(dr.a), '#ffd600', 3.5);
+    if (b) { ctx.strokeStyle = '#ffd600'; line(ctx, S(dr.a), S(b)); tag(ctx, `${dist(dr.a, b).toFixed(1)} px`, S(b)); }
+  } else if (dr?.type === 'link') drawLinkDraft(R, dr, m);
+  else if (dr?.type === 'entrance') drawEntranceDraft(R, dr, m);
+  else if (dr?.type === 'align') drawAlignDraft(R, dr);
+  ctx.setLineDash([]);
+}
+function drawGhost({ctx, path, d}, m) {
+  const it = LEG.get(U.legendSel), sz = it && itemSize(it);
+  if (!sz || !d.m) return;
+  path(rectPts({cx: m[0], cy: m[1], w: sz[0] / d.m, h: sz[1] / d.m, rot: U.stampRot}));
+  ctx.strokeStyle = '#ffffff'; ctx.stroke();
+}
+function drawLinkDraft({ctx, S, d}, dr, m) {
+  const a = nodeByUid(dr.from);
+  if (!a || !m) return;
+  const n = nearestNode(m, SNAP_LINK), b = n ? [n.x, n.y] : m, len = +f1(dist([a.x, a.y], b) * d.m);
+  ctx.strokeStyle = !d.m ? '#80deea' : len < 12 ? '#ff5370' : len < 23 ? '#ffb020' : '#80deea';
+  line(ctx, S([a.x, a.y]), S(b));
+  if (d.m) tag(ctx, `${f1(len)} m`, S(b));
+}
+function entranceGeom(g, u) {
+  const k = 1 / derive().m, at = t => [g[0] + u[0] * t * k, g[1] + u[1] * t * k], nx = [-u[1], u[0]], hw = (QUEUE_W + 10) / 2 * k;
+  const corner = (t, s) => { const p = at(t); return [p[0] + nx[0] * s, p[1] + nx[1] * s]; };
+  const a = -(GATE_M + ZONE_MARGIN_M), b = QUEUE_M + ZONE_MARGIN_M;
+  return {out: at(QUEUE_M), gate: [...g], inn: at(-GATE_M), zone: [corner(a, -hw), corner(b, -hw), corner(b, hw), corner(a, hw)]};
+}
+function drawEntranceDraft({ctx, S, path, d}, dr, m) {
+  dot(ctx, S(dr.g), NODE_COLOR.gate, 5);
+  const v = dr.u || (m && csub(m, dr.g)), L = v && Math.hypot(v[0], v[1]);
+  if (!L || !d.m) return;
+  const geo = entranceGeom(dr.g, [v[0] / L, v[1] / L]);
+  ctx.strokeStyle = ZONE_COLOR.entrance; path(geo.zone); ctx.stroke();
+  ctx.setLineDash([]); ctx.lineWidth = 2;
+  ctx.strokeStyle = LINK_COLOR.queue; line(ctx, S(geo.out), S(geo.gate));
+  ctx.strokeStyle = LINK_COLOR.gate; line(ctx, S(geo.gate), S(geo.inn));
+  dot(ctx, S(geo.out), NODE_COLOR.entrance_outside, 5); dot(ctx, S(geo.inn), NODE_COLOR.junction, 4);
+  tag(ctx, `queue ${QUEUE_M} m`, S(geo.out));
+}
+const ovFwd = p => cadd(cmul(D.overlayT.a, p), D.overlayT.b);
+const ovInv = w => cdiv(csub(w, D.overlayT.b), D.overlayT.a);
+function drawAlignDraft({ctx, S}, dr) {
+  dr.o.forEach((p, i) => { const s = S(ovFwd(p)); dot(ctx, s, '#ff9800', 5); tag(ctx, `overlay ${i + 1}`, s); });
+  dr.m.forEach((p, i) => { const s = S(p); dot(ctx, s, '#00e676', 5); tag(ctx, `map ${i + 1}`, s); });
+}
+
+function handles() {
+  const s = U.sel, e = getEl(s);
+  if (!e || (s.t === 'zone' && !U.layers.zones) || (s.t === 'building' && !U.layers.buildings)) return [];
+  if (s.t === 'building' && e.shape === 'rect') {
+    const c = rectPts(e), k = 22 / U.view.z, up = [Math.sin(e.rot * RAD), -Math.cos(e.rot * RAD)];
+    const top = [(c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2];
+    return [...c.map((p, i) => ({kind: 'corner', i, p})), {kind: 'rot', p: [top[0] + up[0] * k, top[1] + up[1] * k]}];
+  }
+  return s.t === 'zone' || s.t === 'building' ? e.pts.map((p, i) => ({kind: 'vertex', i, p})) : [];
+}
+const hitHandle = w => handles().find(h => dist(w, h.p) < HIT_HANDLE / U.view.z);
+function nearestNode(w, px) {
+  let best = null, bd = px / U.view.z;
+  for (const n of D.nodes) { const d = dist(w, [n.x, n.y]); if (d < bd) { bd = d; best = n; } }
+  return best;
+}
+function hitTest(w) {
+  const L = U.layers, t = 1 / U.view.z, d = derive();
+  const n = L.nodes && nearestNode(w, HIT_NODE);
+  if (n) return {t: 'node', uid: n.uid};
+  if (L.links) {
+    let best = null, bd = HIT_LINK * t;
+    D.links.forEach((l, i) => { const q = d.links[i]; if (q.ok) { const r = segProj(w, q.pa, q.pb).d; if (r < bd) { bd = r; best = l; } } });
+    if (best) return {t: 'link', uid: best.uid};
+  }
+  if (L.buildings) for (let i = D.buildings.length - 1; i >= 0; i--) if (inside(w, d.blds[i].pts)) return {t: 'building', uid: D.buildings[i].uid};
+  if (!L.zones) return null;
+  const zi = d.zoneAt(w);
+  if (zi >= 0) return {t: 'zone', uid: D.zones[zi].uid};
+  const z = D.zones.find(z => z.pts.length > 1 && edgeDist(w, z.pts) < HIT_LINK * t);
+  return z ? {t: 'zone', uid: z.uid} : null;
+}
+function snapZone(w, exclude, off) {
+  if (off) return w;
+  const t = SNAP_ZONE / U.view.z, zs = D.zones.filter(z => z.uid !== exclude);
+  let best = null, bd = t;
+  for (const z of zs) for (const p of z.pts) { const d = dist(w, p); if (d < bd) { bd = d; best = p; } }
+  if (best) return [best[0], best[1]];
+  bd = t;
+  for (const z of zs) z.pts.forEach((a, i) => { const r = segProj(w, a, z.pts[(i + 1) % z.pts.length]); if (r.d < bd) { bd = r.d; best = r.q; } });
+  return best || w;
+}
+
+const scr = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const toWorld = s => [(s[0] - U.view.ox) / U.view.z, (s[1] - U.view.oy) / U.view.z];
+const cursorFor = () => U.space ? 'grab' : U.tool === 'select' ? 'default' : 'crosshair';
+function startPan(s) { U.drag = {type: 'pan', s, ox: U.view.ox, oy: U.view.oy}; cv.style.cursor = 'grabbing'; }
+function select(s) { U.sel = s; renderProps(); requestRender(); }
+function cancelDraft() { U.draft = null; if (U.drag?.type === 'crop' || U.drag?.type === 'rect') U.drag = null; requestRender(); updateStatus(); }
+function needCrop() {
+  if (D.crop) return true;
+  toast(U.img ? 'Step 0: drag the crop first (Crop tool)' : 'Load the map image and drag the crop first', 'warn');
+  return false;
+}
+function needScale() {
+  if (derive().m) return true;
+  toast('Calibrate the scale first (Scale pair)', 'warn');
+  return false;
+}
+
+function selectDown(w, e, s) {
+  const h = hitHandle(w);
+  if (h) {
+    U.drag = {type: h.kind, sel: U.sel, i: h.i, s, pending: snap(), fixed: h.kind === 'corner' ? rectPts(getEl(U.sel))[(h.i + 2) % 4] : null};
+    return;
+  }
+  const hit = hitTest(w), was = hit && U.sel && U.sel.t === hit.t && U.sel.uid === hit.uid;
+  select(hit);
+  if (hit && (hit.t === 'building' || hit.t === 'node' || (hit.t === 'zone' && was))) U.drag = {type: 'move', sel: hit, s, last: w, pending: snap()};
+  else startPan(s);
+}
+function selectDbl(w) {
+  const s = U.sel, e = getEl(s);
+  if (!e || (s.t !== 'zone' && s.t !== 'building')) return;
+  const t = 1 / U.view.z, pts = s.t === 'zone' ? e.pts : bPts(e), vi = pts.findIndex(p => dist(p, w) < HIT_HANDLE * t);
+  if (vi >= 0) {
+    if (e.shape === 'rect') return;
+    if (pts.length <= 3) return toast('A polygon needs at least 3 vertices', 'warn');
+    return mutate(() => e.pts.splice(vi, 1));
+  }
+  let best = -1, bd = HIT_LINK * t, bq = null;
+  pts.forEach((a, i) => { const r = segProj(w, a, pts[(i + 1) % pts.length]); if (r.d < bd) { bd = r.d; best = i; bq = r.q; } });
+  if (best < 0) return;
+  mutate(() => {
+    if (e.shape === 'rect') { e.pts = rectPts(e); e.shape = 'poly'; for (const k of ['cx', 'cy', 'w', 'h', 'rot']) delete e[k]; }
+    e.pts.splice(best + 1, 0, bq);
+  });
+}
+function moveEl(s, dx, dy) {
+  const e = getEl(s);
+  if (!e) return;
+  if (s.t === 'node') { e.x += dx; e.y += dy; }
+  else if (e.shape === 'rect') { e.cx += dx; e.cy += dy; }
+  else if (e.pts) e.pts = e.pts.map(([x, y]) => [x + dx, y + dy]);
+}
+function resizeRect(b, F, M) {
+  const c = Math.cos(b.rot * RAD), s = Math.sin(b.rot * RAD), dx = M[0] - F[0], dy = M[1] - F[1], min = 2 / U.view.z;
+  const lx = dx * c + dy * s, ly = -dx * s + dy * c, w = Math.max(Math.abs(lx), min), h = Math.max(Math.abs(ly), min);
+  const hx = (Math.sign(lx) || 1) * w / 2, hy = (Math.sign(ly) || 1) * h / 2;
+  Object.assign(b, {w, h, cx: F[0] + hx * c - hy * s, cy: F[1] + hx * s + hy * c});
+}
+function dragMove(w, s, e) {
+  const g = U.drag;
+  if (g.type === 'pan') { U.view.ox = g.ox + s[0] - g.s[0]; U.view.oy = g.oy + s[1] - g.s[1]; return; }
+  if (g.type === 'crop' || g.type === 'rect') { g.b = w; return; }
+  if (!g.live) {
+    if (dist(s, g.s) < DRAG_START) return;
+    g.live = true;
+    if (g.pending) pushUndo(g.pending);
+  }
+  const el = getEl(g.sel);
+  if (!el) return;
+  if (g.type === 'move') { moveEl(g.sel, w[0] - g.last[0], w[1] - g.last[1]); g.last = w; }
+  else if (g.type === 'vertex') el.pts[g.i] = g.sel.t === 'zone' ? snapZone(w, el.uid, e.altKey) : w;
+  else if (g.type === 'corner') resizeRect(el, g.fixed, w);
+  else if (g.type === 'rot') {
+    let a = Math.atan2(w[1] - el.cy, w[0] - el.cx) / RAD + 90;
+    if (e.shiftKey) a = Math.round(a / 15) * 15;
+    el.rot = U.stampRot = norm360(a);
+  }
+  changed(true);
+}
+function dragEnd() {
+  const g = U.drag;
+  U.drag = null; cv.style.cursor = cursorFor();
+  if (g.type === 'crop') return applyCrop(g.a, g.b);
+  if (g.type === 'rect') return finishRect(g.a, g.b);
+  if (g.stamp) afterStamp(g.sel);
+  if (g.live) changed();
+}
+
+function stampDown(w, e, s) {
+  if (!needCrop() || !needScale()) return;
+  const it = LEG.get(U.legendSel);
+  if (!it) return toast('Pick an item in the legend panel first', 'warn');
+  if (!itemSize(it)) { U.target = 'building'; setTool('poly'); return toast(`${it.full} is drawn with the polygon tool`, 'warn'); }
+  if (!it.multi && isPlaced(it)) return toast(`${it.full} is already placed — select it (V) to move it`, 'warn');
+  const m = derive().m, [sw, sd] = itemSize(it), b = newBuilding(it, {shape: 'rect', cx: w[0], cy: w[1], w: sw / m, h: sd / m, rot: U.stampRot});
+  mutate(() => D.buildings.push(b));
+  select({t: 'building', uid: b.uid});
+  U.drag = {type: 'move', sel: U.sel, s, last: w, pending: null, stamp: true};
+}
+function afterStamp(sel) {
+  const it = LEG.get(getEl(sel)?.key);
+  if (it && !it.multi) advanceLegend(it);
+}
+function advanceLegend(it) {
+  const items = GROUPS.find(g => g.gid === it.gid).items, i = items.indexOf(it);
+  for (let k = 1; k <= items.length; k++) {
+    const c = items[(i + k) % items.length];
+    if (c.multi || isPlaced(c)) continue;
+    U.legendSel = c.key; U.lgScroll = true;
+    if (!itemSize(c)) { U.target = 'building'; setTool('poly'); } else if (U.tool !== 'stamp') setTool('stamp');
+    renderToolOpts(); renderLegend();
+    return;
+  }
+  U.legendSel = null;
+  renderToolOpts(); renderLegend();
+  toast(`${it.gid}: every item is placed ✓`, 'ok');
+}
+function instName(it) {
+  if (!it.multi) return it.full;
+  const nums = D.buildings.filter(b => b.key === it.key).map(b => parseInt(b.name.match(/(\d+)\s*$/)?.[1] || '0', 10));
+  return `${it.name} ${pad2(Math.max(0, ...nums) + 1)}`;
+}
+function newBuilding(it, geom) {
+  const name = it ? instName(it) : `Building ${pad2(D.buildings.filter(b => !b.key).length + 1)}`;
+  return {uid: D.uid++, key: it ? it.key : '', name, cls: it ? it.cls : null, node: 'auto', ...geom};
+}
+function createBuilding(geom) {
+  const it = LEG.get(U.legendSel) || null;
+  if (it && !it.multi && isPlaced(it)) return toast(`${it.full} is already placed`, 'warn');
+  const b = newBuilding(it, geom);
+  mutate(() => D.buildings.push(b));
+  select({t: 'building', uid: b.uid});
+  if (it && !it.multi) advanceLegend(it);
+}
+
+function polyDown(w, e) {
+  if (!needCrop()) return;
+  if (U.draft?.type !== 'poly') U.draft = {type: 'poly', pts: []};
+  const dr = U.draft, p = U.target === 'zone' ? snapZone(w, null, e.altKey) : w, n = dr.pts.length, t = 1 / U.view.z;
+  if (n >= 3 && dist(p, dr.pts[0]) < SNAP_ZONE * t) return polyFinish();
+  if (n && dist(p, dr.pts[n - 1]) < 4 * t) return;
+  dr.pts.push(p);
+}
+function polyFinish() {
+  const dr = U.draft;
+  if (dr?.type !== 'poly' || dr.pts.length < 3) return;
+  U.draft = null;
+  const pts = dr.pts.map(p => [...p]);
+  if (U.target === 'zone') createZone(pts); else createBuilding({shape: 'poly', pts});
+}
+function finishRect(a, b) {
+  const x0 = Math.min(a[0], b[0]), y0 = Math.min(a[1], b[1]), x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]);
+  if ((x1 - x0) * U.view.z < 4 || (y1 - y0) * U.view.z < 4) return requestRender();
+  if (U.target === 'zone') return createZone([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+  createBuilding({shape: 'rect', cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0, rot: 0});
+}
+function typeForBuilding(b) {
+  const g = LEG.get(b.key)?.gid;
+  if (b.cls === 1) return g === 'MUS' ? 'music_spot' : g === 'FAC' ? 'entrance' : 'venue';
+  if (b.cls === 3) return g === 'CAFE' || b.key === 'FAC:Bar' ? 'bar' : 'food';
+  return {2: 'safety', 4: 'shop', 5: 'toilets', 6: 'fun_sport', 7: 'other'}[b.cls] || null;
+}
+function suggestType(pts) {
+  const d = derive(), cnt = {};
+  D.buildings.forEach((b, i) => { const t = inside(d.blds[i].c, pts) && typeForBuilding(b); if (t) cnt[t] = (cnt[t] || 0) + 1; });
+  const ranked = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  if (ranked.length) return {type: ranked[0][0], info: `Buildings inside: ${ranked.map(([t, n]) => `${t} ${n}`).join(', ')} → suggested type: ${ranked[0][0]}`};
+  const gateish = D.nodes.some(n => (n.kind === 'entrance_outside' || n.kind === 'gate') && inside([n.x, n.y], pts));
+  return {type: gateish ? 'entrance' : 'walkway', info: `No buildings inside → suggested type: ${gateish ? 'entrance' : 'walkway'}`};
+}
+function zoneName() {
+  const t = ZONE_LIST[U.zoneTpl];
+  if (!t) return `Zone ${pad2(D.zones.length + 1)}`;
+  return t.multi ? `${t.name} ${pad2(D.zones.filter(z => z.name.toLowerCase().startsWith(t.name.toLowerCase())).length + 1)}` : t.name;
+}
+function entranceName() {
+  const t = ZONE_LIST[U.zoneTpl]?.type === 'entrance' ? ZONE_LIST[U.zoneTpl] : ZONE_LIST.find(z => z.type === 'entrance' && !zonePlaced(z));
+  return t ? t.name : `Entrance ${pad2(D.zones.filter(z => z.type === 'entrance').length + 1)}`;
+}
+async function createZone(pts) {
+  const sug = suggestType(pts), tpl = ZONE_LIST[U.zoneTpl];
+  const info = tpl ? `${sug.info}. Checklist: ${tpl.name} (${tpl.type}).` : sug.info;
+  const r = await ask('New zone', [{id: 'name', label: 'Name', value: zoneName()}, {id: 'type', label: 'Type (confirm or change)', value: tpl ? tpl.type : sug.type, options: ZONE_TYPES}], info);
+  if (!r) return requestRender();
+  const z = {uid: D.uid++, name: r.name.trim() || zoneName(), type: r.type, pts, areaOv: null};
+  mutate(() => D.zones.push(z));
+  U.zoneTpl = -1;
+  select({t: 'zone', uid: z.uid});
+  const ov = D.zones.filter(o => o !== z && o.pts.length >= 3 && polysOverlap(o.pts, z.pts));
+  if (ov.length) toast(`This zone overlaps ${ov.map(o => zid(D.zones.indexOf(o))).join(', ')} — zones must not overlap`, 'warn');
+  renderToolOpts();
+}
+
+function defaultNodeName(kind, w) {
+  if (kind !== 'venue') return '';
+  const d = derive(), bi = D.buildings.findIndex((b, i) => inside(w, d.blds[i].pts));
+  if (bi >= 0) return D.buildings[bi].name;
+  const zi = d.zoneAt(w);
+  return zi >= 0 ? D.zones[zi].name : '';
+}
+function nodeDown(w, e, s) {
+  if (!needCrop()) return;
+  const near = nearestNode(w, HIT_NODE);
+  if (near) { select({t: 'node', uid: near.uid}); U.drag = {type: 'move', sel: U.sel, s, last: w, pending: snap()}; return; }
+  const n = {uid: D.uid++, name: defaultNodeName(U.nodeKind, w), kind: U.nodeKind, x: w[0], y: w[1]};
+  mutate(() => D.nodes.push(n));
+  select({t: 'node', uid: n.uid});
+}
+function linkDown(w) {
+  const n = nearestNode(w, SNAP_LINK), dr = U.draft?.type === 'link' && nodeByUid(U.draft.from) ? U.draft : null;
+  if (!n) return toast('Click an existing node (snap radius 12 px)', 'warn');
+  if (!dr) { U.draft = {type: 'link', from: n.uid}; return; }
+  if (dr.from === n.uid) return;
+  const exists = D.links.some(l => (l.a === dr.from && l.b === n.uid) || (l.a === n.uid && l.b === dr.from));
+  if (exists) { toast('These two nodes are already linked (each walkway exists once)', 'warn'); dr.from = n.uid; return; }
+  const l = {uid: D.uid++, a: dr.from, b: n.uid, w: U.linkW, kind: U.linkKind, gw: null, lenOv: null};
+  mutate(() => D.links.push(l));
+  select({t: 'link', uid: l.uid});
+  dr.from = n.uid;
+  const q = derive().links[D.links.length - 1];
+  if (derive().m && +f1(q.len) < 12) toast(`Link ${q.id} is ${f1(q.len)} m: links must be at least 12 m`, 'error');
+}
+async function entranceDown(w) {
+  if (!needCrop() || !needScale()) return;
+  const dr = U.draft;
+  if (dr?.type !== 'entrance') { U.draft = {type: 'entrance', g: w}; return; }
+  const v = csub(w, dr.g), L = Math.hypot(v[0], v[1]);
+  if (L * U.view.z < 5) return;
+  dr.u = [v[0] / L, v[1] / L];
+  const r = await ask('New entrance', [{id: 'name', label: 'Zone name', value: entranceName()}],
+    `Creates: outside node → ${QUEUE_M} m × ${QUEUE_W} m queue → gate node → ${GATE_M} m gate link → inside junction, plus an entrance zone 10 m wider than the chain.`);
+  U.draft = null;
+  if (!r) return requestRender();
+  buildEntrance(dr.g, dr.u, r.name.trim() || entranceName());
+}
+function buildEntrance(g, u, name) {
+  const geo = entranceGeom(g, u);
+  const mk = (suffix, kind, p) => ({uid: D.uid++, name: `${name} ${suffix}`, kind, x: p[0], y: p[1]});
+  const out = mk('outside', 'entrance_outside', geo.out), gate = mk('gate', 'gate', geo.gate), inn = mk('inside', 'junction', geo.inn);
+  const link = (a, b, kind) => ({uid: D.uid++, a: a.uid, b: b.uid, w: QUEUE_W, kind, gw: null, lenOv: null});
+  const z = {uid: D.uid++, name, type: 'entrance', pts: geo.zone, areaOv: null};
+  mutate(() => { D.nodes.push(out, gate, inn); D.links.push(link(out, gate, 'queue'), link(gate, inn, 'gate')); D.zones.push(z); });
+  U.zoneTpl = -1;
+  select({t: 'zone', uid: z.uid});
+  toast(`${name} created. If the queue leaves the screen, drag "${name} outside" closer and type length_m = 120 as an override on the queue link.`, 'ok');
+}
+async function calibDown(w) {
+  if (!U.img && !D.crop) return toast('Load the map image first', 'warn');
+  if (U.draft?.type !== 'calib') {
+    if (D.pairs.length >= 3) return toast('Up to 3 pairs: delete one in the Scale panel first', 'warn');
+    U.draft = {type: 'calib', a: w};
+    return;
+  }
+  if (U.draft.b) return;
+  const a = U.draft.a, px = dist(a, w);
+  if (px < 3) return;
+  U.draft.b = w; requestRender();
+  const r = await ask(`Calibration pair #${D.pairs.length + 1}`, [{id: 'm', label: 'Real distance in metres (measured on OpenStreetMap)', value: ''}], `${px.toFixed(1)} px on the image`);
+  U.draft = null;
+  const m = r ? num(r.m) : NaN;
+  if (!(m > 0)) { requestRender(); if (r) toast('Enter a positive distance in metres', 'warn'); return; }
+  mutate(() => D.pairs.push({a, b: w, px, m}));
+  toast(`Pair #${D.pairs.length}: ${(m / px).toFixed(4)} m/px`, 'ok');
+}
+function alignDown(w) {
+  if (!U.ovImg || !D.overlayT) return toast('Load the overlay image first', 'warn');
+  if (U.draft?.type !== 'align') U.draft = {type: 'align', o: [], m: []};
+  const dr = U.draft;
+  if ((dr.o.length + dr.m.length) % 2 === 0) dr.o.push(ovInv(w)); else dr.m.push(w);
+  if (dr.m.length < 2) return;
+  U.draft = null;
+  const dO = csub(dr.o[1], dr.o[0]);
+  if (Math.hypot(dO[0], dO[1]) < 2 || dist(dr.m[0], dr.m[1]) < 2) return toast('The two points are too close: pick features far apart', 'error');
+  const a = cdiv(csub(dr.m[1], dr.m[0]), dO), b = csub(dr.m[0], cmul(a, dr.o[0]));
+  mutate(() => { D.overlayT = {a, b}; });
+  toast(`Overlay aligned (scale ${Math.hypot(a[0], a[1]).toFixed(3)}, rotation ${(Math.atan2(a[1], a[0]) / RAD).toFixed(1)}°)`, 'ok');
+  setTool('select');
+}
+async function applyCrop(a, b) {
+  if (!U.img) return;
+  const W = U.img.naturalWidth, Hh = U.img.naturalHeight;
+  const x0 = clamp(Math.round(Math.min(a[0], b[0])), 0, W), x1 = clamp(Math.round(Math.max(a[0], b[0])), 0, W);
+  const y0 = clamp(Math.round(Math.min(a[1], b[1])), 0, Hh), y1 = clamp(Math.round(Math.max(a[1], b[1])), 0, Hh);
+  const c = {x: x0, y: y0, w: x1 - x0, h: y1 - y0}, old = D.crop, m = derive().m;
+  if (c.w < 20 || c.h < 20) return requestRender();
+  const traced = D.zones.length + D.buildings.length + D.nodes.length + D.links.length > 0;
+  const dx = old ? old.x - c.x : 0, dy = old ? old.y - c.y : 0, moved = old && traced && (dx || dy);
+  const shift = `${dx} px, ${dy} px${m ? ` (${f1(dx * m)} m, ${f1(dy * m)} m)` : ''}`;
+  if (moved && !(await ask('Change the crop?', [], `Tracing has started. The origin moves, so every exported coordinate shifts by ${shift}. Geometry stays fixed to the map.`))) return requestRender();
+  mutate(() => { D.crop = c; });
+  if (moved) toast(`Crop changed: all geometry translated by ${shift} in the new coordinate system — nothing moved on the map`, 'warn');
+  else toast(`Crop set: ${c.w} × ${c.h} px. Next: calibrate the scale, then Export cropped map (PNG).`, 'ok');
+  fitView();
+  setTool(D.pairs.length ? 'select' : 'calib');
+}
+const TOOLS = {
+  select: selectDown,
+  crop: w => { if (!U.img) return toast('Load the map image first', 'warn'); U.drag = {type: 'crop', a: w, b: w}; },
+  calib: calibDown, stamp: stampDown, poly: polyDown,
+  rect: w => { if (needCrop()) U.drag = {type: 'rect', a: w, b: w}; },
+  node: nodeDown, link: linkDown, entrance: entranceDown, align: alignDown,
+};
+
+function deleteSel() {
+  const s = U.sel;
+  if (!s) return;
+  mutate(() => {
+    if (s.t === 'node') D.links = D.links.filter(l => l.a !== s.uid && l.b !== s.uid);
+    D[LISTS[s.t]] = D[LISTS[s.t]].filter(e => e.uid !== s.uid);
+  });
+  select(null);
+}
+function rotateSel(dir) {
+  const e = U.sel?.t === 'building' ? getEl(U.sel) : null;
+  if (!e) {
+    if (U.tool === 'stamp') { U.stampRot = norm360(U.stampRot + 15 * dir); renderToolOpts(); requestRender(); }
+    return;
+  }
+  mutate(() => {
+    if (e.shape === 'rect') e.rot = U.stampRot = norm360(e.rot + 15 * dir);
+    else { const c = centroid(e.pts); e.pts = e.pts.map(p => rotPt(p, c, 15 * dir)); }
+  }, 'rot' + e.uid);
+}
+function nudge(k, n) {
+  const s = U.sel;
+  if (!s || s.t === 'link') return;
+  const st = n / U.view.z, [dx, dy] = {ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st]}[k];
+  mutate(() => moveEl(s, dx, dy), 'nudge' + s.uid);
+}
+
+function setTool(t) {
+  if (t === 'align' && !U.ovImg) return toast('Load the overlay image first', 'warn');
+  U.tool = t; U.draft = null;
+  $$('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
+  cv.style.cursor = cursorFor();
+  renderToolOpts(); updateStatus(); requestRender();
+}
+function selectLegend(key) {
+  const it = LEG.get(key);
+  U.legendSel = key; U.zoneTpl = -1; U.lgScroll = true;
+  if (itemSize(it)) setTool('stamp'); else { U.target = 'building'; setTool('poly'); }
+  const b = !it.multi && D.buildings.find(x => x.key === key);
+  if (b) { select({t: 'building', uid: b.uid}); centerOn(U.sel); }
+  renderLegend();
+}
+function selectZoneTpl(i) {
+  U.zoneTpl = i; U.legendSel = null; U.target = 'zone';
+  setTool(ZONE_LIST[i].type === 'entrance' ? 'entrance' : 'poly');
+  renderLegend();
+}
+function elCenter(s) {
+  const e = getEl(s);
+  if (!e) return null;
+  if (s.t === 'node') return [e.x, e.y];
+  if (s.t === 'link') { const q = derive().links[idxOf(s)]; return q.ok ? q.mid : null; }
+  return centroid(s.t === 'zone' ? e.pts : bPts(e));
+}
+function centerOn(s) {
+  const p = elCenter(s);
+  if (!p) return;
+  U.view.ox = cv.clientWidth / 2 - p[0] * U.view.z; U.view.oy = cv.clientHeight / 2 - p[1] * U.view.z;
+  requestRender(); updateStatus();
+}
+function sceneBBox() {
+  const pts = [...D.zones.flatMap(z => z.pts), ...D.buildings.flatMap(bPts), ...D.nodes.map(n => [n.x, n.y])];
+  if (D.crop) pts.push([D.crop.x, D.crop.y], [D.crop.x + D.crop.w, D.crop.y + D.crop.h]);
+  if (!pts.length) return null;
+  const b = bbox(pts);
+  return {x: b.x0, y: b.y0, w: Math.max(b.x1 - b.x0, 1), h: Math.max(b.y1 - b.y0, 1)};
+}
+function fitBox(b) {
+  const W = cv.clientWidth, Hh = cv.clientHeight, z = Math.min(W / b.w, Hh / b.h) * 0.95;
+  U.view = {z, ox: (W - b.w * z) / 2 - b.x * z, oy: (Hh - b.h * z) / 2 - b.y * z};
+  requestRender(); updateStatus();
+}
+function fitView() {
+  const c = D.crop;
+  fitBox(c ? {x: c.x, y: c.y, w: c.w, h: c.h} : U.img ? {x: 0, y: 0, w: U.img.naturalWidth, h: U.img.naturalHeight} : sceneBBox() || {x: 0, y: 0, w: 1000, h: 600});
+}
+
+const ro = (label, v) => `<label class="f"><span>${label}</span><input readonly tabindex="-1" value="${esc(v)}"></label>`;
+const ed = (label, f, v, extra = '') => `<label class="f"><span>${label}</span><input data-f="${f}" value="${esc(v)}" ${extra}></label>`;
+const pick = (label, f, v, opts) => `<label class="f"><span>${label}</span><select data-f="${f}">${opts.map(([val, txt]) =>
+  `<option value="${esc(val)}"${String(val) === String(v) ? ' selected' : ''}>${esc(txt)}</option>`).join('')}</select></label>`;
+const roText = (label, v) => `<label class="f col"><span>${label}</span><textarea readonly rows="3">${esc(v)}</textarea></label>`;
+const head = (t, file) => `<h3>${esc(t)} <small>${file}</small></h3>`;
+const PROPS = {
+  zone(z, i, d) {
+    const q = d.zones[i], a = Math.round(q.area), c = d.toM(q.c);
+    return head(`Zone ${zid(i)}`, 'zones.csv') + ro('zone_id', zid(i)) + ed('name', 'name', z.name)
+      + pick('type', 'type', z.type, ZONE_TYPES.map(t => [t, t]))
+      + `<div class="calc">polygon ${i0(q.polyM2)} m² − footprints ${i0(q.bArea)} m² → walkable ${i0(q.walk)} m² (min. 10% of polygon)</div>`
+      + ro('area_m2' + (z.areaOv != null ? ' <b class="ovr">override</b>' : ''), i0(a))
+      + ed('override area_m2', 'areaOv', z.areaOv ?? '', `placeholder="blank = computed ${i0(q.walk)}"`)
+      + ro('amber_people', i0(4 * a)) + ro('red_people', i0(5 * a)) + ro('x_m', f1(c[0])) + ro('y_m', f1(c[1]))
+      + ro('node_ids', q.nodes.join(';')) + ro('link_ids', q.links.map(j => d.links[j].id).join(';')) + roText('polygon', polyJSON(z.pts.map(d.toM)));
+  },
+  building(b, i, d) {
+    const q = d.blds[i], c = d.toM(q.c), it = LEG.get(b.key);
+    const nodeOpts = [['auto', `auto → ${q.auto >= 0 ? `${q.auto} ${D.nodes[q.auto].name}` : 'blank'}`], ['none', 'blank'],
+      ...D.nodes.map((n, j) => [n.uid, `${j} · ${n.name || '(no name)'} · ${n.kind}`])];
+    let h = head(`Building ${bid(i)}`, 'buildings.csv') + ro('building_id', bid(i)) + ed('name', 'name', b.name)
+      + ro('legend item', it ? it.full : '— none —')
+      + pick('move_class', 'cls', b.cls ?? '', [['', '— choose —'], ...Object.entries(CATEGORY).map(([k, v]) => [k, `${k} · ${v}`])])
+      + ro('category', CATEGORY[b.cls] || '') + ro('zone_id', q.zone >= 0 ? zid(q.zone) : '')
+      + pick('node_id', 'node', b.node, nodeOpts) + ro('x_m', f1(c[0])) + ro('y_m', f1(c[1]));
+    if (b.shape === 'rect') h += ed('footprint W (m)', 'bw', f1(b.w * d.m)) + ed('footprint D (m)', 'bd', f1(b.h * d.m)) + ed('rotation (°)', 'rot', +b.rot.toFixed(1));
+    return h + ro('footprint area (m²)', i0(q.area * d.m * d.m)) + roText('polygon', polyJSON(q.pts.map(d.toM)));
+  },
+  node(n, i, d) {
+    const c = d.toM([n.x, n.y]), z = d.nZone[i], deg = D.links.filter(l => l.a === n.uid || l.b === n.uid).length;
+    return head(`Node ${i}`, 'nodes.csv') + ro('node_id', i) + ed('name', 'name', n.name) + pick('kind', 'kind', n.kind, NODE_KINDS.map(k => [k, k]))
+      + ro('x_m', f1(c[0])) + ro('y_m', f1(c[1])) + ro('zone_id', z >= 0 ? zid(z) : '') + ro('links', deg);
+  },
+  link(l, i, d) {
+    const q = d.links[i];
+    if (!q.ok) return head('Link', 'links.csv') + '<p class="err">This link joins nodes that don\'t exist. Delete it.</p>';
+    return head(`Link ${q.id}`, 'links.csv') + ro('link_id', q.id) + ro('from_node', q.from) + ro('to_node', q.to)
+      + ro('length_m' + (l.kind === 'queue' && l.lenOv != null ? ' <b class="ovr">override</b>' : ''), f1(q.len)) + ro('geometry length (m)', f1(q.geo))
+      + (l.kind === 'queue' ? ed('override length_m', 'lenOv', l.lenOv ?? '', 'placeholder="blank = geometry (queue links only)"') : '')
+      + ed('width_m', 'w', f1(l.w)) + pick('kind', 'kind', l.kind, LINK_KINDS.map(k => [k, k]))
+      + (l.kind === 'gate' ? ed('gate_width_m', 'gw', l.gw ?? '', 'placeholder="blank = full width"') : ro('gate_width_m', ''))
+      + ro('zone_id', q.zone >= 0 ? zid(q.zone) : '');
+  },
+};
+const SET = {
+  name: (e, v) => { e.name = v.trim(); },
+  type: (e, v) => { e.type = v; },
+  kind: (e, v) => { e.kind = v; },
+  cls: (e, v) => { e.cls = v === '' ? null : +v; },
+  node: (e, v) => { e.node = v === 'auto' || v === 'none' ? v : +v; },
+  areaOv: (e, v, n) => { e.areaOv = v.trim() === '' ? null : n >= 0 ? n : e.areaOv; },
+  lenOv: (e, v, n) => { e.lenOv = v.trim() === '' ? null : n > 0 ? n : e.lenOv; },
+  gw: (e, v, n) => { e.gw = v.trim() === '' ? null : n > 0 ? n : e.gw; },
+  w: (e, v, n) => { if (n > 0) e.w = n; },
+  bw: (e, v, n) => { if (n > 0 && derive().m) e.w = n / derive().m; },
+  bd: (e, v, n) => { if (n > 0 && derive().m) e.h = n / derive().m; },
+  rot: (e, v, n) => { if (Number.isFinite(n)) e.rot = norm360(n); },
+};
+function renderProps() {
+  const el = $('#props'), e = getEl(U.sel);
+  const af = el.contains(document.activeElement) ? document.activeElement.dataset.f : null;
+  if (!e) { U.sel = null; el.innerHTML = '<h3>Properties</h3><p class="muted">Select an element (V) to see and edit its CSV fields.</p>'; return; }
+  el.innerHTML = PROPS[U.sel.t](e, idxOf(U.sel), derive());
+  if (af) el.querySelector(`[data-f="${af}"]`)?.focus();
+}
+function renderScale() {
+  const d = derive(), c = d.cal;
+  $('#pairs').innerHTML = D.pairs.map((p, i) => `<div class="pair"><b>#${i + 1}</b>${f1(p.px)} px =<input class="sz" data-pair="${i}" value="${p.m}"> m
+    → ${c.list[i] ? c.list[i].toFixed(4) : '–'} m/px${c.list[i] && c.n > 1 ? ` <span class="muted">(${((c.list[i] / d.m - 1) * 100).toFixed(1)}%)</span>` : ''}
+    <button data-act="delPair" data-i="${i}" title="Delete pair">✕</button></div>`).join('') || '<p class="muted">No pairs yet (up to 3).</p>';
+  $('#scaleInfo').innerHTML = d.m
+    ? `<div class="${c.spread > 10 ? 'warn' : 'ok'}">Scale ${d.m.toFixed(4)} m/px (mean of ${c.n}) · spread ${c.spread.toFixed(1)}%${c.spread > 10 ? ' — above 10%, re-measure' : ''}</div>`
+    : '<div class="warn">Scale not calibrated</div>';
+  $('#imgInfo').textContent = U.img ? `${D.image.name} · ${D.image.w} × ${D.image.h} px` : D.image.name ? `Project image: ${D.image.name} (not loaded)` : 'No image loaded';
+  const cr = D.crop;
+  $('#cropInfo').textContent = cr ? `Crop x ${cr.x}, y ${cr.y}, ${cr.w} × ${cr.h} px${d.m ? ` = ${f1(cr.w * d.m)} × ${f1(cr.h * d.m)} m` : ''}` : 'No crop yet';
+  $('#optClosed').checked = D.closedRings;
+}
+function renderLegend() {
+  const q = $('#lgSearch').value.trim().toLowerCase(), cnt = new Map();
+  for (const b of D.buildings) if (b.key) cnt.set(b.key, (cnt.get(b.key) || 0) + 1);
+  const row = it => {
+    const n = cnt.get(it.key) || 0, sz = itemSize(it);
+    return `<div class="li${U.legendSel === it.key ? ' sel' : ''}${!it.multi && n ? ' done' : ''}" data-key="${esc(it.key)}" title="${esc(it.full)} · move_class ${it.cls} (${CATEGORY[it.cls]})">
+      <span class="bd ${it.color}">${esc(it.multi ? '◆' : it.code)}</span><span class="nm">${esc(it.name)}</span>
+      ${sz ? `<input class="sz" data-sz="0" value="${sz[0]}" title="width W (m)"><i>×</i><input class="sz" data-sz="1" value="${sz[1]}" title="depth D (m)">` : '<span class="pg">polygon</span>'}
+      <span class="st">${it.multi ? (n ? '×' + n : '') : n ? '✓' : ''}</span></div>`;
+  };
+  const groups = GROUPS.map(g => {
+    const items = g.items.filter(it => !q || it.full.toLowerCase().includes(q));
+    if (!items.length) return '';
+    const multi = g.items[0].multi, done = multi ? g.items.reduce((s, it) => s + (cnt.get(it.key) || 0), 0) : g.items.filter(it => cnt.has(it.key)).length;
+    return `<details data-g="${g.gid}"${U.closed.has(g.gid) && !q ? '' : ' open'}><summary>${esc(g.title)}<span class="cnt">${multi ? `${done} placed` : `${done} / ${g.items.length}`}</span></summary>${items.map(row).join('')}</details>`;
+  }).join('');
+  const zl = ZONE_LIST.map((t, i) => [t, i]).filter(([t]) => !q || t.name.toLowerCase().includes(q));
+  const zdone = ZONE_LIST.filter(zonePlaced).length;
+  const zones = zl.length ? `<details data-g="ZONES"${U.closed.has('ZONES') && !q ? '' : ' open'}><summary>ZONES – checklist<span class="cnt">${zdone} / ${ZONE_LIST.length}</span></summary>${zl.map(([t, i]) =>
+    `<div class="li${U.zoneTpl === i ? ' sel' : ''}${!t.multi && zonePlaced(t) ? ' done' : ''}" data-zone="${i}" title="${esc(t.note)}">
+      <span class="bd zone" style="background:${ZONE_COLOR[t.type]}">${t.type}</span><span class="nm">${esc(t.name)}${t.multi ? ' …' : ''}</span>
+      <span class="st">${zonePlaced(t) ? '✓' : ''}</span></div>`).join('')}</details>` : '';
+  $('#legend').innerHTML = groups + zones;
+  if (U.lgScroll) { U.lgScroll = false; $('#legend .sel')?.scrollIntoView({block: 'nearest'}); }
+}
+function countersHtml() {
+  const nk = k => D.nodes.filter(n => n.kind === k).length, lk = k => D.links.filter(l => l.kind === k).length;
+  const cnt = new Set(D.buildings.map(b => b.key));
+  const rows = [
+    ['Zones', `${D.zones.length} (checklist ${ZONE_LIST.filter(zonePlaced).length}/${ZONE_LIST.length})`],
+    ['Nodes', `${D.nodes.length} (${NODE_KINDS.map(k => `${k.replace('entrance_outside', 'outside')} ${nk(k)}`).join(', ')})`],
+    ['Links', `${D.links.length} (walkway ${lk('walkway')}, queue ${lk('queue')}, gate ${lk('gate')})`],
+    ['Buildings', String(D.buildings.length)],
+    ...GROUPS.map(g => [g.gid, g.items[0].multi ? `${D.buildings.filter(b => LEG.get(b.key)?.gid === g.gid).length} placed` : `${g.items.filter(it => cnt.has(it.key)).length} / ${g.items.length}`]),
+  ];
+  return '<h3>Counters</h3>' + rows.map(([k, v]) => `<div><b>${k}</b><span class="muted">${v}</span></div>`).join('');
+}
+function renderIssues() {
+  const I = validate(), ne = I.filter(i => i.sev === 'error').length;
+  U.refs = [];
+  const chip = r => { U.refs.push(r); return `<button class="chip" data-ref="${U.refs.length - 1}">${esc(r.label)}</button>`; };
+  $('#issues').innerHTML = `<h3>Issues <span class="cnt e">${ne} errors</span><span class="cnt w">${I.length - ne} warnings</span></h3>`
+    + (I.length ? I.map(i => `<div class="iss ${i.sev}">${esc(i.msg)}${i.refs.length ? `<div class="chips">${i.refs.slice(0, 80).map(chip).join('')}${i.refs.length > 80 ? ` +${i.refs.length - 80} more` : ''}</div>` : ''}</div>`).join('') : '<p class="ok">No issues ✓</p>');
+  $('#counters').innerHTML = countersHtml();
+  return I;
+}
+function renderToolOpts() {
+  const t = U.tool, it = LEG.get(U.legendSel), tpl = ZONE_LIST[U.zoneTpl], opt = (v, cur) => `<option${v === cur ? ' selected' : ''}>${v}</option>`;
+  let h = '';
+  if (t === 'poly' || t === 'rect') {
+    h = `<label>Draw as <select data-o="target"><option value="zone"${U.target === 'zone' ? ' selected' : ''}>Zone</option><option value="building"${U.target === 'building' ? ' selected' : ''}>Building footprint</option></select></label>`
+      + `<span class="muted">${U.target === 'zone' ? (tpl ? `next zone: ${esc(tpl.name)} (${tpl.type})` : 'optional: pick a name in the ZONES checklist') : it ? esc(it.full) : 'generic building (no legend item)'}</span>`;
+  } else if (t === 'stamp') {
+    h = it ? `<b>${esc(it.full)}</b><span class="muted">${itemSize(it) ? itemSize(it).join(' × ') + ' m' : 'polygon'} · class ${it.cls} · rotation ${U.stampRot}° (R / Shift+R)</span>` : '<span class="muted">Pick an item in the legend panel</span>';
+  } else if (t === 'node') h = `<label>Kind <select data-o="nodeKind">${NODE_KINDS.map(k => opt(k, U.nodeKind)).join('')}</select></label>`;
+  else if (t === 'link') h = `<label>Kind <select data-o="linkKind">${LINK_KINDS.map(k => opt(k, U.linkKind)).join('')}</select></label><label>width_m <input class="sz" data-o="linkW" value="${U.linkW}"></label>`;
+  else if (t === 'entrance') h = `<span class="muted">outside → ${QUEUE_M} m queue → gate → ${GATE_M} m gate link → inside junction · zone = chain + 10 m</span>`;
+  $('#toolOpts').innerHTML = h;
+}
+function renderBanner() {
+  const b = $('#banner');
+  const msg = !U.img ? (D.image.name ? `Load the map image “${D.image.name}” — images are never stored in the project` : 'Load the official 2D map screenshot to begin')
+    : !D.crop ? 'Step 0: drag a crop rectangle around the festival site' : !derive().m ? 'Next: calibrate the scale (Scale pair)' : '';
+  b.textContent = msg; b.hidden = !msg;
+}
+function hintText() {
+  const dr = U.draft;
+  switch (U.tool) {
+    case 'select': return 'Click to select · drag to move (zones: select first) · drag empty space to pan · double-click an edge to add a vertex, a vertex to remove it';
+    case 'crop': return 'Step 0: drag a rectangle around the festival site (leave out the legend panel and UI buttons)';
+    case 'calib': return dr ? 'Click the second point' : `Click the first point of a distance measured on OpenStreetMap (${D.pairs.length}/3 pairs)`;
+    case 'stamp': return U.legendSel ? 'Click the item\'s marker (hold and drag to adjust) · R / Shift+R rotate · the legend jumps to the next unplaced item' : 'Pick an item in the legend panel';
+    case 'poly': return 'Click vertices · double-click, Enter or the first vertex closes · Backspace removes the last vertex · zone vertices snap to other zones (Alt disables)';
+    case 'rect': return 'Drag to draw a rectangle';
+    case 'node': return `Click to place a ${U.nodeKind} node (click an existing node to drag it)`;
+    case 'link': return dr ? 'Click the next node (Esc ends the chain)' : 'Click the first node';
+    case 'entrance': return dr ? 'Click a point AWAY from the site: the 120 m queue runs that way' : 'Click the gate position';
+    case 'align': return ['Click a feature on the OVERLAY', 'Click the same feature on the MAP', 'Click a second OVERLAY feature, far from the first', 'Click the same feature on the MAP'][dr ? dr.o.length + dr.m.length : 0];
+  }
+  return '';
+}
+function updateStatus() {
+  const d = derive(), m = U.mouse;
+  $('#hint').textContent = hintText();
+  if (m) {
+    const [ox, oy] = origin(), x = m[0] - ox, y = m[1] - oy;
+    $('#pos').textContent = `x ${d.m ? f1(x * d.m) : '–'} m · y ${d.m ? f1(y * d.m) : '–'} m (px ${Math.round(x)}, ${Math.round(y)})`;
+  }
+  $('#zoom').textContent = `zoom ${Math.round(U.view.z * 100)}%`;
+  $('#scale').textContent = d.m ? `${d.m.toFixed(4)} m/px · spread ${d.cal.spread.toFixed(1)}%` : 'scale not calibrated';
+}
+function refreshPanels() { renderProps(); renderIssues(); renderLegend(); renderScale(); renderToolOpts(); renderBanner(); updateStatus(); }
+function buildStaticUi() {
+  $('#layers').innerHTML = Object.keys(U.layers).map(k => `<label><input type="checkbox" data-layer="${k}"${U.layers[k] ? ' checked' : ''}> ${k}</label>`).join('');
+  $('#classKey').innerHTML = 'move_class ' + Object.keys(CLASS_COLOR).map(k => `<span><i style="background:${CLASS_COLOR[k]}"></i>${k}</span>`).join('');
+  $('#nodeKey').innerHTML = 'nodes ' + NODE_KINDS.map(k => `<span><i style="background:${NODE_COLOR[k]};border-radius:50%"></i>${k}</span>`).join('');
+}
+
+function toast(msg, sev = 'info') {
+  const t = Object.assign(document.createElement('div'), {className: 't ' + sev, textContent: msg});
+  $('#toasts').append(t);
+  setTimeout(() => t.remove(), sev === 'error' ? 6500 : 4500);
+}
+function ask(title, fields, info = '') {
+  const dlg = $('#dlg'), body = $('#dlgBody');
+  $('#dlgTitle').textContent = title; $('#dlgInfo').textContent = info;
+  body.innerHTML = fields.map(f => `<label>${esc(f.label)}${f.options
+    ? `<select name="${f.id}">${f.options.map(o => `<option${o === f.value ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+    : `<input name="${f.id}" value="${esc(f.value)}" autocomplete="off">`}</label>`).join('');
+  dlg.returnValue = '';
+  dlg.showModal();
+  const first = body.querySelector('input, select');
+  if (first) { first.focus(); first.select?.(); }
+  return new Promise(res => {
+    dlg.onclose = () => res(dlg.returnValue === 'ok' ? Object.fromEntries(fields.map(f => [f.id, body.querySelector(`[name="${f.id}"]`).value])) : null);
+  });
+}
+function toggleHelp(force) { U.help = force ?? !U.help; $('#help').hidden = !U.help; }
+function download(name, data) {
+  const blob = data instanceof Blob ? data : new Blob([data], {type: name.endsWith('.json') ? 'application/json' : 'text/csv'});
+  const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(blob), download: name});
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+const pickDir = () => window.showDirectoryPicker({id: 'nibiru-contracts', mode: 'readwrite'});
+async function writeFiles(files, pickNew) {
+  if (window.showDirectoryPicker) {
+    try {
+      if (!exportDir || pickNew) exportDir = await pickDir();
+      else if ((await exportDir.requestPermission({mode: 'readwrite'})) !== 'granted') exportDir = await pickDir();
+      for (const f of files) {
+        const w = await (await exportDir.getFileHandle(f.name, {create: true})).createWritable();
+        await w.write(f.data); await w.close();
+      }
+      return `to folder “${exportDir.name}”`;
+    } catch (e) {
+      if (e.name === 'AbortError') return null;
+      exportDir = null;
+      toast(`Folder export failed (${e.message}): downloading instead`, 'warn');
+    }
+  }
+  for (const f of files) { download(f.name, f.data); await sleep(250); }
+  return 'as downloads';
+}
+async function exportContracts(e) {
+  const I = renderIssues(), ne = I.filter(i => i.sev === 'error').length;
+  if (!D.crop || !derive().m) return toast('Export needs a crop and a calibrated scale (coordinates are in metres)', 'error');
+  const where = await writeFiles(contractFiles(), e?.shiftKey);
+  if (where) toast(`Exported zones.csv, buildings.csv, nodes.csv, links.csv, map_calibration.json ${where}${ne ? ` — ${ne} error(s), see Issues` : ''}`, ne ? 'warn' : 'ok');
+}
+function exportCrop() {
+  if (!U.img || !D.crop) return toast('Load the map image and draw the crop first', 'warn');
+  const c = D.crop, k = Object.assign(document.createElement('canvas'), {width: c.w, height: c.h});
+  k.getContext('2d').drawImage(U.img, c.x, c.y, c.w, c.h, 0, 0, c.w, c.h);
+  k.toBlob(b => { download('map_cropped.png', b); toast(`map_cropped.png (${c.w} × ${c.h} px): use it as the dashboard background`, 'ok'); }, 'image/png');
+}
+function exportPreview() {
+  const b = sceneBBox();
+  if (!b) return toast('Nothing to preview yet', 'warn');
+  const pad = 20, k = Math.min(1, 8000 / Math.max(b.w, b.h)), W = Math.ceil(b.w * k + 2 * pad), Hh = Math.ceil(b.h * k + 2 * pad);
+  const c = Object.assign(document.createElement('canvas'), {width: W, height: Hh});
+  drawScene(c.getContext('2d'), {z: k, ox: pad - b.x * k, oy: pad - b.y * k}, {w: W, h: Hh, dpr: 1, bg: '#101218', base: false, ui: false});
+  c.toBlob(bl => download('map_preview.png', bl), 'image/png');
+}
+function saveProject() {
+  download('nibiru_map_project.json', JSON.stringify(D));
+  toast('Project saved (crop, calibration and geometry — no images)', 'ok');
+}
+async function newProject() {
+  if (!(await ask('Start a new project?', [], 'Clears crop, calibration and all geometry. Undo brings it back. Loaded images stay.'))) return;
+  pushUndo(snap());
+  const img = D.image;
+  D = blankDoc(); D.image = img;
+  if (U.ovImg) D.overlayT = defaultOverlayT();
+  U.sel = null; U.legendSel = null; U.zoneTpl = -1;
+  afterReplace(); fitView();
+  if (U.img) setTool('crop');
+}
+function defaultOverlayT() {
+  const ow = U.ovImg.naturalWidth, oh = U.ovImg.naturalHeight;
+  const r = D.crop || (U.img ? {x: 0, y: 0, w: U.img.naturalWidth, h: U.img.naturalHeight} : {x: 0, y: 0, w: ow, h: oh});
+  const s = Math.min(r.w / ow, r.h / oh);
+  return {a: [s, 0], b: [r.x + (r.w - ow * s) / 2, r.y + (r.h - oh * s) / 2]};
+}
+function readImage(file, cb) {
+  const img = new Image();
+  img.onload = () => cb(img);
+  img.onerror = () => toast(`Could not read ${file.name}`, 'error');
+  img.src = URL.createObjectURL(file);
+}
+function onBaseImage(file, img) {
+  const w = img.naturalWidth, h = img.naturalHeight;
+  if (D.image.w && (D.image.w !== w || D.image.h !== h)) toast(`This image is ${w} × ${h} px but the project was traced on ${D.image.w} × ${D.image.h} px: geometry may not line up`, 'warn');
+  U.img = img; D.image = {name: file.name, w, h};
+  changed(); fitView();
+  if (!D.crop) { setTool('crop'); toast('Step 0: drag a rectangle around the festival site', 'info'); }
+}
+function onOverlay(img) {
+  U.ovImg = img; U.layers.overlay = true;
+  if (!D.overlayT) D.overlayT = defaultOverlayT();
+  buildStaticUi(); changed();
+  toast('Overlay loaded: use Align (2 points) to match it to the map', 'ok');
+}
+async function loadProjectFile(f) {
+  try {
+    const p = normalizeDoc(JSON.parse(await f.text()));
+    if (U.img && p.image.w && (p.image.w !== U.img.naturalWidth || p.image.h !== U.img.naturalHeight)) toast(`Project was traced on a ${p.image.w} × ${p.image.h} px image; the loaded image differs`, 'warn');
+    pushUndo(snap());
+    D = p;
+    if (U.img) D.image = {name: D.image.name || 'map', w: U.img.naturalWidth, h: U.img.naturalHeight};
+    afterReplace(); fitView();
+    toast(`Project loaded: ${D.zones.length} zones, ${D.buildings.length} buildings, ${D.nodes.length} nodes, ${D.links.length} links`, 'ok');
+  } catch (e) { toast(`Could not load project: ${e.message}`, 'error'); }
+}
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch !== '"') f += ch; else if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(f); f = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += ch;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  const [h, ...data] = rows.filter(r => r.length > 1 || r[0] !== '');
+  return h ? data.map(r => Object.fromEntries(h.map((k, i) => [k.trim(), r[i] ?? '']))) : [];
+}
+function asRect(pts) {
+  if (pts.length !== 4) return null;
+  const [a, b, c, d] = pts, w = dist(a, b), h = dist(b, c), tol = 0.6;
+  if (Math.abs(dist(c, d) - w) > tol || Math.abs(dist(d, a) - h) > tol || Math.abs(dist(a, c) - dist(b, d)) > tol) return null;
+  const ctr = centroid(pts);
+  return {shape: 'rect', cx: ctr[0], cy: ctr[1], w, h, rot: norm360(Math.atan2(b[1] - a[1], b[0] - a[0]) / RAD)};
+}
+function legendKeyFor(name) {
+  const single = LEGEND.find(it => !it.multi && it.full === name);
+  if (single) return single.key;
+  const m = name.match(/^(.*\S)\s+\d+$/);
+  return (m && LEGEND.find(it => it.multi && it.name === m[1]))?.key || '';
+}
+function openRing(pts) {
+  return pts.length > 3 && dist(pts[0], pts[pts.length - 1]) < 1e-6 ? pts.slice(0, -1) : pts;
+}
+async function importCsv(fileList) {
+  const by = {};
+  for (const f of fileList) by[f.name.toLowerCase().replace(/\s*\(\d+\)(?=\.\w+$)/, '')] = (await f.text()).replace(/^﻿/, '');
+  const missing = ['zones.csv', 'buildings.csv', 'nodes.csv', 'links.csv'].filter(n => !(n in by));
+  if (missing.length) return toast(`Missing ${missing.join(', ')}: select all four CSVs (plus map_calibration.json if this project has no scale)`, 'error');
+  try {
+    let crop = D.crop, pairs = D.pairs;
+    if (by['map_calibration.json']) {
+      const c = JSON.parse(by['map_calibration.json']);
+      crop = {x: c.crop_px[0], y: c.crop_px[1], w: c.crop_px[2], h: c.crop_px[3]};
+      pairs = c.pairs.map(p => ({a: null, b: null, px: +p.px, m: +p.m}));
+    }
+    const m = scaleOf(pairs).mpp;
+    if (!crop || !m) return toast('Import needs a crop and a scale: calibrate first or include map_calibration.json', 'error');
+    if (D.zones.length + D.buildings.length + D.nodes.length + D.links.length && !(await ask('Replace current geometry?', [], 'Import CSV replaces all zones, buildings, nodes and links (Undo brings them back).'))) return;
+    const doc = buildImported(by, crop, pairs, m);
+    pushUndo(snap());
+    D = doc; rev++;
+    applyImportOverrides();
+    U.sel = null; afterReplace(); fitView();
+    toast(`Imported ${D.zones.length} zones, ${D.buildings.length} buildings, ${D.nodes.length} nodes, ${D.links.length} links`, 'ok');
+  } catch (e) { toast(`Import failed: ${e.message}`, 'error'); }
+}
+function buildImported(by, crop, pairs, m) {
+  const doc = Object.assign(blankDoc(), {image: D.image, crop, pairs, overlayT: D.overlayT, legendSize: D.legendSize, closedRings: D.closedRings});
+  const toPx = ([x, y]) => [x / m + crop.x, y / m + crop.y], T = n => parseCsv(by[n]), nodeU = new Map();
+  T('nodes.csv').sort((a, b) => num(a.node_id) - num(b.node_id)).forEach(r => {
+    const [x, y] = toPx([num(r.x_m), num(r.y_m)]), n = {uid: doc.uid++, name: r.name, kind: NODE_KINDS.includes(r.kind) ? r.kind : 'junction', x, y};
+    nodeU.set(r.node_id.trim(), n.uid); doc.nodes.push(n);
+  });
+  T('links.csv').forEach(r => {
+    const a = nodeU.get(r.from_node.trim()), b = nodeU.get(r.to_node.trim());
+    if (a == null || b == null) return;
+    doc.links.push({uid: doc.uid++, a, b, w: num(r.width_m) > 0 ? num(r.width_m) : 4, kind: LINK_KINDS.includes(r.kind) ? r.kind : 'walkway',
+      gw: num(r.gate_width_m) > 0 ? num(r.gate_width_m) : null, lenOv: null, _len: num(r.length_m)});
+  });
+  T('zones.csv').forEach(r => doc.zones.push({uid: doc.uid++, name: r.name, type: ZONE_TYPES.includes(r.type) ? r.type : 'other',
+    pts: openRing(JSON.parse(r.polygon).map(toPx)), areaOv: null, _area: num(r.area_m2)}));
+  T('buildings.csv').forEach(r => {
+    const pts = openRing(JSON.parse(r.polygon).map(toPx));
+    doc.buildings.push({uid: doc.uid++, key: legendKeyFor(r.name), name: r.name, cls: CATEGORY[+r.move_class] ? +r.move_class : null, node: 'auto',
+      ...(asRect(pts) || {shape: 'poly', pts}), _node: r.node_id.trim() === '' ? 'auto' : nodeU.get(r.node_id.trim()) ?? 'auto'});
+  });
+  return doc;
+}
+function applyImportOverrides() {
+  const d = derive(), idx = new Map(D.nodes.map((n, i) => [n.uid, i]));
+  D.links.forEach((l, i) => { if (l.kind === 'queue' && Number.isFinite(l._len) && f1(l._len) !== f1(d.links[i].geo)) l.lenOv = l._len; delete l._len; });
+  D.zones.forEach((z, i) => {
+    const w = Math.round(d.zones[i].walk);
+    if (Number.isFinite(z._area) && Math.abs(z._area - w) > Math.max(2, 0.01 * w)) z.areaOv = z._area;
+    delete z._area;
+  });
+  D.buildings.forEach((b, i) => {
+    if (b._node === 'auto') { b.node = 'auto'; delete b._node; return; }
+    const want = idx.get(b._node);
+    b.node = want === d.blds[i].auto ? 'auto' : want === -1 ? 'none' : b._node;
+    delete b._node;
+  });
+}
+
+const ACT = {
+  newProject, saveProject, exportContracts, exportCrop, exportPreview, undo, redo,
+  loadImage: () => $('#fImage').click(), loadOverlay: () => $('#fOverlay').click(),
+  loadProject: () => $('#fProject').click(), importCsv: () => $('#fCsv').click(),
+  fit: fitView, help: () => toggleHelp(),
+  resetOverlay: () => { if (U.ovImg) mutate(() => { D.overlayT = defaultOverlayT(); }); },
+  delPair: e => { const i = +e.target.closest('button').dataset.i; mutate(() => D.pairs.splice(i, 1)); },
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.tool) setTool(b.dataset.tool);
+  if (b.dataset.act) ACT[b.dataset.act](e);
+  if (!b.closest('dialog')) b.blur();
+});
+const onFile = (id, fn) => $(id).addEventListener('change', e => { const files = [...e.target.files]; e.target.value = ''; if (files.length) fn(files); });
+onFile('#fImage', ([f]) => readImage(f, img => onBaseImage(f, img)));
+onFile('#fOverlay', ([f]) => readImage(f, onOverlay));
+onFile('#fProject', ([f]) => loadProjectFile(f));
+onFile('#fCsv', importCsv);
+$('#ovOpacity').addEventListener('input', e => { U.ovOpacity = +e.target.value; requestRender(); });
+$('#layers').addEventListener('change', e => { U.layers[e.target.dataset.layer] = e.target.checked; requestRender(); });
+$('#optClosed').addEventListener('change', e => mutate(() => { D.closedRings = e.target.checked; }));
+$('#lgSearch').addEventListener('input', renderLegend);
+$('#legend').addEventListener('click', e => {
+  if (e.target.closest('input')) return;
+  const li = e.target.closest('[data-key]'), zi = e.target.closest('[data-zone]');
+  if (li) selectLegend(li.dataset.key); else if (zi) selectZoneTpl(+zi.dataset.zone);
+});
+$('#legend').addEventListener('change', e => {
+  const inp = e.target.closest('.sz');
+  if (!inp) return;
+  const key = inp.closest('[data-key]').dataset.key, sz = [...itemSize(LEG.get(key))], n = num(inp.value);
+  if (!(n > 0)) return renderLegend();
+  sz[+inp.dataset.sz] = n;
+  mutate(() => { D.legendSize[key] = sz; });
+});
+$('#legend').addEventListener('toggle', e => {
+  const g = e.target.dataset?.g;
+  if (g && !$('#lgSearch').value) { if (e.target.open) U.closed.delete(g); else U.closed.add(g); }
+}, true);
+$('#pairs').addEventListener('change', e => {
+  const i = e.target.dataset.pair, n = num(e.target.value);
+  if (i != null && n > 0) mutate(() => { D.pairs[+i].m = n; }); else renderScale();
+});
+$('#props').addEventListener('change', e => {
+  const f = e.target.dataset.f, el = getEl(U.sel);
+  if (f && el) mutate(() => SET[f](el, e.target.value, num(e.target.value)));
+});
+$('#toolOpts').addEventListener('change', e => {
+  const o = e.target.dataset.o;
+  if (!o) return;
+  if (o === 'linkW') { if (num(e.target.value) > 0) U.linkW = num(e.target.value); } else U[o] = e.target.value;
+  e.target.blur(); renderToolOpts(); updateStatus(); requestRender();
+});
+$('#issues').addEventListener('click', e => {
+  const c = e.target.closest('[data-ref]');
+  if (!c) return;
+  const r = U.refs[+c.dataset.ref];
+  if (r.t === 'legend') return selectLegend(r.uid);
+  select({t: r.t, uid: r.uid}); centerOn(U.sel);
+});
+
+cv.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
+cv.addEventListener('pointerdown', e => {
+  document.activeElement?.blur?.();
+  cv.setPointerCapture(e.pointerId);
+  const s = scr(e), w = toWorld(s);
+  U.alt = e.altKey;
+  if (e.button === 1 || (e.button === 0 && U.space)) { e.preventDefault(); startPan(s); return; }
+  if (e.button === 2) return cancelDraft();
+  if (e.button === 0) TOOLS[U.tool](w, e, s);
+  requestRender(); updateStatus();
+});
+cv.addEventListener('pointermove', e => {
+  const s = scr(e), w = toWorld(s);
+  U.mouse = w; U.alt = e.altKey;
+  if (U.drag) dragMove(w, s, e);
+  requestRender(); updateStatus();
+});
+const endDrag = () => { if (U.drag) dragEnd(); };
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('pointerleave', () => { U.mouse = null; requestRender(); });
+cv.addEventListener('dblclick', e => { const w = toWorld(scr(e)); if (U.tool === 'select') selectDbl(w); else if (U.tool === 'poly') polyFinish(); });
+cv.addEventListener('contextmenu', e => e.preventDefault());
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const s = scr(e), v = U.view, z = clamp(v.z * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0015)), 0.05, 40);
+  v.ox = s[0] - (s[0] - v.ox) * z / v.z; v.oy = s[1] - (s[1] - v.oy) * z / v.z; v.z = z;
+  requestRender(); updateStatus();
+}, {passive: false});
+new ResizeObserver(requestRender).observe($('#stage'));
+
+const KEY_TOOLS = {v: 'select', s: 'stamp', p: 'poly', b: 'rect', n: 'node', l: 'link', e: 'entrance'};
+window.addEventListener('keydown', e => {
+  if ($('dialog[open]')) return;
+  if (e.target.closest?.('input, select, textarea')) { if (e.key === 'Escape' || (e.key === 'Enter' && e.target.tagName === 'INPUT')) e.target.blur(); return; }
+  if (e.key === 'Alt') return e.preventDefault();
+  if (e.code === 'Space') { e.preventDefault(); U.space = true; cv.style.cursor = cursorFor(); return; }
+  const k = e.key, l = k.toLowerCase();
+  if (e.ctrlKey || e.metaKey) {
+    if (l === 'z') e.shiftKey ? redo() : undo(); else if (l === 'y') redo(); else if (l === 's') saveProject(); else return;
+    return e.preventDefault();
+  }
+  if (e.altKey) return;
+  if (k === '?') return toggleHelp();
+  if (k === 'Escape') { if (U.help) toggleHelp(false); else if (U.draft) cancelDraft(); else select(null); return; }
+  if (k === 'Enter') { e.preventDefault(); return polyFinish(); }
+  if (k === 'Delete' || k === 'Backspace') {
+    e.preventDefault();
+    if (U.draft?.type !== 'poly') return deleteSel();
+    U.draft.pts.pop();
+    if (!U.draft.pts.length) U.draft = null;
+    return requestRender();
+  }
+  if (k.startsWith('Arrow')) { e.preventDefault(); return nudge(k, e.shiftKey ? 10 : 1); }
+  if (KEY_TOOLS[l]) return setTool(KEY_TOOLS[l]);
+  if (l === 'r') return rotateSel(e.shiftKey ? -1 : 1);
+  if (l === 'f') fitView();
+});
+window.addEventListener('keyup', e => {
+  if (e.code !== 'Space') return;
+  U.space = false; cv.style.cursor = cursorFor();
+  if (!e.target.closest?.('input, select, textarea')) e.preventDefault();
+});
+window.addEventListener('blur', () => { U.space = false; cv.style.cursor = cursorFor(); });
+
+try {
+  const saved = localStorage.getItem(STORE_KEY);
+  if (saved) { D = normalizeDoc(JSON.parse(saved)); toast('Autosaved project restored: load the map image to continue', 'info'); }
+} catch { D = blankDoc(); }
+buildStaticUi();
+setTool('select');
+refreshPanels();
+requestAnimationFrame(fitView);
+</script>
+</body>
+</html>
