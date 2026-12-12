@@ -2,7 +2,7 @@
 tags: [home, dashboard]
 type: dashboard
 date: 2026-12-05
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Hackstage 2026: team brain
@@ -21,10 +21,10 @@ updated: 2026-12-11
 
 ## Now / Next / Blocked
 
-- **Now (Sat 12 Dec, 10:15, build running):** Phase 0. M1 (LightGBM only on this laptop): `hack26` ready, skeleton made, `ml/data.py` done with tests, on branch `Stefan`. A colleague does [[solutionCrowdSpread]] and the map. D-010: no weather; M2 generates 500 nights from one night schedule template with an impact factor per artist. D-011: M3's 2D map puts every building into one of 7 movability classes; stages and gates stay put. Progress: [[hour-log]].
+- **Now (Sat 12 Dec, 14:45, build running):** M1's laptop is the core machine (training, evaluation, interpretation; D-012) and follows [[plan-core-machine]] step by step, without clock targets (the build runs overnight). Track E is complete: the engine handles venues, queues at full entrances, service rates at bars, toilets and stages, a per-step hook for the behaviour layer, a seed per night, roll-outs by copying, and entrance widths in one direction; how the twin uses it: [[engine-for-the-twin]]. The map landed at 13:40 (`contracts/`, `05-Tech/nibiru-map/`, not committed yet) and passes the engine's rules. Next: track C gets ready for the data and trains. Global parameters live in `params.txt` in the repo root: change values there, not in the code. **D-014: about 100 nights** in total for training, validation and testing; at 262 s a night (182 OD pairs) they take about 1.5 h on 8 workers, so the engine speed-up is optional. The handover is in [[workshop-to-nibiru]]. Done: `hack26`, skeleton, `ml/data.py` with tests, on branch `Stefan`. D-013: PedNStream and its workshop are copied into `third_party/` and modified directly (change log in `third_party/README.md`). A colleague does [[solutionCrowdSpread]] and the map. D-010: no weather; M2 generates the nights from one night schedule template with an impact factor per artist. D-011: M3's 2D map puts every building into one of 7 movability classes; stages and gates stay put. Progress: [[hour-log]].
 - **Before the build (Fri 11 Dec, night):** [[PLAN (WIP)]] is ready to follow. It has seven phases (0 Setup to 6 Rehearse and present), each with step-by-step checklists per person; install commands tested on 11 Dec (Python 3.12.8, Node 26.4); and the contracts, twin design and forecaster design. Before 10:00: add M2 and M3 to the repo; create the conda env `hack26` (step 0.3; it doesn't exist yet); fill in [[solutionCrowdSpread]]; M2 drafts the zone and walkway table. AI core: LightGBM (D-009). Twin base: PedNStream at `4a85236` with a queue walkway at each entrance ([[pednstream]], D-007; M1 confirmed); a second search found no better base ([[2026-12-11-lightgbm-crowd-repos]]).
-- **Next (Sat 12 Dec):** 10:00 Phase 0 (installs, skeleton, `contracts/`); 13:00 walking skeleton; 18:00 go/no-go; **22:00 first draft demo**; 02:00 feature freeze; 05:00 backup video; 10:00 ready for judging.
-- **Blocked:** project code until 10:00 on Sat (CLAUDE.md rule 1).
+- **Next:** M1: push point for the engine (M1 decides), then P7, an opt-in fix for junction rounding (proposed), a check of the map files, then track C ([[plan-core-machine]]). M2: build `twin/` on the new engine ([[engine-for-the-twin]]). Fixed by the organisers: **22:00 first draft demo**; Sun 10:00 build ends.
+- **Blocked:** nothing. Work stays local on branch `Stefan` until M1 says push, so M2 and M3 get the engine changes only then.
 
 ## Goal (D-002, refocused in D-008; AI core in D-009)
 
@@ -40,11 +40,11 @@ Background: [[goal-nibiru-crowd-twin]] (map, engine options) and [[idea-C-crowd-
 | Research | [[2026-12-05-deep-research]] · [[2026-12-11-algorithm-literature-review]] · [[2026-12-11-lightgbm-crowd-repos]] · [[2026-12-11-cctv-pilot]] |
 | Goal | [[PLAN (WIP)]] · [[overview]] · [[solutionCrowdSpread]] · [[goal-nibiru-crowd-twin]] |
 | Ideas | [[idea-board]] · [[idea-A-encore]] · [[idea-B-afterglow]] · [[idea-C-crowd-pilot]] · [[idea-C-crowd-pilot-expanded]] |
-| Tech | [[repo-catalog]] · [[pednstream]] · [[lightgbm-flowcharts]] · [[data-sources]] |
+| Tech | [[repo-catalog]] · [[pednstream]] · [[lightgbm-flowcharts]] · [[workshop-to-nibiru]] · [[data-sources]] |
 | Decisions | [[decision-log]] |
 | Pitch | [[qa-bank]] |
 | Team | [[team]] |
-| Sprint | [[PLAN (WIP)]] · [[24h-team-plan]] (merged; corrections) · [[24h-runbook]] · [[board]] · [[prep-week-plan]] |
+| Sprint | [[PLAN (WIP)]] · [[plan-core-machine]] (M1's laptop) · [[hour-log]] · [[24h-team-plan]] (merged; corrections) · [[24h-runbook]] · [[board]] · [[prep-week-plan]] |
 | Daily | [[2026-12-05]] |
 
 ## Rules we must not break

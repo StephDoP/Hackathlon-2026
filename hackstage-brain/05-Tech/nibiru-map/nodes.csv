@@ -1,0 +1,60 @@
+node_id,name,kind,x_m,y_m,zone_id
+0,Gate 1 · railway,gate,132.0,52.875,Z01
+1,Gate 2 · Henri Coandă,gate,567.375,384.375,Z02
+2,Nibiru Arena,venue,365.25,316.5,Z03
+3,Central Stage,venue,501.75,95.25,Z04
+4,Berăria Nibiru,venue,118.875,78.375,Z05
+5,The Fool,venue,435.0,250.5,Z06
+6,Piațeta Nibiru,venue,461.25,192.75,Z07
+7,North food court,venue,353.625,66.0,Z08
+8,Food & Fashion Street,venue,382.875,151.125,Z09
+9,WC · Berăria,venue,56.625,94.875,Z10
+10,WC · Central Stage,venue,453.375,68.625,Z11
+11,WC · Arena,venue,450.75,309.0,Z12
+12,Museum of the Planets,venue,121.125,269.625,Z13
+13,Hype Play,venue,510.375,313.125,Z14
+14,West check-in,junction,156.375,64.125,Z01
+15,West promenade,junction,149.25,76.875,Z15
+16,Hospital approach,junction,64.125,134.625,Z16
+17,West circle,junction,131.25,148.5,Z17
+18,Amusement park,junction,210.75,76.875,Z15
+19,Sports crossing,junction,313.875,81.375,Z15
+20,North arcade,junction,367.875,77.625,Z18
+21,North-east arcade,junction,419.625,90.0,Z18
+22,Central forecourt,junction,457.5,86.625,Z18
+23,Supermarket,junction,570.0,158.25,Z19
+24,East promenade,junction,540.0,211.5,Z19
+25,East check-in,junction,554.625,289.5,Z02
+26,Padel bend,junction,316.5,132.75,Z20
+27,Central circle east,junction,310.875,168.0,Z20
+28,Market north-west,junction,366.375,110.625,Z21
+29,Market north-east,junction,465.75,119.625,Z21
+30,Fashion Street,junction,443.25,149.25,Z22
+31,Piațeta north,junction,467.25,174.375,Z22
+32,Market centre,junction,382.875,167.25,Z30
+33,Comedy turn,junction,473.625,241.125,Z24
+34,Hype Play turn,junction,509.25,290.25,Z23
+35,South market,junction,319.125,197.25,Z25
+36,Garden north,junction,368.625,197.625,Z25
+37,Theatre turn,junction,431.25,180.0,Z24
+38,Arena east,junction,450.75,291.375,Z23
+39,Arena entrance,junction,365.25,292.5,Z23
+40,Arena west,junction,319.125,293.25,Z23
+41,West bar,junction,277.875,295.875,Z23
+42,Bar promenade,junction,320.25,245.25,Z25
+43,Garden circle,junction,350.625,238.125,Z26
+44,Comedy west,junction,422.25,243.375,Z26
+45,Planet circle,junction,148.875,258.0,Z27
+46,Planet walk,junction,159.0,276.0,Z27
+47,VIP west,junction,278.625,339.375,Z27
+48,Lawn bend,junction,262.875,204.0,Z28
+49,Bus turn,junction,282.0,163.875,Z28
+50,Sports west,junction,162.0,97.5,Z29
+51,West circle south,junction,132.75,160.5,Z17
+52,Central circle south,junction,296.25,183.0,Z28
+53,East crossing,junction,535.125,168.75,Z19
+54,Retail corner,junction,534.0,247.125,Z19
+55,Garden south,junction,398.25,244.5,Z26
+56,Garden junction,junction,381.375,197.25,Z26
+57,Garden roundabout,junction,351.375,251.25,Z25
+58,Arena north-west,junction,278.625,200.625,Z28

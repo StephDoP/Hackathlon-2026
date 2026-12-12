@@ -19,7 +19,7 @@ import logging
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, Optional
+from typing import Callable, Dict, Iterable, Optional
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -202,12 +202,65 @@ def _route_gates(net, open_routes, block_steps: int, steps: int) -> list:
     return gates
 
 
+def _gate_widths(net, gate_widths: Dict, steps: int) -> list:
+    """Hackstage change W3: run(gate_widths=). Sets each number at once and returns the
+    widths given per step as [(link, width per step)]."""
+    per_step = []
+    for key, width in gate_widths.items():
+        u, v = _pair(key)
+        link = net.links.get((u, v))
+        if link is None or not hasattr(link, "back_gate_width"):
+            raise ValueError(f"gate_widths: there is no walkway {u}-{v}")
+        w = np.asarray(width, dtype=float)
+        if w.ndim and len(w) != steps + 1:
+            raise ValueError(f"gate_widths {u}-{v}: widths per step need {steps + 1} values, got {len(w)}")
+        if (w < 0).any():
+            raise ValueError(f"gate_widths {u}-{v}: widths can't be negative")
+        if w.ndim:
+            per_step.append((link, w))
+        else:
+            link.back_gate_width = float(w)
+    return per_step
+
+
 def _pair(key) -> tuple:
     """'1-2', '1_2', '1 2' or (1, 2) -> (1, 2)."""
     if isinstance(key, (tuple, list)):
         return int(key[0]), int(key[1])
     a, b = str(key).replace("-", " ").replace("_", " ").split()
     return int(a), int(b)
+
+
+def _corridor_lengths(lengths: Optional[Dict], pairs: list) -> dict:
+    """{(a, b) with a < b: metres} from make_network(lengths=...), checked. Hackstage change W2."""
+    corridors = {tuple(sorted(p)) for p in pairs}
+    out = {tuple(sorted(_pair(k))): float(m) for k, m in (lengths or {}).items()}
+    for (a, b), metres in out.items():
+        if (a, b) not in corridors:
+            raise ValueError(f"lengths: there is no corridor {a}-{b}")
+        if not metres > 0:
+            raise ValueError(f"lengths: corridor {a}-{b} needs a length above 0 m, got {metres}")
+    return out
+
+
+def _refuse_short_links(links: dict, free_flow_speed: float, unit_time: float) -> None:
+    """Raise if any corridor is shorter than one step of walking, listing them all.
+
+    PedNStream rounds a link's free-flow walking time to whole steps. A link under one step
+    takes a whole step. A link under half a step takes none, and then the direction matters:
+    one way people cross it at once, the other way they stay on it until it is crowded.
+    Measured 12 Dec on a chain 0-1-2-3 with 60 people: a 5 m middle link (the "floor" length)
+    held 37 people walking 3 -> 0 and 11 never arrived, where a 6 m or 11 m link held 7 and
+    everyone arrived. Hackstage change W2.
+    """
+    step_m = round(free_flow_speed * unit_time, 6)   # 1.1 * 10 is 11.000000000000002
+    short = [f"{key.replace('_', '-')} ({link['length']:g} m)" for key, link in links.items()
+             if link["length"] < step_m]
+    if short:
+        raise ValueError(
+            f"{len(short)} corridor(s) shorter than one step of walking "
+            f"({free_flow_speed:g} m/s x {unit_time:g} s = {step_m:g} m): {', '.join(short)}. "
+            "Make them longer, merge their end nodes, or use a shorter unit_time.")
 
 
 def make_network(
@@ -223,6 +276,14 @@ def make_network(
     width: float = 3,
     free_flow_speed: float = 1.1,
     k_paths: int = 2,
+    lengths: Optional[Dict] = None,      # Hackstage change W2: the arguments from here on
+    short_links: str = "floor",
+    demand: str = "single_peak",
+    seed: int = 42,
+    origin_queue: bool = False,
+    link_defaults: Optional[Dict] = None,
+    route_choice: Optional[Dict] = None,
+    sink_capacity: Optional[Dict] = None,
 ) -> Path:
     """Write your own PedNStream network to a folder and return the folder, for run(network_dir=...).
 
@@ -230,15 +291,37 @@ def make_network(
         corridors: two-way corridors as node pairs, e.g. ["0-1", "1-2", "1-3"] or [(0, 1), (1, 2)].
         positions: x, y of every node in metres, e.g. {0: (0, 0), 1: (60, 0)}. Nodes must be
             numbered 0, 1, 2, ... without gaps. A corridor's length is the distance between its ends.
-        origins / destinations: the nodes where people enter / want to go.
+        origins / destinations: the nodes where people enter / want to go. A node can be both,
+            e.g. a stage or a bar that people walk to and later leave from.
         widths: corridors that are not `width` m wide, e.g. {"1-2": 1.5}.
         names: display names for nodes, e.g. {0: "Entrance", 3: "Exit"}.
         minutes: how long to simulate. unit_time: seconds per simulation step.
         k_paths: how many of the shortest routes people can choose from for each OD pair.
+        lengths: corridors whose walking length in metres is not the straight line between
+            their ends, e.g. {"1-2": 84.5}.
+        short_links: "floor" lifts corridors shorter than 5 m to 5 m. "error" refuses every
+            corridor shorter than one step of walking (free_flow_speed x unit_time) and lists
+            them all. PedNStream rounds a link's walking time to whole steps, so a shorter link
+            takes a whole step, and one under half a step takes none (see _refuse_short_links).
+        demand: "single_peak" gives every origin a rush of arrivals. "zero" gives every origin
+            no arrivals of its own: they come from run(arrivals=...) or are written into
+            node.demand during the run.
+        seed: the network's random seed (simulation.seed in sim_params.yaml).
+        origin_queue: True: people who can't enter at a full origin wait for the next step
+            instead of being dropped (simulation.origin_queue; PedNStream change P1).
+        link_defaults: other default walkway settings, e.g. {"k_critical": 2, "k_jam": 6}.
+        route_choice: other route-choice settings, e.g. {"temp": 5, "beta": 2}.
+        sink_capacity: destinations that take in at most so many people a minute, e.g. {3: 4}
+            for toilets serving 4 a minute; the rest queue on the walkway in front. Each must
+            be a destination with exactly one corridor (simulation.sink_capacity; PedNStream
+            change P2). During a run, node.sink_per_step (people per step) can change it.
 
-    Every origin -> destination pair gets OD weight 1 and a single-peak rush of arrivals; change them
-    per run with run(od=..., arrivals=...). The folder holds a normal PedNStream sim_params.yaml
-    that you can open and edit (see Part 4).
+    Every origin -> destination pair (origin != destination) gets OD weight 1; change the weights
+    and arrivals per run with run(od=..., arrivals=...). The folder holds a normal PedNStream
+    sim_params.yaml that you can open and edit (see Part 4).
+
+    Hackstage change W2: origins may also be destinations; the arguments from `lengths` on
+    added. The defaults write the same file as upstream.
     """
     import yaml
 
@@ -258,8 +341,14 @@ def make_network(
     for node in origins + destinations:
         if node not in pos:
             raise ValueError(f"Node {node} is an origin or destination but has no position")
-    if set(origins) & set(destinations):
-        raise ValueError(f"A node can't be both an origin and a destination: {set(origins) & set(destinations)}")
+    # Hackstage change W2: no "can't be both an origin and a destination" check; pairs o -> o are skipped
+    if short_links not in ("floor", "error"):
+        raise ValueError(f'short_links must be "floor" or "error", not {short_links!r}')
+    if demand not in ("single_peak", "zero"):
+        raise ValueError(f'demand must be "single_peak" or "zero", not {demand!r}')
+    clash = ({"width", "free_flow_speed"} & set(link_defaults or {})) | ({"k_paths"} & set(route_choice or {}))
+    if clash:
+        raise ValueError(f"Set {sorted(clash)} with make_network's own argument(s), not in a settings dict")
 
     import networkx as nx
 
@@ -267,8 +356,13 @@ def make_network(
     graph.add_nodes_from(pos)
     for o in origins:
         for d in destinations:
-            if not nx.has_path(graph, o, d):
+            if o != d and not nx.has_path(graph, o, d):
                 raise ValueError(f"There is no way to walk from node {o} to node {d}: add a corridor")
+    for node, rate in (sink_capacity or {}).items():   # Hackstage change P2
+        if int(node) not in destinations or graph.degree(int(node)) != 1:
+            raise ValueError(f"sink_capacity: node {node} must be a destination with exactly one corridor")
+        if float(rate) < 0:
+            raise ValueError(f"sink_capacity: node {node} has a negative rate ({rate})")
 
     adj = np.zeros((n, n), dtype=int)
     links = {}
@@ -276,27 +370,39 @@ def make_network(
     for key in width_of:
         if key not in {tuple(sorted(p)) for p in pairs}:
             raise ValueError(f"widths: there is no corridor {key[0]}-{key[1]}")
+    length_of = _corridor_lengths(lengths, pairs)   # Hackstage change W2
     for u, v in pairs:
         adj[u, v] = adj[v, u] = 1
         a, b = sorted((u, v))
-        length = max(5.0, float(np.hypot(pos[u][0] - pos[v][0], pos[u][1] - pos[v][1])))
+        length = length_of.get((a, b), float(np.hypot(pos[u][0] - pos[v][0], pos[u][1] - pos[v][1])))
+        if short_links == "floor":
+            length = max(5.0, length)
         links[f"{a}_{b}"] = {"length": round(length, 1), "width": width_of.get((a, b), float(width))}
+    if short_links == "error":
+        _refuse_short_links(links, free_flow_speed, unit_time)
 
     steps = int(round(minutes * 60 / unit_time))
+    no_arrivals = {"pattern": "constant", "base_lambda": 0}
+    rush = {"pattern": "single_peak", "base_lambda": 5, "peak_lambda": 30, "peak_position": 0.3}
     config = {
         "network": {"adjacency_matrix": adj.tolist(), "origin_nodes": origins, "destination_nodes": destinations},
         "simulation": {
-            "seed": 42, "simulation_steps": steps, "unit_time": unit_time,
+            "seed": int(seed), "simulation_steps": steps, "unit_time": unit_time,
             "assign_flows_type": "classic", "od_tracking": True,
-            "path_finder": {"k_paths": k_paths, "temp": 5, "alpha": 1, "beta": 2, "omega": 1, "std_dev": 0},
+            "path_finder": {"k_paths": k_paths, "temp": 5, "alpha": 1, "beta": 2, "omega": 1, "std_dev": 0,
+                            **(route_choice or {})},
         },
         "default_link": {"length": 50, "width": float(width), "free_flow_speed": free_flow_speed,
-                         "k_critical": 2, "k_jam": 6, "gamma": 0.01},
+                         "k_critical": 2, "k_jam": 6, "gamma": 0.01, **(link_defaults or {})},
         "links": links,
-        "demand": {f"origin_{o}": {"pattern": "single_peak", "base_lambda": 5, "peak_lambda": 30,
-                                   "peak_position": 0.3} for o in origins},
-        "od_flows": {f"{o}_{d}": 1 for o in origins for d in destinations},
+        # a new dict per origin, so that the YAML file has no anchors
+        "demand": {f"origin_{o}": dict(rush if demand == "single_peak" else no_arrivals) for o in origins},
+        "od_flows": {f"{o}_{d}": 1 for o in origins for d in destinations if o != d},
     }
+    if origin_queue:   # only written when on, so the default file stays upstream's
+        config["simulation"]["origin_queue"] = True
+    if sink_capacity:  # the same
+        config["simulation"]["sink_capacity"] = {int(n): float(r) for n, r in sink_capacity.items()}
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     with open(folder / "sim_params.yaml", "w") as f:
@@ -375,6 +481,9 @@ def run(
     arrivals: Optional[Dict[int, Iterable[float]]] = None,
     network_dir: Path | str = DEFAULT_NETWORK,
     open_routes: Optional[Iterable[bool]] = None,
+    seed: Optional[int] = None,   # Hackstage change W3: the arguments from here on
+    on_step: Optional[Callable] = None,
+    gate_widths: Optional[Dict] = None,
 ) -> "Result":
     """Run one scenario and return a `Result`.
 
@@ -394,6 +503,18 @@ def run(
         open_routes: per route (numbers as in `routes()`): True/False for the whole run, or a list
             per 10-minute block, e.g. route_plan("111111", "000111", ...) closes route 2 for the
             first 30 minutes. A closed route's first street gets gate width 0; default: all open.
+        seed: seeds numpy's global generator before the network is built and again before the
+            first step (a rush pattern reseeds it while building), so the same seed repeats a
+            night exactly. Default: as upstream (the network's seed, only with `arrivals`).
+        on_step: on_step(net, t) is called before every step t = 1 .. steps - 1, after the
+            scheduled gate widths, so it has the last word. It can write departures
+            (net.nodes[v].demand[t - 1:], as step t sends demand[t - 1]), OD weights
+            (net.od_manager.od_flows[(o, d)][t - 1:]), service rates (net.nodes[v].sink_per_step)
+            or widths, or copy the network for a roll-out. Its return value is ignored.
+        gate_widths: entry widths of walkways in one direction, {(u, v) or "u-v": metres, or
+            steps + 1 values for one per step}, set as net.links[(u, v)].back_gate_width; the way
+            back (v, u) keeps its own. A number holds for the whole run (on_step can still change
+            it); values per step are set before every step, after `open_routes`.
     """
     gen = NetworkEnvGenerator()
     gen.network_data = gen.load_network_data(str(network_dir))
@@ -430,7 +551,9 @@ def run(
         custom.append(fixed_arrivals)
         demand_overrides[f"origin_{o}"] = {"pattern": fixed_arrivals.__name__}
 
-    if custom:
+    if seed is not None:   # Hackstage change W3: building draws one number, so seed before it
+        np.random.seed(seed)
+    elif custom:
         # built-in demand patterns reseed numpy themselves; ours don't, so seed here
         # to make every run with the same plan give exactly the same result
         np.random.seed(params.get("seed", 42))
@@ -448,9 +571,14 @@ def run(
     if unknown:
         raise ValueError(f"arrivals: node(s) {unknown} are not origins (origins: {list(net.origin_nodes)})")
     gates = [] if open_routes is None else _route_gates(net, open_routes, int(round(600 / params["unit_time"])), steps)
+    gates += _gate_widths(net, gate_widths or {}, steps)   # Hackstage change W3
+    if seed is not None:   # Hackstage change W3: again, as a rush pattern reseeds numpy while building
+        np.random.seed(seed)
     for t in range(1, steps):
-        for link, width in gates:      # open or close the first street of each route
+        for link, width in gates:      # open or close the first street of each route; W3 widths
             link.back_gate_width = width[t]
+        if on_step is not None:        # Hackstage change W3
+            on_step(net, t)
         net.network_loading(t)
 
     return Result(network=net, steps=steps, unit_time=params["unit_time"], od=od_flows,

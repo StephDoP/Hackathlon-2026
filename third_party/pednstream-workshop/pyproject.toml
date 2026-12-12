@@ -10,8 +10,10 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 dependencies = [
-  # PedNStream, pinned to the od-tracking commit this workshop was tested with
-  "pednstream @ git+https://github.com/WaimenMak/PedNStream.git@4a85236b3c47b17f25c2bfe8d5c0ef35651900a7",
+  # PedNStream: our copy in third_party/pednstream (upstream commit 4a85236), installed
+  # from requirements.txt. Hackstage change W1: was a git URL, which pip can't combine
+  # with the local copy.
+  "pednstream",
   # used by pednstream but not (yet) declared in its pyproject.toml
   "pyyaml",
   "pandas",

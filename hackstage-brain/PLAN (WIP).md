@@ -19,7 +19,7 @@ status: in use (build started Sat 12 Dec 10:00); v2.1 adds the night schedule te
 | **1 Walking skeleton** | 11:00 to 13:00 (H1 to H3) | One simulated night flows: twin → night table → features → map | **13:00:** one night plays on the map |
 | **2 Core** | 13:00 to 18:00 (H3 to H8) | Behaviour layer, 100 nights, LightGBM v1 with P(amber) and alerts, cards view | **18:00 go/no-go:** LightGBM warns earlier than the threshold alarm |
 | **3 Integration** | 18:00 to 22:00 (H8 to H12) | Roll-outs, matcher, cards, with/without replays; the demo spine is clickable | **22:00 first draft demo**, tag `v-demo-1` |
-| **4 Scale and proof** | 22:00 to 02:00 (H12 to H16) | 500 nights, final evaluation over 5 seeds, one layout tip, slides v1 | **02:00 feature freeze**; numbers frozen |
+| **4 Scale and proof** | 22:00 to 02:00 (H12 to H16) | Final evaluation on the 100 nights over 5 seeds (D-014), one layout tip, slides v1 | **02:00 feature freeze**; numbers frozen |
 | **5 Polish and video** | 02:00 to 05:00 (H16 to H19) | Fixes only; every number checked; backup video | **05:00:** video saved on two laptops and a USB stick |
 | **6 Rehearse and present** | 05:00 to 10:00 (H19 to H24) | Final slides and README; three rehearsals | **10:00 ready for judging**, tag `v-final` |
 
@@ -29,20 +29,20 @@ Merges and 5-minute stand-ups happen at 13:00, 16:00, 18:00, 21:00 and 02:00 (fo
 
 | | **M1: AI brain** | **M2: Twin** | **M3: Product and story** |
 |---|---|---|---|
-| Builds | Features, baselines, LightGBM forecaster, P(amber) and alerts, SHAP reasons, matcher, cards, evaluation, layout search | NIBIRU network in PedNStream with gate queues, data generation on the 2D map: the night schedule template (artists, stages, set times, impact factors) and its randomisation into 500 nights, behaviour layer (line-up → movement), calibration, solutions in the twin, roll-outs, data card | The 2D map, with every building classified into 7 movability classes (`buildings.csv`); dashboard (map, moving dots, timeline, cards, proof), demo replays, demo script, slides, backup video, README |
+| Builds | Features, baselines, LightGBM forecaster, P(amber) and alerts, SHAP reasons, matcher, cards, evaluation, layout search | NIBIRU network in PedNStream with gate queues, data generation on the 2D map: the night schedule template (artists, stages, set times, impact factors) and its randomisation into about 100 nights (D-014), behaviour layer (line-up → movement), calibration, solutions in the twin, roll-outs, data card | The 2D map, with every building classified into 7 movability classes (`buildings.csv`); dashboard (map, moving dots, timeline, cards, proof), demo replays, demo script, slides, backup video, README |
 | Folder (one owner each) | `ml/` | `twin/` | `app/`, `pitch/` |
 | Also | `scripts/build_demo.py` (with M2 and M3), `tests/`, `requirements.txt`, `.gitignore` | `scripts/run_night.py`, `scripts/make_nights.py` | The demo laptop |
-| Laptop | Windows i7, 64 GB: training and bulk night generation | Own laptop: twin work, also generates nights | Demo laptop |
+| Laptop | **Core machine** (Windows i7, 20 threads, 64 GB): training, evaluation and interpretation; receives every delivery; can also generate the nights ([[plan-core-machine]]) | Own laptop: twin work, also generates nights | Demo laptop |
 
 Everyone checks the others' work at each checkpoint and rehearses. `contracts/` changes only if all three agree.
 
 **Work split, updated Sat 12 Dec 10:20 (D-010):**
 
-- **M1's laptop works only on the LightGBM forecaster** (`ml/`, its tests and its evaluation).
+- **M1's laptop is the core machine** for training, evaluation and interpretation (`ml/`, its tests, its evaluation and its charts). Its own plan up to "ready to receive the data" is [[plan-core-machine]]; the handover from the colleagues is in [[workshop-to-nibiru]] (D-012).
 - **The colleagues cover the rest:** [[solutionCrowdSpread]] and every map task.
 - **M2 owns data generation on the 2D map:**
   - a one-night schedule template (artists, stages, set times, crowds per stage and other factors);
-  - randomising that template into 500 different nights, so the crowd flows differ from night to night.
+  - randomising that template into about 100 different nights (D-014), so the crowd flows differ from night to night.
   - Each artist has an **impact factor** that sets how many people find the act interesting and queue for its stage. See [[#Night schedule template]].
 - **No weather.** Rain and temperature are removed from the twin, the night table, `nights.csv`, the range table and the features.
 - **M3 creates the 2D map** and classifies every building on it into **7 movability classes**: from class 1, the hardest to move (stages and entrance gates), to class 7, the easiest. Anything can move, but stages and entrances should stay put because that infrastructure is already built. The layout search and the matcher follow these classes (D-011, [[#Building classes]]).
@@ -57,15 +57,15 @@ Everyone checks the others' work at each checkpoint and rehearses. `contracts/` 
 | Map animation | deck.gl and Recharts in Vite + React | MIT | Smooth animation of thousands of dots; works offline |
 
 - All versions are pinned and were tested together on 11 Dec (Python 3.12.8, Node 26.4): see [[#Versions and set-up details]]. PedNStream is pinned to commit **`4a85236`**, the `od-tracking` commit the author's workshop uses. It ran 3× faster than `main` on our laptop ([[pednstream]]).
-- The author's workshop ([pednstream-workshop](https://github.com/WaimenMak/pednstream-workshop), `src/pednstream_workshop/tools.py`) is our how-to: time-varying OD weights, arrivals per gate, gate closures, and `make_network()` from node positions. It has no LICENSE file (its `pyproject.toml` says MIT), so we install it only for the setup check and read it for examples. Our code doesn't import it.
-- Wrap or subclass rather than edit PedNStream. If it must be patched, copy it into `third_party/pednstream/` together with its LICENSE.
+- The author's workshop ([pednstream-workshop](https://github.com/WaimenMak/pednstream-workshop), `src/pednstream_workshop/tools.py`) is our how-to: time-varying OD weights, arrivals per gate, gate closures, and `make_network()` from node positions. It has no LICENSE file; its `pyproject.toml` declares MIT.
+- **Both repos are copied into `third_party/`** (PedNStream at `4a85236`, the workshop at `5747607`) and **we change their code directly** (D-013). They are installed editable from `requirements.txt`, so edits take effect without reinstalling. Every change is marked `Hackstage change <id>` and logged in `third_party/README.md`, which also has the licences, the left-out files, the tests and how to compare with upstream. Our own code stays in `twin/` and `ml/`.
 - Credit every component in the README table. Judges will ask what we built: the NIBIRU twin with its gate queues, the behaviour layer, the forecaster, the matcher, the evaluation and the dashboard are ours.
 
 ## How it fits together
 
 ```mermaid
 flowchart LR
-  TW["Twin<br/>PedNStream network of NIBIRU<br/>+ gate queues + our behaviour layer"] -->|500 nights, then the live night| F["LightGBM forecaster<br/>+10, +20, +30 min · P(amber) · reasons"]
+  TW["Twin<br/>PedNStream network of NIBIRU<br/>+ gate queues + our behaviour layer"] -->|about 100 nights, then the live night| F["LightGBM forecaster<br/>+10, +20, +30 min · P(amber) · reasons"]
   F -->|alert| MA["Matcher<br/>rules over solutionCrowdSpread.md"]
   MA --> RO["Roll-outs in the twin<br/>with vs without each solution"]
   RO --> C["Card to the event team"]
@@ -125,22 +125,20 @@ conda create -n hack26 -c conda-forge --override-channels python=3.12 pip -y
 conda env config vars set -n hack26 PYTHONUTF8=1
 conda activate hack26
 pip install -r requirements.txt
-pip install "pednstream-workshop @ git+https://github.com/WaimenMak/pednstream-workshop.git@5747607a6eda2f7cee324f2540c56f9bd2377e8f"
 ```
 
 - The repo link is in the team chat.
 - `setx` sets `HACK_DATA` for new terminals, and the line after it sets it for this one.
 - `PYTHONUTF8=1` makes Python read and write UTF-8 by default: Romanian names in the CSVs, and the ✔ marks the setup check prints.
 - `-c conda-forge --override-channels` avoids Anaconda's default channel, whose terms require a paid licence at organisations of 200 or more people. This gave Python 3.12.16 on 12 Dec; everything else comes from pip, so the versions are unchanged.
-- M1 pushes `requirements.txt` at about 10:15. Until then, save the list in [[#Versions and set-up details]] as a file and install from it.
-- Keep `PedNStream.git` (with `.git`) in every install line. When the two URLs differ, pip refuses to install PedNStream next to the workshop (we hit this on 11 Dec).
+- Run `pip install -r requirements.txt` from the repo root: it installs PedNStream and the workshop from `third_party/` in editable mode, plus the pinned packages. If you installed them from GitHub earlier, run it again after pulling; pip swaps them for the local copies.
 
 - [ ] **0.4 [All] 10:20 · Check the setup.**
 
 ```powershell
-curl.exe -L -o "$env:HACK_DATA\check_setup.py" https://raw.githubusercontent.com/WaimenMak/pednstream-workshop/5747607a6eda2f7cee324f2540c56f9bd2377e8f/check_setup.py
-python "$env:HACK_DATA\check_setup.py"
+python third_party\pednstream-workshop\check_setup.py
 python -c "import lightgbm, mapie, shap, optuna, pyarrow; print('ML stack OK')"
+python -c "import pednstream; print(pednstream.__file__)"   # must point into third_party\pednstream
 ```
 
 Expect `Simulation ran in 0.2s; 9005 people reached a destination`, then `ML stack OK`. If `import lightgbm` fails on Windows, install the Microsoft Visual C++ Redistributable (x64); on a Mac, run `brew install libomp`.
@@ -227,7 +225,7 @@ The page opens at http://localhost:5173. Commit `package.json` and `package-lock
   - Run 100 nights on 4 worker processes.
   - Done when: 100 nights exist by 16:00. Note the time per night.
 - [ ] **2.3 16:00 to 17:15 · Calibration:** totals and peaks within ±10% of the public figures (42k a night, Arena 30k, open 18:00 to 03:00), in a table in `twin/calibration.md`.
-  - Then freeze twin v2 and merge it to `main`, so M1's laptop runs the same code. Start 500 nights in the background, splitting the seeds between M1's laptop and yours (done by about 19:00).
+  - Then freeze twin v2 and merge it to `main`, so M1's laptop runs the same code. Generate the final 100 nights (D-014) with twin v2 in the background, splitting the seeds between M1's laptop and yours (about 1 h on both laptops at 262 s a night).
   - Copy your Parquet files to M1's `HACK_DATA\nights\` with the USB stick.
 - [ ] **2.4 17:15 to 18:00 · `twin/solutions.py`:** each `kb.csv` row becomes a change in the twin that starts after its set-up time and respects its cap ([[#Twin design]]).
   - Done when: S01 visibly pulls people towards its stand in a test night.
@@ -281,11 +279,11 @@ Then re-rate the demo spine and apply the [[#If we fall behind|cut order]] if ne
 
 ## Phase 4: Scale and proof (22:00 to 02:00)
 
-**Goal:** final numbers on 500 nights, one layout tip, slides v1.
+**Goal:** final numbers on the 100 nights (D-014), one layout tip, slides v1.
 **Exit check (02:00, feature freeze):** `pitch/numbers.json` and the three charts are final, everything is merged, and only fixes happen from here on.
 
 - [ ] **4.1 [M1] 22:00 to 00:00 · Final training and evaluation.**
-  - Retrain on 500 nights (350/75/75) and evaluate on test nights over 5 seeds.
+  - Retrain on the 100 nights (70/15/15 by night) and evaluate on the test nights over 5 seeds, each seed with its own split (D-014).
   - Write `pitch/numbers.json`, the single source of every number on slides and cards.
   - Make three charts in `pitch/charts/`: warning minutes, recall at the false-alert budget, and people-minutes above amber with and without. Each is labelled SIMULATED and shows its baselines.
 - [ ] **4.2 [M2] 22:00 to 23:30 · Stress night and response sweep:** one night outside the ranges, reported separately; a chart of the roll-out effect for response rates from 0 to 20%.
@@ -360,7 +358,7 @@ Fixed at kick-off.
 
 | Item | Rule |
 |---|---|
-| Nights | 500, each the night schedule template randomised with its own seed: line-up (which artist plays when and where), set times, impact factors, attendance, arrival profile, behaviour settings. No weather |
+| Nights | About 100 (D-014), each the night schedule template randomised with its own seed: line-up (which artist plays when and where), set times, impact factors, attendance, arrival profile, behaviour settings. No weather |
 | Split | By night: 70% train, 15% validation, 15% test. Validation nights set early stopping, the conformal band and the alert thresholds |
 | Demo night | A new combination inside the ranges, with settings sealed by M2. Roll-outs sample settings from the ranges, never the true ones |
 | Stress night | One night outside the ranges, reported separately |
@@ -374,7 +372,7 @@ Fixed at kick-off.
 
 | Problem | Fallback |
 |---|---|
-| pip refuses PedNStream ("conflicting dependencies") | Both URLs must be identical: `git+https://github.com/WaimenMak/PedNStream.git@4a85236…`, with `.git` |
+| pip refuses PedNStream ("conflicting dependencies") | Something still asks for PedNStream from a git URL: install both from `third_party/` with `pip install -r requirements.txt` (the workshop's own dependency was changed for this, change W1) |
 | PedNStream doesn't run our network by 13:00 | A simple zone model (zones, walking delays, capacities), about 1 h of M2's time, writing the same night table |
 | People turned away at a gate | Lengthen or widen the queue walkway; check the gate width |
 | Copying the state (check c) fails | Roll-outs re-run the night from 18:00 with the same seed, then branch (about 20 s each); precompute them for the demo night |
@@ -512,7 +510,7 @@ Owner: M2 (data generation on the 2D map). M2 chooses the file name and format, 
 |---|---|
 | Template (one night) | The stages and music spots (zones from `zones.csv`); time slots with set times from 18:00 to 03:30; artists with generic names ("Headliner A") and an **impact factor** each; other factors M2 needs, such as stage capacity and the arrival curve |
 | Impact factor | How many people find the act interesting and head for its stage, and so how long the stage queue gets. It drives the act pull in the [[#Twin design\|choice model]]. Example scale: 0 (nobody) to 1 (everyone on site would like to see it) |
-| 500 nights | Each night randomises the template with its own seed. Examples: which artist plays in which slot and on which stage, set times ± 30 min, impact factors within a range, attendance, arrival profile, behaviour settings. The headliner and its stage and start time go in `nights.csv` |
+| About 100 nights (D-014) | Each night randomises the template with its own seed. Examples: which artist plays in which slot and on which stage, set times ± 30 min, impact factors within a range, attendance, arrival profile, behaviour settings. The headliner and its stage and start time go in `nights.csv` |
 | What M1 sees | In the night table: `stage_on`, `min_to_set_start`, `min_to_set_end` and `act_impact`, as written in that night's schedule, which organisers would know in advance. If the twin also varies how strongly people actually respond to an act on a given night, that value is a `hidden_*` column, never a feature |
 | What M3 shows | `meta.lineup` in the replay, with the impact factor per act |
 
@@ -530,7 +528,7 @@ Owner: M2 (data generation on the 2D map). M2 chooses the file name and format, 
 | Range table | Starting values; M2 owns them: attendance 34k to 46k; arrival peak 20:30 to 22:30; line-up randomised from the schedule template ([[#Night schedule template]]); behaviour weights ± 30%; response rate 0 to 20%. No weather |
 | Roll-outs | `copy.deepcopy` of the network and our layer; copy `np.random.get_state()` into both branches so they see the same random numbers; apply the solution in one branch; run 30 min (180 steps); 5 sampled settings per candidate. Fallback: re-run from 18:00 with the same seed |
 | Solutions | pull: raise a venue's utility for a share (the response rate) of people nearby, up to the cap (S01 to S05). info: shift bar choice to a named bar (S06). gate: `back_gate_width` 0 or lower on a venue entry for N min (S07); wider exits (S08). route: stewards widen a walkway's effective width or close one direction (S09). schedule: shift a set (S10). Each starts after `setup_min` and lasts `duration_min` |
-| Speed | Measure at 11:30 with OD tracking on. Expect about 20 s a night on one core (Delft example: 18 s at the pin, 56 s on `main`), so 500 nights take under an hour on 4 workers. Over 60 s: 20 s steps and `k_paths` 2 |
+| Speed | **Measured 12 Dec, 11:30** (M1's laptop, OD tracking on, 3,420 steps): 15 s a night with 12 OD pairs, but **262 s with 182 OD pairs** (12 venues that send and receive, plus 2 gates). Run time grows with the number of OD pairs, n × (n − 1) for n origin-and-destination nodes. At this speed the 100 nights (D-014) take about 1.5 h on M1's 8 workers or 2.2 h on 4. A speed-up is optional ([[plan-core-machine]] step E5: route choice once a minute, caches, numpy); other options are 20 s steps (links at least 22 m) or fewer venue nodes |
 | Windows | `make_nights.py` needs `if __name__ == "__main__":` and a top-level worker function. Seed numpy in each worker: PedNStream draws from numpy's global random generator |
 | Layout variants | `twin/layouts.py`: 3 to 6 parameters for M1's search, built from `buildings.csv`: the spot of a few class 3 to 7 buildings (each among a few candidate spots), a bottleneck's width. Class 2 only with emergency access kept; class 1 (a stage's position, a third entrance) only as a separate infrastructure option ([[#Building classes]]) |
 
@@ -540,7 +538,7 @@ Flowcharts of this design, next to the author's original pipeline: [[lightgbm-fl
 
 | Part | Design |
 |---|---|
-| Rows | One per night, zone and minute, from 18:15 (15 min of history) to 03:00. About 1.3 M rows for 100 nights and 7 M for 500 |
+| Rows | One per night, zone and minute, from 18:15 (15 min of history) to 03:00. About 1.3 M rows for the 100 nights (D-014) |
 | Features (about 40) | Zone now: density, people, queue, inflow, outflow. History in the same night: density 1, 2, 5, 10 and 15 min ago; mean and max over 5 and 15 min; slope over 5 and 15 min; inflow over 5 and 15 min. Neighbours (zone adjacency from `links.csv`): inflow into adjacent zones over 5 min; highest neighbour density. Line-up: stage_on, min_to_set_start, min_to_set_end and act_impact for the zone, plus the Arena's min_to_set_end and act_impact. Context: t_min, people entered so far, attendance expected, zone type (categorical), area. No weather |
 | Never as features | `hidden_*` settings; anything after minute t; anything a real control room couldn't see |
 | Labels | Density at t+10, t+20 and t+30 (regression); density ≥ 4 at t+h (classification, fallback only) |
@@ -557,11 +555,12 @@ Flowcharts of this design, next to the author's original pipeline: [[lightgbm-fl
 
 **Tested on 11 Dec 2026** on Windows 11: a clean Python 3.12.8 environment, and Node 26.4.0 with npm 11.17.0. The workshop setup check passed ("Simulation ran in 0.19s; 9005 people reached a destination"). `npm run build` passed with deck.gl and Recharts imported.
 
-**`requirements.txt`** (M1 adds it at 10:05):
+**`requirements.txt`** (in the repo; since 12 Dec it installs PedNStream and the workshop from `third_party/`):
 
 ```text
 # CROWD PILOT: Python 3.12 (conda env hack26). Tested together on 2026-12-11.
-pednstream @ git+https://github.com/WaimenMak/PedNStream.git@4a85236b3c47b17f25c2bfe8d5c0ef35651900a7
+-e ./third_party/pednstream
+-e ./third_party/pednstream-workshop
 numpy==2.5.5
 scipy==1.18.1
 pandas==3.1.2
@@ -589,8 +588,8 @@ ipywidgets==8.1.9
 
 | Component | Use | Licence |
 |---|---|---|
-| PedNStream (TU Delft) | Pedestrian network simulator; the base of the twin | MIT |
-| pednstream-workshop | Setup check and examples (not imported) | MIT in `pyproject.toml`; no LICENSE file |
+| PedNStream (TU Delft) | Pedestrian network simulator; the base of the twin; modified copy in `third_party/` | MIT |
+| pednstream-workshop | Helpers, example networks, setup check; modified copy in `third_party/` | MIT in `pyproject.toml`; no LICENSE file |
 | LightGBM | Forecaster | MIT |
 | MAPIE | Conformal intervals | BSD-3-Clause |
 | SHAP | Reasons | MIT |
@@ -605,8 +604,9 @@ ipywidgets==8.1.9
 
 **Known pitfalls**
 
-- pip: PedNStream must be installed from the same URL everywhere (`PedNStream.git@4a85236…`).
-- PedNStream's examples call `matplotlib.use('macosx')`: change it to `Agg` to run them on Windows.
+- pip: PedNStream and the workshop come from `third_party/` (editable). Don't also install them from GitHub: pip refuses two sources for one package.
+- PedNStream's examples and its `test_long_corridor.py` call `matplotlib.use('macosx')`: change it to `Agg` to run them on Windows.
+- `python -m pytest -q` from the repo root runs our tests only (`pytest.ini`); PedNStream's own tests run from `third_party/pednstream` (see `third_party/README.md`).
 - PedNStream can write logs to `outputs/logs/` in the working folder; `outputs/` is gitignored.
 - In PowerShell 5.1, `>` writes UTF-16 files that Python can't read as code or CSV: download with `curl.exe -o`, or write with `Out-File -Encoding utf8`.
 - Git Bash crashes on long one-liners on the owner's laptop: use PowerShell.

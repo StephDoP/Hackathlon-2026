@@ -28,7 +28,7 @@ status: merged into PLAN (WIP) on 2026-12-11; kept as the record of what changed
 | 1 | The AI core is PPO; LightGBM is a side model | D-009 (11 Dec) makes LightGBM the core, with solutions taken from the knowledge base | LightGBM forecaster + matcher + roll-outs; RL is a stretch at most |
 | 2 | M2 owns the twin **and** the forecaster | Too much for one person; the forecaster belongs with its evaluation | Forecaster and evaluation move to M1 |
 | 3 | PPO seed 0 for 1M steps from H6, then 5 seeds | 1M steps is about 9,300 nights per seed, impossible on our laptops (3 to 4 workers at most for heat) | Removed from the critical path |
-| 4 | Twin written from scratch, "under 1 s per night", 2,000 nights | We now build on PedNStream ([[pednstream]]), at about 20 s per night per core at the pinned commit (estimated from our test; 1 min on `main`) | 500 nights in the background, on two laptops |
+| 4 | Twin written from scratch, "under 1 s per night", 2,000 nights | We now build on PedNStream ([[pednstream]]), at about 20 s per night per core at the pinned commit (estimated from our test; 1 min on `main`) | 500 nights in the background, on two laptops (about 100 since D-014) |
 | 5 | About 10 zones | Too coarse for a walkway network: no paths, bottlenecks or food corners | 20 to 30 zones plus 40 to 60 walkways |
 | 6 | Evaluation on unseen scenario **types** (grounded headliner, mass egress) | Models trained on simulated data fail on unseen scenario types (Mai et al. 2025), so this tests the wrong thing | The demo night is a new combination inside the training ranges; out-of-range nights are stress tests, reported separately |
 | 7 | The app shows the official map image | The © NIBIRU image must never be committed | A local file, listed in `.gitignore` |

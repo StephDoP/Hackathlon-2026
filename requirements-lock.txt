@@ -34,8 +34,8 @@ optuna==5.1.0
 packaging==26.4
 pandas==3.1.2
 parso==0.8.8
-pednstream @ git+https://github.com/WaimenMak/PedNStream.git@4a85236b3c47b17f25c2bfe8d5c0ef35651900a7
-pednstream-workshop @ git+https://github.com/WaimenMak/pednstream-workshop.git@5747607a6eda2f7cee324f2540c56f9bd2377e8f
+-e ./third_party/pednstream
+-e ./third_party/pednstream-workshop
 pillow==13.0.0
 platformdirs==4.14.10
 pluggy==1.7.0

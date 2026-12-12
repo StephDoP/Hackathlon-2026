@@ -24,6 +24,8 @@ A 24 h AI hackathon by Global Records Group · HALO Events, Bucharest · 12 to 1
 | `.claude/skills/` | 7 team skills: vault, sprint, ideas, repos, data, experiments, pitch |
 | `hackstage-brain/` | Obsidian vault: brief, research, ideas, decisions, plans |
 | `twin/`, `ml/`, `app/`, `pitch/`, `contracts/`, `scripts/`, `tests/` | Created at the 10:00 kick-off (see `CLAUDE.md` §7) |
+| `third_party/` | Our modified copies of PedNStream and its workshop, with their licences and a change log |
+| `params.txt`, `params.py` | Global parameters (night, split, walking, route choice, engine settings) in one file; `params.py` reads and checks them |
 
 ## Third-party components
 
@@ -31,8 +33,8 @@ Every library, model and dataset we use, with its licence and link. Python 3.12 
 
 | Component | Use | Licence | Link |
 |---|---|---|---|
-| PedNStream (TU Delft), commit `4a85236` | Pedestrian network simulator; the base of the twin | MIT | https://github.com/WaimenMak/PedNStream |
-| pednstream-workshop | Setup check and examples (not imported) | MIT in `pyproject.toml`; no LICENSE file | https://github.com/WaimenMak/pednstream-workshop |
+| PedNStream (TU Delft), commit `4a85236` | Pedestrian network simulator; the base of the twin. Modified copy in `third_party/pednstream/` (changes logged in `third_party/README.md`) | MIT | https://github.com/WaimenMak/PedNStream |
+| pednstream-workshop, commit `5747607` | Helpers, example networks and the setup check. Modified copy in `third_party/pednstream-workshop/` | MIT in `pyproject.toml`; no LICENSE file | https://github.com/WaimenMak/pednstream-workshop |
 | LightGBM | Hotspot forecaster | MIT | https://github.com/microsoft/LightGBM |
 | MAPIE | Conformal intervals | BSD-3-Clause | https://github.com/scikit-learn-contrib/MAPIE |
 | SHAP | Reasons for each alert | MIT | https://github.com/shap/shap |

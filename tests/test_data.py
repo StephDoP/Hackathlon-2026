@@ -47,7 +47,7 @@ def test_load_meta_hides_behaviour_settings(fake_root):
 
 @pytest.mark.parametrize("n, sizes", [(100, (70, 15, 15)), (500, (350, 75, 75))])
 def test_split_nights_fractions(n, sizes):
-    split = data.split_nights(range(1, n + 1), seed=0)
+    split = data.split_nights(range(1, n + 1), seed=0, fractions=(0.70, 0.15, 0.15))
     assert sorted(split) == list(range(1, n + 1))
     counts = pd.Series(split).value_counts()
     assert tuple(counts[name] for name in data.SPLITS) == sizes
