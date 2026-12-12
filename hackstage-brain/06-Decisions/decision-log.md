@@ -17,6 +17,7 @@ date: 2026-12-05
 | D-007 | before 2026-12-12 | Simulation engine | OPEN (default: PedNStream at `4a85236` with a queue walkway at each entrance, [[pednstream]]; M1 confirmed it on 2026-12-11; the team confirms at the 10:00 kick-off) |
 | D-008 | 2026-12-06 | Focus: proactive hotspot prevention with subtle, tested fixes; AI = forecaster + RL agent ([[overview]]) | **Decided** (AI core updated by D-009) |
 | D-009 | 2026-12-11 | AI core: LightGBM hotspot forecaster; twin roll-outs test solutions from the knowledge base; graph network as challenger; RL a stretch ([[2026-12-11-algorithm-literature-review]]) | **Decided** (M1; team to confirm tonight) |
+| D-010 | 2026-12-12 | No weather; nights come from one night schedule template (artists with impact factors) randomised 500 times by M2; M1's laptop works only on LightGBM | **Decided** (M1, 10:20) |
 
 ---
 
@@ -88,3 +89,15 @@ date: 2026-12-05
   - **RL:** a stretch goal (learning which solution works best).
 - **Why:** it has the best evidence on real event data (SAIL2025, Scheveningen), trains in minutes on a laptop and can be explained to managers. Roll-outs add physics and test solutions. The review's three findings are built into the evaluation protocol in [[PLAN (WIP)]].
 - **Consequences:** this replaces D-008's "forecaster + RL agent" core. [[PLAN (WIP)]] is rewritten in phases, with proposed owners. The AI table in [[overview]] is out of date until revised. MaskablePPO work moves to stretch. Satellite imagery is ruled out as a data source. CCTV comes only in a pilot after a win ([[2026-12-11-cctv-pilot]]).
+
+## D-010: No weather; nights from a randomised schedule template
+
+- **Date:** 2026-12-12, 10:20 · **Status:** decided by M1 during Phase 0
+- **Context:** the build started at 10:00. One colleague works on data generation on the 2D map: the artist line-up, the stages, the crowds and other factors, set up as a one-night schedule template. Weather would add a scenario axis that nobody has time to model or calibrate.
+- **Decision:**
+  - **No weather** in the twin, the night table (`rain` and `temp_c` removed), `nights.csv` (`rain_start` and `temp_c` removed), the range table or the features.
+  - **Nights come from one schedule template**, randomised with a seed per night into 500 different nights (line-up order and stages, set times, impact factors, attendance, arrivals, behaviour).
+  - **Each artist has an impact factor:** how many people find the act interesting and queue for its stage. The night table carries it as `act_impact` (renamed from `act_pop`); any per-night variation in how strongly people actually respond is a `hidden_*` setting.
+  - **Work split:** M1's laptop works only on the LightGBM forecaster; the colleagues cover [[solutionCrowdSpread]] and every map task.
+- **Why:** less to build and calibrate in 24 h. The line-up already drives most of the crowd movement at a festival, and the forecaster still meets very different nights.
+- **Consequences:** [[PLAN (WIP)]] has a new Reference section, "Night schedule template", and updated contracts, range table, features and evaluation protocol. [[lightgbm-flowcharts]] is updated. `ml/data.py` follows the new columns. Weather scenarios in the old idea notes ([[idea-C-crowd-pilot-expanded]]) are out of scope.

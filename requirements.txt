@@ -1,0 +1,19 @@
+# CROWD PILOT: Python 3.12 (conda env hack26). Tested together on 2026-12-11.
+pednstream @ git+https://github.com/WaimenMak/PedNStream.git@4a85236b3c47b17f25c2bfe8d5c0ef35651900a7
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+pyarrow==26.0.1
+networkx==3.7
+matplotlib==3.11.2
+PyYAML==6.0.4
+tqdm==4.70.1
+scikit-learn==1.10.0
+lightgbm==4.7.0
+MAPIE==1.6.0
+shap==0.54.1
+optuna==5.1.0
+joblib==1.6.0
+pytest==9.2.0
+ipykernel==7.4.0
+ipywidgets==8.1.9
