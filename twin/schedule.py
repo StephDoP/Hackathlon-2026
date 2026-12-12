@@ -5,7 +5,8 @@ its arrivals per minute at each entrance, the public row for nights.csv, and the
 hidden_* behaviour settings that the forecaster must never see. All of it is SIMULATED.
 
 Venues are referred to by name in the template and resolved to zone ids through a
-zones table: twin/provisional_zones.csv until the 2D map arrives (PROVISIONAL).
+zones table: twin/map_zones.csv (from the 2D map, made by twin/map_adapter.py) when it
+exists, otherwise twin/provisional_zones.csv (PROVISIONAL).
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ from ml.data import clock
 TWIN = Path(__file__).resolve().parent
 TEMPLATE = TWIN / "schedule_template.yaml"
 PROVISIONAL_ZONES = TWIN / "provisional_zones.csv"
+MAP_ZONES = TWIN / "map_zones.csv"          # written by python -m twin.map_adapter
 START_MIN = 18 * 60
 N_MIN = 570  # 18:00 to 03:30
 HIDDEN = ("hidden_attendance_actual", "hidden_w_act", "hidden_w_need", "hidden_w_dist",
@@ -52,8 +54,13 @@ def load_template(path: Path = TEMPLATE) -> dict:
         return yaml.safe_load(f)
 
 
-def load_zones(path: Path = PROVISIONAL_ZONES) -> pd.DataFrame:
-    zones = pd.read_csv(path, encoding="utf-8", keep_default_na=False)
+def default_zones() -> Path:
+    """The 2D map's zones once the adapter has run, otherwise the provisional ones."""
+    return MAP_ZONES if MAP_ZONES.exists() else PROVISIONAL_ZONES
+
+
+def load_zones(path: Path | None = None) -> pd.DataFrame:
+    zones = pd.read_csv(path or default_zones(), encoding="utf-8", keep_default_na=False, dtype={"zone_id": str})
     zones["area_m2"] = zones["area_m2"].astype(float)
     return zones
 

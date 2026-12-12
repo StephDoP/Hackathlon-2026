@@ -47,10 +47,13 @@ def main() -> None:
     ap.add_argument("--nights", type=int, default=500)
     ap.add_argument("--seed", type=int, default=0, help="base seed; changes every night")
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--zones", default=str(schedule.PROVISIONAL_ZONES), help="zones table (PROVISIONAL until the map arrives)")
+    ap.add_argument("--zones", default=str(schedule.default_zones()),
+                    help="zones table: twin/map_zones.csv if the map adapter has run, else the PROVISIONAL one")
     ap.add_argument("--overwrite", action="store_true", help="replace nights already in HACK_DATA/nights")
     args = ap.parse_args()
 
+    validate.check_zones(schedule.load_zones(Path(args.zones)), schedule.load_template())
+    provisional = Path(args.zones).resolve() == schedule.PROVISIONAL_ZONES
     root = hack_data()
     out, sealed = root / "nights", root / "sealed"
     out.mkdir(parents=True, exist_ok=True)
@@ -87,13 +90,14 @@ def main() -> None:
     pd.concat([r[2] for r in results], ignore_index=True).to_csv(out / "lineups.csv", index=False, encoding="utf-8")
     pd.concat([r[3] for r in results], ignore_index=True).to_parquet(out / "arrivals.parquet", index=False)
     (out / "generation.json").write_text(json.dumps({
-        "label": "SIMULATED (zone model, PROVISIONAL zones until the 2D map arrives)",
+        "label": "SIMULATED (zone model, " + ("PROVISIONAL zones until the 2D map arrives)" if provisional else "zones from the 2D map)"),
         "nights": n, "base_seed": args.seed, "demo_night": n + 1, "stress_night": n + 2,
         "zones_file": Path(args.zones).name, "zones_sha": sha(Path(args.zones)),
         "template_sha": sha(schedule.TEMPLATE), "split_seed": 0,
     }, indent=2), encoding="utf-8")
     print(f"{len(results)} nights in {elapsed:.1f}s ({elapsed / len(results):.2f}s each on {args.workers} workers) -> {out}")
     print(f"sealed settings -> {sealed}")
+    print(f"zones: {args.zones}" + (" (PROVISIONAL)" if provisional else ""))
 
 
 if __name__ == "__main__":

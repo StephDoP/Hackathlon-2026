@@ -50,6 +50,14 @@ def test_stress_night_is_outside_the_ranges_and_valid():
     assert heads.start_min.nunique() == 1          # the two headliners clash
 
 
+def test_zones_table_has_what_the_generator_needs():
+    validate.check_zones(ZONES, TPL)
+    broken = ZONES.copy()
+    broken.loc[broken.type == "bar", "access_walkway"] = ""
+    with pytest.raises(ValueError, match="walkway"):
+        validate.check_zones(broken, TPL)
+
+
 def test_missing_venue_on_the_map_fails_loudly():
     with pytest.raises(KeyError, match="Arena"):
         schedule.randomise_night(1, 1, TPL, ZONES[ZONES.name != "Arena"])
@@ -70,7 +78,7 @@ def test_line_up_columns_follow_the_schedule():
     rows = df[(df.zone_id == s.zone_id) & (df.t_min == s.start_min + 1)].iloc[0]
     assert rows.stage_on == 1 and rows.act_impact == s.impact
     assert rows.min_to_set_end == s.end_min - s.start_min - 1
-    walk = df[df.zone_id == "Z19"]
+    walk = df[df.zone_id == ZONES.loc[ZONES.type == "walkway", "zone_id"].iloc[0]]
     assert walk[["stage_on", "act_impact"]].isna().all().all()
 
 

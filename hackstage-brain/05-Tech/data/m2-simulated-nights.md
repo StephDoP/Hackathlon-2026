@@ -77,7 +77,7 @@ Same seed, template and zones → identical files (checked on nights 1, 250 and 
 | hidden_scan_rate | People per minute per gate lane, 6 to 10 |
 | hidden_arrival_peak_min, hidden_arrival_rise_sd, hidden_arrival_tail_sd | Arrival curve: peak 20:30 to 22:30 (minutes since 18:00), spread before and after it |
 
-**`lineups.csv`**: one row per set: night_id, zone_id, zone_name, slot, tier (headliner, support, opener, comedy, dj), act, start_min, end_min, start, end, impact. 24 sets a night on 9 stages and music spots.
+**`lineups.csv`**: one row per set: night_id, zone_id, zone_name, slot, tier (headliner, support, opener, comedy, dj), act, start_min, end_min, start, end, impact. 23 or 24 sets a night on 9 stages and music spots (the stress night drops one in the headliner clash).
 
 **`arrivals.parquet`**: night_id, t_min, clock, entrance_zone_id (Z01 NW, Z02 SE), arrivals (people per minute). Sums to `hidden_attendance_actual` per night.
 
@@ -101,7 +101,7 @@ Same seed, template and zones → identical files (checked on nights 1, 250 and 
 | Leakage: no `hidden_*` in the public row; demo hidden and seed blank in `nights.csv`; sealed files outside git | Pass |
 | Reproducibility: regenerated nights identical; different seeds differ | Pass |
 | Loads with `ml.data.load_meta`, `split_ids`, `load_nights` unchanged | Pass (6,295,080 rows) |
-| Tests | `tests/test_m2_nights.py`: 48 tests; full suite 64 passed |
+| Tests | `tests/test_m2_nights.py` (49) and `tests/test_m2_map_adapter.py` (5, on a toy map); full suite 70 passed |
 
 **Variety and hotspots (ordinary nights):** a median of 2 zones reach amber (≥ 4 people/m²) per night, up to 12; 11% of nights stay below amber everywhere, which gives the forecaster negatives. 0.36% of zone-minutes are at amber or above.
 
@@ -119,7 +119,25 @@ Same seed, template and zones → identical files (checked on nights 1, 250 and 
 
 ## Map binding (when the 2D map arrives)
 
-The template names venues; `twin.schedule.zone_ids_by_name()` resolves names to zone ids and fails loudly if a venue is missing. To switch to the real map, an adapter will turn the map into a zones table with `zone_id, name, type, area_m2, region, access_walkway` (the last two can come from `links.csv` adjacency), then: `python -m scripts.make_nights --zones contracts/zones.csv --overwrite`. Needed from the map: zone ids, names matching the template (or a name mapping), types, walkable areas, which walkway serves each zone, and the two entrances.
+The template names venues; `twin.schedule.zone_ids_by_name()` resolves names to zone ids and fails loudly if a venue is missing. `twin/map_adapter.py` reads M3's map tracer exports (`contracts/zones.csv`, plus `nodes.csv` and `links.csv` if present) and writes `twin/map_zones.csv`:
+
+| Column | From |
+|---|---|
+| zone_id, type, area_m2 | Copied from the map, unchanged |
+| name | The template's name for stages and entrances ("Nibiru Arena" → "Arena", via `ALIASES`; ș/ț typed with a cedilla also match); the map name otherwise |
+| map_name | The map name as written |
+| region | N, C or S: which third of the line Entrance NW → Entrance SE the zone's label point is in |
+| access_walkway, access_how | The nearest walkway zone along the links (`network`), or by label point if the zone has no node (`nearest`) |
+
+Switch-over, about 5 minutes once `contracts/` is pulled:
+
+```bash
+python -m twin.map_adapter                                   # prints every zone, its walkway and region; fails if a stage is missing
+python -m scripts.make_nights --nights 500 --seed 0 --workers 4 --overwrite
+python -m pytest -q tests/                                   # the tests now run on the map's zones
+```
+
+Once `twin/map_zones.csv` exists, `make_nights` and the tests use it by default, and `generation.json` stores its hash. Zone ids then follow the map (Z01 = Entrance NW, and so on), so retrain on the regenerated nights. Then redo the hotspot table above.
 
 ## Limits
 

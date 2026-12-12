@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 
 from ml.data import check_night_table
-from twin.schedule import HIDDEN, N_MIN, Scenario, to_min
-from twin.zone_model import ADMIT_DENSITY, JAM_DENSITY
+from twin.schedule import HIDDEN, N_MIN, Scenario, to_min, zone_ids_by_name
+from twin.zone_model import ADMIT_DENSITY, JAM_DENSITY, REGION_HOPS, STAY
 
 META_COLUMNS = ["night_id", "seed", "split", "attendance_expected", "arrival_profile",
                 "headliner_zone", "headliner_start", "headliner_impact"]
@@ -18,6 +18,22 @@ META_COLUMNS = ["night_id", "seed", "split", "attendance_expected", "arrival_pro
 def _fail(ok: bool, msg: str) -> None:
     if not ok:
         raise ValueError(msg)
+
+
+def check_zones(zones: pd.DataFrame, tpl: dict) -> None:
+    """The zones table has everything the generator needs (provisional or from the map)."""
+    need = ["zone_id", "name", "type", "area_m2", "region", "access_walkway"]
+    _fail(all(c in zones.columns for c in need), f"zones table needs the columns {need}")
+    _fail(zones["zone_id"].is_unique, "duplicate zone ids")
+    _fail((zones["area_m2"].astype(float) > 0).all(), "a zone has no area")
+    _fail(zones["region"].isin({r for r, _ in REGION_HOPS}).all(), "a zone has no region (N, C or S)")
+    ids = zone_ids_by_name(zones, list(tpl["stages"]) + list(tpl["entrances"]))
+    ztype = zones.set_index("zone_id")["type"]
+    _fail(all(ztype[ids[s]] in ("venue", "music_spot") for s in tpl["stages"]), "a stage in the template is not a venue or music spot on the map")
+    _fail(all(ztype[ids[e]] == "entrance" for e in tpl["entrances"]), "an entrance in the template is not an entrance zone on the map")
+    served = zones[zones["type"].isin(list(STAY) + ["entrance"])]
+    walkway_of = served["access_walkway"].map(ztype)
+    _fail((walkway_of == "walkway").all(), f"zones without a walkway zone to reach them: {list(served.loc[walkway_of != 'walkway', 'zone_id'])}")
 
 
 def check_lineup(lu: pd.DataFrame, zones: pd.DataFrame, tpl: dict) -> None:
