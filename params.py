@@ -64,6 +64,70 @@ class Split:
 
 
 @dataclass(frozen=True)
+class Density:
+    green: float
+    amber: float
+    red: float
+    episode_gap_min: int
+
+    def __post_init__(self):
+        if not 0 < self.green < self.amber < self.red:
+            raise ValueError(f"need 0 < green < amber < red, got {self.green}, {self.amber} and {self.red}")
+        if self.episode_gap_min < 1:
+            raise ValueError(f"episode_gap_min must be 1 or more, got {self.episode_gap_min}")
+
+
+@dataclass(frozen=True)
+class Forecast:
+    horizons: list
+    history_min: int
+
+    def __post_init__(self):
+        h = self.horizons
+        if not h or any(type(x) is not int or x < 1 for x in h) or sorted(set(h)) != h:
+            raise ValueError(f"horizons must be whole minutes above 0, rising, got {h}")
+        if self.history_min < 1:
+            raise ValueError(f"history_min must be 1 or more, got {self.history_min}")
+
+
+@dataclass(frozen=True)
+class Alerts:
+    false_per_night: float
+    lead_min: int
+
+    def __post_init__(self):
+        if self.false_per_night < 0:
+            raise ValueError(f"false_per_night must be 0 or more, got {self.false_per_night}")
+        if self.lead_min < 1:
+            raise ValueError(f"lead_min must be 1 or more, got {self.lead_min}")
+
+
+@dataclass(frozen=True)
+class LightGBM:
+    num_leaves: int
+    learning_rate: float
+    n_estimators: int
+    early_stopping_rounds: int
+    min_child_samples: int
+    subsample: float
+    subsample_freq: int
+    colsample_bytree: float
+    n_jobs: int
+
+    def __post_init__(self):
+        for name in ("num_leaves", "n_estimators", "early_stopping_rounds", "min_child_samples", "n_jobs"):
+            if getattr(self, name) < 1:
+                raise ValueError(f"{name} must be 1 or more, got {getattr(self, name)}")
+        for name in ("learning_rate", "subsample", "colsample_bytree"):
+            if not 0 < getattr(self, name) <= 1:
+                raise ValueError(f"{name} must be above 0 and at most 1, got {getattr(self, name)}")
+
+    def model_kwargs(self) -> dict:
+        """LGBMRegressor arguments (early stopping is a callback, not an argument)."""
+        return {f.name: getattr(self, f.name) for f in fields(self) if f.name != "early_stopping_rounds"}
+
+
+@dataclass(frozen=True)
 class Engine:
     unit_time: float
     free_flow_speed: float
@@ -109,6 +173,10 @@ class RouteChoice:
 class Params:
     night: Night
     split: Split
+    density: Density
+    forecast: Forecast
+    alerts: Alerts
+    lightgbm: LightGBM
     engine: Engine
     route_choice: RouteChoice
 

@@ -15,7 +15,7 @@ status: active from 10:50; engine track added 11:30 (D-013); about 100 nights an
 
 ## Next
 
-**Track C on M2's zone-model nights** (D-015, 16:00). Track E and P7 are done and pushed with the final map (`hackstage-brain/05-Tech/nibiru-map/`, copies in `contracts/`: 59 points, 79 walkways; it passes the engine's rules). M2 moves the nights onto PedNStream ([[engine-for-the-twin]]) and regenerates 100 of them; until then M1 builds track C on M2's 500 zone-model nights, filtered to 100 and labelled as such, instead of a stand-in, and retrains when the PedNStream nights land. Rechecked on the final map: the map's own test left 61 of 600 people on walkways for good without P7; with P7 all arrive by minute 18.2. A one-command check of the map files stays proposed.
+**C7 code done (16:31); no training until the PedNStream nights land** (M1's call). When they do: `check_data <delivery> --accept --overwrite`, then `train_eval --quick` (milestone B1, the go/no-go). Meanwhile C8 (uncertainty band, P(amber)) can be built and tested on fake nights. C3 to C6 done by 16:22 on M2's zone-model nights (below). **Track C on M2's zone-model nights** (D-015, 16:00). Track E and P7 are done and pushed with the final map (`hackstage-brain/05-Tech/nibiru-map/`, copies in `contracts/`: 59 points, 79 walkways; it passes the engine's rules). M2 moves the nights onto PedNStream ([[engine-for-the-twin]]) and regenerates 100 of them; until then M1 builds track C on M2's 500 zone-model nights, filtered to 100 and labelled as such, instead of a stand-in, and retrains when the PedNStream nights land. Rechecked on the final map: the map's own test left 61 of 600 people on walkways for good without P7; with P7 all arrive by minute 18.2. A one-command check of the map files stays proposed.
 
 **Global parameters:** `params.txt` in the repo root (TOML syntax: night, split, walking, route choice, engine settings), read and checked by `params.py`. Change values there, not in the code; `HACK_PARAMS=<path>` runs an experiment with a copy. Each step adds its own parameters when its code exists (service rates per venue type with the venue list; C3 amber and red; C4 horizons; C7 the alert budget).
 
@@ -128,26 +128,34 @@ All steps are M1's, on this laptop, in `third_party/` and `tests/`. Durations ar
 All steps are M1's, on this laptop. Durations are rough.
 
 - [x] **C1 · Handover message:** now part of E4.
-- [ ] **C2 · `ml/standin.py`, only if no real night has arrived when track E is done** (about 30 min): stand-in nights in exactly the contract format, from a few equations rather than a simulator. The rules for stand-in data are below.
-- [ ] **C3 · `scripts/check_data.py`, the intake check** (about 30 min). `python -m scripts.check_data <folder>` checks a delivery and prints one screen:
+- [x] **C2 · skipped (16:10):** M2's zone-model nights arrived instead (regenerated here from `popica's-branch` `b5ea2a0`, nights 1 to 100 plus demo 501 and stress 502; the sealed settings stayed in the scratch folder, unread). Original step: **`ml/standin.py`, only if no real night has arrived when track E is done** (about 30 min): stand-in nights in exactly the contract format, from a few equations rather than a simulator. The rules for stand-in data are below.
+- [x] **C3 done (16:15):** `scripts/check_data.py`, `ml/zones.py` (`load_zones`), `ml/episodes.py` (amber episodes), `params.txt [density]`; 17 tests. M2's delivery passed (102 nights, 1.74 M rows) and was accepted into `HACK_DATA\nights\`. Quality report (SIMULATED, zone model; `quality_report.md` in the delivery): median 2 amber episodes a night (0 to 7), 5 calm nights; 0.48% of zone-minutes at amber; 231 of 244 episodes at venues (Central Stage 139, Arena 59, The Fool 25), walkways 2 in 100 nights; 188 episodes rise from green within 20 min; test nights hold 31 to 47 episodes for split seeds 0 to 4 (enough). Original step: **`scripts/check_data.py`, the intake check** (about 30 min). `python -m scripts.check_data <folder>` checks a delivery and prints one screen:
   - Format: the files and `nights.csv` match; the contract columns are there; every zone and minute is present; zone ids exist in `zones.csv`; density = people ÷ area (within 1%); no negative values; demo and stress nights are marked; the `hidden_*` settings are present (they are dropped on load).
   - **Data quality, sent back to M2:** the share of zone-minutes at amber and at red, per zone type; amber episodes per night; how many of them start from below amber (the "new hotspots" the forecaster must catch). Too few or too many means the twin needs calibrating. With only about 15 test nights, check that they hold enough amber episodes for the metrics; if not, ask M2 for more nights.
   - `--accept` copies a passing delivery into `HACK_DATA\nights\`.
   - Done when: it passes M2's first night (or the stand-in) and fails clearly on four broken copies (a missing column, an unknown zone, a missing minute, a density that doesn't match).
 - [ ] **C3b · Night table from a PedNStream run:** stays with M2, who writes the night table. M1's function is still on offer; its counts must come from the virtual links (finding 10).
-- [ ] **C4 · `ml/zones.py` and `ml/features.py`** (PLAN 1.5; about 60 min).
+- [x] **C4 done (16:18), milestone A:** `ml/features.py` and `ml.zones.neighbours` (zones that touch the same map node), `params.txt [forecast]`; 9 tests (no look-ahead, no crossing nights, no `hidden_*`). On the 102 nights: 1.6 M rows × 32 float32 features in 1.3 s; 43% of rows that reach amber 30 min later are below 3 people/m² now. Original step: **`ml/zones.py` and `ml/features.py`** (PLAN 1.5; about 60 min).
   - `zones.py`: zone type, area and amber and red people from `zones.csv`; neighbours from `links.csv` and `nodes.csv` (zones joined by a walkway). Without links, the neighbour features are left out instead of failing.
   - `features.py`: the features and labels in [[PLAN (WIP)#Forecaster design]], as float32, with rows from 18:15 to 03:00.
   - Tests: lags never cross nights (the first 15 min of each night are empty); a label is the same zone's density h minutes later in the same night; changing anything after minute t changes no feature at t; no `hidden_*` column.
   - When the 100 nights arrive, check them with C3 and send M2 the quality report.
   - **Milestone A.**
-- [ ] **C5 · `ml/baselines.py`** (PLAN 1.6; about 20 min): persistence; a threshold alarm on current density; the average for the time of night (per zone, from training nights only).
-- [ ] **C6 · `ml/forecast.py`** (PLAN 2.5; about 40 min): one `LGBMRegressor` per horizon with the plan's settings, early stopping on validation nights and weight 1 + density, saved per run.
-  - Time it on the 100 nights (about 1.3 M rows) with 6, 12 and 20 threads, and keep the fastest.
-- [ ] **C7 · `ml/alerts.py` and the core of `ml/evaluate.py`** (PLAN 2.6 and 2.7; about 45 min).
+- [x] **C5 · `ml/baselines.py`** (PLAN 1.6; about 20 min): persistence; a threshold alarm on current density; the average for the time of night (per zone, from training nights only). Done 16:20.
+- [x] **C6 · `ml/forecast.py`** (PLAN 2.5; about 40 min): one `LGBMRegressor` per horizon with the plan's settings (now `params.txt [lightgbm]`), early stopping on validation nights and weight 1 + density, saved per run. Done 16:22; 3 tests.
+  - Timed on 1.1 M training rows: 13.9 ms a tree with 6 threads, 12.7 with 12, 14.0 with 20; `n_jobs = 12`. Other thread counts give slightly different models, so it stays fixed. About 20 to 30 s per horizon.
+  - First check (SIMULATED, zone-model nights, split seed 0, test nights; RMSE in people/m², all rows / rows at amber): +10 min LightGBM 0.085 / 0.26, persistence 0.234 / 0.80; +30 min LightGBM 0.179 / 0.64, persistence 0.498 / 2.09, time of night 0.365 / 1.90. Top features at +30: density, act impact, minutes to set start and end. The +10 and +20 models stop at the 2,000-tree cap (still improving slowly). Not a result for the pitch: one seed, zone-model nights.
+- [x] **C7 · `ml/alerts.py` and the core of `ml/evaluate.py`** (PLAN 2.6 and 2.7; about 45 min). **Code done 16:31; milestone B1 waits for the PedNStream nights** (M1: no training until that data lands). 10 tests on hand-made rows and fake nights; `train_eval` ran end to end only on fake nights.
   - Alerts: one per zone and episode (an episode ends after 10 min below amber); a threshold set on validation nights for the false-alert budget (2 per night); ETA = the first horizon whose forecast reaches 4.
   - Metrics against the three baselines at the same budget: warning minutes, recall and precision, new hotspots caught, and the error weighted towards high density.
   - **Milestone B1:** `python -m scripts.train_eval --quick` runs end to end and gives the go/no-go numbers.
+  - As built (`params.txt [alerts]`: `false_per_night = 2.0`, `lead_min = 30`):
+    - **Alert rule** (revised 16:45 after the code check): an alert claims "amber within 30 min". It fires when the score reaches the threshold, unless the zone is at amber or was in the last 10 min (still in its episode; new feature `amber_recent`). While the score stays high the alert is renewed every 30 min, each renewal a new claim, true or false; a stretch ends after 10 min below the threshold. Why: on 15 real test nights with a fixed alarm (nothing fitted), the first rule re-alerted inside episodes (27 of 84 to 146 alerts), and every missed episode had a stretch running that began over 30 min before it; with the new rule both are 0. Scores: LightGBM, the highest forecast over the three horizons (P(amber) after C8); threshold alarm, the density now; time of night, its highest forecast. Persistence is compared on forecast error only: as an alarm it is the threshold alarm.
+    - **Threshold:** bisection over 1,001 candidate values to the lowest threshold within the budget on the validation nights.
+    - **Truth:** a new label `amber_soon` (amber within the next 30 min) in `ml/features.py`; a false alert has `amber_soon` 0. An episode is caught by an alert 1 to 30 min before it starts; episodes in the first 15 min are left out (nothing can warn about them). New hotspots: episodes rising from below 3 people/m² 20 min before.
+    - **Metrics** (`alerts.csv`): alerts and false alerts per night, precision, recall, recall on new hotspots, median warning minutes, warning minutes per episode (a miss counts 0). Forecasts (`errors.csv`): RMSE, RMSE weighted 1 + density, RMSE at amber, average precision for amber at t+h on rows below amber now.
+    - **Go/no-go:** GO when LightGBM's warning minutes per episode beat the threshold alarm's in every seed.
+    - **Run folder:** `HACK_DATA\runs\<time>_<tag>\` with `config.json` (seeds, every parameter, features, the delivery's label, git commit, best iterations), `alerts.csv`, `errors.csv`, `fired_alerts.csv`, `report.md` (stamped with the data's label and SIMULATED) and the models per seed.
 - [ ] **C8 · `ml/uncertainty.py`** (PLAN 2.6; about 45 min): the 80% band from MAPIE's `ConformalizedQuantileRegressor`; P(amber) from validation residuals grouped by forecast band; band coverage and a reliability table. Alerts then use P(amber) as their score.
 - [ ] **C9 · `ml/reasons.py` and interpretation** (PLAN 2.7; about 30 min).
   - SHAP `TreeExplainer`: the top 3 positive contributions for each alert, turned into phrases from a table ("the Arena set ends at 22:20").
@@ -179,8 +187,8 @@ All steps are M1's, on this laptop. Durations are rough.
 
 ```powershell
 conda activate hack26
-python -m scripts.check_data "$env:HACK_DATA\inbox\<delivery>" --accept
-python -m scripts.train_eval --quick             # a few minutes: sanity numbers
+python -m scripts.check_data "$env:HACK_DATA\inbox\<delivery>" --accept --overwrite   # replaces the zone-model nights
+python -m scripts.train_eval --quick             # a few minutes: sanity numbers and the go/no-go
 python -m scripts.train_eval --seeds 0 1 2 3 4   # the real run; report in HACK_DATA\runs\
 ```
 

@@ -38,6 +38,13 @@ def fake_night(night_id: int, minutes: int = 60, seed: int = 0) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True)
 
 
+def fake_zones() -> pd.DataFrame:
+    """zones.csv rows for ZONES."""
+    return pd.DataFrame([{"zone_id": z, "name": f"Zone {z}", "type": kind, "area_m2": area,
+                          "amber_people": 4 * area, "red_people": 5 * area}
+                         for z, (kind, area) in ZONES.items()])
+
+
 def fake_meta(night_ids, splits=None) -> pd.DataFrame:
     """nights.csv rows, with two hidden_* behaviour settings that must never become features."""
     ids = list(night_ids)

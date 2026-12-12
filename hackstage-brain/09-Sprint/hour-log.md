@@ -72,3 +72,20 @@ One entry per checkpoint or notable event, as `### H+NN (HH:MM) - who`, then 1 t
 ### H+06 (16:00) - M1
 - M2's handover (15:45): 500 nights from M2's own zone model, not PedNStream; they load in `ml/data.py`, but walkways never reach amber and gate or route fixes can't be tested. D-015: the training nights come from PedNStream (M2's template and choice model through `run(on_step=)`), 100 of them; M1 builds track C on the zone-model nights meanwhile.
 - The final map was regenerated at 15:05 (59 points, 79 walkways, 0.375 m per pixel); it passes the engine's rules, and P7 still lets all 600 of the map's test arrive (61 stuck without it). P7, the map copies in `contracts/` and the notes pushed on `Stefan`; next-steps prompt sent to M2.
+
+### H+06 (16:22) - M1
+- M2's zone-model nights regenerated here from `popica's-branch` (102 nights in 64 s; sealed settings left unread in the scratch folder). C3 intake check passes them and accepts them into `HACK_DATA\nights\`; the quality report for M2: hotspots almost only at venues (231 of 244 episodes), walkways 2 in 100 nights, 31 to 47 episodes in every seed's test nights.
+- C4 features (32, 1.6 M rows in 1.3 s), C5 baselines, C6 LightGBM per horizon (12 threads, 20 to 30 s a horizon). First check, SIMULATED zone-model nights, one seed: +30 min error 0.18 against persistence 0.50 (crowded minutes 0.64 against 2.09). 105 tests pass. Next: C7 alerts and the go/no-go.
+
+### H+06 (16:31) - M1
+- C7 code done: `ml/alerts.py` (alerts below amber only, one per stretch, threshold by bisection to 2 false alerts a night on validation nights), `ml/evaluate.py` (warning minutes, recall, new hotspots, precision, forecast errors), `scripts/train_eval.py` (run folder with config, metrics, report, models). 115 tests pass; `train_eval` ran only on fake nights.
+- Decision (M1): no training until the PedNStream nights land, so milestone B1 (the go/no-go) waits for them.
+
+### H+06 (16:45) - M1
+- Full code check: our 119 tests and pyflakes clean; PedNStream's suite at its baseline (62 passed, 1 known error); workshop check 9,005 people; defaults identical to upstream; M2's branch merges with no conflict and his 57 tests pass on our code (172 together); the map contracts are consistent (59 nodes, 79 walkways, 30 zones, 96 buildings).
+- Found and fixed: the alert rule re-alerted inside amber episodes and let long warnings lapse (now no alert within 10 min of amber, renewal every 30 min; checked on real tables with a fixed alarm, nothing fitted); a strict exactly-once check in the features; `check_data --overwrite` now moves the old delivery aside; one definition of "green" (`params.txt`); `scripts/__init__.py`.
+
+### H+07 (17:34) - M1
+- Map update: the Arena audience area (Z03) is now a 128.6 m x 76.9 m rectangle, 9,888 m2 (was 5,353); the east VIP bar moved outside it; nodes and walkways unchanged; the map check passes and our 119 tests pass. M2: re-run the map adapter before the next nights.
+- M2's counterflow freeze reproduced here with his generator (`36dd4d4`, 90k to 100k people a night), SIMULATED: with the engine as it is, all 8 nights freeze, leaving 32,700 to 62,600 people on walkways at 03:30. Cause: at a junction each direction keeps the way free for everyone who wants to come out the other way, even people who can't move; the smoothing of the receiving flow then keeps the 0. M2's 30% reservation still leaves 13,000 to 40,000 stuck on 6 of 8 nights. Sharing each walkway end between the two directions in proportion to demand (proposed P8): 37 to 136 people still walking at 03:30, no frozen walkway, conservation exact, one-way traffic unchanged, 5% slower. A 50% reservation also clears them (37 to 206) but can pass more people through a walkway end than its width carries.
+- Also found: PedNStream keeps origin demand and OD weights as whole numbers (M2's `demand += 2.6` stores 2), so his conservation check fails (20 to 71 people) once nights flow (proposed P9); his `gridlock_from_min` counts dense crowds (500+ people at 5.5/m2 or more), not frozen ones. Data generation waits for P8 and P9.
