@@ -3,7 +3,8 @@
 Engines (D-015):
   pednstream   PedNStream on the map's walkways, driven by twin/night.py (default) -> HACK_DATA/nights/
   zone_model   the minute-by-minute zone model (labelled fallback) -> HACK_DATA/nights_zone_model/
---out picks another folder. Sealed demo and stress settings: HACK_DATA/sealed/ for HACK_DATA/nights/
+--scenario <name> uses a named scenario from the template (e.g. high_attendance: 90-100k people a
+night); without it the nights are the realistic festival. --out picks another folder. Sealed demo and stress settings: HACK_DATA/sealed/ for HACK_DATA/nights/
 (the dataset ml.data loads), otherwise HACK_DATA/sealed/<folder name>/. Never in git.
 
 Writes to the output folder:
@@ -36,9 +37,9 @@ ENGINES = {"pednstream": "nights", "zone_model": "nights_zone_model"}   # defaul
 def one_night(job: tuple) -> tuple[dict, dict, pd.DataFrame, pd.DataFrame, dict]:
     """Worker: build, simulate, validate and save one night. Returns its meta, hidden settings,
     line-up, arrivals and quality checks."""
-    night_id, seed, kind, out, template_path, zones_path, engine = job
+    night_id, seed, kind, out, template_path, zones_path, engine, scenario = job
     np.random.seed(seed % 2**32)
-    tpl, zones = schedule.load_template(Path(template_path)), schedule.load_zones(Path(zones_path))
+    tpl, zones = schedule.load_template(Path(template_path), scenario), schedule.load_zones(Path(zones_path))
     sc = schedule.randomise_night(night_id, seed, tpl, zones, kind)
     validate.check_scenario(sc, zones, tpl)
     info: dict = {"night_id": night_id}
@@ -65,6 +66,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0, help="base seed; changes every night")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--engine", choices=list(ENGINES), default="pednstream")
+    ap.add_argument("--scenario", default=None, help="a named scenario from the template; default: the realistic festival")
     ap.add_argument("--zones", default=str(schedule.default_zones()),
                     help="zones table: twin/map_zones.csv if the map adapter has run, else the PROVISIONAL one")
     ap.add_argument("--out", default=None, help="output folder (default: by engine, see above)")
@@ -72,7 +74,8 @@ def main() -> None:
     args = ap.parse_args()
 
     zones = schedule.load_zones(Path(args.zones))
-    validate.check_zones(zones, schedule.load_template())
+    tpl = schedule.load_template(scenario=args.scenario)
+    validate.check_zones(zones, tpl)
     provisional = Path(args.zones).resolve() == schedule.PROVISIONAL_ZONES
     if args.engine == "pednstream" and provisional:
         raise SystemExit("the PedNStream engine needs the map's zones (run python -m twin.map_adapter first)")
@@ -88,7 +91,8 @@ def main() -> None:
 
     n = args.nights
     kinds = {i: "pool" for i in range(1, n + 1)} | {n + 1: "demo", n + 2: "stress"}
-    jobs = [(i, args.seed * 1_000_000 + i, k, str(out), str(schedule.TEMPLATE), args.zones, args.engine) for i, k in kinds.items()]
+    jobs = [(i, args.seed * 1_000_000 + i, k, str(out), str(schedule.TEMPLATE), args.zones, args.engine, args.scenario)
+            for i, k in kinds.items()]
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=args.workers) as ex:
         results = list(ex.map(one_night, jobs, chunksize=1 if args.engine == "pednstream" else 8))
@@ -120,9 +124,11 @@ def main() -> None:
         "engine": args.engine, "nights": n, "base_seed": args.seed, "demo_night": n + 1, "stress_night": n + 2,
         "zones_file": Path(args.zones).name, "zones_sha": sha(Path(args.zones)),
         "template_sha": sha(schedule.TEMPLATE), "split_seed": 0,
-        "attendance": schedule.load_template()["ranges"]["attendance"],
-        "gate_lanes": {k: v["lanes"] for k, v in schedule.load_template()["entrances"].items()},
+        "scenario": tpl["scenario"], "scenario_label": tpl["scenario_label"],
+        "attendance": tpl["ranges"]["attendance"],
+        "gate_lanes": {k: v["lanes"] for k, v in tpl["entrances"].items()},
     }, indent=2), encoding="utf-8")
+    print(f"scenario: {tpl['scenario_label']}")
     print(f"{len(results)} nights ({args.engine}) in {elapsed:.1f}s ({elapsed / len(results):.1f}s each on {args.workers} workers) -> {out}")
     print(f"sealed settings -> {sealed}")
     print(f"zones: {args.zones}" + (" (PROVISIONAL)" if provisional else ""))

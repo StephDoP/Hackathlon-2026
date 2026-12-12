@@ -50,6 +50,19 @@ def test_stress_night_is_outside_the_ranges_and_valid():
     assert heads.start_min.nunique() == 1          # the two headliners clash
 
 
+def test_realistic_is_the_default_and_scenarios_are_explicit():
+    assert TPL["scenario"] == "realistic"
+    assert (TPL["ranges"]["attendance"]["min"], TPL["ranges"]["attendance"]["max"]) == (34000, 50000)
+    assert TPL["entrances"]["Entrance NW"]["lanes"] == 18 and TPL["stress"]["attendance"] > 50000
+    high = schedule.load_template(scenario="high_attendance")
+    assert (high["ranges"]["attendance"]["min"], high["ranges"]["attendance"]["max"]) == (90000, 100000)
+    assert high["entrances"]["Entrance NW"]["lanes"] == 43 and high["stress"]["attendance"] > 100000
+    assert high["ranges"]["arrival_peak"] == TPL["ranges"]["arrival_peak"]     # the rest is unchanged
+    assert "SCENARIO" in high["scenario_label"]
+    with pytest.raises(KeyError, match="unknown scenario"):
+        schedule.load_template(scenario="nope")
+
+
 def test_zones_table_has_what_the_generator_needs():
     validate.check_zones(ZONES, TPL)
     broken = ZONES.copy()

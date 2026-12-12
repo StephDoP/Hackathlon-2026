@@ -23,6 +23,8 @@ date: 2026-12-05
 | D-013 | 2026-12-12 | PedNStream (`4a85236`) and its workshop (`5747607`) are copied into `third_party/` and modified directly, installed editable; every change logged | **Decided** (M1, 11:00) |
 | D-014 | 2026-12-12 | About 100 nights in total for training, validation and testing (instead of 500), plus the sealed demo night and the stress night; the core machine works through its steps in order, without clock targets | **Decided** (M1, 11:40) |
 | D-015 | 2026-12-12 | The training nights come from PedNStream on the final map (M2's template, randomiser and choice model drive it through `run(on_step=)`); M2's zone-model nights are a labelled fallback that M1 may use to build track C until then | **Decided** (M1, 16:00; M2 to confirm) |
+| D-017 | 2026-12-12 | Hotspot focus: circulation (walkways, junctions, gates, queues), not stage audiences; a full stage during a set is expected and alerts only above its safe limit or when its door queue spills onto walkways | **Decided by M2**; M1 and M3 to confirm |
+| D-018 | 2026-12-12 | Realistic nights: 34,000 to 50,000 people (mean 42,000, sd 4,000); stress night 55,000; the 90,000 to 100,000 nights are a separate, labelled scenario (`--scenario high_attendance`), never mixed into training | **Decided by M2**; M1 to confirm the training set |
 
 ---
 
@@ -166,3 +168,24 @@ date: 2026-12-05
 - **Decision:** C. The final map is `hackstage-brain/05-Tech/nibiru-map/` (59 points, 79 walkways, 30 zones, scale 0.375 m per pixel), with identical copies in `contracts/`. 100 nights plus the demo and stress nights (D-014); the split comes from `ml.data.split_ids` and `params.txt`.
 - **Why:** walkway and gate crowding are part of what CROWD PILOT must forecast and fix; PedNStream already handles entrance queues, service rates, a per-step hook, roll-outs by copying and the junction fix (P7). Measured on the final map: 90 minutes take 5 to 24 s, so a night is about 35 s to 2.5 min and 100 nights fit in well under an hour on 4 to 8 workers.
 - **Consequences:** M2 adds `twin/night.py` on PedNStream, keeps the zone model as a labelled fallback, and regenerates 100 nights; the night table's format stays the same, so `ml/` needs no change. M1 starts track C on the zone-model nights (labelled as such) and retrains when the PedNStream nights land.
+
+## D-017: Hotspot focus on circulation, not stage audiences
+
+- **Date:** 2026-12-12, 17:45 · **Status:** decided by M2; M1 (alert rule) and M3 (map colours) to confirm
+- **Context:** during a headliner the main stages (Nibiru Arena, Central Stage, Berăria Nibiru) are full by design. A dense, standing, managed audience is the show, not the risk. Crowd-safety risk sits on circulation routes: bottlenecks, two-way flows on one walkway, the exit wave when a set ends, gate surges, queues spilling onto walkways. The engine's counterflow deadlock (Arena leavers against arrivals on the Arena approach) is exactly this case.
+- **Decision:**
+  - Stages: forecast their density as before; alert only above their safe limit (red, or full) or when the queue at their door spills onto walkways.
+  - Walkways and junctions: the main alert target, amber 4 and red 5 people/m² on the walkway itself (needs the `walk_density` column, proposed to M1 and M3).
+  - Gates: queue and density at the arrival peak and at closing. Toilets and food: waiting time and queues that spill onto walkways.
+  - The key moments: a headliner starting (inflow), a headliner ending (exit wave), one stage ending while another starts (crossing crowds). Demo cards: one-way in/out lanes or extra exits on the Arena approach (S08, S09), delaying the next act (S10), more gate lanes or a hold at a gate surge (S07).
+- **Why:** the stage crowd is wanted; the dangerous crowding is on the paths in between, and that is where a 10 to 30 min warning and a small fix change the outcome.
+- **Consequences:** the forecaster stays the same; M1's alert step (C7) applies the rule by zone type. Walkways must be able to show crowding: engine fix P8 (no permanent counterflow deadlock) and `walk_density`. Roll-outs and cards focus on set changes. No stage hotspots are forced: headliners fill the stages through their impact factors.
+
+## D-018: Realistic nights up to 50,000 people; 90-100k only as a labelled scenario
+
+- **Date:** 2026-12-12, 17:45 · **Status:** decided by M2; M1 to confirm the training set
+- **Context:** the range table had 34k to 46k (D-010). The team wants busy nights up to 50k. A 90k to 100k test showed the map's stages overfull every night (Central Stage red 93% of nights, about 9 amber zones a night), so hotspots become certain.
+- **Decision:** realistic attendance 34,000 to 50,000, mean 42,000 (public figure), sd 4,000; stress night 55,000. The 90k to 100k nights stay a separate scenario (`--scenario high_attendance`, `HACK_DATA/scenario_100k/`), labelled everywhere and never mixed into training.
+- **Check (zone model, 100 nights, in memory):** 34,650 to 49,547 people (median 41,357; 9 nights above 46k); nobody left queueing at 03:30; Central Stage amber on 91% of nights and red on 43%, Arena amber 50% and red 4%, median 2 amber zones a night. Stress night: a 23,427-person gate queue, everyone in by 03:20.
+- **Consequences:** the primary dataset is 100 realistic PedNStream nights in this range (after P8). The 500 zone-model nights on disk used 34k to 46k and stay a labelled fallback. PLAN's range table (D-010) still says 34k to 46k: M1 to update it to 34k to 50k (M1's file, not edited by M2).
+

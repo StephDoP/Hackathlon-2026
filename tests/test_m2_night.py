@@ -11,7 +11,7 @@ import pytest
 
 from ml.data import check_night_table
 from twin import schedule, validate
-from twin.night import STEPS_PER_MIN, run_night
+from twin.night import FROZEN_MIN, STEPS_PER_MIN, quality, run_night
 from twin.schedule import N_MIN
 
 TPL = schedule.load_template()
@@ -54,6 +54,9 @@ def test_people_are_conserved_every_minute():
     queueing = sum(net.nodes[g].backlog_series[last] for g in beh.L.gates)
     assert entered + queueing == pytest.approx(9000)    # everyone who arrived entered or still queues
     assert beh.stock.sum() > 1000                        # and many of them are at venues
+    q = quality(beh)
+    assert q["frozen_walkway_min"] == -1 and q["frozen_walkway"] == ""     # nothing froze
+    assert q["people_on_walkways_at_end"] > 0
 
 
 def test_a_squeeze_makes_a_walkway_amber():
@@ -121,3 +124,19 @@ def test_a_rollout_repeats_the_next_30_minutes():
     assert np.abs(ba.residual[30:59]).max() < 0.5
     total_copy, total_night = ba.out["people"][:, 30:59].sum(axis=0), beh.out["people"][:, 30:59].sum(axis=0)
     assert np.abs(total_copy - total_night).max() <= 0.01 * total_night.max()
+
+
+def test_a_frozen_walkway_is_reported():
+    """Keep the Arena's door shut (sink 0 every step): the queue on its access walkway holds people
+    and lets nobody out, so after FROZEN_MIN minutes it is reported as frozen."""
+    sc = rush(17, people=8000, minutes=20)
+
+    def hook(net, t, beh):
+        beh(net, t)
+        net.nodes[2].sink_per_step = 0.0
+
+    beh, net = run_night(sc, ZONES, TPL, minutes=45, on_step=hook)
+    q = quality(beh)
+    u, v = beh.L.access[2][1], 2
+    assert q["frozen_walkway"] == f"{u}->{v}"
+    assert FROZEN_MIN <= q["frozen_walkway_min"] < 45

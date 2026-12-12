@@ -8,6 +8,8 @@ owner: M2
 
 # M2 simulated nights: data card and handover
 
+> **Datasets (12 Dec, 17:30).** The **primary realistic dataset will be 100 PedNStream nights** (34k to 50k people; D-014, D-015, D-018), generated once the engine's counterflow fix (P8) passes validation. Until then two zone-model sets exist: the realistic fallback described below (500 nights, `HACK_DATA/nights/`) and the separate 90-100k **scenario** (section below). They are never combined.
+>
 > **SIMULATED data.** 500 NIBIRU nights plus a sealed demo night and a stress night, made from one night schedule template randomised per seed ([[PLAN (WIP)#Night schedule template]], D-010) and run through a zone-level crowd model (the simple zone model in [[PLAN (WIP)#If we fall behind]]). **Zones come from the NIBIRU 2D map** (`hackstage-brain/05-Tech/nibiru-map/`, commit ef9c382): the map is the reference and is never changed. `twin/map_adapter.py` turns it into `twin/map_zones.csv`, so the dataset's 30 zone ids are exactly the map's (see "Map binding").
 
 | Field | Value |
@@ -35,12 +37,12 @@ Extra files, if useful: `pd.read_csv(HACK_DATA/nights/lineups.csv)` (every set) 
 ## How to regenerate
 
 ```bash
-python -m scripts.make_nights --nights 500 --seed 0 --workers 4             # refuses to overwrite
-python -m scripts.make_nights --nights 500 --seed 0 --workers 4 --overwrite
+python -m scripts.make_nights --nights 100 --seed 0 --workers 4             # PRIMARY: 100 realistic PedNStream nights (after P8)
+python -m scripts.make_nights --engine zone_model --nights 500 --seed 0 --out ~/hack-data/nights --overwrite   # this zone-model fallback set
 python -m pytest -q tests/test_m2_nights.py
 ```
 
-Same seed, template and zones → identical files (checked on nights 1, 250 and 500). A new `--seed` gives 500 new nights.
+Same seed, template and zones → identical files (checked on nights 1, 250 and 500). A new `--seed` gives new nights. The 500 files on disk were made by commit `b5ea2a0`; since 17:00 attendance outside the range is drawn again instead of clipped, so a rebuild differs slightly.
 
 ## Data dictionary
 
@@ -134,7 +136,7 @@ When the map changes (run from the repo root, about 1 minute):
 
 ```bash
 python -m twin.map_adapter --contracts hackstage-brain/05-Tech/nibiru-map   # or contracts/ once the CSVs are copied there
-python -m scripts.make_nights --nights 500 --seed 0 --workers 4 --overwrite
+python -m scripts.make_nights --nights 100 --seed 0 --workers 4 --overwrite
 python -m pytest -q tests/
 ```
 
@@ -149,13 +151,13 @@ python -m pytest -q tests/
 | Location | `HACK_DATA/scenario_100k/nights/` (sealed demo and stress settings in `HACK_DATA/scenario_100k/sealed/`). The 42k nights above stay in `HACK_DATA/nights/` |
 | Engine | Zone model on the 2D map (PedNStream nights wait for the engine's counterflow fix, D-015) |
 | Nights | 100 ordinary (ids 1 to 100), demo 101, stress 102; split from `ml.data.split_ids` (70/15/15) |
-| Template | `attendance: {min: 90000, max: 100000, mean: 95000, sd: 3000}`; gate lanes scaled x2.4 (Entrance NW 43, Entrance SE 34) so everyone can get in; stress night 120,000. Tickets x turnout is drawn again, not clipped, so no night piles up at 90k or 100k |
+| Template | `--scenario high_attendance` (the `scenarios` block of the template): `attendance: {min: 90000, max: 100000, mean: 95000, sd: 3000}`; gate lanes scaled x2.4 (Entrance NW 43, Entrance SE 34) so everyone can get in; stress night 120,000. Tickets x turnout is drawn again, not clipped, so no night piles up at 90k or 100k |
 | People who came | 90,339 to 99,703 (median 94,172); 9.44 M over the 100 nights |
 | Most on site at once | 83,558 to 92,729 (median 87,954) |
 | Gate queues | median 17 people, worst night 8,196 (stress night 45,965 by design) |
 | Hotspots | every night has amber zones (median 9, up to 14); 2.27% of zone-minutes at amber or above. Central Stage amber on 100% of nights (red 93%), Market food court 99% (81%), WC · Arena 99% (72%), Nibiru Arena 98% (84%; full at 29,439 most nights), WC · north 96%, The Fool 95%, Berăria 82% |
 
-Load it with `HACK_DATA=~/hack-data/scenario_100k` or `ml.data.load_meta(root=Path.home() / "hack-data/scenario_100k")`. Regenerate (about 8 s): `HACK_DATA=<folder> python -m scripts.make_nights --engine zone_model --nights 100 --seed 0 --out <folder>/nights`. The template in git now holds this scenario; the 42k nights above were made with the template of commit `b5ea2a0`.
+Load it with `HACK_DATA=~/hack-data/scenario_100k` or `ml.data.load_meta(root=Path.home() / "hack-data/scenario_100k")`. Regenerate (about 8 s, identical files): `HACK_DATA=<folder> python -m scripts.make_nights --engine zone_model --scenario high_attendance --nights 100 --seed 0 --out <folder>/nights`. Without `--scenario` the template gives the realistic festival.
 
 ## Limits
 

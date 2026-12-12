@@ -12,9 +12,9 @@ night:
 
 # Range table (PLAN "Twin design" -> Range table). M2 owns these values.
 ranges:
-  # SCENARIO (M2, 12 Dec): 90,000 to 100,000 people a night (most nights about 95,000), not the
-  # public 42k. Label every chart and number from these nights as this scenario.
-  attendance: {min: 90000, max: 100000, mean: 95000, sd: 3000}
+  # 42k = public figure per night; at most 50,000 (team decision D-018, 12 Dec). The bounds are
+  # mean +- 2 sd, so busy nights near 50k do occur.
+  attendance: {min: 34000, max: 50000, mean: 42000, sd: 4000}
   turnout: {min: 0.93, max: 1.04}       # actual / expected attendance (hidden)
   arrival_peak: {min: "20:30", max: "22:30"}
   arrival_rise_sd_min: {min: 40, max: 70}    # spread before the peak, minutes
@@ -29,10 +29,9 @@ ranges:
   entrance_nw_share: {min: 0.50, max: 0.70}  # ASSUMPTION: NW entrance has the bus station and level crossing
   scan_rate_per_lane: {min: 6, max: 10}      # people per minute per gate lane (assumption in PLAN)
 
-# Gate lanes scaled x2.4 with the 90-100k scenario (was 18 + 14 for 42k), so everyone can get in.
 entrances:
-  Entrance NW: {lanes: 43}
-  Entrance SE: {lanes: 34}
+  Entrance NW: {lanes: 18}
+  Entrance SE: {lanes: 14}
 
 # Impact factor 0..1: how many people find the act interesting and head for its stage.
 tiers:
@@ -106,7 +105,7 @@ engine:
 
 # Stress night (PLAN: one night OUTSIDE the ranges, reported separately).
 stress:
-  attendance: 120000     # above every ordinary night (100,000)
+  attendance: 55000      # above every ordinary night (50,000)
   turnout: 1.0
   arrival_peak: "23:00"
   arrival_rise_sd_min: 30
@@ -115,3 +114,17 @@ stress:
   impact_response: 1.4
   scan_rate_per_lane: 6
   clash: true          # both remaining headliners start together on Arena and Central Stage
+
+# Named scenarios: python -m scripts.make_nights --scenario <name>. Each overrides the values above
+# (nested keys merge). The realistic template above is the default; a scenario's nights are NOT
+# realistic calibrated festival data and every number from them must carry its label.
+scenarios:
+  high_attendance:
+    label: "SCENARIO: 90,000 to 100,000 people a night (not the public 42k); gate lanes x2.4"
+    ranges:
+      attendance: {min: 90000, max: 100000, mean: 95000, sd: 3000}
+    entrances:
+      Entrance NW: {lanes: 43}
+      Entrance SE: {lanes: 34}
+    stress:
+      attendance: 120000     # above every night of this scenario (100,000)

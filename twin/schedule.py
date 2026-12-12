@@ -50,9 +50,26 @@ def to_min(hhmm: str) -> int:
     return (h * 60 + m - START_MIN) % (24 * 60)
 
 
-def load_template(path: Path = TEMPLATE) -> dict:
+def _merge(base: dict, over: dict) -> dict:
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _merge(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict) else v
+    return out
+
+
+def load_template(path: Path = TEMPLATE, scenario: str | None = None) -> dict:
+    """The night schedule template: the realistic festival, or a named scenario from its
+    `scenarios` block laid over it (tpl["scenario"] and tpl["scenario_label"] say which)."""
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        tpl = yaml.safe_load(f)
+    scenarios = tpl.pop("scenarios", {}) or {}
+    if scenario is None:
+        return {**tpl, "scenario": "realistic", "scenario_label": "realistic (public figures, 42k a night)"}
+    if scenario not in scenarios:
+        raise KeyError(f"unknown scenario {scenario!r}; the template has {sorted(scenarios)}")
+    over = dict(scenarios[scenario])
+    label = over.pop("label")
+    return {**_merge(tpl, over), "scenario": scenario, "scenario_label": label}
 
 
 def default_zones() -> Path:
