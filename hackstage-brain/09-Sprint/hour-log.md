@@ -64,3 +64,11 @@ One entry per checkpoint or notable event, as `### H+NN (HH:MM) - who`, then 1 t
 - Committed E1 to E3 locally (`db42b3b` code, `422dd68` vault), not pushed. The map landed at 13:40 (untracked): it passes the engine's rules (14 leaf gates and venues, no walkway under 11 m), and its own test run hit the junction rounding (41 people held).
 - E4 done (change W3): `run(seed=, on_step=, gate_widths=)`. The four checks of PLAN 1.1 pass, including roll-outs by `copy.deepcopy` (3 ms, exact repeat). Track E is complete; 64 of our tests pass.
 - Message to M2 and M3: [[engine-for-the-twin]]. Push point: M1 decides. Proposed next: P7 (junction rounding), then a check of the map files, then track C. Not committed.
+
+### H+05 (15:00) - M1
+- E4 committed locally (`eb74273` code, `3792592` vault), not pushed.
+- P7 done (opt-in, on in `params.txt`): a junction also sends the people that rounding each turn down held back, to turns drawn in proportion to their remainders. On the map's own test (600 people) 49 never arrived upstream; with P7 all 600 arrive by minute 16.7. Turn shares unchanged, no slowdown; 69 of our tests pass. Next: a check of the map files, then track C. Not committed.
+
+### H+06 (16:00) - M1
+- M2's handover (15:45): 500 nights from M2's own zone model, not PedNStream; they load in `ml/data.py`, but walkways never reach amber and gate or route fixes can't be tested. D-015: the training nights come from PedNStream (M2's template and choice model through `run(on_step=)`), 100 of them; M1 builds track C on the zone-model nights meanwhile.
+- The final map was regenerated at 15:05 (59 points, 79 walkways, 0.375 m per pixel); it passes the engine's rules, and P7 still lets all 600 of the map's test arrive (61 stuck without it). P7, the map copies in `contracts/` and the notes pushed on `Stefan`; next-steps prompt sent to M2.

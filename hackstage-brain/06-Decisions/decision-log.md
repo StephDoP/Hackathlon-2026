@@ -22,6 +22,7 @@ date: 2026-12-05
 | D-012 | 2026-12-12 | M1's laptop is the core machine (training, evaluation, interpretation); its pipeline is built and timed on stand-in data, which is never reported ([[plan-core-machine]]) | **Decided** (M1, 10:50) |
 | D-013 | 2026-12-12 | PedNStream (`4a85236`) and its workshop (`5747607`) are copied into `third_party/` and modified directly, installed editable; every change logged | **Decided** (M1, 11:00) |
 | D-014 | 2026-12-12 | About 100 nights in total for training, validation and testing (instead of 500), plus the sealed demo night and the stress night; the core machine works through its steps in order, without clock targets | **Decided** (M1, 11:40) |
+| D-015 | 2026-12-12 | The training nights come from PedNStream on the final map (M2's template, randomiser and choice model drive it through `run(on_step=)`); M2's zone-model nights are a labelled fallback that M1 may use to build track C until then | **Decided** (M1, 16:00; M2 to confirm) |
 
 ---
 
@@ -156,3 +157,12 @@ date: 2026-12-05
   - [[PLAN (WIP)]]: 2.3, Phase 4, 4.1, the evaluation protocol, the night schedule template and the forecaster's row count now say about 100 nights.
   - The engine speed-up (E5 in [[plan-core-machine]]) is optional: worth it if M2 re-generates the nights several times, or if roll-outs or the layout search are too slow.
   - With about 15 test nights, check that they hold enough amber episodes for the metrics (C3's quality report counts them); if not, generate more nights.
+
+## D-015: Training nights from PedNStream, on the final map
+
+- **Date:** 2026-12-12, 16:00 (M1; M2 to confirm)
+- **Context:** M2's terminal generated 500 nights with its own minute-by-minute zone model (`twin/zone_model.py`), not with PedNStream (handover at 15:45). The plan allows a zone model only as the fallback if PedNStream couldn't run our network by 13:00; it does, with the engine changes of track E ([[engine-for-the-twin]]). In the zone model walkways never reach amber, so bottlenecks and gate queues can't become hotspots, gate and route fixes (S07 to S09) can't be tested, and roll-outs need a save and resume that doesn't exist yet.
+- **Options:** (A) train on the zone-model nights; (B) PedNStream nights, driven by M2's template, randomiser and choice model through `run(on_step=)`; (C) B, with M1 building track C on the zone-model nights until B's nights land.
+- **Decision:** C. The final map is `hackstage-brain/05-Tech/nibiru-map/` (59 points, 79 walkways, 30 zones, scale 0.375 m per pixel), with identical copies in `contracts/`. 100 nights plus the demo and stress nights (D-014); the split comes from `ml.data.split_ids` and `params.txt`.
+- **Why:** walkway and gate crowding are part of what CROWD PILOT must forecast and fix; PedNStream already handles entrance queues, service rates, a per-step hook, roll-outs by copying and the junction fix (P7). Measured on the final map: 90 minutes take 5 to 24 s, so a night is about 35 s to 2.5 min and 100 nights fit in well under an hour on 4 to 8 workers.
+- **Consequences:** M2 adds `twin/night.py` on PedNStream, keeps the zone model as a labelled fallback, and regenerates 100 nights; the night table's format stays the same, so `ml/` needs no change. M1 starts track C on the zone-model nights (labelled as such) and retrains when the PedNStream nights land.
