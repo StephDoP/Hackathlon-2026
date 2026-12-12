@@ -20,3 +20,7 @@ One entry per checkpoint or notable event, as `### H+NN (HH:MM) - who`, then 1 t
 ### H+00 (10:20) - M1
 - D-010: no weather. M2 generates the data on the 2D map from one night schedule template (artists, stages, set times, crowds), randomised into 500 nights; each artist has an impact factor that sets how many people head and queue for its stage.
 - Plan, contracts (`act_pop` → `act_impact`; `rain`, `temp_c`, `rain_start` removed), flowcharts and `ml/data.py` updated; branch `Stefan` pushed.
+
+### H+00 (10:30) - M1
+- D-011: M3 draws the 2D map and puts every building into one of 7 movability classes (1 stages and gates, hardest to move; 7 other, easiest). Stages and entrances stay put by default.
+- Plan updated: new `buildings.csv` contract, "Building classes" section, move effort as a third layout-search objective, and no class 1 or 2 moves in cards.

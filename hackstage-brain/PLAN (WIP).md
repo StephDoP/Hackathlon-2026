@@ -3,7 +3,7 @@ tags: [plan, sprint, 24h, digital-twin]
 type: plan
 date: 2026-12-07
 updated: 2026-12-12
-status: in use (build started Sat 12 Dec 10:00); v2.1 adds the night schedule template with artist impact factors and removes weather (D-010)
+status: in use (build started Sat 12 Dec 10:00); v2.1 adds the night schedule template with artist impact factors and removes weather (D-010); v2.2 adds the 7 building movability classes from the 2D map (D-011)
 ---
 
 # PLAN (WIP): the 24 h build
@@ -30,7 +30,7 @@ Merges and 5-minute stand-ups happen at 13:00, 16:00, 18:00, 21:00 and 02:00 (fo
 
 | | **M1: AI brain** | **M2: Twin** | **M3: Product and story** |
 |---|---|---|---|
-| Builds | Features, baselines, LightGBM forecaster, P(amber) and alerts, SHAP reasons, matcher, cards, evaluation, layout search | NIBIRU network in PedNStream with gate queues, data generation on the 2D map: the night schedule template (artists, stages, set times, impact factors) and its randomisation into 500 nights, behaviour layer (line-up → movement), calibration, solutions in the twin, roll-outs, data card | Dashboard (map, moving dots, timeline, cards, proof), demo replays, demo script, slides, backup video, README |
+| Builds | Features, baselines, LightGBM forecaster, P(amber) and alerts, SHAP reasons, matcher, cards, evaluation, layout search | NIBIRU network in PedNStream with gate queues, data generation on the 2D map: the night schedule template (artists, stages, set times, impact factors) and its randomisation into 500 nights, behaviour layer (line-up → movement), calibration, solutions in the twin, roll-outs, data card | The 2D map, with every building classified into 7 movability classes (`buildings.csv`); dashboard (map, moving dots, timeline, cards, proof), demo replays, demo script, slides, backup video, README |
 | Folder (one owner each) | `ml/` | `twin/` | `app/`, `pitch/` |
 | Also | `scripts/build_demo.py` (with M2 and M3), `tests/`, `requirements.txt`, `.gitignore` | `scripts/run_night.py`, `scripts/make_nights.py` | The demo laptop |
 | Laptop | Windows i7, 64 GB: training and bulk night generation | Own laptop: twin work, also generates nights | Demo laptop |
@@ -46,6 +46,7 @@ Everyone checks the others' work at each checkpoint and rehearses. `contracts/` 
   - randomising that template into 500 different nights, so the crowd flows differ from night to night.
   - Each artist has an **impact factor** that sets how many people find the act interesting and queue for its stage. See [[#Night schedule template]].
 - **No weather.** Rain and temperature are removed from the twin, the night table, `nights.csv`, the range table and the features.
+- **M3 creates the 2D map** and classifies every building on it into **7 movability classes**: from class 1, the hardest to move (stages and entrance gates), to class 7, the easiest. Anything can move, but stages and entrances should stay put because that infrastructure is already built. The layout search and the matcher follow these classes (D-011, [[#Building classes]]).
 
 ## What we build on (no code from scratch)
 
@@ -80,7 +81,7 @@ flowchart LR
 3. **The AI picks a solution** from the knowledge base, tested in the twin: "Free soft drinks at Piațeta, first 300, 5 min to set up: peak −22%, no new hotspot."
 4. **The manager approves:** side by side, with and without; the hotspot never forms.
 5. **Proof:** on held-out nights, earlier warning than a threshold alarm and fewer overcrowded minutes (SIMULATED, with baselines).
-6. **Next:** one layout tip from the offline search; after a win, a pilot that feeds the same forecaster with NIBIRU's CCTV counts.
+6. **Next:** one layout tip from the offline search that moves only easy-to-move buildings (stages and gates stay put); after a win, a pilot that feeds the same forecaster with NIBIRU's CCTV counts.
 
 Numbers are examples. Protect these six moments first.
 
@@ -168,8 +169,9 @@ The page opens at http://localhost:5173. Commit `package.json` and `package-lock
   - [M2] `zones.csv`, `nodes.csv` and `links.csv` from the paper table. Rectangles are fine as v1 polygons.
   - [M1] `kb.csv` from [[solutionCrowdSpread]], plus the twin columns (`twin_action`, `target_rule`, `duration_min`).
   - [M3] `sample_replay.json` by hand (3 zones, 10 minutes, made-up values, labelled SIMULATED) and `sample_card.json`.
+  - [M3] `buildings.csv` from the 2D map: every building with its movability class from 1 to 7 ([[#Building classes]]). Rectangles are fine as v1 footprints.
   - [All] `contracts/README.md`: copy the [[#Contracts]] tables. From now on `contracts/` is the source of truth.
-  - [M1] `tests/test_contracts.py`: the files parse, ids are unique, every link's nodes and zone exist.
+  - [M1] `tests/test_contracts.py`: the files parse, ids are unique, every link's nodes and zone exist, and every building has a class from 1 to 7 and an existing zone.
   - Done when: pushed as "contracts v1" and `python -m pytest -q` passes.
 - [ ] **0.8 [All] 10:50 · Branches, then start.** `git switch -c ml` (M1), `git switch -c twin` (M2), `git switch -c app` (M3). Start Phase 1.
 
@@ -206,7 +208,7 @@ The page opens at http://localhost:5173. Commit `package.json` and `package-lock
 
 **M3: product**
 
-- [ ] **1.7 11:00 to 13:00 · Map view** in `app/`: `OrthographicView` in metres, the map as a `BitmapLayer`, zones as a `PolygonLayer` coloured by density band ([[#Contracts]]), a time slider, play and pause, speeds 1×, 5× and 20× (1× = one simulated minute per second), and a SIMULATED badge. It loads files from `public/replays/`.
+- [ ] **1.7 11:00 to 13:00 · Map view** in `app/`: `OrthographicView` in metres, the map as a `BitmapLayer`, zones as a `PolygonLayer` coloured by density band ([[#Contracts]]), buildings from `buildings.csv` as a second `PolygonLayer` that can be coloured by class, a time slider, play and pause, speeds 1×, 5× and 20× (1× = one simulated minute per second), and a SIMULATED badge. It loads files from `public/replays/`.
   - Done when: `sample_replay.json` plays; at 13:00, M2's `night_0001.json` plays.
 
 **13:00 checkpoint [All]:** merge ([[#Team rules]]); 5-minute stand-up; rate each demo-spine moment green, amber or red; one hour-log entry.
@@ -290,11 +292,11 @@ Then re-rate the demo spine and apply the [[#If we fall behind|cut order]] if ne
 - [ ] **4.2 [M2] 22:00 to 23:30 · Stress night and response sweep:** one night outside the ranges, reported separately; a chart of the roll-out effect for response rates from 0 to 20%.
 - [ ] **4.3 [M2] 23:30 to 01:00 · Data card** in `05-Tech/data/` from `Templates/data-card.md`: what is simulated, the ranges, the calibration targets, the seeds. Add privacy notes for the Q&A.
 - [ ] **4.4 [M1 with M2] 00:00 to 02:00 · Layout search (cuttable).**
-  - M2's layout variants in `twin/layouts.py`: move a bar or food corner, add a third entrance, move a music spot, widen a walkway.
+  - M2's layout variants in `twin/layouts.py`, built from `buildings.csv` ([[#Building classes]]): move class 3 to 7 buildings (food, shops, WC, fun and sport, other) among a few candidate spots each; widen a walkway. Safety (class 2) moves only if emergency access is kept. Stages and gates (class 1, including a third entrance) are a separate "infrastructure option", reported apart.
   - Search them with Optuna, then confirm the top 3 in the twin ([[#Forecaster design]]).
-  - Result: one layout tip with its numbers with and without.
+  - Result: one layout tip with its numbers with and without, and which buildings move, with their classes.
 - [ ] **4.5 [M3] 22:30 to 02:00 · Product.**
-  - Act on the draft feedback; add the layout tab; precompute every replay; check offline mode; make slides v1 (outline in 6.2).
+  - Act on the draft feedback; add the layout tab (buildings before and after, coloured by class); precompute every replay; check offline mode; make slides v1 (outline in 6.2).
   - If NIBIRU staff are around, ask for one night of gate-scan and Festipay totals, for calibration (optional).
 - [ ] **4.6 [All] 02:00 · Feature freeze.** Merge; `python -m pytest -q` passes; on a fresh clone of `main` (with the nights and models in `HACK_DATA`), `python -m scripts.build_demo` rebuilds every replay.
 
@@ -417,12 +419,25 @@ Units are metres, people and minutes. Positions are in metres from the map image
 |---|---|
 | zone_id | `Z01`, `Z02`, … |
 | name | Display name |
-| type | venue, music_spot, bar, food, toilets, entrance, walkway, junction or exit |
+| type | venue, music_spot, bar, food, shop, toilets, safety, fun_sport, other, entrance, walkway, junction or exit |
 | area_m2 | Walkable area |
 | amber_people, red_people | 4 × and 5 × the area |
 | x_m, y_m | Label position |
 | polygon | JSON list of `[x, y]` points in metres |
 | node_ids, link_ids | Twin elements in the zone, separated by `;` (a venue has a node; a walkway zone has links) |
+
+**`buildings.csv`** (M3, from the 2D map; one row per building, tent or stand)
+
+| Column | Meaning |
+|---|---|
+| building_id | `B01`, `B02`, … |
+| name | Display name |
+| move_class | 1 to 7, from hardest to easiest to move ([[#Building classes]]) |
+| category | stage_gate, safety, food, shop, wc, fun_sport or other (matches the class) |
+| zone_id | The zone it stands in or serves |
+| node_id | The twin node people walk to, if any (blank for, say, a police post) |
+| x_m, y_m | Centre |
+| polygon | Footprint: JSON list of `[x, y]` points in metres |
 
 **`nodes.csv`:** node_id (integer from 0, the PedNStream index), name, kind (entrance_outside, gate, junction, venue or exit), x_m, y_m, zone_id.
 
@@ -472,6 +487,24 @@ Units are metres, people and minutes. Positions are in metres from the map image
 | cards | Card objects as above |
 | branches | {card id: file name of its "with" replay} |
 
+### Building classes
+
+Owner: M3 (the 2D map). Every building, tent or stand on the map gets one class in `buildings.csv`. Class 1 is the least likely and hardest to move, class 7 the easiest. Anything can move, but we would much rather not move stages or entrances, because that infrastructure is already built. Added 12 Dec (D-011).
+
+| Class | Buildings | Rule |
+|---|---|---|
+| 1 | Stages and entrance gates | Fixed in the layout search and never moved by a card. A move is shown only as a separate "infrastructure option" |
+| 2 | Safety: medical tents, police, firefighters, etc. | A layout tip may move one only if emergency access stays clear; never moved by a card during a night |
+| 3 | Food shops | Movable in the layout search; also pop-up food stands in cards |
+| 4 | Shops | Movable |
+| 5 | WC | Movable |
+| 6 | Fun and sport | Movable |
+| 7 | Other | Movable; tried first |
+
+- **Move effort** = Σ over moved buildings of (8 − class) × metres moved. A metre moved costs 7 for class 1, 1 for class 7. These are starting weights; the layout search reports the effort next to each tip's effect.
+- **Classes and zone types:** a building's category gives the zone it serves a type in `zones.csv` (food, shop, toilets, safety, fun_sport, other; stages and gates are venue, music_spot or entrance).
+- **The forecaster does not use classes.** It sees zone types, which already say what a zone is.
+
 ### Night schedule template
 
 Owner: M2 (data generation on the 2D map). M2 chooses the file name and format, in `twin/`. Added 12 Dec (D-010).
@@ -500,7 +533,7 @@ Owner: M2 (data generation on the 2D map). M2 chooses the file name and format, 
 | Solutions | pull: raise a venue's utility for a share (the response rate) of people nearby, up to the cap (S01 to S05). info: shift bar choice to a named bar (S06). gate: `back_gate_width` 0 or lower on a venue entry for N min (S07); wider exits (S08). route: stewards widen a walkway's effective width or close one direction (S09). schedule: shift a set (S10). Each starts after `setup_min` and lasts `duration_min` |
 | Speed | Measure at 11:30 with OD tracking on. Expect about 20 s a night on one core (Delft example: 18 s at the pin, 56 s on `main`), so 500 nights take under an hour on 4 workers. Over 60 s: 20 s steps and `k_paths` 2 |
 | Windows | `make_nights.py` needs `if __name__ == "__main__":` and a top-level worker function. Seed numpy in each worker: PedNStream draws from numpy's global random generator |
-| Layout variants | `twin/layouts.py`: 3 to 6 parameters for M1's search (a bar or food corner among a few spots, a third entrance on or off, a bottleneck's width, a music spot's position) |
+| Layout variants | `twin/layouts.py`: 3 to 6 parameters for M1's search, built from `buildings.csv`: the spot of a few class 3 to 7 buildings (each among a few candidate spots), a bottleneck's width. Class 2 only with emergency access kept; class 1 (a stage's position, a third entrance) only as a separate infrastructure option ([[#Building classes]]) |
 
 ### Forecaster design
 
@@ -517,8 +550,8 @@ Flowcharts of this design, next to the author's original pipeline: [[lightgbm-fl
 | P(amber) | Conformal residuals: on validation nights, take residuals r = true − forecast per horizon and group them by forecast band (below 2, 2 to 3, 3 to 3.5, 3.5 to 4, 4 and above). P(amber) = the share of the band's residuals with forecast + r ≥ 4. Check with a reliability plot. If the high bands are off, use `LGBMClassifier` on the amber label with isotonic calibration on validation nights |
 | Alerts | Score = the highest P(amber) over the three horizons. The threshold is set on validation nights to the false-alert budget. One alert per zone per episode; an episode ends after 10 min below amber. ETA = the first horizon whose forecast reaches 4 |
 | Reasons | SHAP `TreeExplainer` on the alert horizon's model; the top 3 positive contributions; a table in `ml/reasons.py` turns feature names into phrases ("the Arena set ends at 22:20") |
-| Matcher | `kb.csv` rows whose zone types include the alert zone's type (or a neighbour's), whose level matches, and whose `setup_min` ≤ minutes ahead − 5. Roll-outs rank them |
-| Layout search | Objectives: people-minutes above amber (mean over 5 scenario nights) and walking distance; constraint: no zone above red. If a night takes 30 s or less, Optuna calls the twin directly: about 100 trials on 4 processes, using ask-and-tell (Optuna's `n_jobs` uses threads, which won't speed up PedNStream). Otherwise, train a LightGBM stand-in on 200 twin runs and search that. Confirm the top 3 in the twin |
+| Matcher | `kb.csv` rows whose zone types include the alert zone's type (or a neighbour's), whose level matches, and whose `setup_min` ≤ minutes ahead − 5. During a night it never proposes moving a class 1 or class 2 building ([[#Building classes]]). Roll-outs rank them |
+| Layout search | Objectives: people-minutes above amber (mean over 5 scenario nights), walking distance, and move effort (Σ over moved buildings of (8 − class) × metres moved, so class 7 is the cheapest to move); constraint: no zone above red. Class 1 stays fixed unless the infrastructure option is run separately. If a night takes 30 s or less, Optuna calls the twin directly: about 100 trials on 4 processes, using ask-and-tell (Optuna's `n_jobs` uses threads, which won't speed up PedNStream). Otherwise, train a LightGBM stand-in on 200 twin runs and search that. Confirm the top 3 in the twin |
 | Challenger (stretch) | A spatio-temporal graph network on the same features, only if everything is green at 22:00 |
 
 ### Versions and set-up details

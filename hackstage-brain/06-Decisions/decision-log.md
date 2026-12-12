@@ -18,6 +18,7 @@ date: 2026-12-05
 | D-008 | 2026-12-06 | Focus: proactive hotspot prevention with subtle, tested fixes; AI = forecaster + RL agent ([[overview]]) | **Decided** (AI core updated by D-009) |
 | D-009 | 2026-12-11 | AI core: LightGBM hotspot forecaster; twin roll-outs test solutions from the knowledge base; graph network as challenger; RL a stretch ([[2026-12-11-algorithm-literature-review]]) | **Decided** (M1; team to confirm tonight) |
 | D-010 | 2026-12-12 | No weather; nights come from one night schedule template (artists with impact factors) randomised 500 times by M2; M1's laptop works only on LightGBM | **Decided** (M1, 10:20) |
+| D-011 | 2026-12-12 | Buildings on the 2D map get 7 movability classes (1 stages and gates, hardest; 7 other, easiest); stages and entrances stay put by default | **Decided** (team, 10:30) |
 
 ---
 
@@ -101,3 +102,18 @@ date: 2026-12-05
   - **Work split:** M1's laptop works only on the LightGBM forecaster; the colleagues cover [[solutionCrowdSpread]] and every map task.
 - **Why:** less to build and calibrate in 24 h. The line-up already drives most of the crowd movement at a festival, and the forecaster still meets very different nights.
 - **Consequences:** [[PLAN (WIP)]] has a new Reference section, "Night schedule template", and updated contracts, range table, features and evaluation protocol. [[lightgbm-flowcharts]] is updated. `ml/data.py` follows the new columns. Weather scenarios in the old idea notes ([[idea-C-crowd-pilot-expanded]]) are out of scope.
+## D-011: Seven movability classes for buildings on the 2D map
+
+- **Date:** 2026-12-12, about 10:30 · **Status:** decided by the team (M3 classifies, M1 integrated it into the plan)
+- **Context:** M3 is drawing the 2D map of NIBIRU. The layout search and the solution cards need to know what can be moved and at what cost. Anything can move, but the stages and entrances are infrastructure that is already built.
+- **Decision:** every building, tent or stand gets one class in `contracts/buildings.csv`, from 1 (least likely, hardest to move) to 7 (easiest):
+  1. stages and entrance gates;
+  2. safety (medical tents, police, firefighters, etc.);
+  3. food shops;
+  4. shops;
+  5. WC;
+  6. fun and sport;
+  7. other.
+- **Rules:** class 1 is fixed in the layout search and appears only as a separate "infrastructure option"; class 2 moves only if emergency access stays clear, and never during a night; classes 3 to 7 are movable. Move effort = Σ (8 − class) × metres moved, a third objective next to people-minutes above amber and walking distance. Cards never move class 1 or 2 during a night.
+- **Why:** layout tips must be ones the organisers would actually carry out, and the cost of a tip should show next to its effect.
+- **Consequences:** [[PLAN (WIP)]] gains the `buildings.csv` contract and a "Building classes" section; steps 0.7, 1.7, 4.4 and 4.5, the zone types, the layout variants, the matcher and the layout search are updated. The forecaster does not use the classes.
