@@ -134,6 +134,9 @@ class Network:
         # Initialize network structure
         self.init_nodes_and_links()
         self._set_sink_capacities(params.get("sink_capacity") or {})  # Hackstage change P2
+        if params.get("release_turn_remainders", False):  # Hackstage change P7 (opt-in)
+            for node in self.nodes.values():
+                node.release_turn_remainders = True
         if self.logger and self.verbose:
             self.logger.info(
                 f"Network initialized with {len(self.nodes)} nodes and {len(self.links)} links"

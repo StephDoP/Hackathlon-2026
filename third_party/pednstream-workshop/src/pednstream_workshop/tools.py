@@ -284,6 +284,7 @@ def make_network(
     link_defaults: Optional[Dict] = None,
     route_choice: Optional[Dict] = None,
     sink_capacity: Optional[Dict] = None,
+    release_turn_remainders: bool = False,
 ) -> Path:
     """Write your own PedNStream network to a folder and return the folder, for run(network_dir=...).
 
@@ -315,6 +316,9 @@ def make_network(
             for toilets serving 4 a minute; the rest queue on the walkway in front. Each must
             be a destination with exactly one corridor (simulation.sink_capacity; PedNStream
             change P2). During a run, node.sink_per_step (people per step) can change it.
+        release_turn_remainders: junctions also send the people that rounding each turn down
+            would hold back, to turns drawn in proportion to the remainders
+            (simulation.release_turn_remainders; PedNStream change P7).
 
     Every origin -> destination pair (origin != destination) gets OD weight 1; change the weights
     and arrivals per run with run(od=..., arrivals=...). The folder holds a normal PedNStream
@@ -403,6 +407,8 @@ def make_network(
         config["simulation"]["origin_queue"] = True
     if sink_capacity:  # the same
         config["simulation"]["sink_capacity"] = {int(n): float(r) for n, r in sink_capacity.items()}
+    if release_turn_remainders:  # the same (P7)
+        config["simulation"]["release_turn_remainders"] = True
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     with open(folder / "sim_params.yaml", "w") as f:
