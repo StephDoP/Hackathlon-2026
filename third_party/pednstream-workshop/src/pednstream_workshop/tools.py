@@ -19,7 +19,7 @@ import logging
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, Optional
+from typing import Callable, Dict, Iterable, Optional
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -200,6 +200,27 @@ def _route_gates(net, open_routes, block_steps: int, steps: int) -> list:
             block = np.minimum(np.arange(steps + 1) // block_steps, len(flags[r]) - 1)
             gates.append((link, np.where(np.array(flags[r])[block], link.back_gate_width, 0.0)))
     return gates
+
+
+def _gate_widths(net, gate_widths: Dict, steps: int) -> list:
+    """Hackstage change W3: run(gate_widths=). Sets each number at once and returns the
+    widths given per step as [(link, width per step)]."""
+    per_step = []
+    for key, width in gate_widths.items():
+        u, v = _pair(key)
+        link = net.links.get((u, v))
+        if link is None or not hasattr(link, "back_gate_width"):
+            raise ValueError(f"gate_widths: there is no walkway {u}-{v}")
+        w = np.asarray(width, dtype=float)
+        if w.ndim and len(w) != steps + 1:
+            raise ValueError(f"gate_widths {u}-{v}: widths per step need {steps + 1} values, got {len(w)}")
+        if (w < 0).any():
+            raise ValueError(f"gate_widths {u}-{v}: widths can't be negative")
+        if w.ndim:
+            per_step.append((link, w))
+        else:
+            link.back_gate_width = float(w)
+    return per_step
 
 
 def _pair(key) -> tuple:
@@ -460,6 +481,9 @@ def run(
     arrivals: Optional[Dict[int, Iterable[float]]] = None,
     network_dir: Path | str = DEFAULT_NETWORK,
     open_routes: Optional[Iterable[bool]] = None,
+    seed: Optional[int] = None,   # Hackstage change W3: the arguments from here on
+    on_step: Optional[Callable] = None,
+    gate_widths: Optional[Dict] = None,
 ) -> "Result":
     """Run one scenario and return a `Result`.
 
@@ -479,6 +503,18 @@ def run(
         open_routes: per route (numbers as in `routes()`): True/False for the whole run, or a list
             per 10-minute block, e.g. route_plan("111111", "000111", ...) closes route 2 for the
             first 30 minutes. A closed route's first street gets gate width 0; default: all open.
+        seed: seeds numpy's global generator before the network is built and again before the
+            first step (a rush pattern reseeds it while building), so the same seed repeats a
+            night exactly. Default: as upstream (the network's seed, only with `arrivals`).
+        on_step: on_step(net, t) is called before every step t = 1 .. steps - 1, after the
+            scheduled gate widths, so it has the last word. It can write departures
+            (net.nodes[v].demand[t - 1:], as step t sends demand[t - 1]), OD weights
+            (net.od_manager.od_flows[(o, d)][t - 1:]), service rates (net.nodes[v].sink_per_step)
+            or widths, or copy the network for a roll-out. Its return value is ignored.
+        gate_widths: entry widths of walkways in one direction, {(u, v) or "u-v": metres, or
+            steps + 1 values for one per step}, set as net.links[(u, v)].back_gate_width; the way
+            back (v, u) keeps its own. A number holds for the whole run (on_step can still change
+            it); values per step are set before every step, after `open_routes`.
     """
     gen = NetworkEnvGenerator()
     gen.network_data = gen.load_network_data(str(network_dir))
@@ -515,7 +551,9 @@ def run(
         custom.append(fixed_arrivals)
         demand_overrides[f"origin_{o}"] = {"pattern": fixed_arrivals.__name__}
 
-    if custom:
+    if seed is not None:   # Hackstage change W3: building draws one number, so seed before it
+        np.random.seed(seed)
+    elif custom:
         # built-in demand patterns reseed numpy themselves; ours don't, so seed here
         # to make every run with the same plan give exactly the same result
         np.random.seed(params.get("seed", 42))
@@ -533,9 +571,14 @@ def run(
     if unknown:
         raise ValueError(f"arrivals: node(s) {unknown} are not origins (origins: {list(net.origin_nodes)})")
     gates = [] if open_routes is None else _route_gates(net, open_routes, int(round(600 / params["unit_time"])), steps)
+    gates += _gate_widths(net, gate_widths or {}, steps)   # Hackstage change W3
+    if seed is not None:   # Hackstage change W3: again, as a rush pattern reseeds numpy while building
+        np.random.seed(seed)
     for t in range(1, steps):
-        for link, width in gates:      # open or close the first street of each route
+        for link, width in gates:      # open or close the first street of each route; W3 widths
             link.back_gate_width = width[t]
+        if on_step is not None:        # Hackstage change W3
+            on_step(net, t)
         net.network_loading(t)
 
     return Result(network=net, steps=steps, unit_time=params["unit_time"], od=od_flows,

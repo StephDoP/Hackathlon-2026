@@ -1,4 +1,6 @@
 """Tests for our changes to PedNStream and its workshop (change log: third_party/README.md)."""
+import copy
+
 import matplotlib
 
 matplotlib.use("Agg")   # the workshop imports pyplot; tests open no windows
@@ -7,7 +9,7 @@ import numpy as np
 import pytest
 import yaml
 from pednstream.utils.network_env_generator import NetworkEnvGenerator
-from pednstream_workshop.tools import make_network, run
+from pednstream_workshop.tools import make_network, run, switch
 
 # A small festival site: gates 0 and 1 (entrances and exits) and venues 2 to 5, all of which
 # people walk to and leave from, joined through junctions 6 and 7. Corridors are 60 to 85 m.
@@ -255,3 +257,117 @@ def test_a_lone_walker_arrives_only_with_p6(tmp_path, fix, arrived):
     np.random.seed(0)
     res = run(network_dir=toilets(tmp_path, None, fix=fix, minutes=30), arrivals={0: np.array([1.0])})
     assert res.network.nodes[2].virtual_outgoing_link.cumulative_inflow[res.steps - 1] == arrived
+
+
+# --- W3: run(seed=, on_step=, gate_widths=); checks (a) to (c) of PLAN 1.1 --------------------
+def chain(tmp_path, name, corridors="0-1 1-2", positions=None, destinations=(2,), minutes=30, **kw):
+    """Gate 0 and leaf venues on 60 m walkways, with the settings the twin uses."""
+    positions = positions or {0: (0, 0), 1: (60, 0), 2: (120, 0)}
+    return make_network(corridors, positions, [0], list(destinations), demand="zero", short_links="error",
+                        origin_queue=True, minutes=minutes, link_defaults={"release_lone_walkers": True},
+                        folder=tmp_path / name, **kw)
+
+
+def test_each_gate_gets_its_own_arrivals(tmp_path):
+    """Check (a): arrivals per gate from an array; everyone enters on time."""
+    folder, _ = build(tmp_path, origin_queue=True)
+    plans = {0: np.tile([0.0, 2.0, 4.0, 6.0, 2.0], 6), 1: np.full(30, 2.0)}
+    res = run(network_dir=folder, arrivals=plans, seed=1)
+    for g, plan in plans.items():
+        entered = res.network.nodes[g].virtual_incoming_link.cumulative_outflow
+        assert np.array_equal(entered[1:31], np.cumsum(plan))   # step t sends arrivals[t - 1]
+
+
+def test_od_weights_can_change_during_the_night(tmp_path):
+    """Check (b): OD weights as arrays, or written by on_step, send people to another venue."""
+    folder = chain(tmp_path, "od", "0-1 1-2 1-3", {0: (0, 0), 1: (60, 0), 2: (120, 0), 3: (60, 60)}, (2, 3))
+
+    def arrived(**kw):
+        res = run(network_dir=folder, arrivals={0: np.full(60, 3.0)}, seed=1, **kw)
+        return [res.network.nodes[v].virtual_outgoing_link.cumulative_inflow[: res.steps] for v in (2, 3)]
+
+    def flip(net, t):
+        if t == 30:
+            net.od_manager.od_flows[(0, 2)][t - 1:] = 0.0
+            net.od_manager.od_flows[(0, 3)][t - 1:] = 1.0
+
+    at2, at3 = arrived(od={"0_2": switch(1, 0, 30, 180), "0_3": switch(0, 1, 30, 180)})
+    assert at3[30] == 0 and at2[-1] > 60 and at3[-1] > 60 and at2[-1] + at3[-1] == 180
+    by_hook = arrived(od={"0_2": 1, "0_3": 0}, on_step=flip)
+    assert np.array_equal(at2, by_hook[0]) and np.array_equal(at3, by_hook[1])
+
+
+def test_a_copy_of_the_night_repeats_exactly(tmp_path):
+    """Check (c): a roll-out copies the network in on_step; the same random state repeats the next
+    30 minutes exactly, another state doesn't."""
+    folder, _ = build(tmp_path, origin_queue=True, minutes=40, link_defaults={"release_lone_walkers": True})
+    snap = {}
+
+    def take(net, t):
+        if t == 60:
+            snap["same"], snap["other"] = copy.deepcopy(net), copy.deepcopy(net)
+            snap["state"] = np.random.get_state()
+
+    res = run(network_dir=folder, arrivals={g: np.full(120, 5.0) for g in GATES}, seed=3, on_step=take)
+
+    def replay(branch):
+        for t in range(60, 240):
+            branch.network_loading(t)
+        return np.stack([l.density[60:240] for l in branch.links.values() if hasattr(l, "density")])
+
+    night = np.stack([l.density[60:240] for l in res.network.links.values() if hasattr(l, "density")])
+    np.random.set_state(snap["state"])
+    assert np.array_equal(night, replay(snap["same"]))
+    np.random.seed(99)
+    assert not np.array_equal(night, replay(snap["other"]))
+
+
+def test_seed_rules_the_run_even_with_a_rush(tmp_path):
+    """The rush pattern reseeds numpy while the network is built, so run(seed=) seeds again after.
+    (Every node sends a rush here, so flows meet head-on and random draws shape the result.)"""
+    folder, _ = build(tmp_path, demand="single_peak")
+
+    def densities(seed):
+        res = run(network_dir=folder, seed=seed)
+        return np.stack([l.density for l in res.network.links.values() if hasattr(l, "density")])
+
+    first = densities(1)
+    assert np.array_equal(first, densities(1)) and not np.array_equal(first, densities(2))
+
+
+def test_on_step_runs_before_every_step(tmp_path):
+    folder, _ = build(tmp_path, origin_queue=True)
+    seen = []
+
+    def hook(net, t):
+        seen.append(t)
+        if t == 10:
+            net.nodes[3].demand[t - 1] += 25   # step t sends demand[t - 1]: these leave now
+
+    res = run(network_dir=folder, seed=1, on_step=hook)
+    out = res.network.nodes[3].virtual_incoming_link.outflow
+    assert seen == list(range(1, res.steps))
+    assert out[10] == 25 and out.sum() == 25
+
+
+def test_gate_widths_set_one_direction(tmp_path):
+    folder = chain(tmp_path, "gate")
+    rush = {0: np.full(20, 10.0)}
+    res = run(network_dir=folder, arrivals=rush, seed=1, gate_widths={(0, 1): 0.5})
+    net = res.network
+    assert net.nodes[0].virtual_incoming_link.outflow.max() <= 11   # 0.5 m x 2 /m2 x 1.1 m/s x 10 s
+    assert net.links[(0, 1)].back_gate_width == 0.5 and net.links[(1, 0)].back_gate_width == 3.0
+    shut = np.where(np.arange(res.steps + 1) < 30, 0.0, 3.0)   # closed for the first 5 minutes
+    entered = run(network_dir=folder, arrivals=rush, seed=1, gate_widths={"0-1": shut}
+                  ).network.nodes[0].virtual_incoming_link.cumulative_outflow
+    assert entered[29] == 0 and entered[30] > 0 and entered[res.steps - 1] == 200
+
+
+@pytest.mark.parametrize("widths, message", [
+    ({(0, 2): 1.0}, "there is no walkway 0-2"),
+    ({(0, 1): np.ones(5)}, "need 181 values"),
+    ({(0, 1): -1.0}, "can't be negative"),
+])
+def test_bad_gate_widths_raise(tmp_path, widths, message):
+    with pytest.raises(ValueError, match=message):
+        run(network_dir=chain(tmp_path, "bad"), gate_widths=widths)
