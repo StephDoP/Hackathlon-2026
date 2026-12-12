@@ -6,6 +6,8 @@ date: 2026-12-12
 
 # M2 handover: nights on the NIBIRU map (Stefan's Mac, 12 Dec, 15:45)
 
+
+
 What the Claude terminal on M2's Mac (Stefan, GitHub popica07) built today, how to use it on another machine, and what M2 does next. Details: [[m2-simulated-nights]] (data card). Plan: [[PLAN (WIP)]]. Engine and core-machine plan: [[engine-for-the-twin]], [[plan-core-machine]].
 
 ## State in one table
