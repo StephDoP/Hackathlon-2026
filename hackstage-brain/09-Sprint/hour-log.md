@@ -59,3 +59,8 @@ One entry per checkpoint or notable event, as `### H+NN (HH:MM) - who`, then 1 t
 - E3 done (change P2): venues serve at most so many people a minute (`sink_capacity`), and the twin can close and reopen them during the run. Toilets at 4/min with 20/min arriving: at most 4 a minute, a queue of 164 on the walkway in front, all 200 served by minute 52.
 - Found and fixed an upstream bug (P6, opt-in, on in `params.txt`): a walkway's smoothing kept a lone walker on it forever, and at 1 person a step trips took twice the free-flow time (219 s against 109 s). With P6 everyone arrives and trips take 110 s.
 - Still open: a junction keeps the last 2 or 3 people of a flow until someone else comes (about 0.01 people/m²). PedNStream's suite unchanged (62 passed, 1 error); 55 of our tests pass. Next: E4. Not committed.
+
+### H+04 (14:45) - M1
+- Committed E1 to E3 locally (`db42b3b` code, `422dd68` vault), not pushed. The map landed at 13:40 (untracked): it passes the engine's rules (14 leaf gates and venues, no walkway under 11 m), and its own test run hit the junction rounding (41 people held).
+- E4 done (change W3): `run(seed=, on_step=, gate_widths=)`. The four checks of PLAN 1.1 pass, including roll-outs by `copy.deepcopy` (3 ms, exact repeat). Track E is complete; 64 of our tests pass.
+- Message to M2 and M3: [[engine-for-the-twin]]. Push point: M1 decides. Proposed next: P7 (junction rounding), then a check of the map files, then track C. Not committed.
