@@ -11,7 +11,7 @@ import pytest
 
 from ml.data import check_night_table
 from twin import schedule, validate
-from twin.night import FROZEN_MIN, STEPS_PER_MIN, quality, run_night
+from twin.night import FROZEN_MIN, STEPS_PER_MIN, quality, run_night, standstills
 from twin.schedule import N_MIN
 
 TPL = schedule.load_template()
@@ -56,6 +56,7 @@ def test_people_are_conserved_every_minute():
     assert beh.stock.sum() > 1000                        # and many of them are at venues
     q = quality(beh)
     assert q["frozen_walkway_min"] == -1 and q["frozen_walkway"] == ""     # nothing froze
+    assert 0 <= q["longest_standstill_min"] < FROZEN_MIN
     assert q["people_on_walkways_at_end"] > 0
 
 
@@ -128,15 +129,32 @@ def test_a_rollout_repeats_the_next_30_minutes():
 
 def test_a_frozen_walkway_is_reported():
     """Keep the Arena's door shut (sink 0 every step): the queue on its access walkway holds people
-    and lets nobody out, so after FROZEN_MIN minutes it is reported as frozen."""
+    and lets nobody out, so after FROZEN_MIN (30) minutes it is reported as frozen."""
     sc = rush(17, people=8000, minutes=20)
 
     def hook(net, t, beh):
         beh(net, t)
         net.nodes[2].sink_per_step = 0.0
 
-    beh, net = run_night(sc, ZONES, TPL, minutes=45, on_step=hook)
+    beh, net = run_night(sc, ZONES, TPL, minutes=60, on_step=hook)
     q = quality(beh)
     u, v = beh.L.access[2][1], 2
     assert q["frozen_walkway"] == f"{u}->{v}"
-    assert FROZEN_MIN <= q["frozen_walkway_min"] < 45
+    assert FROZEN_MIN <= q["frozen_walkway_min"] < 60
+    assert q["longest_standstill_min"] >= FROZEN_MIN
+
+
+def test_standstills_follow_m1s_rule():
+    """30 minutes holding people and letting out under 1 person in total (M1, D-016)."""
+    mins = 60
+    held, out = np.ones((4, mins), bool), np.zeros((4, mins))
+    out[0] = 0.0                                   # 0: holds people, lets nobody out: frozen at minute 29
+    out[1, 15:] = np.arange(1, mins - 14) * 5.0    # 1: stands still 15 min against a crowd, then walks off
+    out[2] = np.arange(1, mins + 1) * 0.3          # 2: a slow trickle, 0.3 people a minute
+    held[3, :40] = False                           # 3: empty until a crowd steps on at minute 40
+    run = standstills(held, out)
+    assert run[0, FROZEN_MIN - 2] == FROZEN_MIN - 1 and run[0, FROZEN_MIN - 1] == FROZEN_MIN
+    assert run[1].max() == 15
+    assert run[2].max() == 3                       # 3 minutes let out 0.9 people, 4 minutes 1.2
+    assert run[3, 39] == 0 and run[3].max() == mins - 40
+    assert (run[1:] < FROZEN_MIN).all()

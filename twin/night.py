@@ -63,7 +63,8 @@ PATH_FREE = 2.0              # people/m2 on a route's walkways before people sta
 PATH_SCALE = 1.0             # utility lost per person/m2 above PATH_FREE on the worst walkway of the best route
 HOLD_DENSITY = 4.5           # people/m2 just outside a gate or venue exit at which stewards hold people
 JAMMED = 5.5                 # people/m2 on a walkway (both directions) counted as jammed (k_jam is 6)
-FROZEN_MIN = 10              # minutes a walkway holds people and moves nobody before it counts as frozen (M1)
+FROZEN_MIN = 30              # minutes a walkway holds people and lets out < 1 before it counts as frozen (M1, D-016):
+                             # people walking against a dense crowd stand still 10 to 16 min, then walk off
 
 
 class Layout:
@@ -155,15 +156,14 @@ class Behaviour:
         self.exit_width = {}                 # gate or venue -> its normal entry width onto its walkway
         self.held = np.zeros(N_MIN)          # exit-steps on hold at gates and venues, per minute (report)
         self.jammed = np.zeros(N_MIN)        # people on jammed walkways, per minute (report: crowding)
-        self.still = np.zeros(len(L.directed), dtype=int)   # minutes each walkway has held people and moved nobody
-        self.frozen_min = -1                 # first minute a walkway has been frozen for FROZEN_MIN minutes
-        self.frozen_walkway = ""             # which walkway that was, "u->v"
+        self.held_min = np.zeros((len(L.directed), N_MIN), bool)   # walkway direction held >= 1 person at every step of the minute
+        self.out_cum = np.zeros((len(L.directed), N_MIN))         # people it has let out since 18:00, at the end of the minute
         self.walkers_end = 0.0               # people on the walkways at the last recorded minute
 
     def __deepcopy__(self, memo):
         new = copy.copy(self)               # the layout and the scenario are shared and never change
         for k in ("rng", "stock", "seen", "p_step", "turned", "door_open", "crowd", "wait", "out", "residual", "_prev",
-                  "exit_width", "held", "jammed", "still"):
+                  "exit_width", "held", "jammed", "held_min", "out_cum"):
             setattr(new, k, copy.deepcopy(getattr(self, k), memo))
         return new
 
@@ -292,9 +292,8 @@ class Behaviour:
         wait_g = np.array([net.nodes[g].backlog_series[i] for g in L.gates])
         people[L.gate_z] = np.minimum(people[L.gate_z] + wait_g, L.jam)
         queue[L.gate_z] = wait_g
-        prev = self._prev
         inflow, outflow = self._flows(net, i)
-        self._frozen(net, m, i, prev)
+        self._walkways(net, m, i)
         self.walkers_end = on_links
         inflow[L.gate_z] += self.gate_arrivals[:, m]
         o = self.out
@@ -310,17 +309,14 @@ class Behaviour:
         self.wait = queue[L.venue_z] / L.rate
         self.recorded = m + 1
 
-    def _frozen(self, net, m: int, i: int, prev) -> None:
-        """Per walkway and direction: minutes in a row it has held people (1 or more) and let nobody
-        out. The first time one reaches FROZEN_MIN, note the minute and the walkway."""
-        L, cum = self.L, self._prev[0]
-        for j, key in enumerate(L.directed):
-            moved = cum[key][1] - (prev[0][key][1] if prev else 0.0)
-            holds = net.links[key].num_pedestrians[i] >= 1
-            self.still[j] = self.still[j] + 1 if holds and moved < 0.5 else 0
-        if self.frozen_min < 0 and (self.still >= FROZEN_MIN).any():
-            u, v = L.directed[int(np.argmax(self.still >= FROZEN_MIN))]
-            self.frozen_min, self.frozen_walkway = m, f"{u}->{v}"
+    def _walkways(self, net, m: int, i: int) -> None:
+        """Per walkway and direction, for minute m (steps i-5 to i): did it hold 1 person or more at
+        every step, and how many people has it let out since 18:00 (for standstills())."""
+        lo = max(i - STEPS_PER_MIN + 1, 0)
+        for j, key in enumerate(self.L.directed):
+            link = net.links[key]
+            self.held_min[j, m] = link.num_pedestrians[lo:i + 1].min() >= 1
+            self.out_cum[j, m] = link.cumulative_outflow[i]
 
     def _flows(self, net, i: int) -> tuple[np.ndarray, np.ndarray]:
         """People crossing each zone's edge since the last record (fully mixed at every node)."""
@@ -394,16 +390,49 @@ def run_night(sc: Scenario, zones: pd.DataFrame, tpl: dict | None = None, contra
     return beh, res.network
 
 
+def standstills(held: np.ndarray, out_cum: np.ndarray) -> np.ndarray:
+    """Standstill length per walkway direction (rows) and minute (columns): the longest stretch of
+    minutes ending at that minute in which the walkway held 1 person or more at every step and let
+    out fewer than 1 person in total. held: bool, out_cum: people let out since 18:00, both at the
+    end of each minute. A crowd that has just stepped onto an empty walkway starts at 0."""
+    n, mins = held.shape
+    before = np.hstack([np.zeros((n, 1)), out_cum])      # before[:, s] = people let out before minute s
+    rows, start = np.arange(n), np.zeros(n, dtype=int)
+    run = np.zeros((n, mins), dtype=int)
+    for m in range(mins):
+        start = np.where(held[:, m], start, m + 1)
+        while True:
+            moved = (start <= m) & (before[:, m + 1] - before[rows, np.minimum(start, m)] >= 1.0)
+            if not moved.any():
+                break
+            start = start + moved
+        run[:, m] = m + 1 - start
+    return run
+
+
 def quality(beh: Behaviour) -> dict:
-    """Per-night checks for the data-quality report (quality.csv).
-    frozen_walkway_min: first minute in which a walkway (one direction) has held people but moved
-    nobody for FROZEN_MIN minutes, -1 if never; frozen_walkway names it. max_people_jammed: most
-    people at once on walkways at 5.5/m2 or more (a crowding measure, not a freeze)."""
+    """Per-night checks for the data-quality report (quality.csv); recorded, never raised on.
+    frozen_walkway_min: first minute at which a walkway direction has held 1 person or more for the
+    whole previous FROZEN_MIN (30) minutes and let out fewer than 1 person in them, -1 if never;
+    frozen_walkway names it ("u->v"). longest_standstill_min: the longest such stretch of the night,
+    any length. max_people_jammed: most people at once on walkways at 5.5/m2 or more (a crowding
+    measure, not a freeze)."""
     m = beh.recorded
+    run = standstills(beh.held_min[:, :m], beh.out_cum[:, :m])
+    frozen_min, frozen = -1, ""
+    hit = np.flatnonzero((run >= FROZEN_MIN).any(axis=0))
+    if len(hit):
+        frozen_min = int(hit[0])
+        u, v = beh.L.directed[int(np.argmax(run[:, frozen_min]))]
+        frozen = f"{u}->{v}"
+    longest = int(run.max()) if run.size else 0
+    u, v = beh.L.directed[int(np.unravel_index(np.argmax(run), run.shape)[0])] if longest else ("", "")
     return {
         "max_abs_residual": float(np.nanmax(np.abs(beh.residual[:m]))),
-        "frozen_walkway_min": int(beh.frozen_min),
-        "frozen_walkway": beh.frozen_walkway,
+        "frozen_walkway_min": frozen_min,
+        "frozen_walkway": frozen,
+        "longest_standstill_min": longest,
+        "longest_standstill_walkway": f"{u}->{v}" if longest else "",
         "max_people_jammed": float(beh.jammed[:m].max()),
         "people_on_walkways_at_end": float(beh.walkers_end),
         "people_on_site_at_end": float(beh.out["people"][:, m - 1].sum()),
