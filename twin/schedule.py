@@ -10,6 +10,7 @@ exists, otherwise twin/provisional_zones.csv (PROVISIONAL).
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -62,12 +63,27 @@ def default_zones() -> Path:
 def load_zones(path: Path | None = None) -> pd.DataFrame:
     zones = pd.read_csv(path or default_zones(), encoding="utf-8", keep_default_na=False, dtype={"zone_id": str})
     zones["area_m2"] = zones["area_m2"].astype(float)
+    if "hosts" not in zones:
+        zones["hosts"] = ""
+    for col in ("walk_m", "via"):
+        if col in zones:
+            zones[col] = zones[col].map(json.loads)
     return zones
+
+
+def hosted(zones: pd.DataFrame) -> dict[str, str]:
+    """Stage name -> zone id for stages the map draws as a building inside another zone (column hosts)."""
+    return {s: z for z, h in zip(zones["zone_id"], zones["hosts"]) for s in str(h).split(";") if s}
+
+
+def stage_zones(zones: pd.DataFrame) -> np.ndarray:
+    """True for zones where sets play: venues, music spots and zones hosting a stage building."""
+    return (zones["type"].isin(["venue", "music_spot"]) | (zones["hosts"].astype(str) != "")).to_numpy()
 
 
 def zone_ids_by_name(zones: pd.DataFrame, names) -> dict[str, str]:
     """Map template venue names to zone ids; fail loudly if the map lacks one."""
-    lookup = dict(zip(zones["name"], zones["zone_id"]))
+    lookup = dict(zip(zones["name"], zones["zone_id"])) | hosted(zones)
     missing = sorted(set(names) - set(lookup))
     if missing:
         raise KeyError(f"venues in the template are missing from the zones table: {missing}")
@@ -203,7 +219,8 @@ def randomise_night(night_id: int, seed: int, tpl: dict, zones: pd.DataFrame, ki
     r = tpl["ranges"]
     names = list(tpl["stages"]) + list(tpl["entrances"])
     zone_of = zone_ids_by_name(zones, names)
-    area = dict(zip(zones["name"], zones["area_m2"]))
+    zone_area = dict(zip(zones["zone_id"], zones["area_m2"]))
+    area = {n: zone_area[z] for n, z in zone_of.items()}
     stress = tpl["stress"] if kind == "stress" else None
 
     if stress:

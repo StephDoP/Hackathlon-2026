@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from ml.data import check_night_table
-from twin.schedule import HIDDEN, N_MIN, Scenario, to_min, zone_ids_by_name
+from twin.schedule import HIDDEN, N_MIN, Scenario, stage_zones, to_min, zone_ids_by_name
 from twin.zone_model import ADMIT_DENSITY, JAM_DENSITY, REGION_HOPS, STAY
 
 META_COLUMNS = ["night_id", "seed", "split", "attendance_expected", "arrival_profile",
@@ -27,9 +27,16 @@ def check_zones(zones: pd.DataFrame, tpl: dict) -> None:
     _fail(zones["zone_id"].is_unique, "duplicate zone ids")
     _fail((zones["area_m2"].astype(float) > 0).all(), "a zone has no area")
     _fail(zones["region"].isin({r for r, _ in REGION_HOPS}).all(), "a zone has no region (N, C or S)")
+    if "walk_m" in zones:
+        w = np.array(zones["walk_m"].tolist(), dtype=float)
+        _fail(w.shape == (len(zones), len(zones)) and np.isfinite(w).all() and (w >= 0).all(), "walk_m must give a walking distance to every zone")
     ids = zone_ids_by_name(zones, list(tpl["stages"]) + list(tpl["entrances"]))
     ztype = zones.set_index("zone_id")["type"]
-    _fail(all(ztype[ids[s]] in ("venue", "music_spot") for s in tpl["stages"]), "a stage in the template is not a venue or music spot on the map")
+    if "via" in zones:
+        crossed = {w for v in zones["via"] for shares in v.values() for w in shares}
+        _fail(all(ztype.get(w) == "walkway" for w in crossed), "a path crosses a zone that is not a walkway")
+    is_stage = dict(zip(zones["zone_id"], stage_zones(zones)))
+    _fail(all(is_stage[ids[s]] for s in tpl["stages"]), "a stage in the template is not a venue, music spot or stage building on the map")
     _fail(all(ztype[ids[e]] == "entrance" for e in tpl["entrances"]), "an entrance in the template is not an entrance zone on the map")
     served = zones[zones["type"].isin(list(STAY) + ["entrance"])]
     walkway_of = served["access_walkway"].map(ztype)
@@ -37,16 +44,16 @@ def check_zones(zones: pd.DataFrame, tpl: dict) -> None:
 
 
 def check_lineup(lu: pd.DataFrame, zones: pd.DataFrame, tpl: dict) -> None:
-    stages = zones.set_index("zone_id")["type"]
-    _fail(lu["zone_id"].isin(stages.index).all(), "line-up refers to a zone that is not on the map")
-    _fail(lu["zone_id"].map(stages).isin(["venue", "music_spot"]).all(), "a set is placed on a zone that is not a stage or music spot")
+    is_stage = pd.Series(stage_zones(zones), index=zones["zone_id"])
+    _fail(lu["zone_id"].isin(is_stage.index).all(), "line-up refers to a zone that is not on the map")
+    _fail(lu["zone_id"].map(is_stage).all(), "a set is placed on a zone that is not a stage or music spot")
     _fail(lu["act"].is_unique, "an artist plays twice in one night")
     _fail(((lu.start_min >= 0) & (lu.end_min <= N_MIN)).all(), "a set falls outside 18:00-03:30")
     _fail((lu.end_min - lu.start_min >= 20).all(), "a set is shorter than 20 minutes")
     _fail(lu["impact"].between(0, 1).all(), "an impact factor is outside 0-1")
     gap = tpl["night"]["changeover_min"]
-    for zid, g in lu.sort_values("start_min").groupby("zone_id"):
-        _fail((g.start_min.to_numpy()[1:] >= g.end_min.to_numpy()[:-1] + gap).all(), f"sets overlap on {zid}")
+    for stage, g in lu.sort_values("start_min").groupby("zone_name"):
+        _fail((g.start_min.to_numpy()[1:] >= g.end_min.to_numpy()[:-1] + gap).all(), f"sets overlap on {stage}")
 
 
 def check_scenario(sc: Scenario, zones: pd.DataFrame, tpl: dict) -> None:
@@ -80,7 +87,7 @@ def check_table(df: pd.DataFrame, sc: Scenario, zones: pd.DataFrame) -> None:
     area = df["zone_id"].map(zones.set_index("zone_id")["area_m2"])
     _fail(np.allclose(df["density"], df["people"] / area, atol=1e-3), "density is not people / area")
     ztype = df["zone_id"].map(zones.set_index("zone_id")["type"])
-    stage = ztype.isin(["venue", "music_spot"])
+    stage = df["zone_id"].map(dict(zip(zones["zone_id"], stage_zones(zones))))
     dest = ~ztype.isin(["entrance", "walkway", "junction", "exit"])
     _fail((df.loc[dest, "density"] <= ADMIT_DENSITY + 1e-6).all(), "a venue, bar or stand holds more than its admission limit")
     _fail((df.loc[ztype == "entrance", "density"] <= JAM_DENSITY + 1e-6).all(), "an entrance queue exceeds jam density")
