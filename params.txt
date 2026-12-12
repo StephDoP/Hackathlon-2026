@@ -16,6 +16,33 @@ train = 0.70             # training
 val = 0.15               # validation: early stopping, the conformal band, alert thresholds
 test = 0.15              # test: the reported numbers
 
+[density]                # crowding in a zone, people per m2 (PLAN, Contracts: colour bands)
+green = 3.0              # below this a zone is calm; a "new hotspot" rises from below it
+amber = 4.0              # a hotspot: the forecaster warns before a zone gets here
+red = 5.0                # dangerous
+episode_gap_min = 10     # an amber episode ends after this many minutes below amber
+
+[forecast]
+horizons = [10, 20, 30]  # minutes ahead; one model per horizon
+history_min = 15         # rows start this far into the night (18:15), so every lag has data
+
+[alerts]                 # the same rule for every method (PLAN, Evaluation protocol)
+false_per_night = 2.0    # false-alert budget: each method's threshold is set on the validation nights to stay within it
+lead_min = 30            # an alert is true if amber follows within this many minutes; an episode counts as caught
+                         # if an alert came at most this far ahead of it
+
+[lightgbm]               # the point forecaster, one LGBMRegressor per horizon (PLAN, Forecaster design)
+num_leaves = 63
+learning_rate = 0.05
+n_estimators = 2000      # at most; early stopping on the validation nights picks fewer
+early_stopping_rounds = 100
+min_child_samples = 50
+subsample = 0.8          # share of rows per tree
+subsample_freq = 1
+colsample_bytree = 0.8   # share of features per tree
+n_jobs = 12              # threads; on M1's laptop 12 ms a tree (6 and 20 threads: 14 ms; 12 Dec, C6).
+                         # Keep it fixed: other thread counts give slightly different models
+
 [engine]                 # the PedNStream twin (third_party/), passed to make_network()
 unit_time = 10           # seconds per simulation step
 free_flow_speed = 1.1    # walking speed on an empty walkway, m/s
@@ -36,7 +63,6 @@ beta = 2.0               # weight on crowding
 omega = 1.0              # weight on walkway capacity
 std_dev = 0.0            # random noise in route choice
 
-# Added when their code exists: amber and red densities (4 and 5 people/m2, step C3),
-# forecast horizons (10, 20, 30 min, C4), false alerts per night (2, C7), the number of
+# Added when their code exists: the number of
 # nights (100, M2's make_nights), service rates per venue type (people per minute, with the
 # venue list from the map; the engine takes them as make_network(sink_capacity={node: rate})).

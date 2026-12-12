@@ -20,6 +20,31 @@ train = 0.70
 val = 0.15
 test = 0.15
 
+[density]
+green = 3.0
+amber = 4.0
+red = 5.0
+episode_gap_min = 10
+
+[forecast]
+horizons = [10, 20, 30]
+history_min = 15
+
+[alerts]
+false_per_night = 2.0
+lead_min = 30
+
+[lightgbm]
+num_leaves = 63
+learning_rate = 0.05
+n_estimators = 2000
+early_stopping_rounds = 100
+min_child_samples = 50
+subsample = 0.8
+subsample_freq = 1
+colsample_bytree = 0.8
+n_jobs = 8
+
 [engine]
 unit_time = 10
 free_flow_speed = 1.1
@@ -59,6 +84,11 @@ def test_values_and_types(tmp_path):
     assert p.split.fractions == (0.70, 0.15, 0.15)
     assert p.engine.unit_time == 10.0 and isinstance(p.engine.unit_time, float)
     assert p.engine.origin_queue is True and p.route_choice.k_paths == 2
+    assert (p.density.green, p.density.amber, p.density.red, p.density.episode_gap_min) == (3.0, 4.0, 5.0, 10)
+    assert p.forecast.horizons == [10, 20, 30] and p.forecast.history_min == 15
+    assert p.alerts.false_per_night == 2.0 and p.alerts.lead_min == 30
+    kwargs = p.lightgbm.model_kwargs()
+    assert kwargs["num_leaves"] == 63 and "early_stopping_rounds" not in kwargs
 
 
 @pytest.mark.parametrize("old, new, message", [
@@ -71,6 +101,13 @@ def test_values_and_types(tmp_path):
     ("train = 0.70", "train = 0.80", "add up to 1"),
     ("k_jam = 6.0", "k_jam = 2.0", "must be above k_critical"),
     ('end = "03:30"', 'end = "3h30"', "HH:MM"),
+    ("red = 5.0", "red = 3.0", "amber < red"),
+    ("green = 3.0", "green = 4.5", "green < amber"),
+    ("episode_gap_min = 10", "episode_gap_min = 10.0", "episode_gap_min must be int"),
+    ("horizons = [10, 20, 30]", "horizons = [30, 10]", "rising"),
+    ("horizons = [10, 20, 30]", "horizons = [10, 20.5]", "whole minutes"),
+    ("subsample = 0.8", "subsample = 1.5", "subsample must be above 0 and at most 1"),
+    ("lead_min = 30", "lead_min = 0", "lead_min must be 1 or more"),
 ])
 def test_mistakes_are_refused(tmp_path, old, new, message):
     with pytest.raises(ValueError, match=message):
