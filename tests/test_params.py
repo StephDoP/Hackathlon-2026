@@ -56,6 +56,7 @@ short_links = "error"
 origin_queue = true
 release_lone_walkers = true
 release_turn_remainders = true
+share_walkway_ends = true
 
 [route_choice]
 k_paths = 2
@@ -128,4 +129,5 @@ def test_network_kwargs_reach_the_network_file(tmp_path):
     assert sim["simulation_steps"] == 3420 and sim["unit_time"] == 10.0 and sim["origin_queue"] is True
     assert cfg["default_link"]["k_jam"] == 6.0 and sim["path_finder"]["temp"] == 5.0
     assert cfg["default_link"]["release_lone_walkers"] is True and sim["release_turn_remainders"] is True
+    assert sim["share_walkway_ends"] is True
     assert all(d == {"pattern": "constant", "base_lambda": 0} for d in cfg["demand"].values())

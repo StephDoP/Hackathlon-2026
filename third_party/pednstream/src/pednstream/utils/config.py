@@ -197,6 +197,8 @@ def load_config(config_path: str) -> dict:
         "sink_capacity": config["simulation"].get("sink_capacity", {}),
         # Hackstage change P7: opt-in, junctions also send the people rounding holds back
         "release_turn_remainders": config["simulation"].get("release_turn_remainders", False),
+        # Hackstage change P8: opt-in, both directions share each walkway end by demand
+        "share_walkway_ends": config["simulation"].get("share_walkway_ends", False),
         "seed": config["simulation"].get("seed", None),
         "path_finder": path_finder_params,
         "default_link": config["default_link"],

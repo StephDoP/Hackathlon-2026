@@ -285,6 +285,7 @@ def make_network(
     route_choice: Optional[Dict] = None,
     sink_capacity: Optional[Dict] = None,
     release_turn_remainders: bool = False,
+    share_walkway_ends: bool = False,
 ) -> Path:
     """Write your own PedNStream network to a folder and return the folder, for run(network_dir=...).
 
@@ -319,6 +320,9 @@ def make_network(
         release_turn_remainders: junctions also send the people that rounding each turn down
             would hold back, to turns drawn in proportion to the remainders
             (simulation.release_turn_remainders; PedNStream change P7).
+        share_walkway_ends: where a walkway ends, the people coming out and the people going in
+            share its width in proportion to their numbers, so that two crowds meeting head-on
+            can't block each other for good (simulation.share_walkway_ends; PedNStream change P8).
 
     Every origin -> destination pair (origin != destination) gets OD weight 1; change the weights
     and arrivals per run with run(od=..., arrivals=...). The folder holds a normal PedNStream
@@ -409,6 +413,8 @@ def make_network(
         config["simulation"]["sink_capacity"] = {int(n): float(r) for n, r in sink_capacity.items()}
     if release_turn_remainders:  # the same (P7)
         config["simulation"]["release_turn_remainders"] = True
+    if share_walkway_ends:  # the same (P8)
+        config["simulation"]["share_walkway_ends"] = True
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     with open(folder / "sim_params.yaml", "w") as f:

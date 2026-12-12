@@ -54,6 +54,7 @@ short_links = "error"    # "error": refuse links shorter than one step of walkin
 origin_queue = true      # true: people who can't enter a full gate or venue exit wait; false: they are dropped
 release_lone_walkers = true  # true: a person who can leave a walkway does; false: upstream, where a lone walker can wait forever
 release_turn_remainders = true  # true: junctions also send the people that rounding each turn down holds back; false: upstream, where the last of a flow can wait forever
+share_walkway_ends = true  # true: people coming out of and going into a walkway share its end by their numbers; false: upstream, where two crowds meeting head-on can block each other for good
 
 [route_choice]           # how people choose between routes (logit over the k shortest routes)
 k_paths = 2              # routes per origin-destination pair

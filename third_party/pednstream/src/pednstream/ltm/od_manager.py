@@ -51,7 +51,9 @@ class ODManager:
             if isinstance(
                 flow, (int, float)
             ):  # if the element in od_flows is a single value
-                self.od_flows[(o, d)] = np.full(self.simulation_steps + 1, flow)
+                # Hackstage change P9: decimals, so that weights written during the run keep
+                # their fractions (a whole-number weight gave a whole-number array)
+                self.od_flows[(o, d)] = np.full(self.simulation_steps + 1, flow, dtype=float)
             else:
                 if (
                     len(flow) != self.simulation_steps + 1
@@ -59,7 +61,7 @@ class ODManager:
                     raise ValueError(
                         f"Flow array length for OD pair ({o},{d}) must match simulation_steps"
                     )
-                self.od_flows[(o, d)] = np.array(flow)
+                self.od_flows[(o, d)] = np.array(flow, dtype=float)  # Hackstage change P9
 
     def get_od_flow(self, origin: int, destination: int, time_step: int) -> float:
         """Get flow for specific OD pair at time step"""

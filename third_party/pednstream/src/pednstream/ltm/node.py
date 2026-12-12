@@ -1,7 +1,7 @@
 import numpy as np
 from collections import defaultdict
 from scipy.optimize import linprog
-from .link import BaseLink
+from .link import BaseLink, Separator  # Hackstage change P8: Separator
 
 
 class Node:
@@ -36,6 +36,10 @@ class Node:
         # Hackstage change P7 (opt-in, set by Network): a junction also sends the people that
         # rounding each turn down would hold back (RegularNode, classic node model)
         self.release_turn_remainders = False
+        # Hackstage change P8 (opt-in, set by Network): the two directions of a walkway share its
+        # end here in proportion to demand; _walkway_ends: {outgoing index: incoming index}
+        self.share_walkway_ends = False
+        self._walkway_ends = None
         self.mask = None  # for regular node, classic update method
         self.ods_in_turns = {}  # for recording the turns in which od pairs
 
@@ -165,6 +169,7 @@ class Node:
                 s[i] = l.cal_sending_flow(time_step - 1)
 
         # Calculate receiving flows
+        ends = self._shared_ends() if self.share_walkway_ends else {}  # Hackstage change P8
         for j, l in enumerate(self.outgoing_links):
             if (
                 hasattr(self, "virtual_outgoing_link")
@@ -172,6 +177,8 @@ class Node:
             ):
                 # Hackstage change P2: a service capacity, if set, instead of no limit
                 r[j] = self.M if self.sink_per_step is None else self._open_sink()
+            elif j in ends:  # Hackstage change P8: the room alone; the end is shared below
+                r[j] = l.cal_receiving_flow(time_step - 1)
             else:
                 reverse_sending_flow = l.reverse_link.sending_flow[time_step - 1].copy()
                 # raise Warning if reverse_sending_flow is negative
@@ -185,6 +192,8 @@ class Node:
                     time_step - 1, reverse_sending_flow
                 )
                 l.receiving_flow[time_step - 1] = r[j]
+        if ends:  # Hackstage change P8
+            self._share_walkway_ends(s, r, ends, time_step)
 
         # raise Warining if s and r has negative values
         if np.any(s < 0) or np.any(r < 0):
@@ -216,6 +225,46 @@ class Node:
         j = next(k for k, l in enumerate(self.outgoing_links) if l is self.virtual_outgoing_link)
         served = self.q[self.source_num + j]
         self._sink_credit = min(max(self._sink_room - served, 0.0), 1.0)
+
+    def _shared_ends(self) -> dict:
+        """Hackstage change P8: {outgoing index j: incoming index k} of the walkways that end here,
+        where incoming link k is outgoing link j's other direction (a separator's two directions
+        have lanes of their own and keep upstream's rule). Turn i runs from incoming link
+        _turn_from[i] to outgoing link _turn_to[i] (edge layout as in RegularNode._set_edge_flows)."""
+        if self._walkway_ends is None:
+            self._walkway_ends = {
+                j: next(k for k, l in enumerate(self.incoming_links) if l is way_in.reverse_link)
+                for j, way_in in enumerate(self.outgoing_links)
+                if way_in is not self.virtual_outgoing_link and not isinstance(way_in, Separator)
+            }
+            k, j = np.divmod(np.arange(self.edge_num), self.dest_num - 1)
+            self._turn_from, self._turn_to = k, j + (j >= k)
+        return self._walkway_ends
+
+    def _share_walkway_ends(self, s, r, ends: dict, time_step: int):
+        """Hackstage change P8. Upstream, the way into a walkway gets its room minus everyone who
+        wants to come out of the walkway at this end (the other direction's sending flow), and the
+        smoothing of the receiving flow keeps the result: a crowd at jam sends about 0.85 of the
+        width's capacity, so where two crowds meet head-on both ways in can stay at 0 for good.
+        Instead, when the people who want out (x) and the people who want in (e: turning fractions
+        x sending flows, at most the room) need more than the end carries (c: the wider of its two
+        gate openings x k_critical x free-flow speed x step), each direction gets c in proportion
+        to its demand, rounded down to whole people and at least 1; otherwise both pass in full.
+        The room on the walkway still counts both directions, as upstream."""
+        want = np.bincount(self._turn_to, weights=self.turning_fractions * s[self._turn_from],
+                           minlength=self.dest_num)
+        exits = []
+        for j, k in ends.items():
+            way_in, way_out = self.outgoing_links[j], self.incoming_links[k]
+            x, e = s[k], min(want[j], r[j])
+            c = (max(way_in.back_gate_width, way_out.front_gate_width)
+                 * way_in.k_critical * way_in.free_flow_speed * way_in.unit_time)
+            if x > 0 and e > 0 and x + e > c:
+                r[j] = min(r[j], max(np.floor(c * e / (x + e)), 1.0))
+                exits.append((k, max(np.floor(c * x / (x + e)), 1.0)))
+            way_in.receiving_flow[time_step - 1] = r[j]
+        for k, cap in exits:
+            s[k] = min(s[k], cap)
 
     def solve(self, s, r, type="classic"):
         return
