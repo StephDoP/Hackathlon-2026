@@ -2,7 +2,7 @@
 tags: [hackstage, crowd-pilot, twin, pednstream, handover]
 type: tech-note
 date: 2026-12-12
-status: engine ready (track E, E1 to E4, 14:45); for M2 (twin) and M3 (map)
+status: engine ready (track E, E1 to E4, 14:45; junction fix P7, 15:00); for M2 (twin) and M3 (map)
 ---
 
 # The engine for the twin: how M2 and M3 use it
@@ -31,8 +31,9 @@ folder = make_network(corridors, positions, origins=list(range(14)), destination
 ```
 
 - Corridors, positions, lengths, widths and names come from `contracts/links.csv` and `contracts/nodes.csv`.
-- `params.network_kwargs()` adds the night's length (3,420 steps), walking and route choice, zero made-up demand, the entrance queue (P1) and the lone-walker fix (P6).
-- The map passes the engine's rules: all 14 gates and venues have exactly one walkway (needed for service rates), and no walkway is shorter than 11 m (one step of walking).
+- `params.network_kwargs()` adds the night's length (3,420 steps), walking and route choice, zero made-up demand, the entrance queue (P1), the lone-walker fix (P6) and the junction fix (P7).
+- The final map (`hackstage-brain/05-Tech/nibiru-map/`, copies in `contracts/`; 59 points, 79 walkways) passes the engine's rules: all 14 gates and venues have exactly one walkway (needed for service rates), and the shortest walkway is 14.6 m (one step of walking is 11 m). The gates enter by walkways 0→14 (7.1 m wide) and 1→25 (7.5 m).
+- Speed on the final map: 90 simulated minutes take 5 to 24 s here, so a night is about 35 s to 2.5 min.
 
 ## Run a night
 
@@ -67,7 +68,7 @@ Count at the virtual links, not by adding up a node's walkways, which counts thr
 
 ## Known limits
 
-- **Junction rounding** (finding 2c in [[plan-core-machine]]): a junction rounds each turn's flow down, so the last 2 or 3 people of a flow wait in front of it until someone else comes. The map's own test saw it: 41 of the 49 people still on walkways after 45 minutes were held this way ([[05-Tech/nibiru-map/README|map README]]). It adds about 0.01 people/m², harmless for hotspots, but queue clearance and time-to-empty read too long until it's fixed. M1 proposes an opt-in fix (P7).
+- **Junction rounding: fixed (P7, 15:00).** Upstream, a junction rounded each turn's flow down, so the last people of a flow waited in front of it for good: on the map's own test (600 people from the two gates) 61 people never arrived on the final map, 49 on the earlier one ([[05-Tech/nibiru-map/README|map README]]). With `release_turn_remainders = true` (on in `params.txt`) all 600 arrive by minute 18.2 on the final map, turn shares stay as they were and runs are no slower. Queue clearance and time-to-empty are now meaningful.
 - Service rates per venue type and scanning rates per gate aren't set yet: M2 decides them, and they go into `params.txt` with the venue list.
 
 ## What M1 needs next

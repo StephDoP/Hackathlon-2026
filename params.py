@@ -74,6 +74,7 @@ class Engine:
     short_links: str
     origin_queue: bool
     release_lone_walkers: bool
+    release_turn_remainders: bool
 
     def __post_init__(self):
         for name in ("unit_time", "free_flow_speed", "width", "k_critical"):
@@ -165,6 +166,7 @@ def network_kwargs(p: Params | None = None) -> dict:
         "short_links": e.short_links,
         "demand": "zero",
         "origin_queue": e.origin_queue,
+        "release_turn_remainders": e.release_turn_remainders,
         "link_defaults": {"k_critical": e.k_critical, "k_jam": e.k_jam, "gamma": e.gamma,
                           "release_lone_walkers": e.release_lone_walkers},
         "route_choice": {"temp": r.temp, "alpha": r.alpha, "beta": r.beta, "omega": r.omega,

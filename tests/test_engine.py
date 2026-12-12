@@ -363,6 +363,52 @@ def test_gate_widths_set_one_direction(tmp_path):
     assert entered[29] == 0 and entered[30] > 0 and entered[res.steps - 1] == 200
 
 
+def on_walkways(net):
+    """People on every physical walkway, per step."""
+    return sum(l.num_pedestrians for l in net.links.values() if hasattr(l, "num_pedestrians"))
+
+
+# --- P7: junctions also send the people that rounding each turn down holds back -------------
+@pytest.mark.parametrize("p7, stuck", [(False, True), (True, False)])
+def test_the_last_people_get_through_junctions_only_with_p7(tmp_path, p7, stuck):
+    folder, _ = build(tmp_path, origin_queue=True, minutes=30, release_turn_remainders=p7,
+                      link_defaults={"release_lone_walkers": True})
+    res = run(network_dir=folder, arrivals={g: np.full(30, 3.0) for g in GATES}, seed=0)
+    assert (on_walkways(res.network)[res.steps - 1] > 0) == stuck   # 25 min after the last arrival
+
+
+def test_p7_lets_a_venue_at_a_junction_send_a_trickle(tmp_path):
+    """1 person a step split three ways: 0 of 60 leave upstream (see P1); with P7 all do, no queue needed."""
+    folder = make_network("0-1 1-2 1-3", {0: (0, 0), 1: (60, 0), 2: (120, 0), 3: (60, 60)}, [1], [0, 2, 3],
+                          demand="zero", short_links="error", minutes=20, release_turn_remainders=True,
+                          folder=tmp_path / "trickle")
+    res = run(network_dir=folder, arrivals={1: np.full(60, 1.0)}, seed=0)
+    assert res.network.nodes[1].virtual_incoming_link.cumulative_outflow[res.steps - 1] == 60
+
+
+def test_p7_keeps_the_turn_shares(tmp_path):
+    folder = chain(tmp_path, "shares", "0-1 1-2 1-3", {0: (0, 0), 1: (60, 0), 2: (120, 0), 3: (60, 60)}, (2, 3),
+                   minutes=110, release_turn_remainders=True)
+    res = run(network_dir=folder, arrivals={0: np.full(600, 1.0)}, od={"0_2": 3, "0_3": 2}, seed=0)
+    a2, a3 = (res.network.nodes[v].virtual_outgoing_link.cumulative_inflow[res.steps - 1] for v in (2, 3))
+    assert a2 + a3 == 600 and abs(a2 / 600 - 0.6) < 0.02   # OD weights 3:2
+
+
+def test_p7_conserves_people_and_od_labels(tmp_path):
+    """A crowded junction (6-7 is 1 m wide): at every step, everyone who entered has arrived or is
+    on a walkway, no walkway holds fewer than 0 people, and every person keeps an OD label."""
+    folder, _ = build(tmp_path, origin_queue=True, widths={"6-7": 1}, release_turn_remainders=True,
+                      link_defaults={"release_lone_walkers": True})
+    res = run(network_dir=folder, arrivals={g: np.full(30, 20.0) for g in GATES}, seed=0)
+    net, steps = res.network, res.steps
+    entered = sum(net.nodes[o].virtual_incoming_link.cumulative_outflow for o in SITE["origins"])
+    arrived = sum(net.nodes[d].virtual_outgoing_link.cumulative_inflow for d in SITE["destinations"])
+    assert np.allclose(entered[:steps], (arrived + on_walkways(net))[:steps])
+    assert min(l.num_pedestrians.min() for l in net.links.values() if hasattr(l, "num_pedestrians")) >= 0
+    assert net.od_tracker.unlabelled[steps - 1] == 0
+    assert np.isclose(net.od_tracker.entered[steps - 1].sum(), entered[steps - 1])
+
+
 @pytest.mark.parametrize("widths, message", [
     ({(0, 2): 1.0}, "there is no walkway 0-2"),
     ({(0, 1): np.ones(5)}, "need 181 values"),

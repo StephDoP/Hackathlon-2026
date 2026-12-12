@@ -195,6 +195,8 @@ def load_config(config_path: str) -> dict:
         "origin_queue": config["simulation"].get("origin_queue", False),
         # Hackstage change P2: opt-in service capacity, {node: people per minute}
         "sink_capacity": config["simulation"].get("sink_capacity", {}),
+        # Hackstage change P7: opt-in, junctions also send the people rounding holds back
+        "release_turn_remainders": config["simulation"].get("release_turn_remainders", False),
         "seed": config["simulation"].get("seed", None),
         "path_finder": path_finder_params,
         "default_link": config["default_link"],

@@ -33,6 +33,9 @@ class Node:
         self.sink_per_step = None
         self._sink_credit = 0.0
         self._sink_room = 0.0
+        # Hackstage change P7 (opt-in, set by Network): a junction also sends the people that
+        # rounding each turn down would hold back (RegularNode, classic node model)
+        self.release_turn_remainders = False
         self.mask = None  # for regular node, classic update method
         self.ods_in_turns = {}  # for recording the turns in which od pairs
 
@@ -310,9 +313,36 @@ class RegularNode(Node):
                 )  # do not use min # 2
                 flows_list.append(g_ij)
             edge_q = np.floor(np.array(flows_list))
+            if self.release_turn_remainders:  # Hackstage change P7
+                edge_q = self._release_remainders(np.array(flows_list), edge_q, r)
             self._set_edge_flows(edge_q)
             flows = self.A_ub[:, : self.edge_num] @ edge_q
             self.q = np.maximum(0, flows)
             return
         else:
             raise ValueError(f"Invalid type: {type}")
+
+    def _release_remainders(self, g, edge_q, r):
+        """Hackstage change P7. Rounding each turn's flow g down holds back up to one person per
+        turn, so the last people of a flow never left (1 person split 0.5/0.3/0.2 sends 0/0/0).
+        Instead, each incoming walkway sends floor(sum of its turns) people, never more than it
+        holds (its sending flow): the extra people
+        go to turns drawn in proportion to their remainders (systematic sampling, so the count
+        is exact and each turn's expected flow follows its remainder), while the outgoing
+        walkway has room."""
+        n = self.dest_num - 1
+        room = np.floor(r + 1e-9) - self.A_ub[self.source_num:, : self.edge_num] @ edge_q
+        for k in range(self.source_num):
+            turns = slice(k * n, (k + 1) * n)
+            frac = g[turns] - edge_q[turns]
+            extra = int(np.floor(g[turns].sum() + 1e-9) - edge_q[turns].sum())
+            if extra <= 0:
+                continue
+            cum = np.cumsum(frac * extra / frac.sum())
+            picks = np.searchsorted(cum, np.random.random() + np.arange(extra), side="right")
+            for i in np.minimum(picks, np.flatnonzero(frac > 0)[-1]):
+                j = i if i < k else i + 1  # turn i of walkway k leads to outgoing walkway j
+                if room[j] >= 1:
+                    edge_q[k * n + i] += 1
+                    room[j] -= 1
+        return edge_q
