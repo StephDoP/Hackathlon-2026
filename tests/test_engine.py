@@ -394,12 +394,9 @@ def test_p7_keeps_the_turn_shares(tmp_path):
     assert a2 + a3 == 600 and abs(a2 / 600 - 0.6) < 0.02   # OD weights 3:2
 
 
-def test_p7_conserves_people_and_od_labels(tmp_path):
-    """A crowded junction (6-7 is 1 m wide): at every step, everyone who entered has arrived or is
-    on a walkway, no walkway holds fewer than 0 people, and every person keeps an OD label."""
-    folder, _ = build(tmp_path, origin_queue=True, widths={"6-7": 1}, release_turn_remainders=True,
-                      link_defaults={"release_lone_walkers": True})
-    res = run(network_dir=folder, arrivals={g: np.full(30, 20.0) for g in GATES}, seed=0)
+def assert_conserved(res):
+    """At every step, everyone who entered has arrived or is on a walkway, no walkway holds fewer
+    than 0 people, and every person keeps an OD label."""
     net, steps = res.network, res.steps
     entered = sum(net.nodes[o].virtual_incoming_link.cumulative_outflow for o in SITE["origins"])
     arrived = sum(net.nodes[d].virtual_outgoing_link.cumulative_inflow for d in SITE["destinations"])
@@ -407,6 +404,13 @@ def test_p7_conserves_people_and_od_labels(tmp_path):
     assert min(l.num_pedestrians.min() for l in net.links.values() if hasattr(l, "num_pedestrians")) >= 0
     assert net.od_tracker.unlabelled[steps - 1] == 0
     assert np.isclose(net.od_tracker.entered[steps - 1].sum(), entered[steps - 1])
+
+
+def test_p7_conserves_people_and_od_labels(tmp_path):
+    """A crowded junction (6-7 is 1 m wide)."""
+    folder, _ = build(tmp_path, origin_queue=True, widths={"6-7": 1}, release_turn_remainders=True,
+                      link_defaults={"release_lone_walkers": True})
+    assert_conserved(run(network_dir=folder, arrivals={g: np.full(30, 20.0) for g in GATES}, seed=0))
 
 
 @pytest.mark.parametrize("widths, message", [
@@ -417,3 +421,73 @@ def test_p7_conserves_people_and_od_labels(tmp_path):
 def test_bad_gate_widths_raise(tmp_path, widths, message):
     with pytest.raises(ValueError, match=message):
         run(network_dir=chain(tmp_path, "bad"), gate_widths=widths)
+
+
+# --- P8: the two directions share each walkway end by demand --------------------------------
+def head_on(tmp_path, p8, per_step=40.0, steps=30, both=True):
+    """A corridor 0-1-2-3 of three 60 m walkways, 3 m wide (an end carries 3 x 2 x 1.1 x 10 = 66
+    people a step), with the settings the twin uses: `per_step` people a step for `steps` steps
+    walk from end 0 to end 3 and, if `both`, as many from 3 to 0. One hour."""
+    folder = make_network("0-1 1-2 2-3", {0: (0, 0), 1: (60, 0), 2: (120, 0), 3: (180, 0)}, [0, 3], [0, 3],
+                          demand="zero", short_links="error", origin_queue=True, minutes=60,
+                          link_defaults={"release_lone_walkers": True}, release_turn_remainders=True,
+                          share_walkway_ends=p8, folder=tmp_path / f"head_on_{p8}_{both}")
+    arrivals = {0: np.full(steps, per_step), **({3: np.full(steps, per_step)} if both else {})}
+    return run(network_dir=folder, arrivals=arrivals, seed=1)
+
+
+def arrived_at(res, nodes):
+    return sum(res.network.nodes[d].virtual_outgoing_link.cumulative_inflow[res.steps - 1] for d in nodes)
+
+
+@pytest.mark.parametrize("p8", [False, True])
+def test_crowds_meeting_head_on_get_through_only_with_p8(tmp_path, p8):
+    """Upstream, the way into a walkway gives way to everyone who wants out at that end, and the
+    smoothing keeps the 0: 1,241 of 2,400 people are still on walkways 30 min after the last one
+    entered. With P8 all 2,400 arrive."""
+    res = head_on(tmp_path, p8)
+    if p8:
+        assert arrived_at(res, (0, 3)) == 2400
+    else:
+        assert on_walkways(res.network)[res.steps - 1] > 1000
+
+
+def test_p8_never_passes_more_through_a_walkway_end_than_it_carries(tmp_path):
+    """3,000 people each way: at every end and every step, the people coming out plus the people
+    going in are at most 66, and everyone arrives (upstream's sending flow can leave a fraction
+    of a person on a walkway)."""
+    res = head_on(tmp_path, True, per_step=50.0, steps=60)
+    links = {key: l for key, l in res.network.links.items() if hasattr(l, "num_pedestrians")}
+    through = max((l.inflow + links[(v, u)].outflow).max() for (u, v), l in links.items())
+    assert through <= 66 and arrived_at(res, (0, 3)) > 6000 - 1
+
+
+def test_p8_changes_nothing_while_people_walk_one_way(tmp_path):
+    off, on = (head_on(tmp_path, p8, both=False).network for p8 in (False, True))
+    for key, link in off.links.items():
+        if hasattr(link, "density"):
+            assert np.array_equal(link.density, on.links[key].density)
+            assert np.array_equal(link.inflow, on.links[key].inflow)
+
+
+def test_p8_conserves_people_and_od_labels(tmp_path):
+    """The crowded junction of the P7 test: 6-7 is 1 m wide and both gates send people across it."""
+    folder, _ = build(tmp_path, origin_queue=True, widths={"6-7": 1}, release_turn_remainders=True,
+                      share_walkway_ends=True, link_defaults={"release_lone_walkers": True})
+    assert_conserved(run(network_dir=folder, arrivals={g: np.full(30, 20.0) for g in GATES}, seed=0))
+
+
+# --- P9: departures and OD weights keep their fractions ---------------------------------------
+def test_departures_and_od_weights_keep_fractions(tmp_path):
+    """Venue 3 has no arrivals of its own (demand "zero"), so upstream its demand was a
+    whole-number array: half a person a step written during the run stored 0 and nobody left."""
+    folder, _ = build(tmp_path, origin_queue=True, minutes=20)
+
+    def leave(net, t):
+        if t <= 60:
+            net.nodes[3].demand[t - 1] += 0.5   # 30 people in 10 minutes
+        net.od_manager.od_flows[(3, 4)][t - 1] = 0.25
+
+    res = run(network_dir=folder, seed=1, on_step=leave)
+    assert res.network.nodes[3].virtual_incoming_link.cumulative_outflow[res.steps - 1] == 30
+    assert res.network.od_manager.od_flows[(3, 4)][10] == 0.25

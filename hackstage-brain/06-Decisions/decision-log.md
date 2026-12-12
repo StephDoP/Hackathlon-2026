@@ -23,6 +23,7 @@ date: 2026-12-05
 | D-013 | 2026-12-12 | PedNStream (`4a85236`) and its workshop (`5747607`) are copied into `third_party/` and modified directly, installed editable; every change logged | **Decided** (M1, 11:00) |
 | D-014 | 2026-12-12 | About 100 nights in total for training, validation and testing (instead of 500), plus the sealed demo night and the stress night; the core machine works through its steps in order, without clock targets | **Decided** (M1, 11:40) |
 | D-015 | 2026-12-12 | The training nights come from PedNStream on the final map (M2's template, randomiser and choice model drive it through `run(on_step=)`); M2's zone-model nights are a labelled fallback that M1 may use to build track C until then | **Decided** (M1, 16:00; M2 to confirm) |
+| D-016 | 2026-12-12 | Crowds meeting head-on share each walkway end in proportion to demand (P8), and departures and OD weights stay decimal (P9), both in the engine on M1's machine only; M2's machine owns the twin and runs the 100 nights only after M1's green light ([[plan-core-machine#Green light for the 100 nights (D-016)]]) | **Decided** (M1, about 17:45) |
 | D-017 | 2026-12-12 | Hotspot focus: circulation (walkways, junctions, gates, queues), not stage audiences; a full stage during a set is expected and alerts only above its safe limit or when its door queue spills onto walkways | **Decided by M2**; M1 and M3 to confirm |
 | D-018 | 2026-12-12 | Realistic nights: 34,000 to 50,000 people (mean 42,000, sd 4,000); stress night 55,000; the 90,000 to 100,000 nights are a separate, labelled scenario (`--scenario high_attendance`), never mixed into training | **Decided by M2**; M1 to confirm the training set |
 
@@ -168,6 +169,18 @@ date: 2026-12-05
 - **Decision:** C. The final map is `hackstage-brain/05-Tech/nibiru-map/` (59 points, 79 walkways, 30 zones, scale 0.375 m per pixel), with identical copies in `contracts/`. 100 nights plus the demo and stress nights (D-014); the split comes from `ml.data.split_ids` and `params.txt`.
 - **Why:** walkway and gate crowding are part of what CROWD PILOT must forecast and fix; PedNStream already handles entrance queues, service rates, a per-step hook, roll-outs by copying and the junction fix (P7). Measured on the final map: 90 minutes take 5 to 24 s, so a night is about 35 s to 2.5 min and 100 nights fit in well under an hour on 4 to 8 workers.
 - **Consequences:** M2 adds `twin/night.py` on PedNStream, keeps the zone model as a labelled fallback, and regenerates 100 nights; the night table's format stays the same, so `ml/` needs no change. M1 starts track C on the zone-model nights (labelled as such) and retrains when the PedNStream nights land.
+
+## D-016: Crowds meeting head-on share each walkway end; the engine is fixed on M1's machine, and M2 generates after M1's green light
+
+- **Date:** 2026-12-12, about 17:45 (M1); P8 and P9 built and checked by 19:30
+- **Context:** with 90,000 to 100,000 people a night, M2's PedNStream nights (`36dd4d4`) froze on every test night: 32,700 to 62,600 people on walkways at 03:30. M1 reproduced the cause in the engine: the way into a walkway gets its room minus everyone who wants out at that end, and the smoothing keeps the 0, so where two crowds meet head-on both ways in lock for good. M2's machine drafted a fix (reserve 30% of each walkway for the other direction) while M1's machine tested rules, so both machines were working on the same problem. M2's conservation check also failed (20 to 71 people a night) because PedNStream stored departures and OD weights as whole numbers.
+- **Options:** (A) M2's 30% reservation; (B) a 50% reservation; (C) share each walkway end between the two directions in proportion to demand; (D) leave the engine as it is.
+- **Decision:** C as opt-in P8 `simulation.share_walkway_ends` (on in `params.txt`), plus P9 (decimal departures and OD weights), both built, tested and pushed from M1's machine, which owns `third_party/`. M2's machine doesn't patch the engine; it updates the twin (map adapter for the new Arena, a frozen-walkway measure) and runs the 100 nights only after M1 has merged M2's branch in a scratch folder, checked 8 nights and given the green light.
+- **Why:** on M2's 8 test nights (SIMULATED), A still left 13,000 to 40,000 people stuck on 6 of 8 nights; B cleared them (37 to 206 left walking at 03:30) but lets more people through an end than its width carries; C cleared them (41 to 147, all still walking) without exceeding the width, and leaves one-way traffic exactly as upstream. With P9, M2's residual fell under 0.001 people. One owner per folder stops the two machines from fixing the same code twice.
+- **Consequences:**
+  - `third_party/README.md` logs P8 and P9; 6 new tests, 125 in total pass; PedNStream's own suite unchanged.
+  - M2 drops the reservation patch and the `astype(float)` workaround, which P9 makes unnecessary.
+  - Data generation waits for the checklist in [[plan-core-machine#Green light for the 100 nights (D-016)]].
 
 ## D-017: Hotspot focus on circulation, not stage audiences
 

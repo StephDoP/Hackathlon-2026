@@ -137,6 +137,9 @@ class Network:
         if params.get("release_turn_remainders", False):  # Hackstage change P7 (opt-in)
             for node in self.nodes.values():
                 node.release_turn_remainders = True
+        if params.get("share_walkway_ends", False):  # Hackstage change P8 (opt-in)
+            for node in self.nodes.values():
+                node.share_walkway_ends = True
         if self.logger and self.verbose:
             self.logger.info(
                 f"Network initialized with {len(self.nodes)} nodes and {len(self.links)} links"
@@ -180,7 +183,11 @@ class Network:
             pattern = origin_config.get(
                 "pattern", "gaussian_peaks"
             )  # get the pattern name of the node in the yaml file
-            node.demand = self.demand_generator.generate_custom(node.node_id, pattern)
+            # Hackstage change P9: decimals, so that departures written during the run keep their
+            # fractions (built-in patterns give whole numbers, and `demand += 2.6` then stored 2)
+            node.demand = np.asarray(
+                self.demand_generator.generate_custom(node.node_id, pattern), dtype=float
+            )
             if self.origin_queue:  # Hackstage change P1
                 node.origin_queue = True
                 node.backlog_series = np.zeros(self.simulation_steps + 1)
