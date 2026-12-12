@@ -453,6 +453,7 @@ def label_buildings(sheet):
         for j,line in enumerate(lines):
             at=(x,y+(j-(len(lines)-1)/2)*size*1.14)
             sheet.text(at,line,size,PAPER if cls in (1,2,4,7) else INK,700,angle,tag=code,limit=limit)
+    arena_x,arena_y=label_point(Z[3][2])
     for id_,x,y,t,sz,colour in [
         ("B05",236,94,"Gate 1",25,STYLES[1][1]),
         ("B05",236,119,"Railway",17,MUTED),
@@ -464,8 +465,8 @@ def label_buildings(sheet):
         ("B53",781,272,"Padel",15,INK),
         ("",203,762,"Museum of",24,"#0E594E"),
         ("",203,792,"the Planets",24,"#0E594E"),
-        ("",962,934,"Arena",20,"#354D88"),
-        ("",962,963,"Audience",15,"#526A9E"),
+        ("",arena_x,arena_y-15,"Arena",25,"#354D88"),
+        ("",arena_x,arena_y+15,"Audience",19,"#526A9E"),
         ("",585,215,"North promenade",19,MUTED),
         ("",954,807,"Arena approach",19,MUTED),
     ]:
