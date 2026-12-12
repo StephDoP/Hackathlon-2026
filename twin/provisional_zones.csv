@@ -1,0 +1,23 @@
+zone_id,name,type,area_m2,region,access_walkway
+Z01,Entrance NW,entrance,720,N,Z18
+Z02,Entrance SE,entrance,720,S,Z20
+Z03,Arena,venue,7500,S,Z21
+Z04,Central Stage,venue,4000,C,Z19
+Z05,Berăria,venue,1500,N,Z18
+Z06,The Fool,venue,600,C,Z19
+Z07,Eclipse,music_spot,400,N,Z18
+Z08,Domeniile Mitroi,music_spot,300,C,Z19
+Z09,The Bus,music_spot,350,C,Z19
+Z10,Piațeta,music_spot,700,C,Z19
+Z11,Pizza Mafia,music_spot,250,S,Z20
+Z12,Bars North,bar,400,N,Z18
+Z13,Bars South,bar,400,S,Z20
+Z14,Food Corner,food,1500,C,Z19
+Z15,Toilets North,toilets,200,N,Z18
+Z16,Toilets South,toilets,200,S,Z20
+Z17,Amusement Park,fun_sport,3000,N,Z18
+Z18,Walkway North,walkway,2000,N,
+Z19,Walkway Central,walkway,3000,C,
+Z20,Walkway South,walkway,2000,S,
+Z21,Arena Approach,walkway,2500,S,
+Z22,Fashion Street,shop,1500,C,Z19

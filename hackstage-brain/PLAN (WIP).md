@@ -5,7 +5,6 @@ date: 2026-12-07
 updated: 2026-12-12
 status: in use (build started Sat 12 Dec 10:00); v2.1 adds the night schedule template with artist impact factors and removes weather (D-010); v2.2 adds the 7 building movability classes from the 2D map (D-011)
 ---
-
 # PLAN (WIP): the 24 h build
 
 > **The one plan to follow**, from **Sat 12 Dec 10:00 to Sun 13 Dec 10:00** (Bucharest time). The build runs in seven phases, 0 to 6. Each phase has a goal, an exit check and numbered steps. Each step has an owner (**[M1]**, **[M2]**, **[M3]** or **[All]**) and a time; most also name the file and say when the step is done. Tick the boxes as you go and post "done 2.3" in the chat. The specs (contracts, twin design, forecaster design, tested versions) are in the [[#Reference]] at the end. Background: [[overview]] · [[2026-12-11-algorithm-literature-review]] · [[pednstream]] · [[2026-12-11-lightgbm-crowd-repos]]. The coworker's draft ([[24h-team-plan]]) is merged here.
