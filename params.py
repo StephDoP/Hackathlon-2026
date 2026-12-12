@@ -1,0 +1,172 @@
+"""Global parameters from params.txt (repo root): change them there, not in the code.
+
+    import params
+    P = params.load()          # checked; HACK_PARAMS=<path> reads another file instead
+    P.engine.unit_time         # 10.0
+    make_network(corridors, positions, origins, destinations, **params.network_kwargs())
+
+params.txt uses TOML syntax. load() refuses unknown, missing or mistyped names, so a typo
+never goes unnoticed. Each process reads a file once (cached).
+"""
+import os
+import tomllib
+from dataclasses import dataclass, fields, is_dataclass
+from functools import lru_cache
+from pathlib import Path
+
+FILE = Path(__file__).resolve().parent / "params.txt"
+DAY_MIN = 24 * 60
+
+
+def clock_minutes(text: str) -> int:
+    """'18:00' -> 1080."""
+    try:
+        hours, minutes = (int(x) for x in text.split(":"))
+    except ValueError:
+        raise ValueError(f"times are HH:MM, got {text!r}") from None
+    if not (0 <= hours < 24 and 0 <= minutes < 60):
+        raise ValueError(f"times are HH:MM, got {text!r}")
+    return 60 * hours + minutes
+
+
+@dataclass(frozen=True)
+class Night:
+    start: str
+    end: str
+
+    def __post_init__(self):
+        for text in (self.start, self.end):
+            clock_minutes(text)
+
+    @property
+    def start_min(self) -> int:
+        return clock_minutes(self.start)
+
+    @property
+    def minutes(self) -> int:
+        """Length of the night in minutes; the end may be after midnight."""
+        return (clock_minutes(self.end) - self.start_min) % DAY_MIN or DAY_MIN
+
+
+@dataclass(frozen=True)
+class Split:
+    train: float
+    val: float
+    test: float
+
+    def __post_init__(self):
+        if min(self.fractions) <= 0 or abs(sum(self.fractions) - 1) > 1e-9:
+            raise ValueError(f"train, val and test must be above 0 and add up to 1, got {self.fractions}")
+
+    @property
+    def fractions(self) -> tuple:
+        return (self.train, self.val, self.test)
+
+
+@dataclass(frozen=True)
+class Engine:
+    unit_time: float
+    free_flow_speed: float
+    width: float
+    k_critical: float
+    k_jam: float
+    gamma: float
+    short_links: str
+    origin_queue: bool
+    release_lone_walkers: bool
+
+    def __post_init__(self):
+        for name in ("unit_time", "free_flow_speed", "width", "k_critical"):
+            if getattr(self, name) <= 0:
+                raise ValueError(f"{name} must be above 0, got {getattr(self, name)}")
+        if self.k_jam <= self.k_critical:
+            raise ValueError(f"k_jam ({self.k_jam}) must be above k_critical ({self.k_critical})")
+        if self.gamma < 0:
+            raise ValueError(f"gamma must be 0 or more, got {self.gamma}")
+        if self.short_links not in ("error", "floor"):
+            raise ValueError(f'short_links must be "error" or "floor", got {self.short_links!r}')
+
+
+@dataclass(frozen=True)
+class RouteChoice:
+    k_paths: int
+    temp: float
+    alpha: float
+    beta: float
+    omega: float
+    std_dev: float
+
+    def __post_init__(self):
+        if self.k_paths < 1:
+            raise ValueError(f"k_paths must be 1 or more, got {self.k_paths}")
+        for name in ("temp", "alpha", "beta", "omega", "std_dev"):
+            if getattr(self, name) < 0:
+                raise ValueError(f"{name} must be 0 or more, got {getattr(self, name)}")
+
+
+@dataclass(frozen=True)
+class Params:
+    night: Night
+    split: Split
+    engine: Engine
+    route_choice: RouteChoice
+
+
+def load(path: str | Path | None = None) -> Params:
+    """The parameters from `path`, else from the file named in HACK_PARAMS, else params.txt."""
+    return _read(Path(path or os.environ.get("HACK_PARAMS") or FILE).resolve())
+
+
+@lru_cache(maxsize=None)
+def _read(path: Path) -> Params:
+    try:
+        raw = tomllib.loads(path.read_text(encoding="utf-8-sig"))
+    except tomllib.TOMLDecodeError as err:
+        raise ValueError(f'{path.name}: {err}. Text values need quotes, e.g. short_links = "error"') from None
+    return _build(Params, raw, path.name)
+
+
+def _build(cls, raw: dict, where: str):
+    """cls(**raw), refusing unknown, missing or mistyped names; ints are fine as floats."""
+    kinds = {f.name: f.type for f in fields(cls)}
+    unknown, missing = sorted(set(raw) - set(kinds)), sorted(set(kinds) - set(raw))
+    if unknown or missing:
+        raise ValueError(f"{where}: unknown {unknown}, missing {missing}; expected {sorted(kinds)}")
+    values = {}
+    for name, kind in kinds.items():
+        value = raw[name]
+        if is_dataclass(kind):
+            if not isinstance(value, dict):
+                raise ValueError(f"{where}: {name} must be a [{name}] section")
+            values[name] = _build(kind, value, f"{where} [{name}]")
+            continue
+        if kind is float and type(value) is int:
+            value = float(value)
+        if type(value) is not kind:
+            raise ValueError(f"{where}: {name} must be {kind.__name__}, got {value!r}")
+        values[name] = value
+    try:
+        return cls(**values)
+    except ValueError as err:
+        raise ValueError(f"{where}: {err}") from None
+
+
+def network_kwargs(p: Params | None = None) -> dict:
+    """make_network() arguments for a festival site: the night's length, walking, route choice
+    and the engine settings. Arrivals come from the twin, so the network makes none (demand "zero")."""
+    p = p or load()
+    e, r = p.engine, p.route_choice
+    return {
+        "minutes": p.night.minutes,
+        "unit_time": e.unit_time,
+        "free_flow_speed": e.free_flow_speed,
+        "width": e.width,
+        "k_paths": r.k_paths,
+        "short_links": e.short_links,
+        "demand": "zero",
+        "origin_queue": e.origin_queue,
+        "link_defaults": {"k_critical": e.k_critical, "k_jam": e.k_jam, "gamma": e.gamma,
+                          "release_lone_walkers": e.release_lone_walkers},
+        "route_choice": {"temp": r.temp, "alpha": r.alpha, "beta": r.beta, "omega": r.omega,
+                         "std_dev": r.std_dev},
+    }

@@ -31,7 +31,8 @@ cd third_party\pednstream
 python -m pytest -q --ignore=tests/test_long_corridor.py --ignore=tests/test_network_dashboard_metrics.py
 ```
 
-Before any change to PedNStream (12 Dec, 11:00): **62 passed, 1 error**. The error is
+Before any change to PedNStream (12 Dec, 11:00), after P1 (12:15) and after P2 and P6 (14:20): **62 passed, 1 error**
+(run it without a path: the 62nd test is `scripts/test_video_generation.py`). The error is
 `test_create_network_overwrite_dir`, which needs `pytest-mock` (not installed). Two test files
 are skipped above:
 
@@ -48,8 +49,19 @@ git -C $u checkout -q 4a85236b3c47b17f25c2bfe8d5c0ef35651900a7
 git diff --no-index --stat "$u\src" third_party\pednstream\src
 ```
 
+## Known in upstream, not changed
+
+- A junction (`RegularNode`, classic) rounds each turn's flow down, so the last 2 or 3 people on a
+  walkway into a junction stay there until someone else comes (12 Dec, a 2-gate, 4-venue site:
+  10 people on four walkways into the two junctions, 25 min after the last arrival). It adds
+  about 0.01 people/m². Count arrivals at the virtual links, and keep venues as leaf nodes.
+
 ## Change log
 
 | Id | Date | File | Change | Why |
 |---|---|---|---|---|
 | W1 | 2026-12-12 | `pednstream-workshop/pyproject.toml` | Depends on `pednstream` (our copy) instead of the git URL at `4a85236` | pip refuses two different sources for one package |
+| W2 | 2026-12-12 | `pednstream-workshop/src/pednstream_workshop/tools.py`: `make_network()`, new `_corridor_lengths()` and `_refuse_short_links()` | A node can be both an origin and a destination (pairs from a node to itself are skipped). New options: `lengths=` (metres per corridor), `short_links="error"` (refuse every link shorter than `free_flow_speed × unit_time`, listing them all), `demand="zero"` (every origin `constant 0`), `seed=`; then `origin_queue=` (writes `simulation.origin_queue`, P1), `link_defaults=` and `route_choice=` (merged into `default_link` and `path_finder`, so `params.txt` can set them), `sink_capacity=` (writes `simulation.sink_capacity`, P2; refuses a node that isn't a destination with exactly one corridor, and negative rates). With the defaults it writes byte-identical files to upstream (checked against the committed copy, 12 Dec, after each addition). Tests: `tests/test_engine.py`, `tests/test_params.py` | Festival venues send and receive people; lengths come from `links.csv`; no made-up arrivals at venues, and no reseeding of numpy by the rush pattern. PedNStream gives a link under half a step of walking 0 steps of travel time; walking one way, people then stay on it until it is crowded (measured: a 5 m link, upstream's floor, held 37 people and 11 never arrived; a 6 m or 11 m link held 7). PedNStream itself is unchanged |
+| P1 | 2026-12-12 | `pednstream/src/pednstream/utils/config.py`, `ltm/network.py`, `ltm/node.py` | Opt-in setting `simulation.origin_queue`. An origin then sends this step's arrivals plus everyone still waiting, and keeps whoever couldn't enter: `node.backlog` (now) and `node.backlog_series` (after every step). Off by default: then every line runs as upstream, and PedNStream's suite gives the same result (62 passed, 1 error, Delft regression exact) | Upstream drops arrivals that don't fit. Measured: 2,000 people at a gate with a 0.5 m entrance walkway, 453 entered and 1,547 were lost; with the queue all 2,000 entered and arrived (queue peak 1,547, empty after 40 min, conservation exact at every step). A junction origin rounds each turn down, so upstream lost all of 1 person a step split three ways (0 of 60 entered); with the queue all 60 did. OD labels stay conserved: people are labelled when they enter |
+| P2 | 2026-12-12 | `pednstream/src/pednstream/utils/config.py`, `ltm/network.py` (`_set_sink_capacities`), `ltm/node.py` | Opt-in setting `simulation.sink_capacity: {node: people per minute}`. That destination then takes in at most `node.sink_per_step` people a step (rate × `unit_time` / 60; the twin can change it during the run, 0 = closed), in whole people, with unused capacity carried over up to one person. Only for destinations with one walkway (leaf nodes); anything else raises. Off by default: then every line runs as upstream, and PedNStream's suite gives the same result | Bars, toilets and full stages serve at a rate, but upstream destinations take in everyone at once (`r = M = 1e6`). Measured: toilets at 4/min with 20/min arriving (200 people) served at most 4 a minute and 40 in 10 minutes, with a queue of up to 164 people on the walkway in front; all 200 served by minute 52 (with P6). Leaves only, because at a junction the node model shares the room between incoming walkways and rounds each share down, which would block small capacities |
+| P6 | 2026-12-12 | `pednstream/src/pednstream/ltm/link.py` (`Link.__init__`, end of `cal_sending_flow`) | Opt-in link setting `release_lone_walkers` (in `default_link`). After the smoothing step `floor(0.8 × s + 0.2 × previous)`, a walkway that can send at least one person sends at least one. Nothing else changes: the case only arises when s is 1 and the walkway's sending flow the step before was below 1 (usually 0). Off by default: as upstream (P3 to P5 are reserved for the speed-up) | Upstream's smoothing turns "1 person can leave" into 0 after a step that sent nobody and stores the 0, so the next step repeats it: a lone walker never leaves. Measured on two 60 m walkways, 10 runs each: a group of 1 never arrived, and groups of 2 and 5 lost one person each; at 1 person a step, trips took 219 s instead of 109 s at free flow (11 people on a walkway instead of 6); the toilets above served 199 of 200. With P6: everyone arrives, trips take 110 s, and 200 of 200 are served |

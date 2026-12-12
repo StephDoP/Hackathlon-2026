@@ -22,6 +22,17 @@ class Node:
         self.virtual_outgoing_link = None
         self.M = 1e6  # for destination node, large constant for receiving flow
         self.demand = None  # for origin node
+        # Hackstage change P1 (opt-in, set by Network): an origin's queue of people who
+        # could not enter yet; backlog_series holds it after every step
+        self.origin_queue = False
+        self.backlog = 0.0
+        self.backlog_series = None
+        # Hackstage change P2 (opt-in, set by Network): a destination that takes in at most
+        # this many people a step (None: no limit, as upstream); unused capacity carries over,
+        # at most one person's worth
+        self.sink_per_step = None
+        self._sink_credit = 0.0
+        self._sink_room = 0.0
         self.mask = None  # for regular node, classic update method
         self.ods_in_turns = {}  # for recording the turns in which od pairs
 
@@ -145,6 +156,8 @@ class Node:
                 and l == self.virtual_incoming_link
             ):
                 s[i] = self.demand[time_step - 1]
+                if self.origin_queue:  # Hackstage change P1: plus everyone still waiting
+                    s[i] += self.backlog
             else:
                 s[i] = l.cal_sending_flow(time_step - 1)
 
@@ -154,7 +167,8 @@ class Node:
                 hasattr(self, "virtual_outgoing_link")
                 and l == self.virtual_outgoing_link
             ):
-                r[j] = self.M
+                # Hackstage change P2: a service capacity, if set, instead of no limit
+                r[j] = self.M if self.sink_per_step is None else self._open_sink()
             else:
                 reverse_sending_flow = l.reverse_link.sending_flow[time_step - 1].copy()
                 # raise Warning if reverse_sending_flow is negative
@@ -175,7 +189,30 @@ class Node:
                 f"Negative flows detected at time step {time_step}: s={s}, r={r}"
             )
         self.solve(s, r, type=type)
+        if self.origin_queue:  # Hackstage change P1
+            self._update_backlog(s, time_step)
+        if self.sink_per_step is not None:  # Hackstage change P2
+            self._update_sink_credit()
         self.update_links(time_step)
+
+    def _update_backlog(self, s, time_step: int):
+        """Hackstage change P1: whoever the origin could not send this step waits for the next.
+        q[i] is what left incoming link i, here the virtual link people enter by."""
+        i = next(k for k, l in enumerate(self.incoming_links) if l is self.virtual_incoming_link)
+        self.backlog = max(float(s[i] - self.q[i]), 0.0)
+        self.backlog_series[time_step] = self.backlog
+
+    def _open_sink(self) -> float:
+        """Hackstage change P2: whole people the destination can take in this step."""
+        self._sink_room = self._sink_credit + self.sink_per_step if self.sink_per_step > 0 else 0.0
+        return float(np.floor(self._sink_room))
+
+    def _update_sink_credit(self):
+        """Hackstage change P2: carry unused capacity over, at most one person's worth, so an
+        idle bar can't save up a burst. q[source_num + j] is what entered outgoing link j."""
+        j = next(k for k, l in enumerate(self.outgoing_links) if l is self.virtual_outgoing_link)
+        served = self.q[self.source_num + j]
+        self._sink_credit = min(max(self._sink_room - served, 0.0), 1.0)
 
     def solve(self, s, r, type="classic"):
         return

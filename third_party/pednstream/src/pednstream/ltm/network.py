@@ -87,6 +87,9 @@ class Network:
         # OD-labelled flow tracking (opt-in): people keep their OD pair along the way
         self.od_tracking = bool(params.get("od_tracking", False))
         self.od_tracker = None
+        # Hackstage change P1 (opt-in): people who can't enter at a full origin wait for the
+        # next step instead of being dropped; node.backlog_series holds the queue
+        self.origin_queue = bool(params.get("origin_queue", False))
         if self.logger and self.verbose:
             self.logger.info(
                 f"Network initialization started, assign flows type: {self.assign_flows_type}"
@@ -130,6 +133,7 @@ class Network:
 
         # Initialize network structure
         self.init_nodes_and_links()
+        self._set_sink_capacities(params.get("sink_capacity") or {})  # Hackstage change P2
         if self.logger and self.verbose:
             self.logger.info(
                 f"Network initialized with {len(self.nodes)} nodes and {len(self.links)} links"
@@ -174,6 +178,9 @@ class Network:
                 "pattern", "gaussian_peaks"
             )  # get the pattern name of the node in the yaml file
             node.demand = self.demand_generator.generate_custom(node.node_id, pattern)
+            if self.origin_queue:  # Hackstage change P1
+                node.origin_queue = True
+                node.backlog_series = np.zeros(self.simulation_steps + 1)
             # log the total demand of the origin node
             if self.logger and self.verbose:
                 self.logger.info(
@@ -183,6 +190,21 @@ class Network:
             node.demand = np.zeros(
                 self.simulation_steps
             )  # destination nodes have no demand
+
+    def _set_sink_capacities(self, per_minute: dict):
+        """Hackstage change P2 (opt-in): destinations that take in at most so many people a
+        minute; the rest queue on the walkway in front. Each must be a destination with one
+        walkway (a leaf node): at a junction the node model shares the room between incoming
+        walkways and rounds each share down, which would block small capacities."""
+        for node_id, rate in per_minute.items():
+            node_id = int(node_id)
+            if node_id not in self.destination_nodes:
+                raise ValueError(f"sink_capacity: node {node_id} is not a destination")
+            if not isinstance(self.nodes[node_id], OneToOneNode):
+                raise ValueError(f"sink_capacity: node {node_id} needs exactly one walkway (a leaf node)")
+            if rate < 0:
+                raise ValueError(f"sink_capacity: node {node_id} has a negative rate ({rate})")
+            self.nodes[node_id].sink_per_step = float(rate) * self.unit_time / 60
 
     def _create_nodes(self, node_id: int) -> Node:
         """

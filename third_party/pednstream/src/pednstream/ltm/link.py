@@ -116,6 +116,8 @@ class Link(BaseLink):
         )  # Default value if not provided, diffusion coefficient
         self.reverse_link = None
         self.activity_probability = kwargs.get("activity_probability", 0.0)
+        # Hackstage change P6 (opt-in): a person who can leave the walkway does leave
+        self.release_lone_walkers = bool(kwargs.get("release_lone_walkers", False))
 
     @property
     def width(self):
@@ -322,10 +324,12 @@ class Link(BaseLink):
 
         """ Smooth the sending flow to avoid unrealistic high flow (Added) """
         sending_flow = max(0, sending_flow)
-        sending_flow = min(
-            np.floor(0.8 * sending_flow + 0.2 * self.sending_flow[time_step - 1]),
-            original_sending_flow,
-        )
+        smoothed = np.floor(0.8 * sending_flow + 0.2 * self.sending_flow[time_step - 1])
+        # Hackstage change P6: the floor turns 1 person into 0 after a step that sent nobody,
+        # and the stored 0 repeats it, so a lone walker never left; let at least one go
+        if self.release_lone_walkers and sending_flow >= 1:
+            smoothed = max(smoothed, 1.0)
+        sending_flow = min(smoothed, original_sending_flow)
         if sending_flow < 0:
             raise ValueError(
                 "Negative sending flow detected, sending flow more than original flow"

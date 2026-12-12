@@ -12,16 +12,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import params
+
 NIGHT_COLUMNS = [
     "night_id", "t_min", "clock", "zone_id", "people", "density", "inflow", "outflow",
     "queue", "stage_on", "min_to_set_start", "min_to_set_end", "act_impact",
 ]
 KEYS = ["night_id", "zone_id", "t_min"]
 SPLITS = ("train", "val", "test")
-FRACTIONS = (0.70, 0.15, 0.15)
+FRACTIONS = params.load().split.fractions  # params.txt [split]
 HELD_OUT = ("demo", "stress")
 HIDDEN_PREFIX = "hidden_"
-START_MIN = 18 * 60  # t_min 0 is 18:00
+START_MIN = params.load().night.start_min  # t_min 0 is the night's start, params.txt [night]
 
 
 def hack_data() -> Path:
@@ -30,7 +32,7 @@ def hack_data() -> Path:
 
 
 def clock(t_min: int) -> str:
-    """Minutes since 18:00 as HH:MM, wrapping past midnight."""
+    """Minutes since the night's start (18:00) as HH:MM, wrapping past midnight."""
     m = START_MIN + int(t_min)
     return f"{m // 60 % 24:02d}:{m % 60:02d}"
 
@@ -81,20 +83,21 @@ def load_meta(root: Path | None = None, include_hidden: bool = False) -> pd.Data
     return meta if include_hidden else drop_hidden(meta)
 
 
-def split_nights(night_ids, seed: int = 0) -> dict[int, str]:
-    """Seeded shuffle of night ids into train, val and test (70/15/15)."""
+def split_nights(night_ids, seed: int = 0, fractions=None) -> dict[int, str]:
+    """Seeded shuffle of night ids into train, val and test. fractions: (train, val, test),
+    by default from params.txt (70/15/15)."""
     ids = np.array(sorted(int(n) for n in night_ids), dtype=int)
     np.random.default_rng(seed).shuffle(ids)
-    cuts = np.round(np.cumsum(FRACTIONS[:2]) * len(ids)).astype(int)
+    cuts = np.round(np.cumsum((fractions or FRACTIONS)[:2]) * len(ids)).astype(int)
     return {int(n): name for name, part in zip(SPLITS, np.split(ids, cuts)) for n in part}
 
 
-def split_ids(meta: pd.DataFrame, seed: int = 0) -> dict[str, list[int]]:
+def split_ids(meta: pd.DataFrame, seed: int = 0, fractions=None) -> dict[str, list[int]]:
     """Night ids per split. Demo and stress nights keep their label from nights.csv;
     all other nights are shuffled into train, val and test with the seed."""
     held = meta["split"].isin(HELD_OUT) if "split" in meta else pd.Series(False, index=meta.index)
     labels = dict(zip(meta.loc[held, "night_id"].astype(int), meta.loc[held, "split"]))
-    labels |= split_nights(meta.loc[~held, "night_id"], seed)
+    labels |= split_nights(meta.loc[~held, "night_id"], seed, fractions)
     out: dict[str, list[int]] = {name: [] for name in SPLITS + HELD_OUT}
     for night_id, name in sorted(labels.items()):
         out[name].append(night_id)

@@ -1,0 +1,41 @@
+# CROWD PILOT: global parameters. Change values here, not in the code.
+#
+# Syntax (TOML): name = value under a [section]. Numbers as they are (10, 1.1), text in
+# quotes ("error"), true or false. Everything after # is a comment.
+# Read by params.py, which refuses unknown, missing or mistyped names. Check the file with
+#     python -c "import params; print(params.load())"
+# One experiment with other values: copy this file and set HACK_PARAMS to the copy's path.
+# Each Python process reads the file once, when it first needs it.
+
+[night]
+start = "18:00"          # minute 0 of every night (t_min 0 in the night tables)
+end = "03:30"            # the twin simulates from start to end (9.5 h, 3,420 steps of 10 s)
+
+[split]                  # nights per split, by night, with a seeded shuffle; must add up to 1
+train = 0.70             # training
+val = 0.15               # validation: early stopping, the conformal band, alert thresholds
+test = 0.15              # test: the reported numbers
+
+[engine]                 # the PedNStream twin (third_party/), passed to make_network()
+unit_time = 10           # seconds per simulation step
+free_flow_speed = 1.1    # walking speed on an empty walkway, m/s
+width = 3.0              # walkway width where links.csv gives none, m
+k_critical = 2.0         # density where walking starts to slow down, people/m2
+k_jam = 6.0              # density where nobody moves, people/m2
+gamma = 0.01             # how much a group spreads out along a walkway
+short_links = "error"    # "error": refuse links shorter than one step of walking; "floor": lift them to 5 m
+origin_queue = true      # true: people who can't enter a full gate or venue exit wait; false: they are dropped
+release_lone_walkers = true  # true: a person who can leave a walkway does; false: upstream, where a lone walker can wait forever
+
+[route_choice]           # how people choose between routes (logit over the k shortest routes)
+k_paths = 2              # routes per origin-destination pair
+temp = 5.0               # higher: more people take the best route (100 m vs 300 m: 0.1 gives 51/49, 5 gives 92/8)
+alpha = 1.0              # weight on route length
+beta = 2.0               # weight on crowding
+omega = 1.0              # weight on walkway capacity
+std_dev = 0.0            # random noise in route choice
+
+# Added when their code exists: amber and red densities (4 and 5 people/m2, step C3),
+# forecast horizons (10, 20, 30 min, C4), false alerts per night (2, C7), the number of
+# nights (100, M2's make_nights), service rates per venue type (people per minute, with the
+# venue list from the map; the engine takes them as make_network(sink_capacity={node: rate})).

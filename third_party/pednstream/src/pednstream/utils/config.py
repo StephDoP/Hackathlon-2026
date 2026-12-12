@@ -191,6 +191,10 @@ def load_config(config_path: str) -> dict:
         "unit_time": config["simulation"]["unit_time"],
         "assign_flows_type": config["simulation"].get("assign_flows_type", "classic"),
         "od_tracking": config["simulation"].get("od_tracking", False),
+        # Hackstage change P1: opt-in queue at origins (people who can't enter wait)
+        "origin_queue": config["simulation"].get("origin_queue", False),
+        # Hackstage change P2: opt-in service capacity, {node: people per minute}
+        "sink_capacity": config["simulation"].get("sink_capacity", {}),
         "seed": config["simulation"].get("seed", None),
         "path_finder": path_finder_params,
         "default_link": config["default_link"],

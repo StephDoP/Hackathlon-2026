@@ -25,6 +25,7 @@ A 24 h AI hackathon by Global Records Group · HALO Events, Bucharest · 12 to 1
 | `hackstage-brain/` | Obsidian vault: brief, research, ideas, decisions, plans |
 | `twin/`, `ml/`, `app/`, `pitch/`, `contracts/`, `scripts/`, `tests/` | Created at the 10:00 kick-off (see `CLAUDE.md` §7) |
 | `third_party/` | Our modified copies of PedNStream and its workshop, with their licences and a change log |
+| `params.txt`, `params.py` | Global parameters (night, split, walking, route choice, engine settings) in one file; `params.py` reads and checks them |
 
 ## Third-party components
 
