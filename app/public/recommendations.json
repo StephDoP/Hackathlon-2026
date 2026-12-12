@@ -1,0 +1,104 @@
+{
+  "label": "SIMULATED",
+  "source": "sample",
+  "generated_at": "2026-07-18T12:00:00Z",
+  "nights_analysed": 20,
+  "summary": "SAMPLE from the toy generator in app/scripts (not the twin): 3 hotspots recur in the 20 sample nights. Each recommendation was tested with and without on 10 more sample nights (60 runs). The team's pipeline replaces this file.",
+  "recommendations": [
+    {
+      "rank": 1,
+      "kb_id": "S05",
+      "zone_id": "Z04",
+      "zone_name": "Central Stage",
+      "start_clock": "23:25",
+      "end_clock": "00:46",
+      "action_zone_id": null,
+      "action_zone_name": null,
+      "pattern": {
+        "nights_with_hotspot": 20,
+        "nights_total": 20,
+        "typical_start": "23:40",
+        "typical_end": "00:46",
+        "level": "red",
+        "main_reasons": [
+          "The Nibiru Arena set ends around 23:30",
+          "Act F starts at Central Stage around 23:35",
+          "Act F (impact 0.86) is on stage"
+        ]
+      },
+      "effect": {
+        "test_nights": 10,
+        "rollouts": 20,
+        "people_min_above_amber_without": 141140,
+        "people_min_above_amber_with": 4820,
+        "reduction_pct": 97,
+        "success_nights": 9,
+        "new_hotspot_nights": 1
+      },
+      "why": "Matches the venue zone and the red level; best of 1 matching solutions over 10 sample test nights.",
+      "confidence": "high"
+    },
+    {
+      "rank": 2,
+      "kb_id": "S01",
+      "zone_id": "Z06",
+      "zone_name": "The Fool",
+      "start_clock": "00:43",
+      "end_clock": "01:59",
+      "action_zone_id": "Z03",
+      "action_zone_name": "Nibiru Arena",
+      "pattern": {
+        "nights_with_hotspot": 19,
+        "nights_total": 20,
+        "typical_start": "00:58",
+        "typical_end": "01:59",
+        "level": "amber",
+        "main_reasons": [
+          "The Central Stage set ends around 00:50"
+        ]
+      },
+      "effect": {
+        "test_nights": 10,
+        "rollouts": 20,
+        "people_min_above_amber_without": 4320,
+        "people_min_above_amber_with": 700,
+        "reduction_pct": 84,
+        "success_nights": 9,
+        "new_hotspot_nights": 0
+      },
+      "why": "Matches the venue zone and the amber level; best of 2 matching solutions over 10 sample test nights.",
+      "confidence": "high"
+    },
+    {
+      "rank": 3,
+      "kb_id": "S01",
+      "zone_id": "Z07",
+      "zone_name": "Piațeta Nibiru",
+      "start_clock": "00:40",
+      "end_clock": "01:05",
+      "action_zone_id": "Z03",
+      "action_zone_name": "Nibiru Arena",
+      "pattern": {
+        "nights_with_hotspot": 7,
+        "nights_total": 20,
+        "typical_start": "00:55",
+        "typical_end": "01:05",
+        "level": "amber",
+        "main_reasons": [
+          "The Central Stage set ends around 00:50"
+        ]
+      },
+      "effect": {
+        "test_nights": 10,
+        "rollouts": 20,
+        "people_min_above_amber_without": 320,
+        "people_min_above_amber_with": 50,
+        "reduction_pct": 84,
+        "success_nights": 1,
+        "new_hotspot_nights": 0
+      },
+      "why": "Matches the music spot zone and the amber level; best of 2 matching solutions over 10 sample test nights.",
+      "confidence": "low"
+    }
+  ]
+}

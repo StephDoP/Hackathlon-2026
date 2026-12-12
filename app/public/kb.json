@@ -1,0 +1,101 @@
+{
+  "label": "Knowledge base of solutions",
+  "source": "contracts/kb.csv",
+  "solutions": [
+    {
+      "id": "S01",
+      "solution": "Open a second spot: relay the packed set on a screen at a quieter stage, or start a short DJ set there, announced by the MC",
+      "trigger": "venue over capacity,egress wave",
+      "zone_types": [
+        "venue",
+        "music_spot"
+      ],
+      "zone_types_text": "venue,music_spot",
+      "alert_level": "amber",
+      "setup_min": 10,
+      "cap": null,
+      "pull": "5–15%",
+      "risks": "A new crowd at the target stage and cross-flow on the walkways in between; people may stop to watch the screen. Twin checks density at the target and on the walkways between.",
+      "who_acts": "Stage manager and production (screen relay or standby DJ), MC; NIBIRU app notification and LED screens, if available",
+      "twin_action": "pull",
+      "target_rule": "Quietest venue or music_spot within 450 m walking, not the hotspot: its utility rises for the pull share of people in and next to the hotspot; stop pulling when the target reaches 80% of its amber_people",
+      "duration_min": 30
+    },
+    {
+      "id": "S02",
+      "solution": "Point people to a short queue: bar staff and stewards send them to the nearest bar, food court or toilet block with a short queue",
+      "trigger": "queue at bars or toilets",
+      "zone_types": [
+        "food",
+        "toilets"
+      ],
+      "zone_types_text": "food,toilets",
+      "alert_level": "amber",
+      "setup_min": 5,
+      "cap": null,
+      "pull": "5–15%",
+      "risks": "Over-reaction: the queue moves to the place named; extra walking on the walkways. Twin checks queue and density at the target.",
+      "who_acts": "Bar staff and stewards; NIBIRU app notification and LED screens, if available",
+      "twin_action": "info",
+      "target_rule": "Same-type zone with the shortest queue within 600 m walking (food to food, toilets to toilets; bars are food zones on our map): choice shifts there for the pull share of people heading to the hotspot; stop when the target reaches 80% of its amber_people",
+      "duration_min": 20
+    },
+    {
+      "id": "S03",
+      "solution": "Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+      "trigger": "walkway jam,egress wave",
+      "zone_types": [
+        "walkway"
+      ],
+      "zone_types_text": "walkway",
+      "alert_level": "amber",
+      "setup_min": 10,
+      "cap": null,
+      "pull": "10–20%",
+      "risks": "Walkers against the one-way take a detour that loads other links; pressure can move upstream. Twin checks the detour links and the zone upstream.",
+      "who_acts": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+      "twin_action": "route",
+      "target_rule": "Busiest link of the hotspot walkway zone, or the busiest walkway link touching the hotspot zone: one-way in its main flow direction (outward when the hotspot is not a walkway), effective width +15%; all walkers against the flow and the pull share of walkers with it take the next shortest path",
+      "duration_min": 30
+    },
+    {
+      "id": "S04",
+      "solution": "Open the reserve lanes at the busy gate (all lanes outward during egress) and steer new arrivals to the other gate",
+      "trigger": "entrance surge,egress wave",
+      "zone_types": [
+        "entrance"
+      ],
+      "zone_types_text": "entrance",
+      "alert_level": "amber",
+      "setup_min": 10,
+      "cap": null,
+      "pull": "0–10%",
+      "risks": "Faster entry sends more people at once into the walkway behind the gate; searches may be rushed. Twin checks the walkway zone behind the gate and the other gate's queue.",
+      "who_acts": "Security and access-control team (reserve lanes and scanners), stewards on the approach; NIBIRU app notification, if available",
+      "twin_action": "gate",
+      "target_rule": "Gate link of the hotspot entrance, or of the entrance next to the hotspot: back_gate_width x 1.5 in the direction of the surge; the pull share of new arrivals at that gate switch to the other entrance",
+      "duration_min": 30
+    },
+    {
+      "id": "S05",
+      "solution": "Hold entry to the over-full zone: security and stewards close or meter its entries until density falls, then release in steps",
+      "trigger": "venue over capacity,walkway jam,entrance surge",
+      "zone_types": [
+        "venue",
+        "music_spot",
+        "walkway",
+        "entrance"
+      ],
+      "zone_types_text": "venue,music_spot,walkway,entrance",
+      "alert_level": "red",
+      "setup_min": 5,
+      "cap": null,
+      "pull": "10–20%",
+      "risks": "Queue and frustration outside the held entries, pushing at barriers; a surge or crowd turbulence when the hold is released. Twin checks density upstream of the hold and the peak just after release.",
+      "who_acts": "Event control decides; security at the zone's entries, stewards at the approaches",
+      "twin_action": "gate",
+      "target_rule": "Links entering the hotspot zone: closed (capacity 0) for a venue, music_spot or walkway zone, or the gate link metered to 50% for an entrance (arrivals wait on the queue walkway outside), for duration_min, then 50% for 5 min before full reopening; the pull share of held people go to the quietest zone of the same type within 450 m walking",
+      "duration_min": 20
+    }
+  ]
+}
