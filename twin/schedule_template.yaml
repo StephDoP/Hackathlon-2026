@@ -12,7 +12,9 @@ night:
 
 # Range table (PLAN "Twin design" -> Range table). M2 owns these values.
 ranges:
-  attendance: {min: 34000, max: 46000, mean: 42000, sd: 3000}   # 42k = public figure per night
+  # SCENARIO (M2, 12 Dec): 90,000 to 100,000 people a night (most nights about 95,000), not the
+  # public 42k. Label every chart and number from these nights as this scenario.
+  attendance: {min: 90000, max: 100000, mean: 95000, sd: 3000}
   turnout: {min: 0.93, max: 1.04}       # actual / expected attendance (hidden)
   arrival_peak: {min: "20:30", max: "22:30"}
   arrival_rise_sd_min: {min: 40, max: 70}    # spread before the peak, minutes
@@ -27,9 +29,10 @@ ranges:
   entrance_nw_share: {min: 0.50, max: 0.70}  # ASSUMPTION: NW entrance has the bus station and level crossing
   scan_rate_per_lane: {min: 6, max: 10}      # people per minute per gate lane (assumption in PLAN)
 
+# Gate lanes scaled x2.4 with the 90-100k scenario (was 18 + 14 for 42k), so everyone can get in.
 entrances:
-  Entrance NW: {lanes: 18}
-  Entrance SE: {lanes: 14}
+  Entrance NW: {lanes: 43}
+  Entrance SE: {lanes: 34}
 
 # Impact factor 0..1: how many people find the act interesting and head for its stage.
 tiers:
@@ -84,9 +87,26 @@ stages:
   Pizza Mafia:
     - {start: "19:30", end: "23:00", tier: dj}
 
+# PedNStream twin (twin/night.py, D-015). ASSUMPTIONS, M2's values, not measured.
+engine:
+  # People per minute who can enter a venue (PedNStream sink_capacity, engine change P2); the rest
+  # queue on its access walkway. Stages and the open-air park take anyone while there is room
+  # (5.5 people/m2): a full venue closes its entry (sink 0) until people leave.
+  # A map zone is a cluster (a toilet block, a food court), so rates are per cluster.
+  service_rates_per_min: {venue: 2000, music_spot: 2000, food: 60, toilets: 60, fun_sport: 300}
+  # Utility lost per minute of expected wait in front of a venue (queue / service rate), x hidden_w_crowd.
+  wait_scale: 0.3
+  # People per m2 on a venue's access walkway at which newcomers give up and choose elsewhere.
+  # In PedNStream a dense queue on a venue's one walkway starves the way out, so it stays below
+  # 4; and while people inside can't get out, the queue gives up at once (see twin/night.py).
+  door_queue_max: 2.5
+  # Share of the people on a walkway who stop each 10 s step where a music spot on that walkway
+  # plays at full pull (Eclipse, The Bus, Domeniile Mitroi, Pizza Mafia; link activity_probability).
+  linger_max: 0.5
+
 # Stress night (PLAN: one night OUTSIDE the ranges, reported separately).
 stress:
-  attendance: 50000
+  attendance: 120000     # above every ordinary night (100,000)
   turnout: 1.0
   arrival_peak: "23:00"
   arrival_rise_sd_min: 30

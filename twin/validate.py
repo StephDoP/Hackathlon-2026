@@ -78,7 +78,9 @@ def check_scenario(sc: Scenario, zones: pd.DataFrame, tpl: dict) -> None:
     _fail((shift.abs() <= r["set_shift_min"]).all(), "a set moved more than the allowed shift")
 
 
-def check_table(df: pd.DataFrame, sc: Scenario, zones: pd.DataFrame) -> None:
+def check_table(df: pd.DataFrame, sc: Scenario, zones: pd.DataFrame, engine: str = "zone_model") -> None:
+    """engine "pednstream": entrance inflow also counts people walking into the entrance zone, so
+    attendance is checked by twin.night's conservation check instead."""
     check_night_table(df)
     _fail(not df.drop(columns=["stage_on", "min_to_set_start", "min_to_set_end", "act_impact"]).isna().any().any(), "missing values in the night table")
     _fail(len(df) == len(zones) * N_MIN, "night table does not have every zone and minute")
@@ -92,8 +94,9 @@ def check_table(df: pd.DataFrame, sc: Scenario, zones: pd.DataFrame) -> None:
     _fail((df.loc[dest, "density"] <= ADMIT_DENSITY + 1e-6).all(), "a venue, bar or stand holds more than its admission limit")
     _fail((df.loc[ztype == "entrance", "density"] <= JAM_DENSITY + 1e-6).all(), "an entrance queue exceeds jam density")
     _fail(df.loc[~stage, ["stage_on", "act_impact"]].isna().all().all(), "line-up columns filled on a zone without a stage")
-    entered = df.loc[ztype == "entrance", "inflow"].sum()
-    _fail(abs(entered - sc.hidden["hidden_attendance_actual"]) <= 1, "people entering do not match attendance")
+    if engine == "zone_model":
+        entered = df.loc[ztype == "entrance", "inflow"].sum()
+        _fail(abs(entered - sc.hidden["hidden_attendance_actual"]) <= 1, "people entering do not match attendance")
 
 
 def check_meta(meta: pd.DataFrame, n_pool: int) -> None:

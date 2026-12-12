@@ -93,7 +93,8 @@ def test_arrivals_follow_attendance_and_peak_window():
 
 def test_make_nights_end_to_end(tmp_path):
     env = {"HACK_DATA": str(tmp_path), "PYTHONUTF8": "1", "PATH": ""}
-    subprocess.run([sys.executable, "-m", "scripts.make_nights", "--nights", "10", "--workers", "2"],
+    subprocess.run([sys.executable, "-m", "scripts.make_nights", "--nights", "10", "--workers", "2",
+                    "--engine", "zone_model", "--out", str(tmp_path / "nights")],
                    check=True, env=env, capture_output=True)
     meta = data.load_meta(root=tmp_path)
     assert not any(c.startswith("hidden_") for c in meta.columns)

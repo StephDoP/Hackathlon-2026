@@ -140,6 +140,23 @@ python -m pytest -q tests/
 
 `make_nights` and the tests use `twin/map_zones.csv` whenever it exists (else `twin/provisional_zones.csv`), and `generation.json` stores its hash. If a stage is renamed on the map, the adapter stops and lists the map's names; add the new spelling to `ALIASES`.
 
+## Scenario: 90,000 to 100,000 people a night (12 Dec)
+
+> **SIMULATED SCENARIO, not the public figure.** M2 decided to train on busier nights: 90,000 to 100,000 people a night instead of NIBIRU's public 42,000. Label every chart and number from these nights "scenario: 90-100k people a night".
+
+| Field | Value |
+|---|---|
+| Location | `HACK_DATA/scenario_100k/nights/` (sealed demo and stress settings in `HACK_DATA/scenario_100k/sealed/`). The 42k nights above stay in `HACK_DATA/nights/` |
+| Engine | Zone model on the 2D map (PedNStream nights wait for the engine's counterflow fix, D-015) |
+| Nights | 100 ordinary (ids 1 to 100), demo 101, stress 102; split from `ml.data.split_ids` (70/15/15) |
+| Template | `attendance: {min: 90000, max: 100000, mean: 95000, sd: 3000}`; gate lanes scaled x2.4 (Entrance NW 43, Entrance SE 34) so everyone can get in; stress night 120,000. Tickets x turnout is drawn again, not clipped, so no night piles up at 90k or 100k |
+| People who came | 90,339 to 99,703 (median 94,172); 9.44 M over the 100 nights |
+| Most on site at once | 83,558 to 92,729 (median 87,954) |
+| Gate queues | median 17 people, worst night 8,196 (stress night 45,965 by design) |
+| Hotspots | every night has amber zones (median 9, up to 14); 2.27% of zone-minutes at amber or above. Central Stage amber on 100% of nights (red 93%), Market food court 99% (81%), WC · Arena 99% (72%), Nibiru Arena 98% (84%; full at 29,439 most nights), WC · north 96%, The Fool 95%, Berăria 82% |
+
+Load it with `HACK_DATA=~/hack-data/scenario_100k` or `ml.data.load_meta(root=Path.home() / "hack-data/scenario_100k")`. Regenerate (about 8 s): `HACK_DATA=<folder> python -m scripts.make_nights --engine zone_model --nights 100 --seed 0 --out <folder>/nights`. The template in git now holds this scenario; the 42k nights above were made with the template of commit `b5ea2a0`.
+
 ## Limits
 
 - **Map scale is estimated.** The map's README assumes 0.375 m per reference pixel, so areas and distances carry that error. Where hotspots appear follows the map's walkable areas: Central Stage (1,944 m²) and The Fool (241 m²) are small for their crowds.

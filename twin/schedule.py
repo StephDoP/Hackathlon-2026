@@ -96,15 +96,16 @@ def _uniform(rng, r: dict) -> float:
 
 
 def draw_attendance(rng, tpl: dict) -> tuple[int, int]:
-    """Expected attendance (ticket sales, public) and actual attendance (hidden)."""
+    """Expected attendance (ticket sales, public) and actual attendance (hidden = tickets x turnout),
+    both inside the range. Draws again instead of clipping, so no night piles up at the limits."""
     r = tpl["ranges"]["attendance"]
+    if r["min"] == r["max"]:
+        return int(r["min"]), int(r["min"])
     while True:
-        expected = rng.normal(r["mean"], r["sd"])
-        if r["min"] <= expected <= r["max"]:
-            break
-    expected = int(round(expected, -2))
-    actual = int(np.clip(round(expected * _uniform(rng, tpl["ranges"]["turnout"])), r["min"], r["max"]))
-    return expected, actual
+        expected = int(round(rng.normal(r["mean"], r["sd"]), -2))
+        actual = int(round(expected * _uniform(rng, tpl["ranges"]["turnout"])))
+        if r["min"] <= expected <= r["max"] and r["min"] <= actual <= r["max"]:
+            return expected, actual
 
 
 def arrival_curve(peak: float, rise_sd: float, tail_sd: float, end_min: int) -> np.ndarray:
