@@ -19,6 +19,8 @@ date: 2026-12-05
 | D-009 | 2026-12-11 | AI core: LightGBM hotspot forecaster; twin roll-outs test solutions from the knowledge base; graph network as challenger; RL a stretch ([[2026-12-11-algorithm-literature-review]]) | **Decided** (M1; team to confirm tonight) |
 | D-010 | 2026-12-12 | No weather; nights come from one night schedule template (artists with impact factors) randomised 500 times by M2; M1's laptop works only on LightGBM | **Decided** (M1, 10:20) |
 | D-011 | 2026-12-12 | Buildings on the 2D map get 7 movability classes (1 stages and gates, hardest; 7 other, easiest); stages and entrances stay put by default | **Decided** (team, 10:30) |
+| D-012 | 2026-12-12 | M1's laptop is the core machine (training, evaluation, interpretation); its pipeline is built and timed on stand-in data, which is never reported ([[plan-core-machine]]) | **Decided** (M1, 10:50) |
+| D-013 | 2026-12-12 | PedNStream (`4a85236`) and its workshop (`5747607`) are copied into `third_party/` and modified directly, installed editable; every change logged | **Decided** (M1, 11:00) |
 
 ---
 
@@ -117,3 +119,24 @@ date: 2026-12-05
 - **Rules:** class 1 is fixed in the layout search and appears only as a separate "infrastructure option"; class 2 moves only if emergency access stays clear, and never during a night; classes 3 to 7 are movable. Move effort = Σ (8 − class) × metres moved, a third objective next to people-minutes above amber and walking distance. Cards never move class 1 or 2 during a night.
 - **Why:** layout tips must be ones the organisers would actually carry out, and the cost of a tip should show next to its effect.
 - **Consequences:** [[PLAN (WIP)]] gains the `buildings.csv` contract and a "Building classes" section; steps 0.7, 1.7, 4.4 and 4.5, the zone types, the layout variants, the matcher and the layout search are updated. The forecaster does not use the classes.
+## D-012: M1's laptop is the core machine; the pipeline is built on stand-in data first
+
+- **Date:** 2026-12-12, 10:50 · **Status:** decided by M1
+- **Context:** the colleagues make the inputs: M2 the nights (first night 13:00, 100 nights 16:00, 500 about 19:00), M3 the map contracts. The 18:00 go/no-go needs a working pipeline the moment real data lands.
+- **Decision:**
+  - This laptop trains, evaluates and interprets for the whole project and receives every delivery. Its plan up to "ready to receive the data" is [[plan-core-machine]]; the handover and the changes from the workshop to our scenario are in [[workshop-to-nibiru]].
+  - The pipeline is built, tested and timed on stand-in nights from `ml/standin.py`, written in the contract format. They live in `HACK_DATA\standin\`, every chart made from them is stamped STAND-IN, and none of their numbers goes into the pitch.
+  - Every delivery passes an intake check (`scripts/check_data.py`), and M2 gets a data-quality report within 15 min.
+- **Why:** nothing waits for the twin; real data then needs only two commands; data problems reach M2 early.
+- **Consequences:** M1's steps 1.4 to 2.7 of [[PLAN (WIP)]] run earlier, on stand-in data. Open question: who builds the matcher and the cards (default: M1 after 17:00). PedNStream alone was measured on this laptop: about 15 s per 9.5 h night, so 500 nights in about 25 to 40 min, which means this machine can also generate the nights.
+## D-013: Copy PedNStream and its workshop into the repo and modify them directly
+
+- **Date:** 2026-12-12, 11:00 · **Status:** decided by M1
+- **Context:** the plan said to wrap or subclass PedNStream rather than edit it, and to use the workshop only for its setup check. Reading the code showed changes that are much simpler inside it: origins drop arrivals that don't fit, destinations take people without limit, and the workshop's `make_network()` rejects venue nodes ([[workshop-to-nibiru]]).
+- **Decision:**
+  - Copy both repos at the tested commits into `third_party/pednstream/` and `third_party/pednstream-workshop/`, leaving out a 9.6 MB GIF and 5.2 MB of Melbourne data.
+  - Install both editable from `requirements.txt` (`-e ./third_party/...`), so edits take effect without reinstalling. The workshop's own dependency now points at our copy (change W1).
+  - Mark every edit `Hackstage change <id>` and log it in `third_party/README.md`, with the licences, the left-out files, the tests and how to compare with upstream.
+- **Licences:** PedNStream is MIT (its LICENSE is kept). The workshop declares MIT in `pyproject.toml` but has no LICENSE file: fine for the hackathon with credit; ask the author before any product use.
+- **Checks (11:00, before any change to PedNStream):** setup check passed; our 16 tests pass; PedNStream's own suite gives 62 passed, 1 error (needs `pytest-mock`); two of its test files are Mac- or dashboard-only.
+- **Consequences:** replaces "wrap or subclass rather than edit" in [[PLAN (WIP)]]. A root `pytest.ini` keeps `python -m pytest -q` to our tests. Teammates rerun `pip install -r requirements.txt` after pulling. Our own code stays in `twin/` and `ml/`.

@@ -24,3 +24,13 @@ One entry per checkpoint or notable event, as `### H+NN (HH:MM) - who`, then 1 t
 ### H+00 (10:30) - M1
 - D-011: M3 draws the 2D map and puts every building into one of 7 movability classes (1 stages and gates, hardest to move; 7 other, easiest). Stages and entrances stay put by default.
 - Plan updated: new `buildings.csv` contract, "Building classes" section, move effort as a third layout-search objective, and no class 1 or 2 moves in cards.
+
+### H+00 (10:50) - M1
+- D-012: this laptop is the core machine (training, evaluation, interpretation). Own plan to "ready to receive the data": [[plan-core-machine]] (gates A 13:30, B1 15:15, B2 17:00), built on stand-in data first.
+- Read the workshop and PedNStream code: 14 changes from the workshop to NIBIRU ([[workshop-to-nibiru]]). The core machine needs only the nights (M2) and the map contracts (M3). PedNStream allows venue nodes that are both origin and destination; the workshop's `make_network()` doesn't.
+- Measured here: one 9.5 h night (3,420 steps, a 36-node test network) takes 14.7 s in PedNStream; 8 in parallel take 25 s, so 500 nights take about 25 to 40 min.
+
+### H+01 (11:00) - M1
+- D-013: PedNStream (`4a85236`) and the workshop (`5747607`) copied into `third_party/` to modify directly; installed editable from `requirements.txt`; change log in `third_party/README.md` (W1: the workshop now depends on our copy).
+- Checks before any change: setup check passed; our 16 tests pass; PedNStream's own tests 62 passed, 1 error (needs `pytest-mock`).
+- Found in `ltm/node.py`: origins drop arrivals that don't fit; destinations take people without limit. Both are small edits now ([[workshop-to-nibiru]] section 2b).

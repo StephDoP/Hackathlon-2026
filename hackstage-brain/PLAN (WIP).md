@@ -33,13 +33,13 @@ Merges and 5-minute stand-ups happen at 13:00, 16:00, 18:00, 21:00 and 02:00 (fo
 | Builds | Features, baselines, LightGBM forecaster, P(amber) and alerts, SHAP reasons, matcher, cards, evaluation, layout search | NIBIRU network in PedNStream with gate queues, data generation on the 2D map: the night schedule template (artists, stages, set times, impact factors) and its randomisation into 500 nights, behaviour layer (line-up → movement), calibration, solutions in the twin, roll-outs, data card | The 2D map, with every building classified into 7 movability classes (`buildings.csv`); dashboard (map, moving dots, timeline, cards, proof), demo replays, demo script, slides, backup video, README |
 | Folder (one owner each) | `ml/` | `twin/` | `app/`, `pitch/` |
 | Also | `scripts/build_demo.py` (with M2 and M3), `tests/`, `requirements.txt`, `.gitignore` | `scripts/run_night.py`, `scripts/make_nights.py` | The demo laptop |
-| Laptop | Windows i7, 64 GB: training and bulk night generation | Own laptop: twin work, also generates nights | Demo laptop |
+| Laptop | **Core machine** (Windows i7, 20 threads, 64 GB): training, evaluation and interpretation; receives every delivery; can also generate the nights ([[plan-core-machine]]) | Own laptop: twin work, also generates nights | Demo laptop |
 
 Everyone checks the others' work at each checkpoint and rehearses. `contracts/` changes only if all three agree.
 
 **Work split, updated Sat 12 Dec 10:20 (D-010):**
 
-- **M1's laptop works only on the LightGBM forecaster** (`ml/`, its tests and its evaluation).
+- **M1's laptop is the core machine** for training, evaluation and interpretation (`ml/`, its tests, its evaluation and its charts). Its own plan up to "ready to receive the data" is [[plan-core-machine]]; the handover from the colleagues is in [[workshop-to-nibiru]] (D-012).
 - **The colleagues cover the rest:** [[solutionCrowdSpread]] and every map task.
 - **M2 owns data generation on the 2D map:**
   - a one-night schedule template (artists, stages, set times, crowds per stage and other factors);
@@ -58,8 +58,8 @@ Everyone checks the others' work at each checkpoint and rehearses. `contracts/` 
 | Map animation | deck.gl and Recharts in Vite + React | MIT | Smooth animation of thousands of dots; works offline |
 
 - All versions are pinned and were tested together on 11 Dec (Python 3.12.8, Node 26.4): see [[#Versions and set-up details]]. PedNStream is pinned to commit **`4a85236`**, the `od-tracking` commit the author's workshop uses. It ran 3× faster than `main` on our laptop ([[pednstream]]).
-- The author's workshop ([pednstream-workshop](https://github.com/WaimenMak/pednstream-workshop), `src/pednstream_workshop/tools.py`) is our how-to: time-varying OD weights, arrivals per gate, gate closures, and `make_network()` from node positions. It has no LICENSE file (its `pyproject.toml` says MIT), so we install it only for the setup check and read it for examples. Our code doesn't import it.
-- Wrap or subclass rather than edit PedNStream. If it must be patched, copy it into `third_party/pednstream/` together with its LICENSE.
+- The author's workshop ([pednstream-workshop](https://github.com/WaimenMak/pednstream-workshop), `src/pednstream_workshop/tools.py`) is our how-to: time-varying OD weights, arrivals per gate, gate closures, and `make_network()` from node positions. It has no LICENSE file; its `pyproject.toml` declares MIT.
+- **Both repos are copied into `third_party/`** (PedNStream at `4a85236`, the workshop at `5747607`) and **we change their code directly** (D-013). They are installed editable from `requirements.txt`, so edits take effect without reinstalling. Every change is marked `Hackstage change <id>` and logged in `third_party/README.md`, which also has the licences, the left-out files, the tests and how to compare with upstream. Our own code stays in `twin/` and `ml/`.
 - Credit every component in the README table. Judges will ask what we built: the NIBIRU twin with its gate queues, the behaviour layer, the forecaster, the matcher, the evaluation and the dashboard are ours.
 
 ## How it fits together
@@ -126,22 +126,20 @@ conda create -n hack26 -c conda-forge --override-channels python=3.12 pip -y
 conda env config vars set -n hack26 PYTHONUTF8=1
 conda activate hack26
 pip install -r requirements.txt
-pip install "pednstream-workshop @ git+https://github.com/WaimenMak/pednstream-workshop.git@5747607a6eda2f7cee324f2540c56f9bd2377e8f"
 ```
 
 - The repo link is in the team chat.
 - `setx` sets `HACK_DATA` for new terminals, and the line after it sets it for this one.
 - `PYTHONUTF8=1` makes Python read and write UTF-8 by default: Romanian names in the CSVs, and the ✔ marks the setup check prints.
 - `-c conda-forge --override-channels` avoids Anaconda's default channel, whose terms require a paid licence at organisations of 200 or more people. This gave Python 3.12.16 on 12 Dec; everything else comes from pip, so the versions are unchanged.
-- M1 pushes `requirements.txt` at about 10:15. Until then, save the list in [[#Versions and set-up details]] as a file and install from it.
-- Keep `PedNStream.git` (with `.git`) in every install line. When the two URLs differ, pip refuses to install PedNStream next to the workshop (we hit this on 11 Dec).
+- Run `pip install -r requirements.txt` from the repo root: it installs PedNStream and the workshop from `third_party/` in editable mode, plus the pinned packages. If you installed them from GitHub earlier, run it again after pulling; pip swaps them for the local copies.
 
 - [ ] **0.4 [All] 10:20 · Check the setup.**
 
 ```powershell
-curl.exe -L -o "$env:HACK_DATA\check_setup.py" https://raw.githubusercontent.com/WaimenMak/pednstream-workshop/5747607a6eda2f7cee324f2540c56f9bd2377e8f/check_setup.py
-python "$env:HACK_DATA\check_setup.py"
+python third_party\pednstream-workshop\check_setup.py
 python -c "import lightgbm, mapie, shap, optuna, pyarrow; print('ML stack OK')"
+python -c "import pednstream; print(pednstream.__file__)"   # must point into third_party\pednstream
 ```
 
 Expect `Simulation ran in 0.2s; 9005 people reached a destination`, then `ML stack OK`. If `import lightgbm` fails on Windows, install the Microsoft Visual C++ Redistributable (x64); on a Mac, run `brew install libomp`.
@@ -375,7 +373,7 @@ Fixed at kick-off.
 
 | Problem | Fallback |
 |---|---|
-| pip refuses PedNStream ("conflicting dependencies") | Both URLs must be identical: `git+https://github.com/WaimenMak/PedNStream.git@4a85236…`, with `.git` |
+| pip refuses PedNStream ("conflicting dependencies") | Something still asks for PedNStream from a git URL: install both from `third_party/` with `pip install -r requirements.txt` (the workshop's own dependency was changed for this, change W1) |
 | PedNStream doesn't run our network by 13:00 | A simple zone model (zones, walking delays, capacities), about 1 h of M2's time, writing the same night table |
 | People turned away at a gate | Lengthen or widen the queue walkway; check the gate width |
 | Copying the state (check c) fails | Roll-outs re-run the night from 18:00 with the same seed, then branch (about 20 s each); precompute them for the demo night |
@@ -558,11 +556,12 @@ Flowcharts of this design, next to the author's original pipeline: [[lightgbm-fl
 
 **Tested on 11 Dec 2026** on Windows 11: a clean Python 3.12.8 environment, and Node 26.4.0 with npm 11.17.0. The workshop setup check passed ("Simulation ran in 0.19s; 9005 people reached a destination"). `npm run build` passed with deck.gl and Recharts imported.
 
-**`requirements.txt`** (M1 adds it at 10:05):
+**`requirements.txt`** (in the repo; since 12 Dec it installs PedNStream and the workshop from `third_party/`):
 
 ```text
 # CROWD PILOT: Python 3.12 (conda env hack26). Tested together on 2026-12-11.
-pednstream @ git+https://github.com/WaimenMak/PedNStream.git@4a85236b3c47b17f25c2bfe8d5c0ef35651900a7
+-e ./third_party/pednstream
+-e ./third_party/pednstream-workshop
 numpy==2.5.5
 scipy==1.18.1
 pandas==3.1.2
@@ -590,8 +589,8 @@ ipywidgets==8.1.9
 
 | Component | Use | Licence |
 |---|---|---|
-| PedNStream (TU Delft) | Pedestrian network simulator; the base of the twin | MIT |
-| pednstream-workshop | Setup check and examples (not imported) | MIT in `pyproject.toml`; no LICENSE file |
+| PedNStream (TU Delft) | Pedestrian network simulator; the base of the twin; modified copy in `third_party/` | MIT |
+| pednstream-workshop | Helpers, example networks, setup check; modified copy in `third_party/` | MIT in `pyproject.toml`; no LICENSE file |
 | LightGBM | Forecaster | MIT |
 | MAPIE | Conformal intervals | BSD-3-Clause |
 | SHAP | Reasons | MIT |
@@ -606,8 +605,9 @@ ipywidgets==8.1.9
 
 **Known pitfalls**
 
-- pip: PedNStream must be installed from the same URL everywhere (`PedNStream.git@4a85236…`).
-- PedNStream's examples call `matplotlib.use('macosx')`: change it to `Agg` to run them on Windows.
+- pip: PedNStream and the workshop come from `third_party/` (editable). Don't also install them from GitHub: pip refuses two sources for one package.
+- PedNStream's examples and its `test_long_corridor.py` call `matplotlib.use('macosx')`: change it to `Agg` to run them on Windows.
+- `python -m pytest -q` from the repo root runs our tests only (`pytest.ini`); PedNStream's own tests run from `third_party/pednstream` (see `third_party/README.md`).
 - PedNStream can write logs to `outputs/logs/` in the working folder; `outputs/` is gitignored.
 - In PowerShell 5.1, `>` writes UTF-16 files that Python can't read as code or CSV: download with `curl.exe -o`, or write with `Out-File -Encoding utf8`.
 - Git Bash crashes on long one-liners on the owner's laptop: use PowerShell.
