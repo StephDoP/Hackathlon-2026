@@ -52,7 +52,7 @@ from pednstream_workshop.tools import run
 from twin import network
 from twin.schedule import N_MIN, Scenario, load_template, stage_zones
 from twin.zone_model import (ACT_SCALE, ADMIT_DENSITY, CROWD_SCALE, DIST_SCALE, HOP_M, JAM_DENSITY,
-                             home_share, leave_prob, lineup_arrays, need, to_table, walking_m)
+                             WALK_M_PER_MIN, home_share, leave_prob, lineup_arrays, need, to_table, walking_m)
 
 STEPS_PER_MIN = 6            # params.txt [engine] unit_time = 10 s
 GATE_FLOW_PER_M = 132.0      # people per minute through 1 m of gate (2 people/m2 x 1.1 m/s x 60 s)
@@ -159,11 +159,13 @@ class Behaviour:
         self.held_min = np.zeros((len(L.directed), N_MIN), bool)   # walkway direction held >= 1 person at every step of the minute
         self.out_cum = np.zeros((len(L.directed), N_MIN))         # people it has let out since 18:00, at the end of the minute
         self.walkers_end = 0.0               # people on the walkways at the last recorded minute
+        self.deals: list[dict] = []          # deals running in a roll-out (twin/deals.py); none in a plain night
+        self.util_per_walk_min = h["hidden_w_dist"] * DIST_SCALE / HOP_M * WALK_M_PER_MIN   # utility of 1 min of walking
 
     def __deepcopy__(self, memo):
         new = copy.copy(self)               # the layout and the scenario are shared and never change
         for k in ("rng", "stock", "seen", "p_step", "turned", "door_open", "crowd", "wait", "out", "residual", "_prev",
-                  "exit_width", "held", "jammed", "held_min", "out_cum"):
+                  "exit_width", "held", "jammed", "held_min", "out_cum", "deals", "la"):
             setattr(new, k, copy.deepcopy(getattr(self, k), memo))
         return new
 
@@ -199,6 +201,8 @@ class Behaviour:
         admitted = np.minimum(arrived, limit)
         self.stock += admitted
         self.turned += arrived - admitted
+        for d in self._deals("go", i // STEPS_PER_MIN):
+            d["claimed"] += float(arrived[d["venue_k"]])     # everyone reaching the spot can claim one
 
     def _corridor_density(self, net, i: int, which=None) -> np.ndarray:
         L = self.L
@@ -238,6 +242,8 @@ class Behaviour:
     def _choose(self, net, m: int, t: int) -> None:
         L, h = self.L, self.sc.hidden
         p_min = leave_prob(L.types, self.la, m)[L.venue_z]
+        for d in self._deals("stay", m):
+            p_min = self._stay(p_min, d)
         self.p_step = 1 - (1 - p_min) ** (1 / STEPS_PER_MIN)
         base = (h["hidden_w_act"] * ACT_SCALE * self.la["pull"][:, m] + h["hidden_w_need"] * self.needs[:, m]
                 - h["hidden_w_crowd"] * CROWD_SCALE * np.maximum(self.crowd - 2.5, 0) + 0.35 * np.log(L.area))
@@ -259,6 +265,8 @@ class Behaviour:
             u = np.where(np.array(L.venues) == o, -np.inf, u)
             p = np.exp(u - u.max())
             p /= p.sum()
+            for d in self._deals("go", m):
+                p = self._go(o, u, p, d)
             if o in L.gates:
                 to_venue, to_gate = p, np.zeros(len(L.gates))
             else:
@@ -272,6 +280,30 @@ class Behaviour:
             a = L.linger_max * float(self.la["pull"][z, m])
             for key in L.zone_links[z]:
                 net.links[key].activity_probability = a
+
+    # --- deals in a roll-out (twin/deals.py) ---------------------------------------------------
+    def _deals(self, kind: str, m: int) -> list[dict]:
+        """Deals of this kind running in minute m whose items are not all claimed."""
+        return [d for d in self.deals if d["kind"] == kind and d["start"] <= m < d["end"] and d["claimed"] < d["cap"]]
+
+    def _go(self, o: int, u: np.ndarray, p: np.ndarray, d: dict) -> np.ndarray:
+        """People choosing at o who hear of a "go" deal (a share `reach` of them) value its spot
+        `bonus_min` minutes of walking more; the others choose as before."""
+        if o not in d["heard_at"]:
+            return p
+        v = u.copy()
+        v[d["venue_k"]] += d["bonus_min"] * self.util_per_walk_min
+        q = np.exp(v - v.max())
+        return (1 - d["reach"]) * p + d["reach"] * q / q.sum()
+
+    def _stay(self, p_min: np.ndarray, d: dict) -> np.ndarray:
+        """A "stay" deal at a venue: staying is worth `bonus_min` minutes of walking more to those
+        who hear of it, so their chance of leaving this minute drops (binary logit shift)."""
+        k, b = d["venue_k"], np.exp(-d["bonus_min"] * self.util_per_walk_min)
+        p = p_min.copy()
+        shifted = p[k] * b / (p[k] * b + 1 - p[k])
+        p[k] = (1 - d["reach"]) * p[k] + d["reach"] * shifted
+        return p
 
     # --- the night table ----------------------------------------------------------------------
     def _record(self, net, m: int, i: int) -> None:
