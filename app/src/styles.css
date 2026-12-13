@@ -290,6 +290,28 @@ h1, h2, p { margin: 0; }
 .cost-sum { color: #5fd38d; font-weight: 600; }
 .now-tag { display: inline-block; padding: 0 0.45rem; border-radius: 4px; background: #b79cff; color: #0f1522 !important; font-size: 0.85em; }
 .other-zones { align-self: flex-start; margin: 0.2rem 0 0.4rem; background: none; border: 1px solid #3a4a6b; border-radius: 6px; color: var(--muted); font: inherit; padding: 0.1rem 0.5rem; cursor: pointer; }
+/* Plan-centred Recommendations panel (PlanList): now-cards with rewards, then tonight's playbook by time. */
+.plan-section { margin: 0.35rem 0.2rem 0.1rem; color: var(--muted); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.plan-card { border: 2px solid #8f7bff; border-radius: 10px; padding: 0.45rem 0.6rem; background: #1a2030; cursor: pointer; font-size: 0.82rem; line-height: 1.35; display: flex; flex-direction: column; gap: 0.2rem; }
+.plan-card.flash { box-shadow: 0 0 0 3px #b79cff; }
+.plan-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
+.plan-tag { padding: 0 0.4rem; border: 1px solid #3a4a6b; border-radius: 4px; color: #e4dcff; font-weight: 700; font-size: 0.85em; }
+.plan-when { color: #cfd8ea; font-variant-numeric: tabular-nums; font-weight: 700; }
+.plan-kb { color: #e8edf5; }
+.plan-why { color: var(--muted); font-size: 0.92em; }
+.plan-chips { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; }
+.plan-chip { color: #e8edf5; }
+.plan-hint { color: #d4dbe8; }
+.plan-row { border-radius: 6px; padding: 0.2rem 0.4rem; cursor: pointer; font-size: 0.78rem; }
+.plan-row:hover { background: #1a2030; }
+.plan-row.past { opacity: 0.45; }
+.plan-row.current { background: #1f2638; border-left: 3px solid #8f7bff; }
+.plan-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; }
+.plan-zone { color: #e8edf5; min-width: 9rem; }
+.plan-mini { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
+.plan-mini .cost { font-weight: 600; }
+.plan-nights { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.plan-detail { margin: 0.25rem 0 0.35rem 0.4rem; padding-left: 0.6rem; border-left: 2px solid #3a4a6b; display: flex; flex-direction: column; gap: 0.2rem; }
 .sol-earlier { margin: 0 0.9rem 0.25rem; color: var(--muted); font-size: 0.85rem; }
 .card-actions button { border: 0; border-radius: 6px; padding: 0.3rem 1rem; font-weight: 800; cursor: pointer; }
 .card-actions button:disabled { opacity: 0.45; cursor: default; }

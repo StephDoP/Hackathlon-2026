@@ -283,7 +283,7 @@ function Dashboard({ data }) {
         <SolutionsList
           kb={kb} recs={recInfo.recs} picks={picks} cards={visibleCards} branches={base.branches} levelMode={base.hasLevel} cardState={cardState}
           onApprove={approve} onDecline={decline} registerRow={registerRow} registerBadge={registerBadge} listRef={listRef} flashKb={flashKb}
-          liveKb={liveKb} disclosure={disclosure} dropped={recInfo.dropped} earlier={picks.length ? null : earlier}
+          liveKb={liveKb} disclosure={disclosure} dropped={recInfo.dropped} earlier={picks.length ? null : earlier} nowClock={active.clock(minute)}
         />
       </div>
       <Connectors

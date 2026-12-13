@@ -1,4 +1,5 @@
 import { Fragment, memo, useState } from 'react'
+import PlanList from './PlanList.jsx'
 import { pickSentence } from '../lib/focus.js'
 import { patternSentence, reasonsSentence, testedInTwin } from '../lib/recommendations.js'
 
@@ -113,10 +114,14 @@ function CardDetail({ card, state, hasBranch, levelMode, onApprove, onDecline })
   )
 }
 
-function SolutionsList({ kb, recs, picks, cards, branches, levelMode, cardState, onApprove, onDecline, registerRow, registerBadge, listRef, flashKb, liveKb, disclosure, dropped, earlier = null }) {
+function SolutionsList({ kb, recs, picks, cards, branches, levelMode, cardState, onApprove, onDecline, registerRow, registerBadge, listRef, flashKb, liveKb, disclosure, dropped, earlier = null, nowClock = '18:00' }) {
   const [open, setOpen] = useState({})
   const [openOther, setOpenOther] = useState({})
   const [openCard, setOpenCard] = useState({})
+  // A pre-event playbook (plans with rewards, hint, timeline): show the plans themselves, not the knowledge-base rows.
+  if (recs.some((r) => Array.isArray(r.rewards))) {
+    return <PlanList kb={kb} recs={recs} picks={picks} registerBadge={registerBadge} registerRow={registerRow} listRef={listRef} earlier={earlier} nowClock={nowClock} flashKb={flashKb} />
+  }
   const by = (list, key) => {
     const out = {}
     for (const x of list) { const k = key(x); if (k) (out[k] ??= []).push(x) }
