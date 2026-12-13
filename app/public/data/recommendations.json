@@ -1,124 +1,133 @@
 {
   "label": "SIMULATED",
-  "source": "twin_playbook",
-  "generated_at": "2026-12-13T01:38:53Z",
-  "nights_analysed": 100,
-  "tested_in_twin": false,
-  "summary": "From the hotspots of the 100 ordinary SIMULATED nights of the twin (hotspot level, D-019): the 5 most common patterns, of different zone types where possible, each with the knowledge-base solution the plan's matcher picks. Not yet tested in the twin: no effect numbers.",
+  "source": "sample",
+  "generated_at": "2026-07-18T12:00:00Z",
+  "nights_analysed": 20,
+  "summary": "SAMPLE from the toy generator in app/scripts (not the twin; \"tested\" means tested on the toy's sample nights): 4 hotspots recur in the 20 sample nights (D-019: stage areas are not scored). 3 recommendations were tested with and without on 10 more sample nights (60 runs); one is not tested yet. The team's pipeline replaces this file.",
   "recommendations": [
     {
       "rank": 1,
-      "kb_id": "S05",
-      "zone_id": "Z16",
-      "zone_name": "Berăria approach",
-      "start_clock": "00:49",
-      "end_clock": "01:14",
+      "kb_id": "S04",
+      "zone_id": "Z02",
+      "zone_name": "Gate 2 · Henri Coandă",
+      "start_clock": "21:45",
+      "end_clock": "23:02",
+      "action_zone_id": null,
+      "action_zone_name": null,
       "pattern": {
-        "nights_with_hotspot": 63,
-        "nights_total": 100,
-        "typical_start": "01:04",
-        "typical_end": "01:14",
-        "level": "red",
+        "nights_with_hotspot": 19,
+        "nights_total": 20,
+        "typical_start": "22:00",
+        "typical_end": "23:02",
+        "level": "amber",
         "main_reasons": [
-          "a set ends at Nibiru Arena in the 30 min before (55 of 63 nights)",
-          "a set starts at Nibiru Arena within 15 min (43 of 63 nights)",
-          "a set ends at Central Stage in the 30 min before (29 of 63 nights)"
+          "Arrivals peak faster than the gate can scan"
         ]
       },
-      "why": "Berăria approach (walkway) reached red on 63 of 100 nights, typically 01:04 to 01:14. S05 matches its own zone type at red; with 5 min set-up it starts 15 min before the typical start. Not yet tested in the twin, so no effect is claimed.",
-      "confidence": "medium",
-      "tested_in_twin": false
+      "effect": {
+        "test_nights": 10,
+        "rollouts": 20,
+        "people_min_above_amber_without": 26030,
+        "people_min_above_amber_with": 0,
+        "reduction_pct": 100,
+        "success_nights": 8,
+        "new_hotspot_nights": 1
+      },
+      "tested_in_twin": true,
+      "why": "Matches the entrance zone and the amber level; best of 2 matching solutions over 10 sample test nights.",
+      "confidence": "high"
     },
     {
       "rank": 2,
-      "kb_id": "S02",
-      "zone_id": "Z09",
-      "zone_name": "Market food court",
-      "start_clock": "00:44",
-      "end_clock": "01:02",
+      "kb_id": "S05",
+      "zone_id": "Z23",
+      "zone_name": "Arena approach",
+      "start_clock": "23:22",
+      "end_clock": "23:43",
+      "action_zone_id": null,
+      "action_zone_name": null,
       "pattern": {
-        "nights_with_hotspot": 17,
-        "nights_total": 100,
-        "typical_start": "00:59",
-        "typical_end": "01:02",
-        "level": "amber",
+        "nights_with_hotspot": 19,
+        "nights_total": 20,
+        "typical_start": "23:37",
+        "typical_end": "23:43",
+        "level": "red",
         "main_reasons": [
-          "a set ends at Nibiru Arena in the 30 min before (12 of 17 nights)",
-          "a set starts at Nibiru Arena within 15 min (12 of 17 nights)",
-          "a set starts at Berăria Nibiru within 15 min (9 of 17 nights)"
+          "Headliner A ends at Nibiru Arena around 23:30: the crowd leaves along Arena approach",
+          "Act C starts at Nibiru Arena around 23:45: arrivals walk in along Arena approach"
         ]
       },
-      "why": "Market food court (food) reached amber on 17 of 100 nights, typically 00:59 to 01:02. S02 matches its own zone type at amber; with 5 min set-up it starts 15 min before the typical start. Not yet tested in the twin, so no effect is claimed.",
-      "confidence": "low",
-      "tested_in_twin": false
+      "effect": {
+        "test_nights": 10,
+        "rollouts": 20,
+        "people_min_above_amber_without": 5080,
+        "people_min_above_amber_with": 0,
+        "reduction_pct": 100,
+        "success_nights": 10,
+        "new_hotspot_nights": 0
+      },
+      "tested_in_twin": true,
+      "why": "Matches the walkway zone and the red level; best of 1 matching solutions over 10 sample test nights.",
+      "confidence": "high"
     },
     {
       "rank": 3,
-      "kb_id": "S05",
-      "zone_id": "Z01",
-      "zone_name": "Gate 1 · railway",
-      "start_clock": "21:43",
-      "end_clock": "23:48",
+      "kb_id": "S02",
+      "zone_id": "Z11",
+      "zone_name": "WC · north",
+      "start_clock": "00:54",
+      "end_clock": "01:46",
+      "action_zone_id": "Z10",
+      "action_zone_name": "WC · west",
       "pattern": {
-        "nights_with_hotspot": 16,
-        "nights_total": 100,
-        "typical_start": "21:58",
-        "typical_end": "23:48",
-        "level": "red",
+        "nights_with_hotspot": 18,
+        "nights_total": 20,
+        "typical_start": "01:09",
+        "typical_end": "01:46",
+        "level": "amber",
         "main_reasons": [
-          "arrivals peak within 30 min (16 of 16 nights)",
-          "a set ends at Central Stage in the 30 min before (7 of 16 nights)"
+          "The Nibiru Arena set ends around 01:00: many go for food or the WCs at once",
+          "The Central Stage set ends around 00:50: many go for food or the WCs at once",
+          "The Berăria Nibiru set ends around 01:30: many go for food or the WCs at once"
         ]
       },
-      "why": "Gate 1 · railway (entrance) reached red on 16 of 100 nights, typically 21:58 to 23:48. S05 matches its own zone type at red; with 5 min set-up it starts 15 min before the typical start. Not yet tested in the twin, so no effect is claimed.",
-      "confidence": "low",
-      "tested_in_twin": false
+      "effect": {
+        "test_nights": 10,
+        "rollouts": 20,
+        "people_min_above_amber_without": 290,
+        "people_min_above_amber_with": 0,
+        "reduction_pct": 99,
+        "success_nights": 6,
+        "new_hotspot_nights": 1
+      },
+      "tested_in_twin": true,
+      "why": "Matches the toilets zone and the amber level; best of 2 matching solutions over 10 sample test nights.",
+      "confidence": "medium"
     },
     {
       "rank": 4,
-      "kb_id": "S02",
-      "zone_id": "Z10",
-      "zone_name": "WC · west",
-      "start_clock": "00:42",
-      "end_clock": "00:58",
+      "kb_id": "S05",
+      "zone_id": "Z09",
+      "zone_name": "Market food court",
+      "start_clock": "00:51",
+      "end_clock": "02:00",
+      "action_zone_id": null,
+      "action_zone_name": null,
       "pattern": {
-        "nights_with_hotspot": 10,
-        "nights_total": 100,
-        "typical_start": "00:57",
-        "typical_end": "00:58",
-        "level": "amber",
+        "nights_with_hotspot": 20,
+        "nights_total": 20,
+        "typical_start": "01:06",
+        "typical_end": "02:00",
+        "level": "red",
         "main_reasons": [
-          "a set ends at Nibiru Arena in the 30 min before (9 of 10 nights)",
-          "a set starts at Berăria Nibiru within 15 min (8 of 10 nights)",
-          "a set starts at Nibiru Arena within 15 min (7 of 10 nights)"
+          "The Nibiru Arena set ends around 01:00: many go for food or the WCs at once",
+          "The Central Stage set ends around 00:50: many go for food or the WCs at once",
+          "The Berăria Nibiru set ends around 01:30: many go for food or the WCs at once"
         ]
       },
-      "why": "WC · west (toilets) reached amber on 10 of 100 nights, typically 00:57 to 00:58. S02 matches its own zone type at amber; with 5 min set-up it starts 15 min before the typical start. Not yet tested in the twin, so no effect is claimed.",
-      "confidence": "low",
-      "tested_in_twin": false
-    },
-    {
-      "rank": 5,
-      "kb_id": "S03",
-      "zone_id": "Z27",
-      "zone_name": "Planet walk",
-      "start_clock": "00:38",
-      "end_clock": "01:07",
-      "pattern": {
-        "nights_with_hotspot": 36,
-        "nights_total": 100,
-        "typical_start": "00:58",
-        "typical_end": "01:07",
-        "level": "amber",
-        "main_reasons": [
-          "a set ends at Nibiru Arena in the 30 min before (35 of 36 nights)",
-          "a set starts at Nibiru Arena within 15 min (18 of 36 nights)",
-          "a set starts at Berăria Nibiru within 15 min (18 of 36 nights)"
-        ]
-      },
-      "why": "Planet walk (walkway) reached amber on 36 of 100 nights, typically 00:58 to 01:07. S03 matches its own zone type at amber; with 10 min set-up it starts 20 min before the typical start. Not yet tested in the twin, so no effect is claimed.",
-      "confidence": "low",
-      "tested_in_twin": false
+      "tested_in_twin": false,
+      "why": "Matches the food zone and the red level; no matching solution was tested for it yet.",
+      "confidence": "low"
     }
   ]
 }

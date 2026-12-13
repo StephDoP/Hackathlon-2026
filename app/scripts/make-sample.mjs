@@ -1,5 +1,8 @@
 // npm run make-sample -- --seed 1
-// Writes SAMPLE data so the dashboard works before the twin's nights exist (all labelled SIMULATED):
+// Writes SAMPLE data so the dashboard works before the twin's nights exist (all labelled SIMULATED).
+// It follows D-019: stage areas (venue, music_spot) are written with scored: false and are never hotspots; every other
+// zone gets a toy hotspot level (level[], amber 4, red 5) from density, walk density and wait (wait[] in minutes), and the
+// forecasts, alerts (with their outcome), cards and recommendations (with tested_in_twin) are built on that level.
 //   app/public/replays/sample_night.json            one night 18:00 to 03:30 in the plan's Replay format
 //   app/public/replays/sample_night_with_C1.json    the "with" branch of each card
 //   app/public/replays/sample_night_with_C2.json
@@ -14,7 +17,7 @@ import { candidatesFor, matchesZoneAndLevel } from '../src/lib/matcher.js'
 import { clockAt, minToClock } from '../src/lib/time.js'
 import { PUBLIC_DIR, arg, mustExist, readText, writeJson } from './lib/io.mjs'
 import {
-  NIGHT_MINUTES, SAMPLE_SETUP_MIN, buildModel, episodes, interventionFor, makeRng, makeScenario, simulate,
+  NIGHT_MINUTES, SAMPLE_SETUP_MIN, buildModel, episodes, hotspotLevels, interventionFor, isStage, makeRng, makeScenario, simulate, venueBehind,
 } from './lib/night-model.mjs'
 import { writeReplayIndex } from './lib/replay-index.mjs'
 
@@ -35,7 +38,9 @@ const RESPONSE = 0.12
 const r2 = (v) => Math.round(v * 100) / 100
 const r10 = (v) => Math.round(v / 10) * 10
 const clock = (t) => clockAt(START, t)
-const stageZone = (id) => ['venue', 'music_spot'].includes(zonesById[id].type)
+const scoredZone = (id) => !isStage(zonesById[id])
+const HOTSPOT_RULE = 'SAMPLE toy rule (app/scripts/lib/night-model.mjs), a stand-in for D-019: level = highest of density, walk density and a wait score (15 min = amber 4, 20 min = red 5); stage areas are not scored'
+const OUTCOME_TOLERANCE = 10 // an alert counts as warned when its level is reached by ETA + 10 min
 
 // ---------- forecasts and alerts ----------
 
@@ -57,16 +62,18 @@ function forecastNoise(seed) {
   }))
 }
 
-function forecasts(density, noise) {
-  return density.map((_, t) => {
+/** Forecasts of the hotspot level for scored zones (null for stage areas): the toy's "models" are the truth plus noise. */
+function forecasts(level, noise) {
+  return level.map((_, t) => {
     if (t < FC_FROM) return []
-    return site.zones.map((_z, i) => {
+    return site.zones.map((z, i) => {
+      if (!scoredZone(z.id)) return null
       const out = []
       let p = 0
       FORECAST_HORIZONS.forEach((h, k) => {
-        const truth = density[Math.min(t + h, T - 1)][i]
+        const truth = level[Math.min(t + h, T - 1)][i]
         const sd = (0.03 + (0.04 * h) / 10) * (0.4 + truth / 2.5)
-        const d = Math.max(0, truth + 0.8 * sd * noise[k][i][t])
+        const d = Math.max(0, truth + 1.2 * sd * noise[k][i][t])
         out.push(r2(d), r2(Math.max(0, d - 1.2816 * sd)), r2(d + 1.2816 * sd))
         p = Math.max(p, pAbove(AMBER, d, sd))
       })
@@ -86,26 +93,38 @@ function redProb(fcZone) {
   return p
 }
 
-function alertsFrom(density, fc) {
+/** "warned N min ahead" when the zone reached the alert's level by its ETA + 10 min, else "false alert". */
+function outcomeOf(level, i, t, ahead, lvl) {
+  const thr = lvl === 'red' ? RED : AMBER
+  for (let u = t; u <= Math.min(T - 1, t + ahead + OUTCOME_TOLERANCE); u++) {
+    if (level[u][i] >= thr) return `warned ${u - t} min ahead`
+  }
+  return 'false alert'
+}
+
+function alertsFrom(level, fc) {
   const alerts = []
   const state = site.zones.map(() => ({ open: false, level: null, below: 0 }))
   for (let t = FC_FROM; t < T; t++) {
     site.zones.forEach((z, i) => {
-      if (z.type === 'walkway') return
       const f = fc[t][i]
+      if (!f) return // D-019: no forecast and no alert for a stage area
       const s = state[i]
       const pa = f[9]
       const pr = redProb(f)
-      const level = pr >= 0.5 ? 'red' : pa >= ALERT_P ? 'amber' : null
-      if (level && (!s.open || (s.level === 'amber' && level === 'red'))) {
-        const thr = level === 'red' ? RED : AMBER
+      const lvl = pr >= 0.5 ? 'red' : pa >= ALERT_P ? 'amber' : null
+      if (lvl && (!s.open || (s.level === 'amber' && lvl === 'red'))) {
+        const thr = lvl === 'red' ? RED : AMBER
         const k = FORECAST_HORIZONS.findIndex((_h, j) => f[3 * j] >= thr)
         const ahead = k >= 0 ? FORECAST_HORIZONS[k] : FORECAST_HORIZONS.at(-1)
-        alerts.push({ t, zone_id: z.id, card: null, level, p_amber: r2(pa), eta_clock: clock(t + ahead), minutes_ahead: ahead })
-        Object.assign(s, { open: true, level, below: 0 })
+        alerts.push({
+          t, zone_id: z.id, card: null, level: lvl, p_amber: r2(pa), eta_clock: clock(t + ahead), minutes_ahead: ahead,
+          outcome: outcomeOf(level, i, t, ahead, lvl),
+        })
+        Object.assign(s, { open: true, level: lvl, below: 0 })
       }
       if (s.open) {
-        s.below = density[t][i] < AMBER && pa < ALERT_P ? s.below + 1 : 0
+        s.below = level[t][i] < AMBER && pa < ALERT_P ? s.below + 1 : 0
         if (s.below >= 10) Object.assign(s, { open: false, level: null, below: 0 })
       }
     })
@@ -115,115 +134,137 @@ function alertsFrom(density, fc) {
 
 // ---------- one night, its cards and branches ----------
 
-function framesOf(run, fc) {
+const r1 = (v) => (v === null ? null : Math.round(v * 10) / 10)
+
+function framesOf(run, L, fc) {
   return run.people.map((row, t) => ({
     t,
     people: row.map(Math.round),
     density: run.density[t].map(r2),
+    level: L.level[t].map((v) => (v === null ? null : r2(v))),
+    wait: L.wait[t].map(r1),
     queue: run.queues[t].map(Math.round),
     link_people: run.linkPeople[t].map(Math.round),
     fc: fc[t],
   }))
 }
 
-const peopleMinAboveAmber = (run, zi, t0, t1) => {
+/** People-minutes above amber: per minute, how many people would have to leave for the zone to be back at amber. */
+const excessMinutes = (L, zi, t0, t1) => {
   let s = 0
-  for (let t = t0; t < Math.min(t1, T); t++) s += Math.max(0, run.people[t][zi] - zonesById[site.zones[zi].id].amber_people)
+  for (let t = t0; t < Math.min(t1, T); t++) s += L.excess[t][zi]
   return s
 }
 
-function newHotspots(base, withRun, hotIndex, t0, t1) {
+function newHotspots(baseL, withL, hotIndex, t0, t1) {
   let n = 0
   site.zones.forEach((_z, i) => {
-    if (i === hotIndex) return
-    const hit = (run) => run.density.slice(t0, t1).some((row) => row[i] >= AMBER)
-    if (hit(withRun) && !hit(base)) n++
+    if (i === hotIndex || !baseL.scored[i]) return
+    const hit = (L) => L.level.slice(t0, t1).some((row) => row[i] >= AMBER)
+    if (hit(withL) && !hit(baseL)) n++
   })
   return n
 }
 
-function evaluate(base, withRun, zi, t0, t1) {
-  const peak = (run) => Math.max(...run.density.slice(t0, t1).map((row) => row[zi]))
-  const pw = peak(base)
-  const pwith = peak(withRun)
-  const pmw = peopleMinAboveAmber(base, zi, t0, t1)
-  const pmwith = peopleMinAboveAmber(withRun, zi, t0, t1)
+function evaluate(baseL, withL, zi, t0, t1) {
+  const peak = (L) => Math.max(...L.level.slice(t0, t1).map((row) => row[zi]))
+  const pw = peak(baseL)
+  const pwith = peak(withL)
   return {
     peak_without: r2(pw), peak_with: r2(pwith), peak_change_pct: Math.round(((pwith - pw) / pw) * 100),
-    people_min_above_amber_without: r10(pmw), people_min_above_amber_with: r10(pmwith),
-    new_hotspots: newHotspots(base, withRun, zi, t0, t1),
+    people_min_above_amber_without: r10(excessMinutes(baseL, zi, t0, t1)), people_min_above_amber_with: r10(excessMinutes(withL, zi, t0, t1)),
+    new_hotspots: newHotspots(baseL, withL, zi, t0, t1),
   }
 }
 
-function reasonsFor(zoneId, t, eta, run, lineup) {
-  const out = []
-  const zi = model.zIndex[zoneId]
+/** Why a scored zone crowds, in words from the line-up and the zone type (for cards and the playbook's main_reasons). */
+function whyZone(zoneId, from, to, lineup, { verb = 'at' } = {}) {
+  const z = zonesById[zoneId]
   const name = (id) => zonesById[id].name
+  const out = []
+  const behind = venueBehind(model, zoneId)
   for (const a of lineup) {
-    if (a.zone_id === zoneId && a.start >= t - 10 && a.start <= eta + 5) out.push(`${a.act} starts at ${name(a.zone_id)} at ${clock(a.start)}`)
-    if (a.zone_id !== zoneId && a.impact >= 0.7 && a.end >= t - 15 && a.end <= eta + 5) out.push(`The ${name(a.zone_id)} set ends at ${clock(a.end)}`)
-    if (a.zone_id === zoneId && a.impact >= 0.7 && a.start < t - 10 && a.end > t) out.push(`${a.act} is on stage (impact ${a.impact})`)
+    if (a.zone_id === behind && a.end >= from - 10 && a.end <= to + 5) out.push(`${a.act} ends at ${name(a.zone_id)} ${verb} ${clock(a.end)}: the crowd leaves along ${z.name}`)
+    if (a.zone_id === behind && a.impact >= 0.5 && a.start >= from - 5 && a.start <= to + 10) out.push(`${a.act} starts at ${name(a.zone_id)} ${verb} ${clock(a.start)}: arrivals walk in along ${z.name}`)
+    if ((z.type === 'food' || z.type === 'toilets') && a.impact >= 0.5 && a.end >= from - 20 && a.end <= to + 5) out.push(`The ${name(a.zone_id)} set ends ${verb} ${clock(a.end)}: many go for food or the WCs at once`)
   }
+  if (z.type === 'entrance') out.push('Arrivals peak faster than the gate can scan')
+  if (z.type === 'toilets') out.push('Few cubicles for the late-night crowd')
+  if (z.type === 'food') out.push('Small food court with few serving points')
+  return [...new Set(out)].slice(0, 3)
+}
+
+function reasonsFor(zoneId, t, eta, run, lineup, L) {
+  const out = whyZone(zoneId, t, eta, lineup)
+  const zi = model.zIndex[zoneId]
+  const w = L.wait[t][zi]
+  if (w !== null && w >= 5) out.push(`Wait already ${Math.round(w)} min`)
   const rise = run.people[t][zi] - run.people[Math.max(0, t - 10)][zi]
   if (rise > 0) out.push(`${Math.round(rise).toLocaleString('en-GB')} more people in the zone than 10 min ago`)
-  if (zonesById[zoneId].type === 'entrance') out.push('Arrivals are peaking and the gate is at capacity')
   return out.slice(0, 3)
 }
 
-/** Two cards: the first red alert on a stage, and the first amber alert on another stage. */
-function pickCardAlerts(alerts) {
-  const red = alerts.find((a) => a.level === 'red' && stageZone(a.zone_id))
-  const amber = alerts.find((a) => a.level === 'amber' && stageZone(a.zone_id) && a.zone_id !== red?.zone_id)
-  return [amber, red].filter(Boolean).sort((a, b) => a.t - b.t)
+/** Card for one alert: its matching solutions tested with and without; null when none helps in the toy model. */
+function cardCandidates(alert, base, baseL, scenario) {
+  const zi = model.zIndex[alert.zone_id]
+  return candidatesFor(kb, zonesById, { zoneId: alert.zone_id, level: alert.level, minutesAhead: alert.minutes_ahead })
+    .map(({ solution }) => {
+      const until = alert.t + alert.minutes_ahead + CARD_AFTER_ETA
+      const iv = interventionFor(model, solution, alert.zone_id, alert.t, base.density[alert.t], RESPONSE, until - alert.t)
+      if (!iv) return null
+      const run = simulate(model, scenario, iv)
+      const L = hotspotLevels(model, run, iv)
+      const effect = evaluate(baseL, L, zi, alert.t, Math.min(T, until))
+      const score = effect.people_min_above_amber_without - effect.people_min_above_amber_with - 2000 * effect.new_hotspots
+      return { solution, iv, run, L, effect, score }
+    })
+    .filter((c) => c && c.effect.people_min_above_amber_with < c.effect.people_min_above_amber_without)
+    .sort((a, b) => b.score - a.score)
 }
 
-function printHotspots(run) {
+function printHotspots(L) {
   const lines = []
   site.zones.forEach((z, i) => {
-    const series = run.density.map((row) => row[i])
+    if (!L.scored[i]) return
+    const series = L.level.map((row) => row[i])
     const amber = episodes(series, AMBER)
     if (!amber.length) return
     const red = episodes(series, RED)
     const span = (eps) => eps.map((e) => `${clock(e.start)}–${clock(e.end)}`).join(', ')
-    lines.push(`    ${z.id} ${z.name}: amber ${span(amber)}${red.length ? `; RED ${span(red)}` : ''} (peak ${Math.max(...series).toFixed(2)})`)
+    lines.push(`    ${z.id} ${z.name} (${z.type}): amber ${span(amber)}${red.length ? `; RED ${span(red)}` : ''} (peak level ${Math.max(...series).toFixed(2)})`)
   })
-  console.log(`  hotspots in the sample night (${lines.length} zones at or above amber):`)
+  console.log(`  hotspots in the sample night (${lines.length} scored zones at or above amber; stage areas are not scored):`)
   lines.forEach((l) => console.log(l))
 }
 
 function buildSampleNight() {
   const scenario = makeScenario(model, makeRng(SEED))
   const base = simulate(model, scenario)
-  printHotspots(base)
+  const baseL = hotspotLevels(model, base)
+  printHotspots(baseL)
   const noise = forecastNoise(SEED)
-  const fc = forecasts(base.density, noise)
-  const alerts = alertsFrom(base.density, fc)
+  const fc = forecasts(baseL.level, noise)
+  const alerts = alertsFrom(baseL.level, fc)
   const cards = []
   const branches = {}
   const branchFiles = []
-  pickCardAlerts(alerts).forEach((alert, k) => {
+  // Up to two cards on different zones: the first red alert where a solution helps, then the first amber one; ids by time.
+  const order = [...alerts.filter((a) => a.level === 'red'), ...alerts.filter((a) => a.level === 'amber')]
+  const chosen = []
+  for (const alert of order) {
+    if (chosen.length === 2 || chosen.some((c) => c.alert.zone_id === alert.zone_id || c.alert.level === alert.level)) continue
+    const tested = cardCandidates(alert, base, baseL, scenario)
+    if (tested.length) chosen.push({ alert, tested })
+  }
+  chosen.sort((a, b) => a.alert.t - b.alert.t).forEach(({ alert, tested }, k) => {
     const id = `C${k + 1}`
-    const zi = model.zIndex[alert.zone_id]
-    const tested = candidatesFor(kb, zonesById, { zoneId: alert.zone_id, level: alert.level, minutesAhead: alert.minutes_ahead })
-      .map(({ solution }) => {
-        const until = alert.t + alert.minutes_ahead + CARD_AFTER_ETA
-        const iv = interventionFor(model, solution, alert.zone_id, alert.t, base.density[alert.t], RESPONSE, until - alert.t)
-        if (!iv) return null
-        const run = simulate(model, scenario, iv)
-        const effect = evaluate(base, run, zi, alert.t, Math.min(T, until))
-        const score = effect.people_min_above_amber_without - effect.people_min_above_amber_with - 2000 * effect.new_hotspots
-        return { solution, iv, run, effect, score }
-      })
-      .filter(Boolean)
-      .sort((a, b) => b.score - a.score)
-    if (!tested.length) return
     const best = tested[0]
     const file = SAMPLE_REPLAY.replace('.json', `_with_${id}.json`)
     const s = best.solution
     cards.push({
       id, t_min: alert.t, clock: clock(alert.t), zone_id: alert.zone_id, zone_name: zonesById[alert.zone_id].name,
       level: alert.level, p_amber: alert.p_amber, eta_clock: alert.eta_clock, minutes_ahead: alert.minutes_ahead,
-      reasons: reasonsFor(alert.zone_id, alert.t, alert.t + alert.minutes_ahead, base, base.lineup),
+      reasons: reasonsFor(alert.zone_id, alert.t, alert.t + alert.minutes_ahead, base, base.lineup, baseL),
       solution: {
         kb_id: s.id, text: s.solution, zone_id: best.iv.to ?? alert.zone_id, zone_name: zonesById[best.iv.to ?? alert.zone_id].name,
         setup_min: s.setup_min, cap: s.cap, who_acts: s.who_acts,
@@ -236,37 +277,38 @@ function buildSampleNight() {
     })
     alert.card = id
     branches[id] = file
-    branchFiles.push({ id, file, alert, run: best.run })
+    branchFiles.push({ id, file, alert, run: best.run, L: best.L })
   })
-  const replay = (run, fcArr, alertList, extraMeta, withCards) => ({
+  const replay = (run, L, fcArr, alertList, extraMeta, withCards) => ({
     meta: {
       night: `sample-${SEED}`, label: 'SIMULATED', sample: true, title: 'Sample night (toy generator, not the twin)', date: DATE,
       start_clock: START, minutes: T,
       map: { file: `${site.map.dir}/${site.map.file}`, width_m: site.map.width_m, height_m: site.map.height_m },
-      amber: AMBER, red: RED,
+      amber: AMBER, red: RED, hotspot_rule: HOTSPOT_RULE,
       lineup: run.lineup.map((a) => ({ zone_id: a.zone_id, act: a.act, start: clock(a.start), end: clock(a.end), impact: a.impact })),
       generator: { script: 'app/scripts/make-sample.mjs', seed: SEED },
       ...extraMeta,
     },
-    zones: site.zones.map((z) => ({ id: z.id, name: z.name, type: z.type, area_m2: z.area_m2, polygon: z.polygon })),
+    zones: site.zones.map((z) => ({ id: z.id, name: z.name, type: z.type, area_m2: z.area_m2, scored: scoredZone(z.id), polygon: z.polygon })),
     links: site.links.map((l) => ({ id: l.id, from: l.path[0], to: l.path.at(-1), width_m: l.width_m })),
-    frames: framesOf(run, fcArr),
+    frames: framesOf(run, L, fcArr),
     alerts: alertList,
     cards: withCards ? cards : [],
     branches: withCards ? branches : {},
   })
   const dir = join(PUBLIC_DIR, REPLAY_DIR)
-  writeJson(join(dir, SAMPLE_REPLAY), replay(base, fc, alerts, {}, true))
-  console.log(`  replays/${SAMPLE_REPLAY}: ${T} frames, ${alerts.length} alerts, cards ${cards.map((c) => `${c.id} ${c.zone_name} ${c.level} → ${c.solution.kb_id}`).join('; ')}`)
+  writeJson(join(dir, SAMPLE_REPLAY), replay(base, baseL, fc, alerts, {}, true))
+  const outcomes = alerts.reduce((a, x) => ({ ...a, [x.outcome.startsWith('warned') ? 'warned' : 'false']: (a[x.outcome.startsWith('warned') ? 'warned' : 'false'] ?? 0) + 1 }), {})
+  console.log(`  replays/${SAMPLE_REPLAY}: ${T} frames, ${alerts.length} alerts (${outcomes.warned ?? 0} warned, ${outcomes.false ?? 0} false), cards ${cards.map((c) => `${c.id} ${c.zone_name} ${c.level} → ${c.solution.kb_id}`).join('; ') || '(none)'}`)
   for (const b of branchFiles) {
     // Before the card's minute the branch is the base night, forecasts included: nothing leaks back in time.
-    const fcWith = forecasts(b.run.density, noise).map((f, t) => (t < b.alert.t ? fc[t] : f))
+    const fcWith = forecasts(b.L.level, noise).map((f, t) => (t < b.alert.t ? fc[t] : f))
     for (let t = 0; t < b.alert.t; t++) {
       if (b.run.people[t].some((p, i) => Math.abs(p - base.people[t][i]) > 1e-6)) throw new Error(`branch ${b.id} differs before its card at t=${t}`)
     }
-    const alertsWith = [...alerts.filter((a) => a.t < b.alert.t), ...alertsFrom(b.run.density, fcWith).filter((a) => a.t >= b.alert.t)]
+    const alertsWith = [...alerts.filter((a) => a.t < b.alert.t), ...alertsFrom(b.L.level, fcWith).filter((a) => a.t >= b.alert.t)]
       .map((a) => ({ ...a, card: a.t < b.alert.t ? a.card : null }))
-    writeJson(join(dir, b.file), replay(b.run, fcWith, alertsWith, { branch_of: SAMPLE_REPLAY, card: b.id, from_t: b.alert.t }, false))
+    writeJson(join(dir, b.file), replay(b.run, b.L, fcWith, alertsWith, { branch_of: SAMPLE_REPLAY, card: b.id, from_t: b.alert.t }, false))
     console.log(`  replays/${b.file}: "with" branch of ${b.id} from ${clock(b.alert.t)}`)
   }
   return base
@@ -282,18 +324,18 @@ const median = (xs) => {
 function patterns(nights) {
   const out = []
   site.zones.forEach((z, i) => {
-    if (z.type === 'walkway') return
+    if (!scoredZone(z.id)) return
     const hits = []
     let reds = 0
     let pm = 0
-    for (const run of nights) {
-      const series = run.density.map((row) => row[i])
+    for (const { L } of nights) {
+      const series = L.level.map((row) => row[i])
       const eps = episodes(series, AMBER)
       if (!eps.length) continue
       const main = eps.reduce((a, b) => (b.end - b.start > a.end - a.start ? b : a))
       hits.push(main)
       if (episodes(series, RED).length) reds++
-      pm += peopleMinAboveAmber(run, i, 0, T)
+      pm += excessMinutes(L, i, 0, T)
     }
     if (!hits.length) return
     out.push({
@@ -304,19 +346,6 @@ function patterns(nights) {
   return out.sort((a, b) => b.nights_with_hotspot - a.nights_with_hotspot || b.pm - a.pm)
 }
 
-function mainReasons(zoneId, start) {
-  const name = (id) => zonesById[id].name
-  const near = model.lineup
-  const out = []
-  for (const a of near) {
-    if (a.zone_id === zoneId && Math.abs(a.start - start) <= 30) out.push(`${a.act} starts at ${name(zoneId)} around ${clock(a.start)}`)
-    if (a.zone_id === zoneId && a.start < start && a.end > start && a.impact >= 0.7) out.push(`${a.act} (impact ${a.impact}) is on stage`)
-    if (a.zone_id !== zoneId && a.impact >= 0.7 && Math.abs(a.end - start) <= 30) out.push(`The ${name(a.zone_id)} set ends around ${clock(a.end)}`)
-  }
-  if (zonesById[zoneId].type === 'entrance') out.push('Arrivals peak faster than the gate can scan')
-  return out.slice(0, 3)
-}
-
 function testCandidate(solution, p, testScenarios, rng) {
   const startT = Math.max(0, p.start - 15)
   let without = 0
@@ -324,15 +353,16 @@ function testCandidate(solution, p, testScenarios, rng) {
   let success = 0
   let newHot = 0
   const actionZones = {}
-  for (const { scenario, run } of testScenarios) {
+  for (const { scenario, run, L } of testScenarios) {
     const iv = interventionFor(model, solution, p.zone.id, startT - (solution.setup_min ?? SAMPLE_SETUP_MIN), run.density[startT], 0.05 + 0.15 * rng.next(), p.end - startT + 10)
     if (!iv) return null
     if (iv.to) actionZones[iv.to] = (actionZones[iv.to] ?? 0) + 1
     const w = simulate(model, scenario, iv)
+    const wL = hotspotLevels(model, w, iv)
     const t1 = Math.min(T, p.end + 30)
-    const a = peopleMinAboveAmber(run, p.i, startT, t1)
-    const b = peopleMinAboveAmber(w, p.i, startT, t1)
-    const nh = newHotspots(run, w, p.i, startT, t1)
+    const a = excessMinutes(L, p.i, startT, t1)
+    const b = excessMinutes(wL, p.i, startT, t1)
+    const nh = newHotspots(L, wL, p.i, startT, t1)
     without += a
     withSum += b
     if (nh) newHot++
@@ -354,41 +384,59 @@ function buildRecommendations() {
   const N_PATTERN = 20
   const N_TEST = 10
   const rng = makeRng(SEED * 104729 + 3)
-  const nights = Array.from({ length: N_PATTERN }, (_, k) => simulate(model, makeScenario(model, makeRng(SEED * 1000 + 100 + k))))
+  const nights = Array.from({ length: N_PATTERN }, (_, k) => {
+    const run = simulate(model, makeScenario(model, makeRng(SEED * 1000 + 100 + k)))
+    return { run, L: hotspotLevels(model, run) }
+  })
   const testScenarios = Array.from({ length: N_TEST }, (_, k) => {
     const scenario = makeScenario(model, makeRng(SEED * 1000 + 500 + k))
-    return { scenario, run: simulate(model, scenario) }
+    const run = simulate(model, scenario)
+    return { scenario, run, L: hotspotLevels(model, run) }
   })
   const recs = []
+  let untested = null
   for (const p of patterns(nights)) {
     if (recs.length === 3) break
     const cands = kb.filter((s) => matchesZoneAndLevel(s, zonesById, p.zone.id, p.level))
     const tested = cands.map((s) => testCandidate(s, p, testScenarios, rng)).filter(Boolean)
     tested.sort((a, b) => b.effect.reduction_pct - 20 * b.effect.new_hotspot_nights - (a.effect.reduction_pct - 20 * a.effect.new_hotspot_nights))
     const best = tested[0]
-    if (!best || best.effect.reduction_pct <= 0) continue // never recommend a solution that does nothing in the sample model
+    const pattern = {
+      nights_with_hotspot: p.nights_with_hotspot, nights_total: N_PATTERN, typical_start: clock(p.start), typical_end: clock(p.end),
+      level: p.level, main_reasons: whyZone(p.zone.id, p.start, p.end, model.lineup, { verb: 'around' }),
+    }
+    if (!best || best.effect.reduction_pct <= 0) {
+      // No matching solution helps in the toy model: keep the first such zone as a playbook entry with no effect numbers.
+      const row = cands.sort((a, b) => (a.setup_min ?? 99) - (b.setup_min ?? 99) || a.id.localeCompare(b.id))[0]
+      if (row && !untested) {
+        untested = {
+          kb_id: row.id, zone_id: p.zone.id, zone_name: p.zone.name, start_clock: clock(Math.max(0, p.start - 15)), end_clock: clock(Math.min(T - 1, p.end)),
+          action_zone_id: null, action_zone_name: null, pattern, tested_in_twin: false,
+          why: `Matches the ${p.zone.type.replace('_', ' ')} zone and the ${p.level} level; no matching solution was tested for it yet.`, confidence: 'low',
+        }
+      }
+      continue
+    }
     const e = best.effect
     recs.push({
       rank: recs.length + 1, kb_id: best.solution.id, zone_id: p.zone.id, zone_name: p.zone.name,
       start_clock: clock(best.startT), end_clock: clock(Math.min(T - 1, p.end)),
       action_zone_id: best.action, action_zone_name: best.action ? zonesById[best.action].name : null,
-      pattern: {
-        nights_with_hotspot: p.nights_with_hotspot, nights_total: N_PATTERN, typical_start: clock(p.start), typical_end: clock(p.end),
-        level: p.level, main_reasons: mainReasons(p.zone.id, p.start),
-      },
-      effect: e,
+      pattern, effect: e, tested_in_twin: true,
       why: `Matches the ${p.zone.type.replace('_', ' ')} zone and the ${p.level} level; best of ${tested.length} matching solutions over ${e.test_nights} sample test nights.`,
       confidence: e.success_nights >= 8 ? 'high' : e.success_nights >= 5 ? 'medium' : 'low',
     })
   }
-  const rollouts = recs.reduce((a, r) => a + r.effect.rollouts, 0)
+  if (untested) recs.push({ rank: recs.length + 1, ...untested })
+  const rollouts = recs.reduce((a, r) => a + (r.effect?.rollouts ?? 0), 0)
   const out = {
     label: 'SIMULATED', source: 'sample', generated_at: `${DATE}T12:00:00Z`, nights_analysed: N_PATTERN,
-    summary: `SAMPLE from the toy generator in app/scripts (not the twin): ${recs.length} hotspots recur in the ${N_PATTERN} sample nights. Each recommendation was tested with and without on ${N_TEST} more sample nights (${rollouts} runs). The team's pipeline replaces this file.`,
+    summary: `SAMPLE from the toy generator in app/scripts (not the twin; "tested" means tested on the toy's sample nights): ${recs.length} hotspots recur in the ${N_PATTERN} sample nights (D-019: stage areas are not scored). `
+      + `${recs.filter((r) => r.tested_in_twin).length} recommendations were tested with and without on ${N_TEST} more sample nights (${rollouts} runs)${untested ? '; one is not tested yet' : ''}. The team's pipeline replaces this file.`,
     recommendations: recs,
   }
   writeJson(join(PUBLIC_DIR, DATA_DIR, 'recommendations.json'), out, { pretty: true })
-  console.log(`  data/recommendations.json: ${recs.map((r) => `${r.rank}. ${r.kb_id} for ${r.zone_name} ${r.start_clock}–${r.end_clock} (−${r.effect.reduction_pct}%, ${r.effect.success_nights}/${r.effect.test_nights})`).join('; ')}`)
+  console.log(`  data/recommendations.json: ${recs.map((r) => `${r.rank}. ${r.kb_id} for ${r.zone_name} ${r.start_clock}–${r.end_clock} (${r.tested_in_twin ? `−${r.effect.reduction_pct}%, ${r.effect.success_nights}/${r.effect.test_nights}` : 'not tested'})`).join('; ')}`)
 }
 
 /** Every zone_id and kb_id written by this script must exist in site.json and kb.json. */
@@ -412,6 +460,18 @@ function checkIds() {
   }
   if (bad.length) throw new Error(`Unknown ids in the sample files:\n  ${bad.join('\n  ')}`)
   console.log(`  check: every zone_id and kb_id in the sample files exists in site.json (${zones.size} zones) and kb.json (${kbIds.size} solutions)`)
+  // D-019: no alert, card or recommendation on a stage area, and stage areas have no level or forecast.
+  const d19 = []
+  for (const f of readdirSync(dir).filter((x) => x.startsWith(SAMPLE_REPLAY.replace('.json', '')))) {
+    const r = JSON.parse(readText(join(dir, f)))
+    const off = new Set(r.zones.filter((z) => z.scored === false).map((z) => z.id))
+    r.zones.forEach((z, i) => { if (off.has(z.id) && r.frames.some((fr) => fr.level[i] !== null || (fr.fc[i] ?? null) !== null)) d19.push(`${f}: ${z.id} has a level or forecast`) })
+    r.alerts.forEach((a) => { if (off.has(a.zone_id)) d19.push(`${f}: alert on stage area ${a.zone_id}`) })
+    r.cards.forEach((c) => { if (off.has(c.zone_id)) d19.push(`${f}: card ${c.id} on stage area ${c.zone_id}`) })
+  }
+  if (existsSync(recPath)) JSON.parse(readText(recPath)).recommendations.forEach((r) => { if (isStage(zonesById[r.zone_id])) d19.push(`recommendation ${r.rank} on stage area ${r.zone_id}`) })
+  if (d19.length) throw new Error(`D-019 broken in the sample files:\n  ${d19.join('\n  ')}`)
+  console.log('  check: D-019, stage areas are scored: false and have no level, forecast, alert, card or recommendation')
 }
 
 console.log(`make-sample --seed ${SEED}`)

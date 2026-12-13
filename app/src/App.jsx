@@ -12,6 +12,15 @@ import { activeAlerts, prepareReplay } from './lib/replay.js'
 import { tOfClock } from './lib/time.js'
 import { usePlayback, useThrottled } from './lib/usePlayback.js'
 
+/** First alert's zone; else the first recommendation on a scored zone; else the first scored zone. */
+function defaultZone(replay, recs) {
+  const scored = (id) => replay.zones[replay.zoneIndex[id]]?.scored
+  return replay.alerts[0]?.zone_id
+    ?? recs.find((r) => scored(r.zone_id))?.zone_id
+    ?? replay.zones.find((z) => z.scored)?.id
+    ?? replay.zones[0].id
+}
+
 async function boot() {
   const [site, kb, mapMeta, recsRaw, replays] = await Promise.all([loadSite(), loadKb(), loadMapMeta(), loadRecommendations(), loadReplayIndex()])
   const mapImage = await loadMapImage(mapMeta)
@@ -64,7 +73,18 @@ function Dashboard({ data }) {
     return { mode: 'fallback', reason: v.reason, dropped: v.dropped, meta: {}, recs: fallbackRecommendations(base, kb, zonesById) }
   }, [recsRaw, kbById, zonesById, base, kb])
 
-  const [selectedZone, setSelectedZone] = useState(() => recInfo.recs[0]?.zone_id ?? data.first.alerts[0]?.zone_id ?? data.first.zones[0].id)
+  // Selected zone at start: the first alert's zone, then the playbook's first scored zone, then the first scored zone.
+  const [selectedZone, setSelectedZone] = useState(() => defaultZone(data.first, recInfo.recs))
+
+  // Each replay file is fetched and prepared once (demo.json can be 15 MB): switching back, or Approve after Back, reuses it.
+  const replayCache = useRef(new Map([[data.first.file, data.first]]))
+  const getReplay = useCallback(async (file) => {
+    const hit = replayCache.current.get(file)
+    if (hit) return hit
+    const r = prepareReplay(await loadReplay(file), site, file)
+    replayCache.current.set(file, r)
+    return r
+  }, [site])
 
   // Current alerts.
   const alertsNow = useMemo(() => activeAlerts(active, minute), [active, minute])
@@ -128,7 +148,7 @@ function Dashboard({ data }) {
   const approve = useCallback(async (card) => {
     const file = base.branches[card.id]
     try {
-      const branch = prepareReplay(await loadReplay(file), site, file)
+      const branch = await getReplay(file)
       setActive(branch)
       setCardState((s) => {
         const next = { ...s, [card.id]: 'approved' }
@@ -144,7 +164,7 @@ function Dashboard({ data }) {
     } catch (e) {
       setToast(`Could not open the "with" replay ${file}: ${e.message}`)
     }
-  }, [base, site, approved, seek, setPlaying])
+  }, [base, getReplay, approved, seek, setPlaying])
 
   const decline = useCallback((card) => {
     setCardState((s) => ({ ...s, [card.id]: 'declined' }))
@@ -159,17 +179,18 @@ function Dashboard({ data }) {
 
   const pickReplay = useCallback(async (file) => {
     try {
-      const r = prepareReplay(await loadReplay(file), site, file)
+      const r = await getReplay(file)
       setBase(r)
       setActive(r)
       setApproved(null)
       setCardState({})
+      setSelectedZone((cur) => r.alerts[0]?.zone_id ?? (r.zoneIndex[cur] !== undefined ? cur : defaultZone(r, [])))
       seek(0)
       setPlaying(false)
     } catch (e) {
       setToast(`Could not open ${file}: ${e.message}`)
     }
-  }, [site, seek, setPlaying])
+  }, [getReplay, seek, setPlaying])
 
   // Map on the whole screen, with the header (clock, timeline, play) kept: Fullscreen API on the map cell,
   // or a fixed full-window cell where the browser refuses it (some embedded views). F or the button toggles; Esc leaves.
@@ -248,7 +269,7 @@ function Dashboard({ data }) {
       </div>
       <div className="cell cell-list">
         <SolutionsList
-          kb={kb} recs={recInfo.recs} picks={picks} cards={visibleCards} branches={base.branches} cardState={cardState}
+          kb={kb} recs={recInfo.recs} picks={picks} cards={visibleCards} branches={base.branches} levelMode={base.hasLevel} cardState={cardState}
           onApprove={approve} onDecline={decline} registerRow={registerRow} registerBadge={registerBadge} listRef={listRef} flashKb={flashKb}
           liveKb={liveKb} disclosure={disclosure} dropped={recInfo.dropped}
         />

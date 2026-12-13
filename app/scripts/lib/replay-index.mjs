@@ -25,7 +25,7 @@ export function writeReplayIndex() {
       continue
     }
     Object.values(branches).forEach((b) => branchFiles.add(b))
-    replays.push({ file, night: meta.night ?? null, date: meta.date ?? null, sample: Boolean(meta.sample), branch_of: meta.branch_of ?? null })
+    replays.push({ file, night: meta.night ?? null, date: meta.date ?? null, sample: Boolean(meta.sample), unseen: Boolean(meta.unseen), branch_of: meta.branch_of ?? null })
   }
   const list = replays
     .filter((r) => !branchFiles.has(r.file) && !r.branch_of && !/_with_/.test(r.file))

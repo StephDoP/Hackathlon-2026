@@ -4,19 +4,23 @@
 // crowding), people in transit spread over the walkways near the venues they leave and enter.
 // Nothing here names a zone, node or solution id: gates, stages and solution effects are looked up in
 // site.json and kb.json, so the generator follows the map when it changes.
+// hotspotLevels() turns a run into a toy D-019 hotspot level per scored zone (stage areas are never hotspots):
+// the highest of density, walk density on its links (with a bottleneck where a venue's approach link meets a surge)
+// and a wait score (gate, food and toilet queues; amber at 15 min, red at 20 min). It is a stand-in for M1's rule,
+// so the dashboard shows the D-019 layout before the twin's files arrive; the dashboard itself only reads level[].
 import { clockToMin } from '../../src/lib/time.js'
 
 export const NIGHT_MINUTES = 570 // 18:00 to 03:30
 const START = 18 * 60
 export const tOf = (clock) => (clockToMin(clock) - START + 1440) % 1440
 
-// Sample assumptions (tuned so the sample night shows 3–4 amber zones and one red zone).
+// Sample assumptions (tuned so the sample night, seed 1, shows hotspots on the gates, a walkway, a food court and the WCs).
 const BASE_BY_TYPE = { venue: 0.3, music_spot: 0.5, bar: 0.9, food: 0.9, toilets: -0.4, fun_sport: 0.7, shop: 0.3, safety: -3, other: 0 }
 const ACT_PULL = 8.6
 const CROWD = 0.55
 const CROWD_CONVEX = 0.45
 const PULL_UTILITY = 7
-const GATE_SCAN_PER_M = 11.0 // people per minute per metre of gate width (sample assumption)
+const GATE_SCAN_PER_M = 11.5 // people per minute per metre of gate width (sample assumption)
 const ATTENDANCE = 40000
 
 /** Stage roles of the generic line-up, matched by name first, then by type, then by size. */
@@ -99,7 +103,11 @@ export function buildModel(site) {
   const gates = resolveGates(site, zIndex)
   const lineup = LINEUP_TEMPLATE.filter(([role]) => roles[role]).map(([role, act, s, e, impact]) => ({ zone_id: roles[role].zone_id, act, start: tOf(s), end: tOf(e), impact }))
   const types = new Set(venues.map(({ z }) => z.type))
-  return { site, zones, zIndex, venues, links, prox, linkArea, totalLinkArea, linkZone, roles, gates, lineup, types }
+  // The link that joins each venue to the walkway network: its approach, where arrival and leaving surges meet.
+  const venueOfNode = new Map()
+  venues.forEach(({ z }, k) => z.node_ids.forEach((n) => venueOfNode.set(n, k)))
+  const approach = links.map((l) => venueOfNode.get(l.from) ?? venueOfNode.get(l.to) ?? -1)
+  return { site, zones, zIndex, venues, links, prox, linkArea, totalLinkArea, linkZone, roles, gates, lineup, types, approach }
 }
 
 /** One randomised night from the template (the sample's equivalent of the plan's night schedule template). */
@@ -179,15 +187,19 @@ export function simulate(model, scenario, intervention = null) {
   const people = []
   const queues = []
   const linkPeople = []
+  const waits = []
   const active = (t) => intervention && t >= intervention.from_t && t < intervention.until_t
+  // The venue a pull, hold, exits or delay acts on: the hotspot itself, or the venue behind a hotspot walkway (source).
+  const src = intervention ? intervention.source ?? intervention.hot : null
   if (intervention?.kind === 'delay') {
-    const next = lineup.filter((a) => a.zone_id === intervention.hot && a.start >= intervention.from_t).sort((a, b) => a.start - b.start)[0]
+    const next = lineup.filter((a) => a.zone_id === src && a.start >= intervention.from_t).sort((a, b) => a.start - b.start)[0]
     if (next) { next.start += 15; next.end += 15 }
   }
   for (let t = 0; t < T; t++) {
     // Gates: arrivals join the queue; the gate lets in up to its capacity per minute; leavers exit the same way.
     const served = {}
     const exitFlow = {}
+    const gateWait = {}
     const leaving = inside * leaveRate(t)
     for (const g of gates) {
       let cap = scenario.gateCap[g.zone_id]
@@ -196,6 +208,7 @@ export function simulate(model, scenario, intervention = null) {
       served[g.zone_id] = Math.min(queue[g.zone_id], cap)
       queue[g.zone_id] -= served[g.zone_id]
       exitFlow[g.zone_id] = leaving * g.share
+      gateWait[g.zone_id] = { wait: queue[g.zone_id] / cap, cap }
     }
     inside += Object.values(served).reduce((a, b) => a + b, 0) - leaving
 
@@ -206,7 +219,7 @@ export function simulate(model, scenario, intervention = null) {
       - CROWD * prevDensity[k] - CROWD_CONVEX * Math.max(0, prevDensity[k] - 3.5) ** 2)
     if (active(t) && intervention.kind === 'pull') {
       // Responders choose the action spot instead of the hotspot: a utility shift, smaller when a cap limits it.
-      const k = venues.findIndex(({ z }) => z.id === intervention.hot)
+      const k = venues.findIndex(({ z }) => z.id === src)
       const capFactor = intervention.cap ? Math.min(1, intervention.cap / (intervention.share * Math.max(1, stock[k]))) : 1
       if (k >= 0) u[k] -= PULL_UTILITY * intervention.share * capFactor
     }
@@ -217,7 +230,7 @@ export function simulate(model, scenario, intervention = null) {
     const pool = Math.max(0, inside - transit)
     const target = e.map((v) => (pool * v) / es)
 
-    if (active(t)) applyIntervention(intervention, target, stock, venues, () => held, (v) => { held = v })
+    if (active(t)) applyIntervention({ ...intervention, hot: src }, target, stock, venues, () => held, (v) => { held = v })
 
     let moves = 0
     const delta = []
@@ -246,13 +259,15 @@ export function simulate(model, scenario, intervention = null) {
     venues.forEach(({ i }, k) => { zp[i] = stock[k] })
     lp.forEach((p, l) => { if (linkZone[l] !== undefined) zp[linkZone[l]] += p })
     const zq = new Array(Z).fill(0)
-    for (const g of gates) zq[model.zIndex[g.zone_id]] = queue[g.zone_id]
+    const zw = new Array(Z).fill(null)
+    for (const g of gates) { zq[model.zIndex[g.zone_id]] = queue[g.zone_id]; zw[model.zIndex[g.zone_id]] = gateWait[g.zone_id] }
+    waits.push(zw)
     people.push(zp)
     queues.push(zq)
     linkPeople.push(lp)
   }
   const density = people.map((row) => row.map((p, i) => p / zones[i].area_m2))
-  return { people, queues, linkPeople, density, lineup }
+  return { people, queues, linkPeople, density, lineup, gateWaits: waits }
 }
 
 function applyIntervention(iv, target, stock, venues, getHeld, setHeld) {
@@ -281,7 +296,7 @@ function applyIntervention(iv, target, stock, venues, getHeld, setHeld) {
 
 export const SAMPLE_SETUP_MIN = 5
 export const SAMPLE_DURATION_MIN = 40
-const TWIN_ACTION_KIND = { pull: 'pull', info: 'pull', gate: 'hold', route: 'stewards', schedule: 'delay' }
+const TWIN_ACTION_KIND = { pull: 'pull', info: 'pull', gate: 'hold', route: 'route', schedule: 'delay' }
 
 /**
  * How a knowledge-base row acts in the toy model (the twin's version is twin/solutions.py): from its twin_action
@@ -294,7 +309,8 @@ export function sampleActionOf(solution) {
   const kind = (widens ? 'stewards' : null) ?? TWIN_ACTION_KIND[solution.twin_action]
     ?? (/hold entry|close .*gate/.test(text) ? 'hold'
       : /exit/.test(text) ? 'exits'
-        : /steward/.test(text) ? 'stewards'
+        : /walkway|one-way/.test(text) ? 'route'
+          : /steward/.test(text) ? 'stewards'
           : /delay|postpone|shift .*set/.test(text) ? 'delay'
             : 'pull')
   const to = new Set((solution.zone_types ?? []).flatMap((t) => (t === 'bar' ? ['bar', 'food'] : [t])).filter((t) => !['walkway', 'entrance', 'junction', 'exit'].includes(t)))
@@ -307,14 +323,124 @@ export function sampleActionOf(solution) {
 export function interventionFor(model, solution, hot, t0, densityRow, share, duration = SAMPLE_DURATION_MIN) {
   const a = sampleActionOf(solution)
   let to = null
+  // A pull for a hotspot walkway acts on the biggest venue whose approach link is in it (fewer people leave at once).
+  const isVenue = model.venues.some(({ z }) => z.id === hot)
+  const behind = isVenue ? null : venueBehind(model, hot)
+  if (a.kind === 'pull' && !isVenue && !behind) return null
+  const source = a.kind === 'pull' ? behind ?? hot : hot
   if (a.kind === 'pull') {
-    const options = model.venues.filter(({ z }) => z.id !== hot && a.to.includes(z.type))
+    const options = model.venues.filter(({ z }) => z.id !== source && a.to.includes(z.type))
     options.sort((x, y) => densityRow[x.i] - densityRow[y.i] || x.z.id.localeCompare(y.z.id))
     to = options[0]?.z.id ?? null
     if (!to) return null
   }
   const setup = solution.setup_min ?? SAMPLE_SETUP_MIN
-  return { kind: a.kind, hot, to, from_t: t0 + setup, until_t: t0 + setup + duration, share: a.info ? share * 0.6 : share, cap: a.cap }
+  return { kind: a.kind, hot, source, to, from_t: t0 + setup, until_t: t0 + setup + duration, share: a.info ? share * 0.6 : share, cap: a.cap }
+}
+
+/** The biggest venue whose approach link lies in zone `zoneId`, or null. */
+export function venueBehind(model, zoneId) {
+  let best = null
+  model.links.forEach((l, li) => {
+    const k = model.approach[li]
+    if (k < 0 || l.zone_id !== zoneId) return
+    if (!best || model.venues[k].z.area_m2 > best.z.area_m2) best = model.venues[k]
+  })
+  return best?.z.id ?? null
+}
+
+// ---------- toy D-019 hotspot level ----------
+
+export const isStage = (z) => z.type === 'venue' || z.type === 'music_spot'
+const AMBER_L = 4 // amber on the D-019 scale (plan: amber 4, red 5)
+const V0 = 1.34 // free walking speed, m/s
+const RHO_JAM = 6 // people/m²
+const RHO_CAP = RHO_JAM / 2 // density at the walkway's capacity
+const Q_MAX = (60 * V0 * RHO_JAM) / 4 // people per minute per metre of width
+const SECTION_M = 40 // length of the approach section where a surge bunches up
+const WAIT_AMBER_MIN = 15 // a 15-minute wait scores amber (4), 20 minutes red (5)
+const waitScore = (w) => (w > 0 ? 1 + w / 5 : 0)
+const FOOD_QUEUE_SHARE = 0.25 // share of the people at a food court who are queuing
+const FOOD_M2_PER_SERVE = 45 // one served per minute per this many m² of food court
+const WC_M2_PER_CUBICLE = 11
+const WC_SERVICE_MIN = 2.2
+const ROUTE_WIDTH = 1.15 // S03: one-way flow, effective width +15%
+const HOLD_SHARE = 0.7 // S05 on a walkway: its entries metered to 70% of capacity, the rest wait upstream
+
+/**
+ * Toy D-019 level per minute and zone for a run (null for stage areas), the wait in minutes (null where the zone has
+ * no queue), and the people above amber (how many would have to leave for the zone to be back at amber).
+ * intervention: the same object simulate() got; 'route' and 'hold' on a walkway act on its approach links here.
+ */
+export function hotspotLevels(model, run, intervention = null) {
+  const { zones, links, approach, venues, zIndex } = model
+  const T = run.people.length
+  const Z = zones.length
+  const scored = zones.map((z) => !isStage(z))
+  const linkLen = links.map((l) => l.length_m * l.width_m)
+  const backlog = links.map(() => 0)
+  // A gate's queue stands outside, on the queue walkway: it counts in the wait, not in the gate link's walk density.
+  const gateOfLink = new Map(model.gates.map((g) => [g.link, zIndex[g.zone_id]]))
+  const level = []
+  const wait = []
+  const excess = []
+  for (let t = 0; t < T; t++) {
+    const on = intervention && t >= intervention.from_t && t < intervention.until_t
+    const walk = new Array(Z).fill(0)
+    const walkExcess = new Array(Z).fill(0)
+    links.forEach((l, li) => {
+      const zi = zIndex[l.zone_id]
+      if (zi === undefined) return
+      const queued = gateOfLink.has(li) ? run.queues[t][gateOfLink.get(li)] : 0
+      let rho = Math.min(RHO_JAM, Math.max(0, run.linkPeople[t][li] - queued) / linkLen[li])
+      let ex = (rho - AMBER_L) * linkLen[li]
+      const k = approach[li]
+      if (k >= 0) {
+        const vi = venues[k].i
+        const flow = t ? Math.abs(run.people[t][vi] - run.people[t - 1][vi]) : 0
+        const route = on && intervention.kind === 'route' && intervention.hot === l.zone_id
+        const hold = on && intervention.kind === 'hold' && intervention.hot === l.zone_id
+        const w = l.width_m * (route ? ROUTE_WIDTH : 1)
+        const cap = Q_MAX * w * (hold ? HOLD_SHARE : 1)
+        const demand = flow * (route ? 1 - intervention.share : 1) + backlog[li]
+        const served = Math.min(demand, cap)
+        backlog[li] = hold ? 0 : demand - served // held people wait upstream, inside the venue
+        const area = Math.min(SECTION_M, l.length_m) * w
+        const q = served / w
+        let sec = (RHO_JAM / 2) * (1 - Math.sqrt(Math.max(0, 1 - q / Q_MAX)))
+        if (backlog[li] > 0) sec = Math.min(RHO_JAM, RHO_CAP + backlog[li] / area)
+        if (sec > rho) { rho = sec; ex = (sec - AMBER_L) * area }
+      }
+      if (rho > walk[zi]) { walk[zi] = rho; walkExcess[zi] = ex }
+    })
+    const lv = new Array(Z).fill(null)
+    const wt = new Array(Z).fill(null)
+    const exc = new Array(Z).fill(0)
+    zones.forEach((z, i) => {
+      if (!scored[i]) return
+      const p = run.people[t][i]
+      let w = null
+      let waitEx = 0
+      const g = run.gateWaits?.[t]?.[i]
+      if (g) { w = g.wait; waitEx = run.queues[t][i] - g.cap * WAIT_AMBER_MIN }
+      else if (z.type === 'food') { const mu = z.area_m2 / FOOD_M2_PER_SERVE; const queue = FOOD_QUEUE_SHARE * p; w = queue / mu; waitEx = queue - mu * WAIT_AMBER_MIN }
+      else if (z.type === 'toilets') {
+        const cubicles = Math.max(4, Math.round(z.area_m2 / WC_M2_PER_CUBICLE))
+        const mu = cubicles / WC_SERVICE_MIN
+        const queue = Math.max(0, p - cubicles)
+        w = queue / mu
+        waitEx = queue - mu * WAIT_AMBER_MIN
+      }
+      const d = (g ? p - run.queues[t][i] : p) / z.area_m2
+      lv[i] = Math.max(d, walk[i], w === null ? 0 : waitScore(w))
+      wt[i] = w
+      exc[i] = Math.max(0, d * z.area_m2 - AMBER_L * z.area_m2, walkExcess[i], waitEx)
+    })
+    level.push(lv)
+    wait.push(wt)
+    excess.push(exc)
+  }
+  return { level, wait, excess, scored }
 }
 
 /** Seeded PRNG (mulberry32) with a normal draw. */

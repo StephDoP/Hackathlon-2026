@@ -10,6 +10,10 @@ const VIEW = new OrthographicView({ id: 'map', flipY: true })
 const FILL_ALPHA = [26, 95, 140, 170] // green, yellow, amber, red: problem zones stand out
 const LEVEL_RGB = { amber: BANDS[2].rgb, red: BANDS[3].rgb }
 const PACE = { 1: 7, 5: 11, 20: 16 } // visual walking speed in metres per real second
+const STAGE_LINE = [150, 162, 182, 150] // D-019: a stage area is drawn as a thin grey outline, never as a hotspot
+const FALSE_RGB = [150, 162, 182]
+// Characters of the alert labels ("amber · ETA 23:45", "✓ warned 12 min ahead", "✗ false alert"): printable ASCII and a few marks.
+const LABEL_CHARS = `${Array.from({ length: 95 }, (_, k) => String.fromCharCode(32 + k)).join('')}·–✓✗`
 
 function fitView(size, meta) {
   if (!size.w || !size.h) return null
@@ -19,7 +23,7 @@ function fitView(size, meta) {
 
 const TIP_STYLE = { background: '#0f1522', color: '#e8edf5', border: '1px solid #33415c', borderRadius: '6px', fontSize: '14px', lineHeight: '1.35', padding: '8px 10px', maxWidth: '280px' }
 
-function tooltip(info, replay, frame, classes) {
+function tooltip(info, replay, frame, minute, classes) {
   const o = info.object
   if (!o) return null
   if (info.layer.id === 'buildings') {
@@ -29,12 +33,24 @@ function tooltip(info, replay, frame, classes) {
   if (info.layer.id === 'zones') {
     const d = frame.density?.[o.i] ?? 0
     const p = frame.people?.[o.i] ?? 0
+    const crowd = `${Math.round(p).toLocaleString('en-GB')} people · ${d.toFixed(2)} people/m²`
+    if (!o.scored) return { html: `<b>${o.name}</b><br/>Audience area · not a hotspot (D-019)<br/>${crowd}<br/><i>SIMULATED</i>`, style: TIP_STYLE }
+    const h = replay.hotAt(minute, o.i) ?? 0
+    const w = replay.waitAt(minute, o.i)
+    const level = replay.hasLevel ? `Hotspot level ${h.toFixed(2)} · <b>${bandOf(h).key}</b>` : `Band: <b>${bandOf(h).key}</b>`
     return {
-      html: `<b>${o.name}</b><br/>${o.type.replace('_', ' ')}<br/>${Math.round(p).toLocaleString('en-GB')} people · ${d.toFixed(2)} people/m²<br/>Band: <b>${bandOf(d).key}</b><br/><i>SIMULATED</i>`,
+      html: `<b>${o.name}</b><br/>${o.type.replace('_', ' ')}<br/>${crowd}${w !== null ? `<br/>Wait ${Math.round(w)} min` : ''}<br/>${level}<br/><i>SIMULATED</i>`,
       style: TIP_STYLE,
     }
   }
   return null
+}
+
+/** meta.hotspot_rule as one line for the legend's tooltip (a sentence, or an object such as { amber: 4, red: 5, from: [...] }). */
+function ruleText(rule) {
+  if (!rule) return 'Bands as in the plan: amber 4, red 5'
+  if (typeof rule === 'string') return rule
+  try { return JSON.stringify(rule) } catch { return '' }
 }
 
 function MapView({ site, mapMeta, mapImage, replay, tfRef, minute, playing, speed, selectedZone, onSelectZone, alerts, fullscreen, onToggleFullscreen }) {
@@ -79,7 +95,14 @@ function MapView({ site, mapMeta, mapImage, replay, tfRef, minute, playing, spee
 
   const frame = replay.frameAt(minute)
   const selected = replay.zones.find((z) => z.id === selectedZone)
-  const ringData = alerts.map((a) => ({ ...a, zone: replay.zones[a.i] }))
+  // After the ETA a label shows the outcome from the replay ("✓ warned 12 min ahead" / "✗ false alert"), or "now".
+  const ringData = alerts.map((a) => {
+    const past = a.eta_t !== null && a.eta_t !== undefined && minute >= a.eta_t
+    const out = past ? a.outcome_label : null
+    const rgb = out?.kind === 'false' ? FALSE_RGB : LEVEL_RGB[a.level] ?? LEVEL_RGB.amber
+    const text = out ? out.text : past ? `${a.level} now` : `${a.level} · ETA ${a.eta_clock ?? '—'}`
+    return { ...a, zone: replay.zones[a.i], rgb, text }
+  })
 
   const layers = [
     new BitmapLayer({
@@ -89,8 +112,8 @@ function MapView({ site, mapMeta, mapImage, replay, tfRef, minute, playing, spee
     new PolygonLayer({
       id: 'zones', data: replay.zones, getPolygon: (z) => z.polygon, pickable: true, autoHighlight: true,
       highlightColor: [255, 255, 255, 50], stroked: true, filled: true, lineWidthUnits: 'pixels',
-      getFillColor: (z) => { const b = bandIndex(frame.density?.[z.i] ?? 0); return [...BANDS[b].rgb, FILL_ALPHA[b]] },
-      getLineColor: (z) => { const b = bandIndex(frame.density?.[z.i] ?? 0); return [...BANDS[b].rgb, b ? 230 : 90] }, getLineWidth: 1,
+      getFillColor: (z) => { if (!z.scored) return [0, 0, 0, 0]; const b = bandIndex(replay.hotAt(minute, z.i) ?? 0); return [...BANDS[b].rgb, FILL_ALPHA[b]] },
+      getLineColor: (z) => { if (!z.scored) return STAGE_LINE; const b = bandIndex(replay.hotAt(minute, z.i) ?? 0); return [...BANDS[b].rgb, b ? 230 : 90] }, getLineWidth: 1,
       updateTriggers: { getFillColor: [minute, replay.file], getLineColor: [minute, replay.file] },
       onClick: ({ object }) => object && onSelectZone(object.id),
     }),
@@ -111,14 +134,14 @@ function MapView({ site, mapMeta, mapImage, replay, tfRef, minute, playing, spee
     new ScatterplotLayer({
       id: 'alert-rings', data: ringData, getPosition: (a) => [a.zone.x_m, a.zone.y_m], stroked: true, filled: false,
       radiusUnits: 'pixels', getRadius: 18 + 12 * pulse, lineWidthUnits: 'pixels', getLineWidth: 3,
-      getLineColor: (a) => [...(LEVEL_RGB[a.level] ?? LEVEL_RGB.amber), 120 + 135 * (1 - pulse)],
+      getLineColor: (a) => [...a.rgb, 120 + 135 * (1 - pulse)],
       updateTriggers: { getRadius: tick, getLineColor: tick },
     }),
     new TextLayer({
-      updateTriggers: { getText: minute },
-      id: 'alert-labels', data: ringData, getPosition: (a) => [a.zone.x_m, a.zone.y_m],
-      getText: (a) => `${a.level} ${a.eta_t !== null && minute >= a.eta_t ? 'now' : a.eta_clock ?? ''}`.trim(), getSize: 15, getPixelOffset: [0, -36],
-      getColor: [15, 18, 26, 255], background: true, getBackgroundColor: (a) => [...(LEVEL_RGB[a.level] ?? LEVEL_RGB.amber), 240],
+      updateTriggers: { getText: minute, getBackgroundColor: minute },
+      id: 'alert-labels', data: ringData, getPosition: (a) => [a.zone.x_m, a.zone.y_m], characterSet: LABEL_CHARS,
+      getText: (a) => a.text, getSize: 15, getPixelOffset: [0, -36],
+      getColor: [15, 18, 26, 255], background: true, getBackgroundColor: (a) => [...a.rgb, 240],
       backgroundPadding: [5, 2], fontFamily: 'Segoe UI, system-ui, sans-serif', fontWeight: 700,
     }),
   ].filter(Boolean)
@@ -132,7 +155,7 @@ function MapView({ site, mapMeta, mapImage, replay, tfRef, minute, playing, spee
           onViewStateChange={({ viewState: v }) => setUserView(v)}
           controller={{ doubleClickZoom: false }}
           layers={layers}
-          getTooltip={(info) => tooltip(info, replay, frame, site.classes)}
+          getTooltip={(info) => tooltip(info, replay, frame, minute, site.classes)}
           getCursor={({ isHovering }) => (isHovering ? 'pointer' : 'grab')}
         />
       )}
@@ -148,10 +171,11 @@ function MapView({ site, mapMeta, mapImage, replay, tfRef, minute, playing, spee
         </button>
       </div>
       <div className="map-legend" aria-label="Map legend">
-        <div className="legend-title">Density, people/m²</div>
+        <div className="legend-title" title={ruleText(replay.meta.hotspot_rule)}>{replay.metric.legend}</div>
         {BANDS.map((b) => (
           <div key={b.key} className="legend-row"><span className="swatch" style={{ background: rgbCss(b.rgb) }} />{b.label}</div>
         ))}
+        {replay.unscored && <div className="legend-row"><span className="swatch swatch-stage" />Stage area · not a hotspot</div>}
         <div className="legend-row"><span className="dot" />1 dot ≈ {PEOPLE_PER_DOT} people</div>
       </div>
     </div>

@@ -15,6 +15,9 @@ export default function Header({ replay, base, minute, playback, replays, curren
   const { meta, start, T } = replay
   const day = dayLabel(meta.date, start, minute) ?? `Night ${meta.night ?? '—'}`
   const sample = Boolean(base.meta.sample)
+  const unseen = Boolean(base.meta.unseen)
+  const badge = unseen ? 'UNSEEN NIGHT · SIMULATED' : sample ? 'SAMPLE · SIMULATED' : 'SIMULATED'
+  const models = base.models
   const ticks = []
   for (let t = 0; t <= T - TICK_EVERY / 2; t += TICK_EVERY) ticks.push(t)
   ticks.push(T) // the night's end (03:30) replaces a tick that would sit too close to it
@@ -27,8 +30,8 @@ export default function Header({ replay, base, minute, playback, replays, curren
           <span className="clock-time">{replay.clock(minute)}</span>
         </div>
         <div className="header-meta">
-          <span className="night-id">Night {base.meta.night ?? '—'}</span>
-          <span className="badge-sim">{sample ? 'SAMPLE · SIMULATED' : 'SIMULATED'}</span>
+          {!models && <span className="night-id">Night {base.meta.night ?? '—'}</span>}
+          <span className="badge-sim" title={unseen ? 'A night the forecasting models never saw in training · SIMULATED' : undefined}>{badge}</span>
         </div>
         <div className="controls">
           <button type="button" className="btn-play" onClick={playback.togglePlay} aria-label={playback.playing ? 'Pause' : 'Play'} title="Play / pause (space)">
@@ -46,6 +49,11 @@ export default function Header({ replay, base, minute, playback, replays, curren
           )}
         </div>
       </div>
+      {models && (
+        <div className="fc-line" title={`${models.text}${models.run ? ` · model run ${models.run}` : ''}`}>
+          Night {base.meta.night ?? '—'} · {models.text}
+        </div>
+      )}
       <div className="slider-row">
         <input
           type="range" min={0} max={T - 1} step={1} value={minute} aria-label="Time of night"
