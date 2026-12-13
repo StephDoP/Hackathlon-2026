@@ -23,6 +23,57 @@ function effectLine(r) {
   return parts.length ? `${parts.join(', ')} · SIMULATED` : 'no test results in the file'
 }
 
+// Minutes since 18:00 for an HH:MM clock (the night runs past midnight).
+const toMin = (c) => { const [h, m] = String(c ?? '').split(':').map(Number); return (((h * 60 + m - 1080) % 1440) + 1440) % 1440 }
+/**
+ * Whether a playbook plan answers one of this row's current picks: same zone, and its time window fits the pick (an
+ * alert raised from 30 min before the plan's window to its end; or the same playbook window; or the same next hotspot).
+ */
+function answersNow(r, pp) {
+  return pp.some((p) => p.zone_id === r.zone_id && (
+    p.alert_clock ? toMin(r.start_clock) - 30 <= toMin(p.alert_clock) && toMin(p.alert_clock) <= toMin(r.end_clock)
+      : p.start_clock ? p.start_clock === r.start_clock
+        : p.typical_start ? p.typical_start === r.pattern?.typical_start : true))
+}
+
+const COST_LABEL = { free: 'free', sponsor: 'sponsor-paid', partner: 'partner-paid', revenue: 'earns money', future: 'future revenue' }
+
+/**
+ * A pre-event plan's nudges (optional fields of recommendations.json from scripts/build_playbook.py): the rewards,
+ * each with what it costs the festival and the message attendees see, the free hint, and the minute-by-minute plan.
+ * Older recommendations (or the sample's) have none of these fields and show nothing here.
+ */
+function NudgeDetail({ r }) {
+  const rewards = Array.isArray(r.rewards) ? r.rewards : []
+  const timeline = Array.isArray(r.timeline) ? r.timeline : []
+  if (!rewards.length && !r.hint && !timeline.length) return null
+  return (
+    <div className="d-nudge">
+      <p className="d-plan">
+        <b>Plan {r.plan ?? 'A'}</b>{r.plan === 'B' && r.alternative_to_rank ? ` · alternative to #${r.alternative_to_rank}` : ''}
+        {r.cost?.summary ? <> · <span className="cost-sum">{r.cost.summary}</span></> : null}
+      </p>
+      {rewards.map((w) => (
+        <div key={w.id} className="d-reward">
+          <span className={`cost cost-${w.cost_type}`}>{COST_LABEL[w.cost_type] ?? w.cost_type}</span>{' '}
+          <b>{w.role === 'stay' ? 'Stay reward' : 'Go reward'}:</b> {w.reward} · {w.spot} {w.start_clock}–{w.end_clock}{w.cap ? ` · first ${w.cap}` : ''}
+          {w.attendee && <div className="d-msg">App and screens: “{w.attendee}”</div>}
+        </div>
+      ))}
+      {r.hint?.text && (
+        <div className="d-reward">
+          <span className="cost cost-free">free</span> <b>Hint</b> at {r.hint.push_clock}: “{r.hint.text}”
+        </div>
+      )}
+      {timeline.length > 0 && (
+        <ol className="d-timeline">
+          {timeline.map((e, k) => <li key={k}><b>{e.clock}</b> {e.action}</li>)}
+        </ol>
+      )}
+    </div>
+  )
+}
+
 function CardDetail({ card, state, hasBranch, levelMode, onApprove, onDecline }) {
   const e = card.effect ?? {}
   const s = card.solution ?? {}
@@ -62,8 +113,9 @@ function CardDetail({ card, state, hasBranch, levelMode, onApprove, onDecline })
   )
 }
 
-function SolutionsList({ kb, recs, picks, cards, branches, levelMode, cardState, onApprove, onDecline, registerRow, registerBadge, listRef, flashKb, liveKb, disclosure, dropped }) {
+function SolutionsList({ kb, recs, picks, cards, branches, levelMode, cardState, onApprove, onDecline, registerRow, registerBadge, listRef, flashKb, liveKb, disclosure, dropped, earlier = null }) {
   const [open, setOpen] = useState({})
+  const [openOther, setOpenOther] = useState({})
   const [openCard, setOpenCard] = useState({})
   const by = (list, key) => {
     const out = {}
@@ -84,6 +136,12 @@ function SolutionsList({ kb, recs, picks, cards, branches, levelMode, cardState,
         <h2>Solutions <span className="chart-sub">lines from the brain = what to do now · click a row for details</span></h2>
         <span className="tag-sim">SIMULATED</span>
       </div>
+      {earlier && (
+        <p className="sol-earlier">
+          Nothing due now · earlier tonight: <b>{earlier.zone}</b> alert {earlier.clock}{earlier.outcome ? ` (${earlier.outcome})` : ''}
+          {earlier.kbs.length > 0 && <> → {earlier.kbs.join(', ')}</>}
+        </p>
+      )}
       <div className="sol-grid sol-head" role="row">
         <span title="Zone where the solution applies now (a dashed badge: the next expected hotspot)">Zone</span><span>ID</span><span>Solution</span><span>Level</span><span>Set-up</span><span />
       </div>
@@ -133,15 +191,21 @@ function SolutionsList({ kb, recs, picks, cards, branches, levelMode, cardState,
                   <p>{dash(s.solution)}</p>
                   {pp.map((p) => <p key={p.id} className="d-now">Now: {pickSentence(p)}</p>)}
                   <p><b>Who:</b> {dash(s.who_acts)}</p>
-                  <p><b>For:</b> {dash(listText(s.trigger))} · <b>zones:</b> {dash(zoneTypesText(s))}</p>
+                  <p><b>For:</b> {dash(listText(s.trigger))} · <b>fits hotspots at or next to:</b> {dash(zoneTypesText(s))}</p>
                   <p><b>Pull:</b> {dash(s.pull)}{s.cap ? <> · <b>cap:</b> {s.cap}</> : null} · <b>risks:</b> {dash(s.risks)}</p>
-                  {rr.map((r) => (
+                  {[...rr.filter((r) => answersNow(r, pp)), ...(openOther[s.id] ? rr.filter((r) => !answersNow(r, pp)) : [])].map((r) => (
                     <p key={r.rank} className="d-playbook">
+                      {answersNow(r, pp) ? <b className="now-tag">Now for {r.zone_name}</b> : null}{' '}
                       <b>Playbook:</b> {r.zone_name} {r.start_clock}–{r.end_clock}{r.action_zone_name ? ` at ${r.action_zone_name}` : ''}.{' '}
                       <b>Pattern:</b> {patternSentence(r) || '—'} {reasonsSentence(r)}{' '}
                       <b>Effect:</b> {testedInTwin(r) || r.fallback ? `${effectLine(r)}.` : <span className="untested">{effectLine(r)}</span>}
                     </p>
-                  ))}
+                  )).flatMap((el) => [el, <NudgeDetail key={`n${el.key}`} r={rr.find((r) => String(r.rank) === el.key)} />])}
+                  {rr.some((r) => !answersNow(r, pp)) && (
+                    <button type="button" className="other-zones" onClick={(e) => { e.stopPropagation(); setOpenOther((o) => ({ ...o, [s.id]: !o[s.id] })) }}>
+                      {openOther[s.id] ? '▾ Hide' : '▸ Show'} other plans for this solution ({rr.filter((r) => !answersNow(r, pp)).length})
+                    </button>
+                  )}
                 </div>
               )}
             </div>

@@ -99,6 +99,18 @@ function Dashboard({ data }) {
   }, [approved, base])
   const picksKey = JSON.stringify(focusPicks({ replay: active, minute, alertsNow, kb, kbById, zonesById, recs: recInfo.recs, approved: approvedFocus }))
   const picks = useMemo(() => JSON.parse(picksKey), [picksKey])
+  // When nothing is due now: the latest alert so far, its outcome once known, and the plans for its zone.
+  const lastAlert = active.alerts.filter((a) => a.t <= minute).at(-1) ?? null
+  const earlierKey = lastAlert ? `${lastAlert.t}:${lastAlert.zone_id}:${lastAlert.reveal_t !== null && lastAlert.reveal_t !== undefined && minute >= lastAlert.reveal_t}` : ''
+  const earlier = useMemo(() => {
+    if (!lastAlert) return null
+    const known = lastAlert.reveal_t !== null && lastAlert.reveal_t !== undefined && minute >= lastAlert.reveal_t
+    return {
+      clock: active.clock(lastAlert.t), zone: lastAlert.zone_name ?? active.zones[lastAlert.i]?.name ?? lastAlert.zone_id,
+      outcome: known ? lastAlert.outcome_label?.text ?? null : null,
+      kbs: [...new Set(recInfo.recs.filter((r) => r.zone_id === lastAlert.zone_id).map((r) => r.kb_id))],
+    }
+  }, [earlierKey, recInfo.recs]) // eslint-disable-line react-hooks/exhaustive-deps
   // On the core the nodes follow the rows' order (the list is sorted by id), so the lines don't cross.
   const corePicks = useMemo(() => {
     const at = Object.fromEntries(kb.map((s, k) => [s.id, k]))
@@ -271,7 +283,7 @@ function Dashboard({ data }) {
         <SolutionsList
           kb={kb} recs={recInfo.recs} picks={picks} cards={visibleCards} branches={base.branches} levelMode={base.hasLevel} cardState={cardState}
           onApprove={approve} onDecline={decline} registerRow={registerRow} registerBadge={registerBadge} listRef={listRef} flashKb={flashKb}
-          liveKb={liveKb} disclosure={disclosure} dropped={recInfo.dropped}
+          liveKb={liveKb} disclosure={disclosure} dropped={recInfo.dropped} earlier={picks.length ? null : earlier}
         />
       </div>
       <Connectors
