@@ -1,0 +1,13 @@
+{
+  "label": "SIMULATED (zone model, zones from the 2D map)",
+  "nights": 500,
+  "base_seed": 0,
+  "demo_night": 501,
+  "stress_night": 502,
+  "zones_file": "map_zones.csv",
+  "zones_sha": "7af75af5593a4f5e",
+  "template_sha": "309cf0879064929d",
+  "split_seed": 0,
+  "source": "regenerated on M1's laptop from origin/popica's-branch b5ea2a0",
+  "kept": "nights 1-100 (D-014), 501 demo, 502 stress; sealed settings not copied"
+}

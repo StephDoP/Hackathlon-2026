@@ -1,0 +1,24 @@
+{
+  "label": "SIMULATED (PedNStream on the 2D map, behaviour from twin/night.py, zones from the 2D map)",
+  "engine": "pednstream",
+  "nights": 100,
+  "base_seed": 0,
+  "demo_night": 101,
+  "stress_night": 102,
+  "zones_file": "map_zones.csv",
+  "zones_sha": "361205290fc5d252",
+  "template_sha": "a30e4c7526758320",
+  "split_seed": 0,
+  "scenario": "realistic",
+  "scenario_label": "realistic (public figures, 42k a night)",
+  "attendance": {
+    "min": 34000,
+    "max": 50000,
+    "mean": 42000,
+    "sd": 4000
+  },
+  "gate_lanes": {
+    "Entrance NW": 18,
+    "Entrance SE": 14
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tag": "",
+  "map": "C:\\Users\\s419784\\OneDrive - Cranfield University\\Desktop\\Hackathlon 2026\\contracts",
+  "git_commit": "2d8c4af",
+  "delivery": {
+    "from": "C:\\Users\\s419784\\hack-data\\inbox\\nights_m1",
+    "accepted_bucharest": "2026-12-12 22:07",
+    "label": "SIMULATED (PedNStream on the 2D map, behaviour from twin/night.py, zones from the 2D map)"
+  },
+  "nights": 102,
+  "rows": 1338750,
+  "features": [
+    "density",
+    "people",
+    "queue",
+    "inflow",
+    "outflow",
+    "walk_density",
+    "wait_min",
+    "level",
+    "stage_on",
+    "min_to_set_start",
+    "min_to_set_end",
+    "act_impact",
+    "level_lag1",
+    "level_lag2",
+    "level_lag5",
+    "level_lag10",
+    "level_lag15",
+    "level_mean5",
+    "level_max5",
+    "level_slope5",
+    "inflow_sum5",
+    "level_mean15",
+    "level_max15",
+    "level_slope15",
+    "inflow_sum15",
+    "nbr_inflow_sum5",
+    "nbr_density_max",
+    "night_minute",
+    "site_people",
+    "entered_so_far",
+    "attendance_expected",
+    "zone_type",
+    "area_m2",
+    "arena_min_to_set_end",
+    "arena_act_impact",
+    "amber_recent"
+  ],
+  "best_iterations": {
+    "0": {
+      "10": 1028,
+      "20": 565,
+      "30": 562
+    },
+    "1": {
+      "10": 1431,
+      "20": 941,
+      "30": 1370
+    },
+    "2": {
+      "10": 1013,
+      "20": 1179,
+      "30": 1009
+    },
+    "3": {
+      "10": 1207,
+      "20": 1361,
+      "30": 902
+    },
+    "4": {
+      "10": 1221,
+      "20": 946,
+      "30": 1275
+    }
+  },
+  "preflight": [
+    "Hotspot level (D-019): stage zones (venue, music_spot) are not scored; every other zone takes the highest of its busiest walkway's density, its density and its queue wait (10 min counts as amber 4/m2, 20 min as red 5/m2).",
+    "102 nights, 25 scored zones of 30 (not scored: Z03, Z04, Z05, Z06, Z07), 1,338,750 rows, 36 features.",
+    "Seed 0: train 70 nights, val 15, test 15 with 51 amber episodes, 46 of them from green.",
+    "Seed 1: train 70 nights, val 15, test 15 with 33 amber episodes, 31 of them from green.",
+    "Seed 2: train 70 nights, val 15, test 15 with 46 amber episodes, 45 of them from green.",
+    "Seed 3: train 70 nights, val 15, test 15 with 46 amber episodes, 41 of them from green.",
+    "Seed 4: train 70 nights, val 15, test 15 with 53 amber episodes, 52 of them from green.",
+    "Checked: labels = level [10, 20, 30] min later on every row; no feature changes when every value after minute 284 changes; no hidden settings; no stage rows; splits apart."
+  ],
+  "params": {
+    "night": {
+      "start": "18:00",
+      "end": "03:30"
+    },
+    "split": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "density": {
+      "green": 3.0,
+      "amber": 4.0,
+      "red": 5.0,
+      "episode_gap_min": 10
+    },
+    "hotspots": {
+      "not_scored": [
+        "venue",
+        "music_spot"
+      ],
+      "wait_amber_min": 10.0,
+      "wait_red_min": 20.0
+    },
+    "forecast": {
+      "horizons": [
+        10,
+        20,
+        30
+      ],
+      "history_min": 15
+    },
+    "alerts": {
+      "false_per_night": 2.0,
+      "lead_min": 30
+    },
+    "lightgbm": {
+      "num_leaves": 63,
+      "learning_rate": 0.05,
+      "n_estimators": 2000,
+      "early_stopping_rounds": 100,
+      "min_child_samples": 50,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "n_jobs": 12
+    },
+    "engine": {
+      "unit_time": 10.0,
+      "free_flow_speed": 1.1,
+      "width": 3.0,
+      "k_critical": 2.0,
+      "k_jam": 6.0,
+      "gamma": 0.01,
+      "short_links": "error",
+      "origin_queue": true,
+      "release_lone_walkers": true,
+      "release_turn_remainders": true,
+      "share_walkway_ends": true
+    },
+    "route_choice": {
+      "k_paths": 2,
+      "temp": 5.0,
+      "alpha": 1.0,
+      "beta": 2.0,
+      "omega": 1.0,
+      "std_dev": 0.0
+    }
+  }
+}

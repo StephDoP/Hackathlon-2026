@@ -1,0 +1,233 @@
+{
+  "title": "CROWD PILOT — SIMULATED FESTIVAL LAYOUT",
+  "file": "map_clean.png",
+  "vector": "map_clean.svg",
+  "width_m": 615.0,
+  "height_m": 471.0,
+  "image_size_px": [
+    4100,
+    3140
+  ],
+  "origin": "top left of map_clean, x right, y down",
+  "metres_per_source_pixel": 0.3,
+  "metres_per_clean_png_pixel": 0.15,
+  "official_page": "https://nibiru.net/harta",
+  "official_illustration": "https://nibiru.net/harta/harta-oficiala-2026-v2.webp",
+  "source_sha256": "5f1f619de149cdba6c8ab66f31fe04abe3b1611696e8a0f34c6c469341ca9906",
+  "source_size_px": [
+    3840,
+    2016
+  ],
+  "source_crop_xywh_px": [
+    1480,
+    335,
+    2050,
+    1570
+  ],
+  "source_to_map": "x_m = (u_px - 1480) * metres_per_source_pixel, y_m = (v_px - 335) * metres_per_source_pixel",
+  "provenance": "AI-assisted manual trace. The source illustration has no scale bar. The metric scale, simplified footprint edges, zone boundaries, access points and link widths are synthetic estimates.",
+  "aggregation": "Adjacent vendors share blocks. Smaller facilities reference an access point. Only gate and venue nodes are active origins and destinations.",
+  "simulation_only": true,
+  "perimeter": [
+    [
+      63.3,
+      34.8
+    ],
+    [
+      89.1,
+      34.8
+    ],
+    [
+      139.5,
+      19.8
+    ],
+    [
+      189.9,
+      19.8
+    ],
+    [
+      286.2,
+      63.6
+    ],
+    [
+      436.8,
+      63.9
+    ],
+    [
+      519.0,
+      49.8
+    ],
+    [
+      585.6,
+      72.3
+    ],
+    [
+      609.0,
+      135.0
+    ],
+    [
+      609.0,
+      168.3
+    ],
+    [
+      562.8,
+      206.1
+    ],
+    [
+      544.8,
+      296.1
+    ],
+    [
+      549.0,
+      408.0
+    ],
+    [
+      545.4,
+      466.8
+    ],
+    [
+      494.4,
+      466.8
+    ],
+    [
+      483.6,
+      444.0
+    ],
+    [
+      357.9,
+      441.0
+    ],
+    [
+      269.4,
+      432.6
+    ],
+    [
+      207.3,
+      451.5
+    ],
+    [
+      77.7,
+      465.0
+    ],
+    [
+      36.3,
+      459.6
+    ],
+    [
+      16.8,
+      440.4
+    ],
+    [
+      6.6,
+      387.0
+    ],
+    [
+      6.6,
+      221.7
+    ],
+    [
+      26.4,
+      93.0
+    ],
+    [
+      34.5,
+      82.5
+    ],
+    [
+      34.5,
+      61.2
+    ],
+    [
+      63.3,
+      61.2
+    ]
+  ],
+  "classes": {
+    "1": {
+      "category": "stage_gate",
+      "hex": "#2344A2",
+      "description": "Stages & gates",
+      "count": 11
+    },
+    "2": {
+      "category": "safety",
+      "hex": "#BF225D",
+      "description": "Safety & medical",
+      "count": 7
+    },
+    "3": {
+      "category": "food",
+      "hex": "#FFAC59",
+      "description": "Food & bars",
+      "count": 20
+    },
+    "4": {
+      "category": "shop",
+      "hex": "#8250BC",
+      "description": "Shops",
+      "count": 6
+    },
+    "5": {
+      "category": "wc",
+      "hex": "#65C9F0",
+      "description": "WC",
+      "count": 3
+    },
+    "6": {
+      "category": "fun_sport",
+      "hex": "#18B493",
+      "description": "Fun & sport",
+      "count": 9
+    },
+    "7": {
+      "category": "other",
+      "hex": "#606C80",
+      "description": "Other services",
+      "count": 6
+    }
+  },
+  "layout_rules": {
+    "fixed": [
+      1
+    ],
+    "restricted": [
+      2
+    ],
+    "movable": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "gate_nodes": [
+    0,
+    1
+  ],
+  "venue_nodes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "geometry_validation": {
+    "buildings": 62,
+    "zones": 30,
+    "nodes": 50,
+    "links": 60,
+    "connected": true,
+    "min_length_m": 18.553975,
+    "overlaps": 0,
+    "off_zone_links": 0,
+    "labels_checked": 101
+  }
+}

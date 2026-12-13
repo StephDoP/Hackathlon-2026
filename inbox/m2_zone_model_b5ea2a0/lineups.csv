@@ -1,0 +1,2448 @@
+night_id,zone_id,zone_name,slot,tier,act,start_min,end_min,start,end,impact
+1,Z03,Arena,1,opener,Opener C,142,208,20:22,21:28,0.15
+1,Z03,Arena,2,support,Support B,222,299,21:42,22:59,0.637
+1,Z03,Arena,3,headliner,Headliner C,331,429,23:31,01:09,0.878
+1,Z03,Arena,4,support,Support E,439,529,01:19,02:49,0.521
+1,Z04,Central Stage,1,opener,Opener D,77,136,19:17,20:16,0.159
+1,Z04,Central Stage,2,support,Support F,172,256,20:52,22:16,0.458
+1,Z04,Central Stage,3,headliner,Headliner A,275,349,22:35,23:49,0.937
+1,Z04,Central Stage,4,support,Support D,381,447,00:21,01:27,0.549
+1,Z04,Central Stage,5,opener,Opener H,481,551,02:01,03:11,0.187
+1,Z05,Berăria,1,opener,Opener A,105,184,19:45,21:04,0.45
+1,Z05,Berăria,2,support,Support A,221,304,21:41,23:04,0.723
+1,Z05,Berăria,3,opener,Opener E,314,397,23:14,00:37,0.256
+1,Z05,Berăria,4,opener,Opener B,432,503,01:12,02:23,0.45
+1,Z06,The Fool,1,comedy,Comedian B,130,196,20:10,21:16,0.171
+1,Z06,The Fool,2,comedy,Comedian A,236,295,21:56,22:55,0.35
+1,Z06,The Fool,3,comedy,Comedian C,312,365,23:12,00:05,0.18
+1,Z07,Piațeta,1,dj,DJ E,49,262,18:49,22:22,0.05
+1,Z07,Piațeta,2,dj,DJ J,294,505,22:54,02:25,0.054
+1,Z15,Domeniile Mitroi,1,dj,DJ A,80,295,19:20,22:55,0.25
+1,Z17,The Bus,1,dj,DJ G,94,305,19:34,23:05,0.109
+1,Z17,The Bus,2,dj,DJ F,339,519,23:39,02:39,0.123
+1,Z20,Pizza Mafia,1,dj,DJ D,82,294,19:22,22:54,0.109
+1,Z30,Eclipse,1,dj,DJ B,73,288,19:13,22:48,0.242
+1,Z30,Eclipse,2,dj,DJ C,312,512,23:12,02:32,0.223
+2,Z03,Arena,1,opener,Opener D,120,187,20:00,21:07,0.373
+2,Z03,Arena,2,support,Support B,206,272,21:26,22:32,0.611
+2,Z03,Arena,3,headliner,Headliner B,308,406,23:08,00:46,0.916
+2,Z03,Arena,4,support,Support C,428,512,01:08,02:32,0.62
+2,Z04,Central Stage,1,opener,Opener A,58,119,18:58,19:59,0.446
+2,Z04,Central Stage,2,support,Support D,158,234,20:38,21:54,0.499
+2,Z04,Central Stage,3,headliner,Headliner C,247,314,22:07,23:14,0.822
+2,Z04,Central Stage,4,support,Support E,362,447,00:02,01:27,0.587
+2,Z04,Central Stage,5,opener,Opener H,464,531,01:44,02:51,0.15
+2,Z05,Berăria,1,opener,Opener B,82,163,19:22,20:43,0.413
+2,Z05,Berăria,2,support,Support A,193,268,21:13,22:28,0.75
+2,Z05,Berăria,3,opener,Opener E,311,381,23:11,00:21,0.435
+2,Z05,Berăria,4,opener,Opener C,413,479,00:53,01:59,0.269
+2,Z06,The Fool,1,comedy,Comedian B,110,160,19:50,20:40,0.27
+2,Z06,The Fool,2,comedy,Comedian C,206,266,21:26,22:26,0.296
+2,Z06,The Fool,3,comedy,Comedian A,290,352,22:50,23:52,0.35
+2,Z07,Piațeta,1,dj,DJ H,56,261,18:56,22:21,0.109
+2,Z07,Piațeta,2,dj,DJ F,291,506,22:51,02:26,0.05
+2,Z15,Domeniile Mitroi,1,dj,DJ A,86,296,19:26,22:56,0.25
+2,Z17,The Bus,1,dj,DJ I,135,342,20:15,23:42,0.224
+2,Z17,The Bus,2,dj,DJ D,364,539,00:04,02:59,0.136
+2,Z20,Pizza Mafia,1,dj,DJ E,86,306,19:26,23:06,0.199
+2,Z30,Eclipse,1,dj,DJ B,72,282,19:12,22:42,0.207
+2,Z30,Eclipse,2,dj,DJ C,297,514,22:57,02:34,0.193
+3,Z03,Arena,1,opener,Opener D,145,210,20:25,21:30,0.45
+3,Z03,Arena,2,support,Support A,220,296,21:40,22:56,0.701
+3,Z03,Arena,3,headliner,Headliner C,331,412,23:31,00:52,0.869
+3,Z03,Arena,4,support,Support E,445,530,01:25,02:50,0.644
+3,Z04,Central Stage,1,opener,Opener C,59,124,18:59,20:04,0.393
+3,Z04,Central Stage,2,support,Support D,149,227,20:29,21:47,0.572
+3,Z04,Central Stage,3,headliner,Headliner B,268,343,22:28,23:43,0.849
+3,Z04,Central Stage,4,support,Support C,357,423,23:57,01:03,0.594
+3,Z04,Central Stage,5,opener,Opener E,466,539,01:46,02:59,0.248
+3,Z05,Berăria,1,opener,Opener B,110,181,19:50,21:01,0.365
+3,Z05,Berăria,2,support,Support B,222,298,21:42,22:58,0.737
+3,Z05,Berăria,3,opener,Opener G,330,414,23:30,00:54,0.28
+3,Z05,Berăria,4,opener,Opener A,429,494,01:09,02:14,0.38
+3,Z06,The Fool,1,comedy,Comedian B,118,183,19:58,21:03,0.331
+3,Z06,The Fool,2,comedy,Comedian A,215,284,21:35,22:44,0.297
+3,Z06,The Fool,3,comedy,Comedian C,308,375,23:08,00:15,0.256
+3,Z07,Piațeta,1,dj,DJ C,76,277,19:16,22:37,0.05
+3,Z07,Piațeta,2,dj,DJ I,312,518,23:12,02:38,0.05
+3,Z15,Domeniile Mitroi,1,dj,DJ D,106,309,19:46,23:09,0.232
+3,Z17,The Bus,1,dj,DJ H,126,327,20:06,23:27,0.146
+3,Z17,The Bus,2,dj,DJ G,368,554,00:08,03:14,0.122
+3,Z20,Pizza Mafia,1,dj,DJ J,84,298,19:24,22:58,0.05
+3,Z30,Eclipse,1,dj,DJ B,51,257,18:51,22:17,0.244
+3,Z30,Eclipse,2,dj,DJ A,304,517,23:04,02:37,0.227
+4,Z03,Arena,1,opener,Opener F,108,165,19:48,20:45,0.169
+4,Z03,Arena,2,support,Support F,189,262,21:09,22:22,0.45
+4,Z03,Arena,3,headliner,Headliner A,300,383,23:00,00:23,0.991
+4,Z03,Arena,4,support,Support D,411,511,00:51,02:31,0.5
+4,Z04,Central Stage,1,opener,Opener B,81,138,19:21,20:18,0.371
+4,Z04,Central Stage,2,support,Support C,168,253,20:48,22:13,0.584
+4,Z04,Central Stage,3,headliner,Headliner B,276,353,22:36,23:53,0.8
+4,Z04,Central Stage,4,support,Support A,368,434,00:08,01:14,0.567
+4,Z04,Central Stage,5,opener,Opener G,485,563,02:05,03:23,0.262
+4,Z05,Berăria,1,opener,Opener C,79,155,19:19,20:35,0.45
+4,Z05,Berăria,2,support,Support B,187,269,21:07,22:29,0.748
+4,Z05,Berăria,3,opener,Opener E,289,365,22:49,00:05,0.27
+4,Z05,Berăria,4,opener,Opener A,400,480,00:40,02:00,0.45
+4,Z06,The Fool,1,comedy,Comedian C,110,172,19:50,20:52,0.15
+4,Z06,The Fool,2,comedy,Comedian A,201,251,21:21,22:11,0.293
+4,Z06,The Fool,3,comedy,Comedian B,280,336,22:40,23:36,0.277
+4,Z07,Piațeta,1,dj,DJ H,76,292,19:16,22:52,0.15
+4,Z07,Piațeta,2,dj,DJ J,312,523,23:12,02:43,0.05
+4,Z15,Domeniile Mitroi,1,dj,DJ I,71,289,19:11,22:49,0.148
+4,Z17,The Bus,1,dj,DJ A,101,303,19:41,23:03,0.25
+4,Z17,The Bus,2,dj,DJ G,333,519,23:33,02:39,0.084
+4,Z20,Pizza Mafia,1,dj,DJ C,80,292,19:20,22:52,0.25
+4,Z30,Eclipse,1,dj,DJ D,74,293,19:14,22:53,0.227
+4,Z30,Eclipse,2,dj,DJ B,311,523,23:11,02:43,0.204
+5,Z03,Arena,1,opener,Opener A,144,211,20:24,21:31,0.415
+5,Z03,Arena,2,support,Support C,225,290,21:45,22:50,0.56
+5,Z03,Arena,3,headliner,Headliner A,337,419,23:37,00:59,1.0
+5,Z03,Arena,4,support,Support B,455,538,01:35,02:58,0.567
+5,Z04,Central Stage,1,opener,Opener B,64,128,19:04,20:08,0.333
+5,Z04,Central Stage,2,support,Support D,155,232,20:35,21:52,0.531
+5,Z04,Central Stage,3,headliner,Headliner C,255,327,22:15,23:27,0.8
+5,Z04,Central Stage,4,support,Support F,361,428,00:01,01:08,0.524
+5,Z04,Central Stage,5,opener,Opener G,453,525,01:33,02:45,0.15
+5,Z05,Berăria,1,opener,Opener D,87,162,19:27,20:42,0.376
+5,Z05,Berăria,2,support,Support A,195,279,21:15,22:39,0.713
+5,Z05,Berăria,3,opener,Opener C,291,364,22:51,00:04,0.383
+5,Z05,Berăria,4,opener,Opener H,399,477,00:39,01:57,0.156
+5,Z06,The Fool,1,comedy,Comedian B,132,194,20:12,21:14,0.262
+5,Z06,The Fool,2,comedy,Comedian A,232,297,21:52,22:57,0.217
+5,Z06,The Fool,3,comedy,Comedian C,308,366,23:08,00:06,0.207
+5,Z07,Piațeta,1,dj,DJ I,65,277,19:05,22:37,0.137
+5,Z07,Piațeta,2,dj,DJ F,292,498,22:52,02:18,0.128
+5,Z15,Domeniile Mitroi,1,dj,DJ H,75,282,19:15,22:42,0.184
+5,Z17,The Bus,1,dj,DJ A,110,321,19:50,23:21,0.196
+5,Z17,The Bus,2,dj,DJ G,356,538,23:56,02:58,0.05
+5,Z20,Pizza Mafia,1,dj,DJ C,86,298,19:26,22:58,0.138
+5,Z30,Eclipse,1,dj,DJ D,39,242,18:39,22:02,0.063
+5,Z30,Eclipse,2,dj,DJ B,271,487,22:31,02:07,0.106
+6,Z03,Arena,1,opener,Opener A,113,173,19:53,20:53,0.348
+6,Z03,Arena,2,support,Support F,210,276,21:30,22:36,0.591
+6,Z03,Arena,3,headliner,Headliner C,310,408,23:10,00:48,0.86
+6,Z03,Arena,4,support,Support A,425,510,01:05,02:30,0.674
+6,Z04,Central Stage,1,opener,Opener B,59,110,18:59,19:50,0.315
+6,Z04,Central Stage,2,support,Support D,142,216,20:22,21:36,0.714
+6,Z04,Central Stage,3,headliner,Headliner B,255,333,22:15,23:33,0.812
+6,Z04,Central Stage,4,support,Support C,354,423,23:54,01:03,0.713
+6,Z04,Central Stage,5,opener,Opener C,469,534,01:49,02:54,0.357
+6,Z05,Berăria,1,opener,Opener D,102,169,19:42,20:49,0.333
+6,Z05,Berăria,2,support,Support B,210,283,21:30,22:43,0.75
+6,Z05,Berăria,3,opener,Opener E,312,381,23:12,00:21,0.15
+6,Z05,Berăria,4,opener,Opener H,401,478,00:41,01:58,0.15
+6,Z06,The Fool,1,comedy,Comedian C,145,203,20:25,21:23,0.235
+6,Z06,The Fool,2,comedy,Comedian A,236,292,21:56,22:52,0.35
+6,Z06,The Fool,3,comedy,Comedian B,328,380,23:28,00:20,0.292
+6,Z07,Piațeta,1,dj,DJ F,81,281,19:21,22:41,0.092
+6,Z07,Piațeta,2,dj,DJ E,306,518,23:06,02:38,0.088
+6,Z15,Domeniile Mitroi,1,dj,DJ B,108,315,19:48,23:15,0.25
+6,Z17,The Bus,1,dj,DJ H,98,315,19:38,23:15,0.138
+6,Z17,The Bus,2,dj,DJ A,355,534,23:55,02:54,0.237
+6,Z20,Pizza Mafia,1,dj,DJ G,117,328,19:57,23:28,0.05
+6,Z30,Eclipse,1,dj,DJ C,47,263,18:47,22:23,0.158
+6,Z30,Eclipse,2,dj,DJ D,286,500,22:46,02:20,0.237
+7,Z03,Arena,1,opener,Opener C,124,175,20:04,20:55,0.363
+7,Z03,Arena,2,support,Support A,209,285,21:29,22:45,0.612
+7,Z03,Arena,3,headliner,Headliner B,303,400,23:03,00:40,0.878
+7,Z03,Arena,4,support,Support D,438,528,01:18,02:48,0.467
+7,Z04,Central Stage,1,opener,Opener F,88,150,19:28,20:30,0.197
+7,Z04,Central Stage,2,support,Support F,177,262,20:57,22:22,0.461
+7,Z04,Central Stage,3,headliner,Headliner C,275,345,22:35,23:45,0.886
+7,Z04,Central Stage,4,support,Support B,372,448,00:12,01:28,0.623
+7,Z04,Central Stage,5,opener,Opener H,478,558,01:58,03:18,0.179
+7,Z05,Berăria,1,opener,Opener A,118,188,19:58,21:08,0.319
+7,Z05,Berăria,2,support,Support C,215,281,21:35,22:41,0.458
+7,Z05,Berăria,3,opener,Opener B,312,384,23:12,00:24,0.402
+7,Z05,Berăria,4,opener,Opener D,432,517,01:12,02:37,0.295
+7,Z06,The Fool,1,comedy,Comedian B,111,173,19:51,20:53,0.222
+7,Z06,The Fool,2,comedy,Comedian C,199,250,21:19,22:10,0.15
+7,Z06,The Fool,3,comedy,Comedian A,285,355,22:45,23:55,0.198
+7,Z07,Piațeta,1,dj,DJ H,53,263,18:53,22:23,0.099
+7,Z07,Piațeta,2,dj,DJ F,288,497,22:48,02:17,0.063
+7,Z15,Domeniile Mitroi,1,dj,DJ D,87,307,19:27,23:07,0.147
+7,Z17,The Bus,1,dj,DJ A,108,319,19:48,23:19,0.155
+7,Z17,The Bus,2,dj,DJ B,339,524,23:39,02:44,0.25
+7,Z20,Pizza Mafia,1,dj,DJ G,95,296,19:35,22:56,0.091
+7,Z30,Eclipse,1,dj,DJ C,38,242,18:38,22:02,0.105
+7,Z30,Eclipse,2,dj,DJ E,275,489,22:35,02:09,0.201
+8,Z03,Arena,1,opener,Opener C,111,172,19:51,20:52,0.341
+8,Z03,Arena,2,support,Support B,199,277,21:19,22:37,0.75
+8,Z03,Arena,3,headliner,Headliner A,297,395,22:57,00:35,1.0
+8,Z03,Arena,4,support,Support E,416,514,00:56,02:34,0.549
+8,Z04,Central Stage,1,opener,Opener A,46,107,18:46,19:47,0.289
+8,Z04,Central Stage,2,support,Support D,140,215,20:20,21:35,0.546
+8,Z04,Central Stage,3,headliner,Headliner B,241,313,22:01,23:13,0.828
+8,Z04,Central Stage,4,support,Support C,353,434,23:53,01:14,0.543
+8,Z04,Central Stage,5,opener,Opener H,468,550,01:48,03:10,0.294
+8,Z05,Berăria,1,opener,Opener B,109,193,19:49,21:13,0.409
+8,Z05,Berăria,2,support,Support A,205,290,21:25,22:50,0.717
+8,Z05,Berăria,3,opener,Opener E,310,376,23:10,00:16,0.258
+8,Z05,Berăria,4,opener,Opener G,425,495,01:05,02:15,0.15
+8,Z06,The Fool,1,comedy,Comedian A,121,187,20:01,21:07,0.251
+8,Z06,The Fool,2,comedy,Comedian C,203,264,21:23,22:24,0.203
+8,Z06,The Fool,3,comedy,Comedian B,286,352,22:46,23:52,0.15
+8,Z07,Piațeta,1,dj,DJ E,63,265,19:03,22:25,0.061
+8,Z07,Piațeta,2,dj,DJ J,307,508,23:07,02:28,0.05
+8,Z15,Domeniile Mitroi,1,dj,DJ A,105,306,19:45,23:06,0.25
+8,Z17,The Bus,1,dj,DJ D,123,323,20:03,23:23,0.25
+8,Z17,The Bus,2,dj,DJ H,349,522,23:49,02:42,0.185
+8,Z20,Pizza Mafia,1,dj,DJ G,107,321,19:47,23:21,0.05
+8,Z30,Eclipse,1,dj,DJ C,52,271,18:52,22:31,0.25
+8,Z30,Eclipse,2,dj,DJ B,286,497,22:46,02:17,0.149
+9,Z03,Arena,1,opener,Opener B,113,169,19:53,20:49,0.45
+9,Z03,Arena,2,support,Support D,197,262,21:17,22:22,0.696
+9,Z03,Arena,3,headliner,Headliner A,306,397,23:06,00:37,1.0
+9,Z03,Arena,4,support,Support B,422,522,01:02,02:42,0.75
+9,Z04,Central Stage,1,opener,Opener G,42,93,18:42,19:33,0.261
+9,Z04,Central Stage,2,support,Support E,136,212,20:16,21:32,0.488
+9,Z04,Central Stage,3,headliner,Headliner C,238,303,21:58,23:03,0.852
+9,Z04,Central Stage,4,support,Support C,340,423,23:40,01:03,0.569
+9,Z04,Central Stage,5,opener,Opener C,446,519,01:26,02:39,0.342
+9,Z05,Berăria,1,opener,Opener A,74,139,19:14,20:19,0.298
+9,Z05,Berăria,2,support,Support A,175,257,20:55,22:17,0.667
+9,Z05,Berăria,3,opener,Opener E,287,357,22:47,23:57,0.335
+9,Z05,Berăria,4,opener,Opener D,386,452,00:26,01:32,0.279
+9,Z06,The Fool,1,comedy,Comedian A,118,184,19:58,21:04,0.35
+9,Z06,The Fool,2,comedy,Comedian B,205,268,21:25,22:28,0.176
+9,Z06,The Fool,3,comedy,Comedian C,300,366,23:00,00:06,0.15
+9,Z07,Piațeta,1,dj,DJ A,50,250,18:50,22:10,0.172
+9,Z07,Piațeta,2,dj,DJ G,292,498,22:52,02:18,0.072
+9,Z15,Domeniile Mitroi,1,dj,DJ C,78,294,19:18,22:54,0.214
+9,Z17,The Bus,1,dj,DJ F,112,318,19:52,23:18,0.117
+9,Z17,The Bus,2,dj,DJ D,340,530,23:40,02:50,0.152
+9,Z20,Pizza Mafia,1,dj,DJ I,80,295,19:20,22:55,0.164
+9,Z30,Eclipse,1,dj,DJ H,80,294,19:20,22:54,0.092
+9,Z30,Eclipse,2,dj,DJ E,306,512,23:06,02:32,0.171
+10,Z03,Arena,1,opener,Opener H,123,193,20:03,21:13,0.22
+10,Z03,Arena,2,support,Support B,218,286,21:38,22:46,0.512
+10,Z03,Arena,3,headliner,Headliner A,323,409,23:23,00:49,0.946
+10,Z03,Arena,4,support,Support D,439,523,01:19,02:43,0.604
+10,Z04,Central Stage,1,opener,Opener B,61,112,19:01,19:52,0.432
+10,Z04,Central Stage,2,support,Support C,152,227,20:32,21:47,0.596
+10,Z04,Central Stage,3,headliner,Headliner C,253,328,22:13,23:28,0.8
+10,Z04,Central Stage,4,support,Support F,355,439,23:55,01:19,0.45
+10,Z04,Central Stage,5,opener,Opener G,463,544,01:43,03:04,0.279
+10,Z05,Berăria,1,opener,Opener F,95,175,19:35,20:55,0.321
+10,Z05,Berăria,2,support,Support A,188,268,21:08,22:28,0.744
+10,Z05,Berăria,3,opener,Opener E,305,371,23:05,00:11,0.236
+10,Z05,Berăria,4,opener,Opener C,402,485,00:42,02:05,0.34
+10,Z06,The Fool,1,comedy,Comedian A,100,167,19:40,20:47,0.301
+10,Z06,The Fool,2,comedy,Comedian C,197,254,21:17,22:14,0.224
+10,Z06,The Fool,3,comedy,Comedian B,284,335,22:44,23:35,0.15
+10,Z07,Piațeta,1,dj,DJ B,46,262,18:46,22:22,0.196
+10,Z07,Piațeta,2,dj,DJ G,289,505,22:49,02:25,0.079
+10,Z15,Domeniile Mitroi,1,dj,DJ F,89,305,19:29,23:05,0.158
+10,Z17,The Bus,1,dj,DJ E,118,336,19:58,23:36,0.152
+10,Z17,The Bus,2,dj,DJ C,371,553,00:11,03:13,0.25
+10,Z20,Pizza Mafia,1,dj,DJ J,101,313,19:41,23:13,0.121
+10,Z30,Eclipse,1,dj,DJ A,47,264,18:47,22:24,0.206
+10,Z30,Eclipse,2,dj,DJ D,299,501,22:59,02:21,0.165
+11,Z03,Arena,1,opener,Opener A,98,162,19:38,20:42,0.45
+11,Z03,Arena,2,support,Support D,186,265,21:06,22:25,0.625
+11,Z03,Arena,3,headliner,Headliner B,290,377,22:50,00:17,0.85
+11,Z03,Arena,4,support,Support A,416,515,00:56,02:35,0.75
+11,Z04,Central Stage,1,opener,Opener H,69,132,19:09,20:12,0.173
+11,Z04,Central Stage,2,support,Support C,154,225,20:34,21:45,0.598
+11,Z04,Central Stage,3,headliner,Headliner C,266,348,22:26,23:48,0.867
+11,Z04,Central Stage,4,support,Support F,358,428,23:58,01:08,0.45
+11,Z04,Central Stage,5,opener,Opener E,465,540,01:45,03:00,0.233
+11,Z05,Berăria,1,opener,Opener D,100,173,19:40,20:53,0.245
+11,Z05,Berăria,2,support,Support B,220,292,21:40,22:52,0.644
+11,Z05,Berăria,3,opener,Opener B,324,399,23:24,00:39,0.326
+11,Z05,Berăria,4,opener,Opener C,417,501,00:57,02:21,0.196
+11,Z06,The Fool,1,comedy,Comedian A,135,201,20:15,21:21,0.35
+11,Z06,The Fool,2,comedy,Comedian B,222,292,21:42,22:52,0.241
+11,Z06,The Fool,3,comedy,Comedian C,321,389,23:21,00:29,0.151
+11,Z07,Piațeta,1,dj,DJ D,78,284,19:18,22:44,0.194
+11,Z07,Piațeta,2,dj,DJ F,314,515,23:14,02:35,0.093
+11,Z15,Domeniile Mitroi,1,dj,DJ A,69,289,19:09,22:49,0.25
+11,Z17,The Bus,1,dj,DJ E,112,315,19:52,23:15,0.213
+11,Z17,The Bus,2,dj,DJ C,364,540,00:04,03:00,0.146
+11,Z20,Pizza Mafia,1,dj,DJ I,94,313,19:34,23:13,0.1
+11,Z30,Eclipse,1,dj,DJ B,60,262,19:00,22:22,0.247
+11,Z30,Eclipse,2,dj,DJ H,301,512,23:01,02:32,0.118
+12,Z03,Arena,1,opener,Opener G,111,168,19:51,20:48,0.261
+12,Z03,Arena,2,support,Support D,203,280,21:23,22:40,0.619
+12,Z03,Arena,3,headliner,Headliner C,310,393,23:10,00:33,0.972
+12,Z03,Arena,4,support,Support B,415,515,00:55,02:35,0.736
+12,Z04,Central Stage,1,opener,Opener E,85,155,19:25,20:35,0.247
+12,Z04,Central Stage,2,support,Support A,171,253,20:51,22:13,0.75
+12,Z04,Central Stage,3,headliner,Headliner B,263,344,22:23,23:44,0.807
+12,Z04,Central Stage,4,support,Support C,371,436,00:11,01:16,0.605
+12,Z04,Central Stage,5,opener,Opener C,475,544,01:55,03:04,0.302
+12,Z05,Berăria,1,opener,Opener A,93,166,19:33,20:46,0.38
+12,Z05,Berăria,2,support,Support E,211,290,21:31,22:50,0.573
+12,Z05,Berăria,3,opener,Opener B,308,382,23:08,00:22,0.371
+12,Z05,Berăria,4,opener,Opener F,421,501,01:01,02:21,0.182
+12,Z06,The Fool,1,comedy,Comedian B,124,188,20:04,21:08,0.21
+12,Z06,The Fool,2,comedy,Comedian A,231,284,21:51,22:44,0.35
+12,Z06,The Fool,3,comedy,Comedian C,317,372,23:17,00:12,0.166
+12,Z07,Piațeta,1,dj,DJ C,49,260,18:49,22:20,0.15
+12,Z07,Piațeta,2,dj,DJ A,296,505,22:56,02:25,0.112
+12,Z15,Domeniile Mitroi,1,dj,DJ B,73,288,19:13,22:48,0.178
+12,Z17,The Bus,1,dj,DJ D,131,334,20:11,23:34,0.165
+12,Z17,The Bus,2,dj,DJ F,386,570,00:26,03:30,0.118
+12,Z20,Pizza Mafia,1,dj,DJ E,67,276,19:07,22:36,0.087
+12,Z30,Eclipse,1,dj,DJ H,65,270,19:05,22:30,0.123
+12,Z30,Eclipse,2,dj,DJ G,301,506,23:01,02:26,0.246
+13,Z03,Arena,1,opener,Opener B,121,177,20:01,20:57,0.45
+13,Z03,Arena,2,support,Support A,223,289,21:43,22:49,0.75
+13,Z03,Arena,3,headliner,Headliner B,324,414,23:24,00:54,0.851
+13,Z03,Arena,4,support,Support D,438,518,01:18,02:38,0.603
+13,Z04,Central Stage,1,opener,Opener E,74,142,19:14,20:22,0.152
+13,Z04,Central Stage,2,support,Support B,173,246,20:53,22:06,0.642
+13,Z04,Central Stage,3,headliner,Headliner C,266,349,22:26,23:49,0.8
+13,Z04,Central Stage,4,support,Support E,380,464,00:20,01:44,0.676
+13,Z04,Central Stage,5,opener,Opener D,484,569,02:04,03:29,0.411
+13,Z05,Berăria,1,opener,Opener G,103,170,19:43,20:50,0.285
+13,Z05,Berăria,2,support,Support C,202,275,21:22,22:35,0.717
+13,Z05,Berăria,3,opener,Opener A,312,386,23:12,00:26,0.445
+13,Z05,Berăria,4,opener,Opener F,420,486,01:00,02:06,0.267
+13,Z06,The Fool,1,comedy,Comedian A,99,165,19:39,20:45,0.291
+13,Z06,The Fool,2,comedy,Comedian C,199,265,21:19,22:25,0.183
+13,Z06,The Fool,3,comedy,Comedian B,283,333,22:43,23:33,0.196
+13,Z07,Piațeta,1,dj,DJ H,47,257,18:47,22:17,0.05
+13,Z07,Piațeta,2,dj,DJ J,300,511,23:00,02:31,0.079
+13,Z15,Domeniile Mitroi,1,dj,DJ A,89,293,19:29,22:53,0.25
+13,Z17,The Bus,1,dj,DJ C,134,343,20:14,23:43,0.149
+13,Z17,The Bus,2,dj,DJ I,367,556,00:07,03:16,0.139
+13,Z20,Pizza Mafia,1,dj,DJ D,81,290,19:21,22:50,0.05
+13,Z30,Eclipse,1,dj,DJ E,66,266,19:06,22:26,0.184
+13,Z30,Eclipse,2,dj,DJ B,304,511,23:04,02:31,0.25
+14,Z03,Arena,1,opener,Opener E,129,186,20:09,21:06,0.316
+14,Z03,Arena,2,support,Support B,200,284,21:20,22:44,0.687
+14,Z03,Arena,3,headliner,Headliner C,308,408,23:08,00:48,0.839
+14,Z03,Arena,4,support,Support E,445,526,01:25,02:46,0.656
+14,Z04,Central Stage,1,opener,Opener D,76,144,19:16,20:24,0.322
+14,Z04,Central Stage,2,support,Support C,163,247,20:43,22:07,0.45
+14,Z04,Central Stage,3,headliner,Headliner B,266,338,22:26,23:38,0.871
+14,Z04,Central Stage,4,support,Support F,374,443,00:14,01:23,0.497
+14,Z04,Central Stage,5,opener,Opener G,476,550,01:56,03:10,0.247
+14,Z05,Berăria,1,opener,Opener B,85,159,19:25,20:39,0.41
+14,Z05,Berăria,2,support,Support D,193,273,21:13,22:33,0.518
+14,Z05,Berăria,3,opener,Opener A,300,370,23:00,00:10,0.401
+14,Z05,Berăria,4,opener,Opener C,409,477,00:49,01:57,0.383
+14,Z06,The Fool,1,comedy,Comedian B,125,180,20:05,21:00,0.258
+14,Z06,The Fool,2,comedy,Comedian A,222,276,21:42,22:36,0.35
+14,Z06,The Fool,3,comedy,Comedian C,313,383,23:13,00:23,0.15
+14,Z07,Piațeta,1,dj,DJ D,48,255,18:48,22:15,0.148
+14,Z07,Piațeta,2,dj,DJ B,279,485,22:39,02:05,0.109
+14,Z15,Domeniile Mitroi,1,dj,DJ C,74,278,19:14,22:38,0.25
+14,Z17,The Bus,1,dj,DJ J,105,311,19:45,23:11,0.128
+14,Z17,The Bus,2,dj,DJ I,352,526,23:52,02:46,0.189
+14,Z20,Pizza Mafia,1,dj,DJ A,100,303,19:40,23:03,0.214
+14,Z30,Eclipse,1,dj,DJ E,53,272,18:53,22:32,0.198
+14,Z30,Eclipse,2,dj,DJ G,286,490,22:46,02:10,0.23
+15,Z03,Arena,1,opener,Opener D,126,182,20:06,21:02,0.261
+15,Z03,Arena,2,support,Support F,217,297,21:37,22:57,0.45
+15,Z03,Arena,3,headliner,Headliner C,323,406,23:23,00:46,0.941
+15,Z03,Arena,4,support,Support C,446,536,01:26,02:56,0.661
+15,Z04,Central Stage,1,opener,Opener A,51,103,18:51,19:43,0.436
+15,Z04,Central Stage,2,support,Support B,149,223,20:29,21:43,0.75
+15,Z04,Central Stage,3,headliner,Headliner A,259,336,22:19,23:36,0.967
+15,Z04,Central Stage,4,support,Support A,346,420,23:46,01:00,0.75
+15,Z04,Central Stage,5,opener,Opener G,460,527,01:40,02:47,0.166
+15,Z05,Berăria,1,opener,Opener B,74,156,19:14,20:36,0.435
+15,Z05,Berăria,2,support,Support D,176,249,20:56,22:09,0.556
+15,Z05,Berăria,3,opener,Opener E,285,356,22:45,23:56,0.276
+15,Z05,Berăria,4,opener,Opener C,381,461,00:21,01:41,0.45
+15,Z06,The Fool,1,comedy,Comedian B,117,174,19:57,20:54,0.202
+15,Z06,The Fool,2,comedy,Comedian C,208,272,21:28,22:32,0.204
+15,Z06,The Fool,3,comedy,Comedian A,295,357,22:55,23:57,0.35
+15,Z07,Piațeta,1,dj,DJ H,45,262,18:45,22:22,0.05
+15,Z07,Piațeta,2,dj,DJ J,291,502,22:51,02:22,0.05
+15,Z15,Domeniile Mitroi,1,dj,DJ A,90,293,19:30,22:53,0.25
+15,Z17,The Bus,1,dj,DJ E,144,364,20:24,00:04,0.191
+15,Z17,The Bus,2,dj,DJ F,376,560,00:16,03:20,0.15
+15,Z20,Pizza Mafia,1,dj,DJ C,91,310,19:31,23:10,0.065
+15,Z30,Eclipse,1,dj,DJ B,63,282,19:03,22:42,0.217
+15,Z30,Eclipse,2,dj,DJ D,308,520,23:08,02:40,0.25
+16,Z03,Arena,1,opener,Opener D,100,153,19:40,20:33,0.321
+16,Z03,Arena,2,support,Support A,191,262,21:11,22:22,0.75
+16,Z03,Arena,3,headliner,Headliner C,312,400,23:12,00:40,0.92
+16,Z03,Arena,4,support,Support F,423,521,01:03,02:41,0.559
+16,Z04,Central Stage,1,opener,Opener B,38,101,18:38,19:41,0.397
+16,Z04,Central Stage,2,support,Support C,145,217,20:25,21:37,0.638
+16,Z04,Central Stage,3,headliner,Headliner B,235,320,21:55,23:20,0.865
+16,Z04,Central Stage,4,support,Support E,337,412,23:37,00:52,0.45
+16,Z04,Central Stage,5,opener,Opener A,452,520,01:32,02:40,0.299
+16,Z05,Berăria,1,opener,Opener C,93,160,19:33,20:40,0.341
+16,Z05,Berăria,2,support,Support B,187,255,21:07,22:15,0.706
+16,Z05,Berăria,3,opener,Opener E,305,376,23:05,00:16,0.29
+16,Z05,Berăria,4,opener,Opener F,402,478,00:42,01:58,0.213
+16,Z06,The Fool,1,comedy,Comedian A,141,208,20:21,21:28,0.35
+16,Z06,The Fool,2,comedy,Comedian C,218,286,21:38,22:46,0.305
+16,Z06,The Fool,3,comedy,Comedian B,316,368,23:16,00:08,0.15
+16,Z07,Piațeta,1,dj,DJ J,67,268,19:07,22:28,0.101
+16,Z07,Piațeta,2,dj,DJ A,313,527,23:13,02:47,0.179
+16,Z15,Domeniile Mitroi,1,dj,DJ B,75,277,19:15,22:37,0.22
+16,Z17,The Bus,1,dj,DJ H,111,312,19:51,23:12,0.199
+16,Z17,The Bus,2,dj,DJ E,341,519,23:41,02:39,0.105
+16,Z20,Pizza Mafia,1,dj,DJ I,112,322,19:52,23:22,0.128
+16,Z30,Eclipse,1,dj,DJ C,52,256,18:52,22:16,0.25
+16,Z30,Eclipse,2,dj,DJ G,291,496,22:51,02:16,0.172
+17,Z03,Arena,1,opener,Opener D,116,185,19:56,21:05,0.337
+17,Z03,Arena,2,support,Support B,202,277,21:22,22:37,0.75
+17,Z03,Arena,3,headliner,Headliner C,309,393,23:09,00:33,0.877
+17,Z03,Arena,4,support,Support A,430,514,01:10,02:34,0.682
+17,Z04,Central Stage,1,opener,Opener E,64,129,19:04,20:09,0.253
+17,Z04,Central Stage,2,support,Support E,146,216,20:26,21:36,0.529
+17,Z04,Central Stage,3,headliner,Headliner A,255,322,22:15,23:22,0.8
+17,Z04,Central Stage,4,support,Support C,361,430,00:01,01:10,0.612
+17,Z04,Central Stage,5,opener,Opener C,456,523,01:36,02:43,0.301
+17,Z05,Berăria,1,opener,Opener B,106,182,19:46,21:02,0.307
+17,Z05,Berăria,2,support,Support D,212,281,21:32,22:41,0.625
+17,Z05,Berăria,3,opener,Opener G,310,384,23:10,00:24,0.362
+17,Z05,Berăria,4,opener,Opener A,426,504,01:06,02:24,0.45
+17,Z06,The Fool,1,comedy,Comedian A,110,166,19:50,20:46,0.153
+17,Z06,The Fool,2,comedy,Comedian C,190,252,21:10,22:12,0.255
+17,Z06,The Fool,3,comedy,Comedian B,284,335,22:44,23:35,0.158
+17,Z07,Piațeta,1,dj,DJ C,61,280,19:01,22:40,0.139
+17,Z07,Piațeta,2,dj,DJ F,306,517,23:06,02:37,0.117
+17,Z15,Domeniile Mitroi,1,dj,DJ A,73,284,19:13,22:44,0.25
+17,Z17,The Bus,1,dj,DJ E,140,340,20:20,23:40,0.101
+17,Z17,The Bus,2,dj,DJ H,371,541,00:11,03:01,0.125
+17,Z20,Pizza Mafia,1,dj,DJ I,102,311,19:42,23:11,0.111
+17,Z30,Eclipse,1,dj,DJ B,70,280,19:10,22:40,0.171
+17,Z30,Eclipse,2,dj,DJ D,301,505,23:01,02:25,0.164
+18,Z03,Arena,1,opener,Opener A,129,198,20:09,21:18,0.359
+18,Z03,Arena,2,support,Support D,208,290,21:28,22:50,0.602
+18,Z03,Arena,3,headliner,Headliner B,315,404,23:15,00:44,0.967
+18,Z03,Arena,4,support,Support A,444,531,01:24,02:51,0.75
+18,Z04,Central Stage,1,opener,Opener D,69,137,19:09,20:17,0.305
+18,Z04,Central Stage,2,support,Support C,157,234,20:37,21:54,0.61
+18,Z04,Central Stage,3,headliner,Headliner C,263,333,22:23,23:33,0.871
+18,Z04,Central Stage,4,support,Support E,374,442,00:14,01:22,0.522
+18,Z04,Central Stage,5,opener,Opener F,461,536,01:41,02:56,0.296
+18,Z05,Berăria,1,opener,Opener E,85,168,19:25,20:48,0.269
+18,Z05,Berăria,2,support,Support B,186,268,21:06,22:28,0.618
+18,Z05,Berăria,3,opener,Opener C,285,356,22:45,23:56,0.365
+18,Z05,Berăria,4,opener,Opener B,404,479,00:44,01:59,0.39
+18,Z06,The Fool,1,comedy,Comedian C,110,164,19:50,20:44,0.195
+18,Z06,The Fool,2,comedy,Comedian B,199,259,21:19,22:19,0.264
+18,Z06,The Fool,3,comedy,Comedian A,294,362,22:54,00:02,0.308
+18,Z07,Piațeta,1,dj,DJ J,80,294,19:20,22:54,0.118
+18,Z07,Piațeta,2,dj,DJ D,312,531,23:12,02:51,0.115
+18,Z15,Domeniile Mitroi,1,dj,DJ E,89,295,19:29,22:55,0.25
+18,Z17,The Bus,1,dj,DJ A,133,352,20:13,23:52,0.25
+18,Z17,The Bus,2,dj,DJ H,367,555,00:07,03:15,0.09
+18,Z20,Pizza Mafia,1,dj,DJ F,90,305,19:30,23:05,0.153
+18,Z30,Eclipse,1,dj,DJ B,57,277,18:57,22:37,0.25
+18,Z30,Eclipse,2,dj,DJ C,311,529,23:11,02:49,0.17
+19,Z03,Arena,1,opener,Opener A,101,169,19:41,20:49,0.428
+19,Z03,Arena,2,support,Support A,206,282,21:26,22:42,0.625
+19,Z03,Arena,3,headliner,Headliner B,304,399,23:04,00:39,1.0
+19,Z03,Arena,4,support,Support D,429,526,01:09,02:46,0.595
+19,Z04,Central Stage,1,opener,Opener F,62,119,19:02,19:59,0.173
+19,Z04,Central Stage,2,support,Support C,156,235,20:36,21:55,0.635
+19,Z04,Central Stage,3,headliner,Headliner C,271,354,22:31,23:54,0.894
+19,Z04,Central Stage,4,support,Support F,375,458,00:15,01:38,0.577
+19,Z04,Central Stage,5,opener,Opener E,475,551,01:55,03:11,0.15
+19,Z05,Berăria,1,opener,Opener D,108,185,19:48,21:05,0.296
+19,Z05,Berăria,2,support,Support B,209,279,21:29,22:39,0.581
+19,Z05,Berăria,3,opener,Opener C,312,388,23:12,00:28,0.32
+19,Z05,Berăria,4,opener,Opener B,414,492,00:54,02:12,0.311
+19,Z06,The Fool,1,comedy,Comedian A,104,165,19:44,20:45,0.35
+19,Z06,The Fool,2,comedy,Comedian C,194,261,21:14,22:21,0.236
+19,Z06,The Fool,3,comedy,Comedian B,284,353,22:44,23:53,0.157
+19,Z07,Piațeta,1,dj,DJ G,86,291,19:26,22:51,0.123
+19,Z07,Piațeta,2,dj,DJ F,313,522,23:13,02:42,0.05
+19,Z15,Domeniile Mitroi,1,dj,DJ A,107,317,19:47,23:17,0.125
+19,Z17,The Bus,1,dj,DJ H,122,337,20:02,23:37,0.094
+19,Z17,The Bus,2,dj,DJ E,351,525,23:51,02:45,0.086
+19,Z20,Pizza Mafia,1,dj,DJ C,83,283,19:23,22:43,0.129
+19,Z30,Eclipse,1,dj,DJ B,33,242,18:33,22:02,0.177
+19,Z30,Eclipse,2,dj,DJ I,293,513,22:53,02:33,0.176
+20,Z03,Arena,1,opener,Opener C,105,160,19:45,20:40,0.45
+20,Z03,Arena,2,support,Support C,206,284,21:26,22:44,0.573
+20,Z03,Arena,3,headliner,Headliner A,308,396,23:08,00:36,0.863
+20,Z03,Arena,4,support,Support D,440,535,01:20,02:55,0.551
+20,Z04,Central Stage,1,opener,Opener F,56,124,18:56,20:04,0.182
+20,Z04,Central Stage,2,support,Support F,150,235,20:30,21:55,0.578
+20,Z04,Central Stage,3,headliner,Headliner B,252,332,22:12,23:32,0.8
+20,Z04,Central Stage,4,support,Support B,365,440,00:05,01:20,0.661
+20,Z04,Central Stage,5,opener,Opener G,461,527,01:41,02:47,0.209
+20,Z05,Berăria,1,opener,Opener B,83,166,19:23,20:46,0.383
+20,Z05,Berăria,2,support,Support A,192,277,21:12,22:37,0.75
+20,Z05,Berăria,3,opener,Opener A,304,371,23:04,00:11,0.323
+20,Z05,Berăria,4,opener,Opener E,403,475,00:43,01:55,0.157
+20,Z06,The Fool,1,comedy,Comedian A,110,166,19:50,20:46,0.301
+20,Z06,The Fool,2,comedy,Comedian C,198,254,21:18,22:14,0.224
+20,Z06,The Fool,3,comedy,Comedian B,280,331,22:40,23:31,0.258
+20,Z07,Piațeta,1,dj,DJ H,39,249,18:39,22:09,0.128
+20,Z07,Piațeta,2,dj,DJ A,278,482,22:38,02:02,0.05
+20,Z15,Domeniile Mitroi,1,dj,DJ C,96,309,19:36,23:09,0.25
+20,Z17,The Bus,1,dj,DJ I,117,325,19:57,23:25,0.2
+20,Z17,The Bus,2,dj,DJ J,369,540,00:09,03:00,0.112
+20,Z20,Pizza Mafia,1,dj,DJ D,96,314,19:36,23:14,0.185
+20,Z30,Eclipse,1,dj,DJ B,61,274,19:01,22:34,0.242
+20,Z30,Eclipse,2,dj,DJ E,299,517,22:59,02:37,0.072
+21,Z03,Arena,1,opener,Opener D,125,183,20:05,21:03,0.381
+21,Z03,Arena,2,support,Support B,220,295,21:40,22:55,0.75
+21,Z03,Arena,3,headliner,Headliner C,322,406,23:22,00:46,0.908
+21,Z03,Arena,4,support,Support E,452,542,01:32,03:02,0.57
+21,Z04,Central Stage,1,opener,Opener C,73,133,19:13,20:13,0.338
+21,Z04,Central Stage,2,support,Support D,161,242,20:41,22:02,0.673
+21,Z04,Central Stage,3,headliner,Headliner B,252,334,22:12,23:34,1.0
+21,Z04,Central Stage,4,support,Support C,371,449,00:11,01:29,0.528
+21,Z04,Central Stage,5,opener,Opener B,460,542,01:40,03:02,0.38
+21,Z05,Berăria,1,opener,Opener H,98,181,19:38,21:01,0.208
+21,Z05,Berăria,2,support,Support A,215,287,21:35,22:47,0.75
+21,Z05,Berăria,3,opener,Opener E,312,388,23:12,00:28,0.28
+21,Z05,Berăria,4,opener,Opener A,428,499,01:08,02:19,0.354
+21,Z06,The Fool,1,comedy,Comedian B,134,192,20:14,21:12,0.191
+21,Z06,The Fool,2,comedy,Comedian A,223,286,21:43,22:46,0.35
+21,Z06,The Fool,3,comedy,Comedian C,312,366,23:12,00:06,0.15
+21,Z07,Piațeta,1,dj,DJ E,47,251,18:47,22:11,0.076
+21,Z07,Piațeta,2,dj,DJ H,299,503,22:59,02:23,0.105
+21,Z15,Domeniile Mitroi,1,dj,DJ A,83,303,19:23,23:03,0.25
+21,Z17,The Bus,1,dj,DJ D,122,337,20:02,23:37,0.182
+21,Z17,The Bus,2,dj,DJ F,351,534,23:51,02:54,0.129
+21,Z20,Pizza Mafia,1,dj,DJ C,105,317,19:45,23:17,0.157
+21,Z30,Eclipse,1,dj,DJ B,62,273,19:02,22:33,0.231
+21,Z30,Eclipse,2,dj,DJ I,300,508,23:00,02:28,0.159
+22,Z03,Arena,1,opener,Opener E,134,186,20:14,21:06,0.432
+22,Z03,Arena,2,support,Support F,211,291,21:31,22:51,0.45
+22,Z03,Arena,3,headliner,Headliner B,323,415,23:23,00:55,1.0
+22,Z03,Arena,4,support,Support C,443,530,01:23,02:50,0.518
+22,Z04,Central Stage,1,opener,Opener C,57,127,18:57,20:07,0.299
+22,Z04,Central Stage,2,support,Support A,148,214,20:28,21:34,0.65
+22,Z04,Central Stage,3,headliner,Headliner C,255,328,22:15,23:28,0.8
+22,Z04,Central Stage,4,support,Support E,347,432,23:47,01:12,0.535
+22,Z04,Central Stage,5,opener,Opener H,460,543,01:40,03:03,0.15
+22,Z05,Berăria,1,opener,Opener F,66,138,19:06,20:18,0.254
+22,Z05,Berăria,2,support,Support B,171,251,20:51,22:11,0.522
+22,Z05,Berăria,3,opener,Opener D,286,366,22:46,00:06,0.249
+22,Z05,Berăria,4,opener,Opener A,390,467,00:30,01:47,0.45
+22,Z06,The Fool,1,comedy,Comedian A,126,178,20:06,20:58,0.35
+22,Z06,The Fool,2,comedy,Comedian C,203,269,21:23,22:29,0.305
+22,Z06,The Fool,3,comedy,Comedian B,311,361,23:11,00:01,0.214
+22,Z07,Piațeta,1,dj,DJ F,39,248,18:39,22:08,0.066
+22,Z07,Piațeta,2,dj,DJ J,282,500,22:42,02:20,0.05
+22,Z15,Domeniile Mitroi,1,dj,DJ C,97,316,19:37,23:16,0.25
+22,Z17,The Bus,1,dj,DJ G,103,322,19:43,23:22,0.145
+22,Z17,The Bus,2,dj,DJ H,347,520,23:47,02:40,0.12
+22,Z20,Pizza Mafia,1,dj,DJ I,112,330,19:52,23:30,0.114
+22,Z30,Eclipse,1,dj,DJ A,49,263,18:49,22:23,0.25
+22,Z30,Eclipse,2,dj,DJ D,285,492,22:45,02:12,0.133
+23,Z03,Arena,1,opener,Opener H,116,184,19:56,21:04,0.395
+23,Z03,Arena,2,support,Support B,195,262,21:15,22:22,0.619
+23,Z03,Arena,3,headliner,Headliner A,314,409,23:14,00:49,1.0
+23,Z03,Arena,4,support,Support C,426,523,01:06,02:43,0.585
+23,Z04,Central Stage,1,opener,Opener E,50,120,18:50,20:00,0.375
+23,Z04,Central Stage,2,support,Support F,145,229,20:25,21:49,0.452
+23,Z04,Central Stage,3,headliner,Headliner B,256,340,22:16,23:40,0.833
+23,Z04,Central Stage,4,support,Support D,350,415,23:50,00:55,0.591
+23,Z04,Central Stage,5,opener,Opener C,460,528,01:40,02:48,0.242
+23,Z05,Berăria,1,opener,Opener A,70,151,19:10,20:31,0.371
+23,Z05,Berăria,2,support,Support A,178,259,20:58,22:19,0.662
+23,Z05,Berăria,3,opener,Opener D,273,338,22:33,23:38,0.314
+23,Z05,Berăria,4,opener,Opener B,395,471,00:35,01:51,0.387
+23,Z06,The Fool,1,comedy,Comedian C,125,176,20:05,20:56,0.176
+23,Z06,The Fool,2,comedy,Comedian A,226,288,21:46,22:48,0.241
+23,Z06,The Fool,3,comedy,Comedian B,303,368,23:03,00:08,0.15
+23,Z07,Piațeta,1,dj,DJ C,61,264,19:01,22:24,0.073
+23,Z07,Piațeta,2,dj,DJ J,319,528,23:19,02:48,0.084
+23,Z15,Domeniile Mitroi,1,dj,DJ D,87,288,19:27,22:48,0.196
+23,Z17,The Bus,1,dj,DJ E,114,315,19:54,23:15,0.13
+23,Z17,The Bus,2,dj,DJ H,357,535,23:57,02:55,0.172
+23,Z20,Pizza Mafia,1,dj,DJ G,94,300,19:34,23:00,0.05
+23,Z30,Eclipse,1,dj,DJ B,42,245,18:42,22:05,0.25
+23,Z30,Eclipse,2,dj,DJ A,299,509,22:59,02:29,0.25
+24,Z03,Arena,1,opener,Opener D,122,185,20:02,21:05,0.419
+24,Z03,Arena,2,support,Support B,216,296,21:36,22:56,0.663
+24,Z03,Arena,3,headliner,Headliner C,327,417,23:27,00:57,0.859
+24,Z03,Arena,4,support,Support C,441,541,01:21,03:01,0.544
+24,Z04,Central Stage,1,opener,Opener A,76,135,19:16,20:15,0.278
+24,Z04,Central Stage,2,support,Support D,167,252,20:47,22:12,0.605
+24,Z04,Central Stage,3,headliner,Headliner B,277,361,22:37,00:01,1.0
+24,Z04,Central Stage,4,support,Support F,380,446,00:20,01:26,0.518
+24,Z04,Central Stage,5,opener,Opener E,480,553,02:00,03:13,0.213
+24,Z05,Berăria,1,opener,Opener C,108,178,19:48,20:58,0.372
+24,Z05,Berăria,2,support,Support A,214,291,21:34,22:51,0.644
+24,Z05,Berăria,3,opener,Opener B,307,392,23:07,00:32,0.45
+24,Z05,Berăria,4,opener,Opener G,411,478,00:51,01:58,0.15
+24,Z06,The Fool,1,comedy,Comedian B,113,164,19:53,20:44,0.306
+24,Z06,The Fool,2,comedy,Comedian A,202,258,21:22,22:18,0.35
+24,Z06,The Fool,3,comedy,Comedian C,284,349,22:44,23:49,0.315
+24,Z07,Piațeta,1,dj,DJ A,60,276,19:00,22:36,0.15
+24,Z07,Piațeta,2,dj,DJ I,301,509,23:01,02:29,0.077
+24,Z15,Domeniile Mitroi,1,dj,DJ D,105,322,19:45,23:22,0.244
+24,Z17,The Bus,1,dj,DJ B,101,305,19:41,23:05,0.147
+24,Z17,The Bus,2,dj,DJ F,347,527,23:47,02:47,0.087
+24,Z20,Pizza Mafia,1,dj,DJ C,75,275,19:15,22:35,0.143
+24,Z30,Eclipse,1,dj,DJ G,34,236,18:34,21:56,0.23
+24,Z30,Eclipse,2,dj,DJ E,271,482,22:31,02:02,0.085
+25,Z03,Arena,1,opener,Opener A,126,196,20:06,21:16,0.389
+25,Z03,Arena,2,support,Support E,232,304,21:52,23:04,0.519
+25,Z03,Arena,3,headliner,Headliner B,331,422,23:31,01:02,0.898
+25,Z03,Arena,4,support,Support A,457,553,01:37,03:13,0.75
+25,Z04,Central Stage,1,opener,Opener E,74,125,19:14,20:05,0.15
+25,Z04,Central Stage,2,support,Support D,170,235,20:50,21:55,0.526
+25,Z04,Central Stage,3,headliner,Headliner A,269,337,22:29,23:37,0.93
+25,Z04,Central Stage,4,support,Support C,371,444,00:11,01:24,0.574
+25,Z04,Central Stage,5,opener,Opener H,484,568,02:04,03:28,0.199
+25,Z05,Berăria,1,opener,Opener G,82,152,19:22,20:32,0.15
+25,Z05,Berăria,2,support,Support B,183,253,21:03,22:13,0.618
+25,Z05,Berăria,3,opener,Opener B,296,361,22:56,00:01,0.442
+25,Z05,Berăria,4,opener,Opener C,392,472,00:32,01:52,0.354
+25,Z06,The Fool,1,comedy,Comedian A,119,189,19:59,21:09,0.251
+25,Z06,The Fool,2,comedy,Comedian B,224,289,21:44,22:49,0.35
+25,Z06,The Fool,3,comedy,Comedian C,309,368,23:09,00:08,0.222
+25,Z07,Piațeta,1,dj,DJ H,63,268,19:03,22:28,0.131
+25,Z07,Piațeta,2,dj,DJ E,292,494,22:52,02:14,0.086
+25,Z15,Domeniile Mitroi,1,dj,DJ F,107,320,19:47,23:20,0.235
+25,Z17,The Bus,1,dj,DJ B,110,311,19:50,23:11,0.2
+25,Z17,The Bus,2,dj,DJ D,351,536,23:51,02:56,0.224
+25,Z20,Pizza Mafia,1,dj,DJ G,74,277,19:14,22:37,0.05
+25,Z30,Eclipse,1,dj,DJ A,71,277,19:11,22:37,0.241
+25,Z30,Eclipse,2,dj,DJ C,320,537,23:20,02:57,0.209
+26,Z03,Arena,1,opener,Opener D,117,177,19:57,20:57,0.341
+26,Z03,Arena,2,support,Support A,212,293,21:32,22:53,0.686
+26,Z03,Arena,3,headliner,Headliner C,324,409,23:24,00:49,0.824
+26,Z03,Arena,4,support,Support E,431,529,01:11,02:49,0.45
+26,Z04,Central Stage,1,opener,Opener A,66,122,19:06,20:02,0.356
+26,Z04,Central Stage,2,support,Support B,166,238,20:46,21:58,0.533
+26,Z04,Central Stage,3,headliner,Headliner A,255,337,22:15,23:37,0.98
+26,Z04,Central Stage,4,support,Support F,373,448,00:13,01:28,0.513
+26,Z04,Central Stage,5,opener,Opener H,484,562,02:04,03:22,0.166
+26,Z05,Berăria,1,opener,Opener B,83,166,19:23,20:46,0.444
+26,Z05,Berăria,2,support,Support D,187,253,21:07,22:13,0.582
+26,Z05,Berăria,3,opener,Opener C,280,345,22:40,23:45,0.421
+26,Z05,Berăria,4,opener,Opener G,393,469,00:33,01:49,0.371
+26,Z06,The Fool,1,comedy,Comedian A,123,176,20:03,20:56,0.35
+26,Z06,The Fool,2,comedy,Comedian B,226,279,21:46,22:39,0.241
+26,Z06,The Fool,3,comedy,Comedian C,302,356,23:02,23:56,0.15
+26,Z07,Piațeta,1,dj,DJ G,39,241,18:39,22:01,0.13
+26,Z07,Piațeta,2,dj,DJ B,279,482,22:39,02:02,0.091
+26,Z15,Domeniile Mitroi,1,dj,DJ D,84,302,19:24,23:02,0.25
+26,Z17,The Bus,1,dj,DJ C,129,337,20:09,23:37,0.174
+26,Z17,The Bus,2,dj,DJ H,374,546,00:14,03:06,0.118
+26,Z20,Pizza Mafia,1,dj,DJ E,94,314,19:34,23:14,0.202
+26,Z30,Eclipse,1,dj,DJ F,42,260,18:42,22:20,0.25
+26,Z30,Eclipse,2,dj,DJ A,284,496,22:44,02:16,0.22
+27,Z03,Arena,1,opener,Opener A,111,171,19:51,20:51,0.45
+27,Z03,Arena,2,support,Support D,197,278,21:17,22:38,0.468
+27,Z03,Arena,3,headliner,Headliner B,303,386,23:03,00:26,0.912
+27,Z03,Arena,4,support,Support E,426,510,01:06,02:30,0.495
+27,Z04,Central Stage,1,opener,Opener C,64,114,19:04,19:54,0.381
+27,Z04,Central Stage,2,support,Support B,163,241,20:43,22:01,0.68
+27,Z04,Central Stage,3,headliner,Headliner A,265,347,22:25,23:47,0.938
+27,Z04,Central Stage,4,support,Support A,371,455,00:11,01:35,0.721
+27,Z04,Central Stage,5,opener,Opener F,475,557,01:55,03:17,0.258
+27,Z05,Berăria,1,opener,Opener B,95,169,19:35,20:49,0.277
+27,Z05,Berăria,2,support,Support F,190,274,21:10,22:34,0.465
+27,Z05,Berăria,3,opener,Opener D,310,387,23:10,00:27,0.389
+27,Z05,Berăria,4,opener,Opener G,406,476,00:46,01:56,0.15
+27,Z06,The Fool,1,comedy,Comedian C,121,174,20:01,20:54,0.215
+27,Z06,The Fool,2,comedy,Comedian B,213,276,21:33,22:36,0.35
+27,Z06,The Fool,3,comedy,Comedian A,286,337,22:46,23:37,0.266
+27,Z07,Piațeta,1,dj,DJ B,75,286,19:15,22:46,0.106
+27,Z07,Piațeta,2,dj,DJ H,299,501,22:59,02:21,0.085
+27,Z15,Domeniile Mitroi,1,dj,DJ D,78,293,19:18,22:53,0.25
+27,Z17,The Bus,1,dj,DJ F,98,300,19:38,23:00,0.163
+27,Z17,The Bus,2,dj,DJ C,347,531,23:47,02:51,0.207
+27,Z20,Pizza Mafia,1,dj,DJ G,115,318,19:55,23:18,0.139
+27,Z30,Eclipse,1,dj,DJ J,63,270,19:03,22:30,0.083
+27,Z30,Eclipse,2,dj,DJ A,283,493,22:43,02:13,0.25
+28,Z03,Arena,1,opener,Opener H,119,179,19:59,20:59,0.282
+28,Z03,Arena,2,support,Support E,212,288,21:32,22:48,0.537
+28,Z03,Arena,3,headliner,Headliner B,328,424,23:28,01:04,1.0
+28,Z03,Arena,4,support,Support D,452,550,01:32,03:10,0.565
+28,Z04,Central Stage,1,opener,Opener F,49,100,18:49,19:40,0.213
+28,Z04,Central Stage,2,support,Support A,140,214,20:20,21:34,0.674
+28,Z04,Central Stage,3,headliner,Headliner A,242,311,22:02,23:11,0.857
+28,Z04,Central Stage,4,support,Support B,344,421,23:44,01:01,0.688
+28,Z04,Central Stage,5,opener,Opener B,458,539,01:38,02:59,0.355
+28,Z05,Berăria,1,opener,Opener C,80,149,19:20,20:29,0.405
+28,Z05,Berăria,2,support,Support C,201,279,21:21,22:39,0.75
+28,Z05,Berăria,3,opener,Opener D,289,363,22:49,00:03,0.449
+28,Z05,Berăria,4,opener,Opener G,394,467,00:34,01:47,0.297
+28,Z06,The Fool,1,comedy,Comedian C,121,178,20:01,20:58,0.15
+28,Z06,The Fool,2,comedy,Comedian A,223,279,21:43,22:39,0.35
+28,Z06,The Fool,3,comedy,Comedian B,311,372,23:11,00:12,0.181
+28,Z07,Piațeta,1,dj,DJ A,74,294,19:14,22:54,0.16
+28,Z07,Piațeta,2,dj,DJ G,324,527,23:24,02:47,0.05
+28,Z15,Domeniile Mitroi,1,dj,DJ B,90,298,19:30,22:58,0.207
+28,Z17,The Bus,1,dj,DJ E,113,322,19:53,23:22,0.142
+28,Z17,The Bus,2,dj,DJ F,357,537,23:57,02:57,0.139
+28,Z20,Pizza Mafia,1,dj,DJ D,100,318,19:40,23:18,0.164
+28,Z30,Eclipse,1,dj,DJ C,48,251,18:48,22:11,0.209
+28,Z30,Eclipse,2,dj,DJ H,292,508,22:52,02:28,0.092
+29,Z03,Arena,1,opener,Opener A,123,192,20:03,21:12,0.45
+29,Z03,Arena,2,support,Support C,215,292,21:35,22:52,0.643
+29,Z03,Arena,3,headliner,Headliner C,317,417,23:17,00:57,0.8
+29,Z03,Arena,4,support,Support D,446,538,01:26,02:58,0.615
+29,Z04,Central Stage,1,opener,Opener H,42,98,18:42,19:38,0.206
+29,Z04,Central Stage,2,support,Support A,135,202,20:15,21:22,0.66
+29,Z04,Central Stage,3,headliner,Headliner B,246,328,22:06,23:28,0.885
+29,Z04,Central Stage,4,support,Support B,344,429,23:44,01:09,0.614
+29,Z04,Central Stage,5,opener,Opener G,449,525,01:29,02:45,0.42
+29,Z05,Berăria,1,opener,Opener F,77,158,19:17,20:38,0.415
+29,Z05,Berăria,2,support,Support F,173,258,20:53,22:18,0.554
+29,Z05,Berăria,3,opener,Opener C,279,345,22:39,23:45,0.362
+29,Z05,Berăria,4,opener,Opener B,392,477,00:32,01:57,0.404
+29,Z06,The Fool,1,comedy,Comedian C,108,171,19:48,20:51,0.15
+29,Z06,The Fool,2,comedy,Comedian B,199,260,21:19,22:20,0.305
+29,Z06,The Fool,3,comedy,Comedian A,288,346,22:48,23:46,0.314
+29,Z07,Piațeta,1,dj,DJ D,38,238,18:38,21:58,0.071
+29,Z07,Piațeta,2,dj,DJ J,288,490,22:48,02:10,0.05
+29,Z15,Domeniile Mitroi,1,dj,DJ C,110,321,19:50,23:21,0.25
+29,Z17,The Bus,1,dj,DJ B,110,330,19:50,23:30,0.158
+29,Z17,The Bus,2,dj,DJ F,349,537,23:49,02:57,0.168
+29,Z20,Pizza Mafia,1,dj,DJ G,70,287,19:10,22:47,0.186
+29,Z30,Eclipse,1,dj,DJ E,66,273,19:06,22:33,0.159
+29,Z30,Eclipse,2,dj,DJ A,301,509,23:01,02:29,0.178
+30,Z03,Arena,1,opener,Opener B,135,195,20:15,21:15,0.314
+30,Z03,Arena,2,support,Support F,214,284,21:34,22:44,0.505
+30,Z03,Arena,3,headliner,Headliner A,329,417,23:29,00:57,1.0
+30,Z03,Arena,4,support,Support A,439,524,01:19,02:44,0.75
+30,Z04,Central Stage,1,opener,Opener E,65,124,19:05,20:04,0.311
+30,Z04,Central Stage,2,support,Support D,156,228,20:36,21:48,0.603
+30,Z04,Central Stage,3,headliner,Headliner B,268,333,22:28,23:33,0.908
+30,Z04,Central Stage,4,support,Support C,359,437,23:59,01:17,0.595
+30,Z04,Central Stage,5,opener,Opener F,471,548,01:51,03:08,0.198
+30,Z05,Berăria,1,opener,Opener C,72,142,19:12,20:22,0.224
+30,Z05,Berăria,2,support,Support E,174,254,20:54,22:14,0.45
+30,Z05,Berăria,3,opener,Opener D,282,356,22:42,23:56,0.292
+30,Z05,Berăria,4,opener,Opener A,383,466,00:23,01:46,0.378
+30,Z06,The Fool,1,comedy,Comedian A,116,180,19:56,21:00,0.308
+30,Z06,The Fool,2,comedy,Comedian B,205,257,21:25,22:17,0.167
+30,Z06,The Fool,3,comedy,Comedian C,301,367,23:01,00:07,0.167
+30,Z07,Piațeta,1,dj,DJ A,57,270,18:57,22:30,0.134
+30,Z07,Piațeta,2,dj,DJ G,292,512,22:52,02:32,0.05
+30,Z15,Domeniile Mitroi,1,dj,DJ D,88,299,19:28,22:59,0.163
+30,Z17,The Bus,1,dj,DJ J,122,329,20:02,23:29,0.09
+30,Z17,The Bus,2,dj,DJ I,358,538,23:58,02:58,0.087
+30,Z20,Pizza Mafia,1,dj,DJ B,87,301,19:27,23:01,0.18
+30,Z30,Eclipse,1,dj,DJ C,79,283,19:19,22:43,0.25
+30,Z30,Eclipse,2,dj,DJ E,316,518,23:16,02:38,0.25
+31,Z03,Arena,1,opener,Opener A,106,165,19:46,20:45,0.428
+31,Z03,Arena,2,support,Support A,200,272,21:20,22:32,0.75
+31,Z03,Arena,3,headliner,Headliner A,314,395,23:14,00:35,1.0
+31,Z03,Arena,4,support,Support F,426,514,01:06,02:34,0.486
+31,Z04,Central Stage,1,opener,Opener G,48,108,18:48,19:48,0.268
+31,Z04,Central Stage,2,support,Support B,137,203,20:17,21:23,0.613
+31,Z04,Central Stage,3,headliner,Headliner C,253,330,22:13,23:30,0.8
+31,Z04,Central Stage,4,support,Support C,356,437,23:56,01:17,0.59
+31,Z04,Central Stage,5,opener,Opener F,454,538,01:34,02:58,0.212
+31,Z05,Berăria,1,opener,Opener E,87,165,19:27,20:45,0.168
+31,Z05,Berăria,2,support,Support D,196,273,21:16,22:33,0.522
+31,Z05,Berăria,3,opener,Opener B,309,377,23:09,00:17,0.255
+31,Z05,Berăria,4,opener,Opener C,409,484,00:49,02:04,0.329
+31,Z06,The Fool,1,comedy,Comedian A,116,182,19:56,21:02,0.272
+31,Z06,The Fool,2,comedy,Comedian B,218,281,21:38,22:41,0.203
+31,Z06,The Fool,3,comedy,Comedian C,314,376,23:14,00:16,0.15
+31,Z07,Piațeta,1,dj,DJ J,74,283,19:14,22:43,0.111
+31,Z07,Piațeta,2,dj,DJ I,320,537,23:20,02:57,0.064
+31,Z15,Domeniile Mitroi,1,dj,DJ F,93,305,19:33,23:05,0.23
+31,Z17,The Bus,1,dj,DJ D,132,334,20:12,23:34,0.205
+31,Z17,The Bus,2,dj,DJ B,375,564,00:15,03:24,0.25
+31,Z20,Pizza Mafia,1,dj,DJ A,86,296,19:26,22:56,0.231
+31,Z30,Eclipse,1,dj,DJ C,61,277,19:01,22:37,0.171
+31,Z30,Eclipse,2,dj,DJ E,311,517,23:11,02:37,0.155
+32,Z03,Arena,1,opener,Opener B,108,173,19:48,20:53,0.332
+32,Z03,Arena,2,support,Support A,214,286,21:34,22:46,0.702
+32,Z03,Arena,3,headliner,Headliner A,303,387,23:03,00:27,0.975
+32,Z03,Arena,4,support,Support D,426,519,01:06,02:39,0.473
+32,Z04,Central Stage,1,opener,Opener C,64,132,19:04,20:12,0.306
+32,Z04,Central Stage,2,support,Support E,156,227,20:36,21:47,0.623
+32,Z04,Central Stage,3,headliner,Headliner C,259,340,22:19,23:40,0.867
+32,Z04,Central Stage,4,support,Support F,382,454,00:22,01:34,0.454
+32,Z04,Central Stage,5,opener,Opener A,473,538,01:53,02:58,0.429
+32,Z05,Berăria,1,opener,Opener H,108,178,19:48,20:58,0.15
+32,Z05,Berăria,2,support,Support B,215,286,21:35,22:46,0.675
+32,Z05,Berăria,3,opener,Opener D,314,388,23:14,00:28,0.282
+32,Z05,Berăria,4,opener,Opener G,422,495,01:02,02:15,0.243
+32,Z06,The Fool,1,comedy,Comedian C,136,198,20:16,21:18,0.285
+32,Z06,The Fool,2,comedy,Comedian A,232,291,21:52,22:51,0.35
+32,Z06,The Fool,3,comedy,Comedian B,312,369,23:12,00:09,0.327
+32,Z07,Piațeta,1,dj,DJ E,85,287,19:25,22:47,0.068
+32,Z07,Piațeta,2,dj,DJ D,318,518,23:18,02:38,0.05
+32,Z15,Domeniile Mitroi,1,dj,DJ C,103,311,19:43,23:11,0.219
+32,Z17,The Bus,1,dj,DJ A,110,330,19:50,23:30,0.176
+32,Z17,The Bus,2,dj,DJ H,357,528,23:57,02:48,0.124
+32,Z20,Pizza Mafia,1,dj,DJ B,73,274,19:13,22:34,0.171
+32,Z30,Eclipse,1,dj,DJ F,57,272,18:57,22:32,0.142
+32,Z30,Eclipse,2,dj,DJ G,309,515,23:09,02:35,0.25
+33,Z03,Arena,1,opener,Opener C,125,194,20:05,21:14,0.426
+33,Z03,Arena,2,support,Support C,206,286,21:26,22:46,0.654
+33,Z03,Arena,3,headliner,Headliner C,322,416,23:22,00:56,0.86
+33,Z03,Arena,4,support,Support D,431,512,01:11,02:32,0.508
+33,Z04,Central Stage,1,opener,Opener B,77,131,19:17,20:11,0.31
+33,Z04,Central Stage,2,support,Support A,157,230,20:37,21:50,0.628
+33,Z04,Central Stage,3,headliner,Headliner B,260,338,22:20,23:38,0.901
+33,Z04,Central Stage,4,support,Support B,367,437,00:07,01:17,0.674
+33,Z04,Central Stage,5,opener,Opener F,477,554,01:57,03:14,0.241
+33,Z05,Berăria,1,opener,Opener A,89,167,19:29,20:47,0.316
+33,Z05,Berăria,2,support,Support E,189,266,21:09,22:26,0.482
+33,Z05,Berăria,3,opener,Opener G,302,371,23:02,00:11,0.355
+33,Z05,Berăria,4,opener,Opener D,406,477,00:46,01:57,0.317
+33,Z06,The Fool,1,comedy,Comedian A,119,181,19:59,21:01,0.35
+33,Z06,The Fool,2,comedy,Comedian B,213,274,21:33,22:34,0.321
+33,Z06,The Fool,3,comedy,Comedian C,314,383,23:14,00:23,0.196
+33,Z07,Piațeta,1,dj,DJ B,36,246,18:36,22:06,0.136
+33,Z07,Piațeta,2,dj,DJ F,287,495,22:47,02:15,0.093
+33,Z15,Domeniile Mitroi,1,dj,DJ D,102,304,19:42,23:04,0.25
+33,Z17,The Bus,1,dj,DJ G,114,323,19:54,23:23,0.111
+33,Z17,The Bus,2,dj,DJ J,359,532,23:59,02:52,0.05
+33,Z20,Pizza Mafia,1,dj,DJ H,88,304,19:28,23:04,0.05
+33,Z30,Eclipse,1,dj,DJ C,65,269,19:05,22:29,0.25
+33,Z30,Eclipse,2,dj,DJ A,312,518,23:12,02:38,0.25
+34,Z03,Arena,1,opener,Opener D,117,180,19:57,21:00,0.373
+34,Z03,Arena,2,support,Support A,198,279,21:18,22:39,0.742
+34,Z03,Arena,3,headliner,Headliner B,305,401,23:05,00:41,0.81
+34,Z03,Arena,4,support,Support E,415,505,00:55,02:25,0.578
+34,Z04,Central Stage,1,opener,Opener E,77,141,19:17,20:21,0.357
+34,Z04,Central Stage,2,support,Support F,163,234,20:43,21:54,0.482
+34,Z04,Central Stage,3,headliner,Headliner A,283,362,22:43,00:02,0.892
+34,Z04,Central Stage,4,support,Support B,372,444,00:12,01:24,0.632
+34,Z04,Central Stage,5,opener,Opener F,480,561,02:00,03:21,0.28
+34,Z05,Berăria,1,opener,Opener A,76,147,19:16,20:27,0.374
+34,Z05,Berăria,2,support,Support C,182,262,21:02,22:22,0.68
+34,Z05,Berăria,3,opener,Opener C,285,366,22:45,00:06,0.362
+34,Z05,Berăria,4,opener,Opener B,394,461,00:34,01:41,0.45
+34,Z06,The Fool,1,comedy,Comedian A,147,198,20:27,21:18,0.35
+34,Z06,The Fool,2,comedy,Comedian C,236,295,21:56,22:55,0.254
+34,Z06,The Fool,3,comedy,Comedian B,323,375,23:23,00:15,0.21
+34,Z07,Piațeta,1,dj,DJ H,45,254,18:45,22:14,0.058
+34,Z07,Piațeta,2,dj,DJ I,293,496,22:53,02:16,0.097
+34,Z15,Domeniile Mitroi,1,dj,DJ A,105,312,19:45,23:12,0.204
+34,Z17,The Bus,1,dj,DJ E,147,350,20:27,23:50,0.109
+34,Z17,The Bus,2,dj,DJ C,370,547,00:10,03:07,0.125
+34,Z20,Pizza Mafia,1,dj,DJ D,91,301,19:31,23:01,0.064
+34,Z30,Eclipse,1,dj,DJ F,47,265,18:47,22:25,0.14
+34,Z30,Eclipse,2,dj,DJ B,277,479,22:37,01:59,0.151
+35,Z03,Arena,1,opener,Opener B,99,163,19:39,20:43,0.293
+35,Z03,Arena,2,support,Support A,200,278,21:20,22:38,0.669
+35,Z03,Arena,3,headliner,Headliner B,291,384,22:51,00:24,0.88
+35,Z03,Arena,4,support,Support D,423,507,01:03,02:27,0.646
+35,Z04,Central Stage,1,opener,Opener E,34,86,18:34,19:26,0.15
+35,Z04,Central Stage,2,support,Support F,130,213,20:10,21:33,0.45
+35,Z04,Central Stage,3,headliner,Headliner A,237,302,21:57,23:02,1.0
+35,Z04,Central Stage,4,support,Support B,339,418,23:39,00:58,0.594
+35,Z04,Central Stage,5,opener,Opener D,443,509,01:23,02:29,0.3
+35,Z05,Berăria,1,opener,Opener A,110,195,19:50,21:15,0.364
+35,Z05,Berăria,2,support,Support C,211,276,21:31,22:36,0.661
+35,Z05,Berăria,3,opener,Opener F,320,392,23:20,00:32,0.412
+35,Z05,Berăria,4,opener,Opener C,424,509,01:04,02:29,0.283
+35,Z06,The Fool,1,comedy,Comedian A,120,171,20:00,20:51,0.35
+35,Z06,The Fool,2,comedy,Comedian C,200,257,21:20,22:17,0.214
+35,Z06,The Fool,3,comedy,Comedian B,287,343,22:47,23:43,0.226
+35,Z07,Piațeta,1,dj,DJ A,50,252,18:50,22:12,0.25
+35,Z07,Piațeta,2,dj,DJ C,301,521,23:01,02:41,0.098
+35,Z15,Domeniile Mitroi,1,dj,DJ G,85,287,19:25,22:47,0.191
+35,Z17,The Bus,1,dj,DJ B,99,310,19:39,23:10,0.25
+35,Z17,The Bus,2,dj,DJ J,337,508,23:37,02:28,0.188
+35,Z20,Pizza Mafia,1,dj,DJ F,89,305,19:29,23:05,0.25
+35,Z30,Eclipse,1,dj,DJ D,55,268,18:55,22:28,0.25
+35,Z30,Eclipse,2,dj,DJ H,297,517,22:57,02:37,0.134
+36,Z03,Arena,1,opener,Opener B,140,203,20:20,21:23,0.348
+36,Z03,Arena,2,support,Support C,228,310,21:48,23:10,0.635
+36,Z03,Arena,3,headliner,Headliner B,327,427,23:27,01:07,1.0
+36,Z03,Arena,4,support,Support A,450,532,01:30,02:52,0.656
+36,Z04,Central Stage,1,opener,Opener F,50,100,18:50,19:40,0.162
+36,Z04,Central Stage,2,support,Support E,145,219,20:25,21:39,0.46
+36,Z04,Central Stage,3,headliner,Headliner C,251,319,22:11,23:19,0.8
+36,Z04,Central Stage,4,support,Support B,349,433,23:49,01:13,0.555
+36,Z04,Central Stage,5,opener,Opener C,457,541,01:37,03:01,0.268
+36,Z05,Berăria,1,opener,Opener A,108,174,19:48,20:54,0.436
+36,Z05,Berăria,2,support,Support D,214,295,21:34,22:55,0.579
+36,Z05,Berăria,3,opener,Opener E,311,389,23:11,00:29,0.287
+36,Z05,Berăria,4,opener,Opener H,412,487,00:52,02:07,0.217
+36,Z06,The Fool,1,comedy,Comedian A,125,190,20:05,21:10,0.35
+36,Z06,The Fool,2,comedy,Comedian B,200,254,21:20,22:14,0.322
+36,Z06,The Fool,3,comedy,Comedian C,295,351,22:55,23:51,0.232
+36,Z07,Piațeta,1,dj,DJ J,41,254,18:41,22:14,0.05
+36,Z07,Piațeta,2,dj,DJ G,287,489,22:47,02:09,0.063
+36,Z15,Domeniile Mitroi,1,dj,DJ A,68,278,19:08,22:38,0.25
+36,Z17,The Bus,1,dj,DJ H,137,344,20:17,23:44,0.216
+36,Z17,The Bus,2,dj,DJ E,380,559,00:20,03:19,0.199
+36,Z20,Pizza Mafia,1,dj,DJ D,102,309,19:42,23:09,0.133
+36,Z30,Eclipse,1,dj,DJ C,53,261,18:53,22:21,0.162
+36,Z30,Eclipse,2,dj,DJ B,277,480,22:37,02:00,0.156
+37,Z03,Arena,1,opener,Opener B,105,163,19:45,20:43,0.45
+37,Z03,Arena,2,support,Support F,199,274,21:19,22:34,0.477
+37,Z03,Arena,3,headliner,Headliner A,300,388,23:00,00:28,0.951
+37,Z03,Arena,4,support,Support C,432,529,01:12,02:49,0.682
+37,Z04,Central Stage,1,opener,Opener E,54,113,18:54,19:53,0.151
+37,Z04,Central Stage,2,support,Support B,138,211,20:18,21:31,0.715
+37,Z04,Central Stage,3,headliner,Headliner C,250,326,22:10,23:26,0.8
+37,Z04,Central Stage,4,support,Support A,345,415,23:45,00:55,0.691
+37,Z04,Central Stage,5,opener,Opener D,468,542,01:48,03:02,0.304
+37,Z05,Berăria,1,opener,Opener A,110,184,19:50,21:04,0.406
+37,Z05,Berăria,2,support,Support D,211,289,21:31,22:49,0.491
+37,Z05,Berăria,3,opener,Opener G,316,398,23:16,00:38,0.15
+37,Z05,Berăria,4,opener,Opener C,409,484,00:49,02:04,0.328
+37,Z06,The Fool,1,comedy,Comedian C,104,172,19:44,20:52,0.218
+37,Z06,The Fool,2,comedy,Comedian B,189,252,21:09,22:12,0.275
+37,Z06,The Fool,3,comedy,Comedian A,291,345,22:51,23:45,0.332
+37,Z07,Piațeta,1,dj,DJ A,44,256,18:44,22:16,0.126
+37,Z07,Piațeta,2,dj,DJ G,293,502,22:53,02:22,0.083
+37,Z15,Domeniile Mitroi,1,dj,DJ C,87,288,19:27,22:48,0.179
+37,Z17,The Bus,1,dj,DJ E,146,361,20:26,00:01,0.148
+37,Z17,The Bus,2,dj,DJ J,371,548,00:11,03:08,0.103
+37,Z20,Pizza Mafia,1,dj,DJ F,97,298,19:37,22:58,0.05
+37,Z30,Eclipse,1,dj,DJ D,54,271,18:54,22:31,0.223
+37,Z30,Eclipse,2,dj,DJ B,300,506,23:00,02:26,0.155
+38,Z03,Arena,1,opener,Opener D,106,169,19:46,20:49,0.347
+38,Z03,Arena,2,support,Support A,199,264,21:19,22:24,0.606
+38,Z03,Arena,3,headliner,Headliner B,309,393,23:09,00:33,0.842
+38,Z03,Arena,4,support,Support B,421,509,01:01,02:29,0.688
+38,Z04,Central Stage,1,opener,Opener E,48,116,18:48,19:56,0.308
+38,Z04,Central Stage,2,support,Support D,136,221,20:16,21:41,0.544
+38,Z04,Central Stage,3,headliner,Headliner A,236,320,21:56,23:20,0.964
+38,Z04,Central Stage,4,support,Support E,341,414,23:41,00:54,0.518
+38,Z04,Central Stage,5,opener,Opener F,444,523,01:24,02:43,0.218
+38,Z05,Berăria,1,opener,Opener C,77,153,19:17,20:33,0.45
+38,Z05,Berăria,2,support,Support C,198,275,21:18,22:35,0.526
+38,Z05,Berăria,3,opener,Opener B,285,350,22:45,23:50,0.45
+38,Z05,Berăria,4,opener,Opener A,405,479,00:45,01:59,0.385
+38,Z06,The Fool,1,comedy,Comedian C,113,169,19:53,20:49,0.181
+38,Z06,The Fool,2,comedy,Comedian B,195,246,21:15,22:06,0.224
+38,Z06,The Fool,3,comedy,Comedian A,276,327,22:36,23:27,0.196
+38,Z07,Piațeta,1,dj,DJ F,51,251,18:51,22:11,0.106
+38,Z07,Piațeta,2,dj,DJ D,300,508,23:00,02:28,0.091
+38,Z15,Domeniile Mitroi,1,dj,DJ E,83,300,19:23,23:00,0.25
+38,Z17,The Bus,1,dj,DJ B,144,356,20:24,23:56,0.105
+38,Z17,The Bus,2,dj,DJ C,366,556,00:06,03:16,0.25
+38,Z20,Pizza Mafia,1,dj,DJ G,99,305,19:39,23:05,0.109
+38,Z30,Eclipse,1,dj,DJ A,78,296,19:18,22:56,0.25
+38,Z30,Eclipse,2,dj,DJ H,311,513,23:11,02:33,0.221
+39,Z03,Arena,1,opener,Opener A,139,198,20:19,21:18,0.423
+39,Z03,Arena,2,support,Support E,227,304,21:47,23:04,0.45
+39,Z03,Arena,3,headliner,Headliner A,328,416,23:28,00:56,0.832
+39,Z03,Arena,4,support,Support A,460,540,01:40,03:00,0.75
+39,Z04,Central Stage,1,opener,Opener C,72,140,19:12,20:20,0.311
+39,Z04,Central Stage,2,support,Support F,172,249,20:52,22:09,0.45
+39,Z04,Central Stage,3,headliner,Headliner C,266,338,22:26,23:38,0.8
+39,Z04,Central Stage,4,support,Support D,376,448,00:16,01:28,0.607
+39,Z04,Central Stage,5,opener,Opener G,480,563,02:00,03:23,0.172
+39,Z05,Berăria,1,opener,Opener D,79,155,19:19,20:35,0.23
+39,Z05,Berăria,2,support,Support B,193,273,21:13,22:33,0.717
+39,Z05,Berăria,3,opener,Opener B,299,373,22:59,00:13,0.407
+39,Z05,Berăria,4,opener,Opener F,413,482,00:53,02:02,0.251
+39,Z06,The Fool,1,comedy,Comedian B,137,202,20:17,21:22,0.35
+39,Z06,The Fool,2,comedy,Comedian A,212,273,21:32,22:33,0.35
+39,Z06,The Fool,3,comedy,Comedian C,302,358,23:02,23:58,0.32
+39,Z07,Piațeta,1,dj,DJ F,69,280,19:09,22:40,0.113
+39,Z07,Piațeta,2,dj,DJ H,303,512,23:03,02:32,0.057
+39,Z15,Domeniile Mitroi,1,dj,DJ A,106,306,19:46,23:06,0.162
+39,Z17,The Bus,1,dj,DJ B,121,331,20:01,23:31,0.163
+39,Z17,The Bus,2,dj,DJ D,365,550,00:05,03:10,0.185
+39,Z20,Pizza Mafia,1,dj,DJ E,113,326,19:53,23:26,0.25
+39,Z30,Eclipse,1,dj,DJ C,40,250,18:40,22:10,0.223
+39,Z30,Eclipse,2,dj,DJ G,288,495,22:48,02:15,0.18
+40,Z03,Arena,1,opener,Opener B,141,195,20:21,21:15,0.393
+40,Z03,Arena,2,support,Support A,217,283,21:37,22:43,0.613
+40,Z03,Arena,3,headliner,Headliner A,322,409,23:22,00:49,0.981
+40,Z03,Arena,4,support,Support D,460,545,01:40,03:05,0.604
+40,Z04,Central Stage,1,opener,Opener H,50,114,18:50,19:54,0.155
+40,Z04,Central Stage,2,support,Support B,142,208,20:22,21:28,0.686
+40,Z04,Central Stage,3,headliner,Headliner B,233,303,21:53,23:03,0.834
+40,Z04,Central Stage,4,support,Support C,341,422,23:41,01:02,0.593
+40,Z04,Central Stage,5,opener,Opener G,444,529,01:24,02:49,0.322
+40,Z05,Berăria,1,opener,Opener A,96,172,19:36,20:52,0.45
+40,Z05,Berăria,2,support,Support E,201,285,21:21,22:45,0.524
+40,Z05,Berăria,3,opener,Opener C,303,374,23:03,00:14,0.354
+40,Z05,Berăria,4,opener,Opener D,392,477,00:32,01:57,0.269
+40,Z06,The Fool,1,comedy,Comedian B,131,189,20:11,21:09,0.279
+40,Z06,The Fool,2,comedy,Comedian A,231,293,21:51,22:53,0.272
+40,Z06,The Fool,3,comedy,Comedian C,315,379,23:15,00:19,0.268
+40,Z07,Piațeta,1,dj,DJ A,46,253,18:46,22:13,0.13
+40,Z07,Piațeta,2,dj,DJ J,288,507,22:48,02:27,0.05
+40,Z15,Domeniile Mitroi,1,dj,DJ D,87,292,19:27,22:52,0.232
+40,Z17,The Bus,1,dj,DJ G,103,317,19:43,23:17,0.126
+40,Z17,The Bus,2,dj,DJ H,352,536,23:52,02:56,0.145
+40,Z20,Pizza Mafia,1,dj,DJ B,84,303,19:24,23:03,0.05
+40,Z30,Eclipse,1,dj,DJ F,54,267,18:54,22:27,0.16
+40,Z30,Eclipse,2,dj,DJ C,312,523,23:12,02:43,0.148
+41,Z03,Arena,1,opener,Opener F,139,201,20:19,21:21,0.222
+41,Z03,Arena,2,support,Support F,218,302,21:38,23:02,0.55
+41,Z03,Arena,3,headliner,Headliner C,329,424,23:29,01:04,0.984
+41,Z03,Arena,4,support,Support A,453,545,01:33,03:05,0.75
+41,Z04,Central Stage,1,opener,Opener G,71,123,19:11,20:03,0.358
+41,Z04,Central Stage,2,support,Support C,162,238,20:42,21:58,0.598
+41,Z04,Central Stage,3,headliner,Headliner A,278,357,22:38,23:57,0.906
+41,Z04,Central Stage,4,support,Support B,382,449,00:22,01:29,0.596
+41,Z04,Central Stage,5,opener,Opener C,484,562,02:04,03:22,0.395
+41,Z05,Berăria,1,opener,Opener D,110,185,19:50,21:05,0.373
+41,Z05,Berăria,2,support,Support E,207,292,21:27,22:52,0.532
+41,Z05,Berăria,3,opener,Opener A,316,390,23:16,00:30,0.398
+41,Z05,Berăria,4,opener,Opener B,410,478,00:50,01:58,0.41
+41,Z06,The Fool,1,comedy,Comedian B,131,183,20:11,21:03,0.295
+41,Z06,The Fool,2,comedy,Comedian A,226,277,21:46,22:37,0.322
+41,Z06,The Fool,3,comedy,Comedian C,309,364,23:09,00:04,0.164
+41,Z07,Piațeta,1,dj,DJ F,65,278,19:05,22:38,0.05
+41,Z07,Piațeta,2,dj,DJ D,308,516,23:08,02:36,0.062
+41,Z15,Domeniile Mitroi,1,dj,DJ H,100,314,19:40,23:14,0.09
+41,Z17,The Bus,1,dj,DJ I,140,346,20:20,23:46,0.202
+41,Z17,The Bus,2,dj,DJ B,373,559,00:13,03:19,0.25
+41,Z20,Pizza Mafia,1,dj,DJ C,96,305,19:36,23:05,0.25
+41,Z30,Eclipse,1,dj,DJ E,66,274,19:06,22:34,0.135
+41,Z30,Eclipse,2,dj,DJ A,311,519,23:11,02:39,0.189
+42,Z03,Arena,1,opener,Opener E,108,175,19:48,20:55,0.313
+42,Z03,Arena,2,support,Support A,195,277,21:15,22:37,0.75
+42,Z03,Arena,3,headliner,Headliner C,304,403,23:04,00:43,0.8
+42,Z03,Arena,4,support,Support D,425,514,01:05,02:34,0.566
+42,Z04,Central Stage,1,opener,Opener A,60,112,19:00,19:52,0.45
+42,Z04,Central Stage,2,support,Support C,148,223,20:28,21:43,0.68
+42,Z04,Central Stage,3,headliner,Headliner A,258,343,22:18,23:43,1.0
+42,Z04,Central Stage,4,support,Support E,360,433,00:00,01:13,0.505
+42,Z04,Central Stage,5,opener,Opener B,460,533,01:40,02:53,0.368
+42,Z05,Berăria,1,opener,Opener C,117,188,19:57,21:08,0.316
+42,Z05,Berăria,2,support,Support B,208,280,21:28,22:40,0.583
+42,Z05,Berăria,3,opener,Opener D,310,377,23:10,00:17,0.282
+42,Z05,Berăria,4,opener,Opener F,416,497,00:56,02:17,0.269
+42,Z06,The Fool,1,comedy,Comedian A,113,177,19:53,20:57,0.35
+42,Z06,The Fool,2,comedy,Comedian B,197,262,21:17,22:22,0.227
+42,Z06,The Fool,3,comedy,Comedian C,281,349,22:41,23:49,0.169
+42,Z07,Piațeta,1,dj,DJ I,70,284,19:10,22:44,0.123
+42,Z07,Piațeta,2,dj,DJ E,317,529,23:17,02:49,0.063
+42,Z15,Domeniile Mitroi,1,dj,DJ C,90,300,19:30,23:00,0.25
+42,Z17,The Bus,1,dj,DJ G,139,342,20:19,23:42,0.152
+42,Z17,The Bus,2,dj,DJ D,378,553,00:18,03:13,0.141
+42,Z20,Pizza Mafia,1,dj,DJ A,68,288,19:08,22:48,0.155
+42,Z30,Eclipse,1,dj,DJ B,51,270,18:51,22:30,0.239
+42,Z30,Eclipse,2,dj,DJ H,284,494,22:44,02:14,0.149
+43,Z03,Arena,1,opener,Opener B,132,199,20:12,21:19,0.409
+43,Z03,Arena,2,support,Support A,231,297,21:51,22:57,0.671
+43,Z03,Arena,3,headliner,Headliner A,335,420,23:35,01:00,0.921
+43,Z03,Arena,4,support,Support D,451,540,01:31,03:00,0.542
+43,Z04,Central Stage,1,opener,Opener C,79,139,19:19,20:19,0.184
+43,Z04,Central Stage,2,support,Support B,173,257,20:53,22:17,0.707
+43,Z04,Central Stage,3,headliner,Headliner C,275,348,22:35,23:48,0.832
+43,Z04,Central Stage,4,support,Support C,379,447,00:19,01:27,0.581
+43,Z04,Central Stage,5,opener,Opener G,479,559,01:59,03:19,0.201
+43,Z05,Berăria,1,opener,Opener D,104,189,19:44,21:09,0.331
+43,Z05,Berăria,2,support,Support E,211,294,21:31,22:54,0.643
+43,Z05,Berăria,3,opener,Opener E,324,393,23:24,00:33,0.349
+43,Z05,Berăria,4,opener,Opener A,424,508,01:04,02:28,0.295
+43,Z06,The Fool,1,comedy,Comedian A,140,200,20:20,21:20,0.35
+43,Z06,The Fool,2,comedy,Comedian B,223,289,21:43,22:49,0.292
+43,Z06,The Fool,3,comedy,Comedian C,314,375,23:14,00:15,0.15
+43,Z07,Piațeta,1,dj,DJ H,48,261,18:48,22:21,0.063
+43,Z07,Piațeta,2,dj,DJ D,282,496,22:42,02:16,0.05
+43,Z15,Domeniile Mitroi,1,dj,DJ F,84,290,19:24,22:50,0.137
+43,Z17,The Bus,1,dj,DJ E,116,331,19:56,23:31,0.132
+43,Z17,The Bus,2,dj,DJ B,341,518,23:41,02:38,0.092
+43,Z20,Pizza Mafia,1,dj,DJ J,103,321,19:43,23:21,0.127
+43,Z30,Eclipse,1,dj,DJ G,72,292,19:12,22:52,0.135
+43,Z30,Eclipse,2,dj,DJ A,312,522,23:12,02:42,0.25
+44,Z03,Arena,1,opener,Opener A,138,197,20:18,21:17,0.45
+44,Z03,Arena,2,support,Support C,220,290,21:40,22:50,0.676
+44,Z03,Arena,3,headliner,Headliner C,321,401,23:21,00:41,0.8
+44,Z03,Arena,4,support,Support D,441,526,01:21,02:46,0.628
+44,Z04,Central Stage,1,opener,Opener G,70,140,19:10,20:20,0.195
+44,Z04,Central Stage,2,support,Support E,158,227,20:38,21:47,0.45
+44,Z04,Central Stage,3,headliner,Headliner B,266,334,22:26,23:34,0.894
+44,Z04,Central Stage,4,support,Support B,368,435,00:08,01:15,0.689
+44,Z04,Central Stage,5,opener,Opener B,460,532,01:40,02:52,0.244
+44,Z05,Berăria,1,opener,Opener F,107,184,19:47,21:04,0.355
+44,Z05,Berăria,2,support,Support A,209,277,21:29,22:37,0.741
+44,Z05,Berăria,3,opener,Opener C,323,402,23:23,00:42,0.412
+44,Z05,Berăria,4,opener,Opener E,412,493,00:52,02:13,0.236
+44,Z06,The Fool,1,comedy,Comedian A,95,149,19:35,20:29,0.343
+44,Z06,The Fool,2,comedy,Comedian B,201,267,21:21,22:27,0.252
+44,Z06,The Fool,3,comedy,Comedian C,282,339,22:42,23:39,0.16
+44,Z07,Piațeta,1,dj,DJ C,53,257,18:53,22:17,0.244
+44,Z07,Piațeta,2,dj,DJ G,299,505,22:59,02:25,0.15
+44,Z15,Domeniile Mitroi,1,dj,DJ D,75,276,19:15,22:36,0.185
+44,Z17,The Bus,1,dj,DJ J,116,327,19:56,23:27,0.064
+44,Z17,The Bus,2,dj,DJ A,363,544,00:03,03:04,0.24
+44,Z20,Pizza Mafia,1,dj,DJ F,93,307,19:33,23:07,0.174
+44,Z30,Eclipse,1,dj,DJ B,55,271,18:55,22:31,0.25
+44,Z30,Eclipse,2,dj,DJ E,301,512,23:01,02:32,0.151
+45,Z03,Arena,1,opener,Opener C,93,143,19:33,20:23,0.45
+45,Z03,Arena,2,support,Support D,188,271,21:08,22:31,0.629
+45,Z03,Arena,3,headliner,Headliner A,295,378,22:55,00:18,0.932
+45,Z03,Arena,4,support,Support C,410,507,00:50,02:27,0.591
+45,Z04,Central Stage,1,opener,Opener E,71,130,19:11,20:10,0.15
+45,Z04,Central Stage,2,support,Support A,152,220,20:32,21:40,0.725
+45,Z04,Central Stage,3,headliner,Headliner C,262,343,22:22,23:43,0.8
+45,Z04,Central Stage,4,support,Support B,369,435,00:09,01:15,0.722
+45,Z04,Central Stage,5,opener,Opener D,476,560,01:56,03:20,0.292
+45,Z05,Berăria,1,opener,Opener F,75,143,19:15,20:23,0.24
+45,Z05,Berăria,2,support,Support E,183,266,21:03,22:26,0.488
+45,Z05,Berăria,3,opener,Opener B,299,374,22:59,00:14,0.314
+45,Z05,Berăria,4,opener,Opener A,401,466,00:41,01:46,0.298
+45,Z06,The Fool,1,comedy,Comedian A,112,168,19:52,20:48,0.269
+45,Z06,The Fool,2,comedy,Comedian B,211,262,21:31,22:22,0.192
+45,Z06,The Fool,3,comedy,Comedian C,287,339,22:47,23:39,0.18
+45,Z07,Piațeta,1,dj,DJ I,39,244,18:39,22:04,0.122
+45,Z07,Piațeta,2,dj,DJ B,287,489,22:47,02:09,0.098
+45,Z15,Domeniile Mitroi,1,dj,DJ G,66,280,19:06,22:40,0.197
+45,Z17,The Bus,1,dj,DJ E,123,332,20:03,23:32,0.167
+45,Z17,The Bus,2,dj,DJ D,372,561,00:12,03:21,0.211
+45,Z20,Pizza Mafia,1,dj,DJ J,91,295,19:31,22:55,0.138
+45,Z30,Eclipse,1,dj,DJ C,66,280,19:06,22:40,0.144
+45,Z30,Eclipse,2,dj,DJ F,307,514,23:07,02:34,0.25
+46,Z03,Arena,1,opener,Opener C,127,184,20:07,21:04,0.365
+46,Z03,Arena,2,support,Support F,226,302,21:46,23:02,0.45
+46,Z03,Arena,3,headliner,Headliner A,324,415,23:24,00:55,0.992
+46,Z03,Arena,4,support,Support C,450,539,01:30,02:59,0.629
+46,Z04,Central Stage,1,opener,Opener D,49,101,18:49,19:41,0.21
+46,Z04,Central Stage,2,support,Support D,143,224,20:23,21:44,0.707
+46,Z04,Central Stage,3,headliner,Headliner B,254,321,22:14,23:21,0.905
+46,Z04,Central Stage,4,support,Support A,351,430,23:51,01:10,0.646
+46,Z04,Central Stage,5,opener,Opener G,460,537,01:40,02:57,0.267
+46,Z05,Berăria,1,opener,Opener A,73,144,19:13,20:24,0.406
+46,Z05,Berăria,2,support,Support B,189,256,21:09,22:16,0.576
+46,Z05,Berăria,3,opener,Opener B,291,363,22:51,00:03,0.444
+46,Z05,Berăria,4,opener,Opener F,405,490,00:45,02:10,0.284
+46,Z06,The Fool,1,comedy,Comedian C,102,160,19:42,20:40,0.35
+46,Z06,The Fool,2,comedy,Comedian A,195,249,21:15,22:09,0.287
+46,Z06,The Fool,3,comedy,Comedian B,287,354,22:47,23:54,0.3
+46,Z07,Piațeta,1,dj,DJ D,59,269,18:59,22:29,0.115
+46,Z07,Piațeta,2,dj,DJ B,296,503,22:56,02:23,0.102
+46,Z15,Domeniile Mitroi,1,dj,DJ C,102,316,19:42,23:16,0.247
+46,Z17,The Bus,1,dj,DJ E,125,325,20:05,23:25,0.12
+46,Z17,The Bus,2,dj,DJ A,360,549,00:00,03:09,0.25
+46,Z20,Pizza Mafia,1,dj,DJ G,102,304,19:42,23:04,0.125
+46,Z30,Eclipse,1,dj,DJ J,70,284,19:10,22:44,0.129
+46,Z30,Eclipse,2,dj,DJ H,302,514,23:02,02:34,0.226
+47,Z03,Arena,1,opener,Opener H,117,177,19:57,20:57,0.291
+47,Z03,Arena,2,support,Support A,213,278,21:33,22:38,0.75
+47,Z03,Arena,3,headliner,Headliner B,322,416,23:22,00:56,1.0
+47,Z03,Arena,4,support,Support B,444,525,01:24,02:45,0.575
+47,Z04,Central Stage,1,opener,Opener C,73,129,19:13,20:09,0.358
+47,Z04,Central Stage,2,support,Support D,159,240,20:39,22:00,0.651
+47,Z04,Central Stage,3,headliner,Headliner A,263,347,22:23,23:47,1.0
+47,Z04,Central Stage,4,support,Support C,368,446,00:08,01:26,0.605
+47,Z04,Central Stage,5,opener,Opener E,489,565,02:09,03:25,0.215
+47,Z05,Berăria,1,opener,Opener B,90,156,19:30,20:36,0.45
+47,Z05,Berăria,2,support,Support E,197,275,21:17,22:35,0.629
+47,Z05,Berăria,3,opener,Opener D,296,372,22:56,00:12,0.366
+47,Z05,Berăria,4,opener,Opener A,394,465,00:34,01:45,0.45
+47,Z06,The Fool,1,comedy,Comedian A,136,189,20:16,21:09,0.35
+47,Z06,The Fool,2,comedy,Comedian B,217,277,21:37,22:37,0.217
+47,Z06,The Fool,3,comedy,Comedian C,317,372,23:17,00:12,0.158
+47,Z07,Piațeta,1,dj,DJ F,68,283,19:08,22:43,0.134
+47,Z07,Piațeta,2,dj,DJ B,309,518,23:09,02:38,0.093
+47,Z15,Domeniile Mitroi,1,dj,DJ H,92,293,19:32,22:53,0.181
+47,Z17,The Bus,1,dj,DJ A,103,307,19:43,23:07,0.173
+47,Z17,The Bus,2,dj,DJ J,340,513,23:40,02:33,0.072
+47,Z20,Pizza Mafia,1,dj,DJ I,85,300,19:25,23:00,0.148
+47,Z30,Eclipse,1,dj,DJ E,48,254,18:48,22:14,0.212
+47,Z30,Eclipse,2,dj,DJ D,287,488,22:47,02:08,0.113
+48,Z03,Arena,1,opener,Opener B,134,188,20:14,21:08,0.326
+48,Z03,Arena,2,support,Support F,215,285,21:35,22:45,0.473
+48,Z03,Arena,3,headliner,Headliner A,320,417,23:20,00:57,0.947
+48,Z03,Arena,4,support,Support A,451,543,01:31,03:03,0.75
+48,Z04,Central Stage,1,opener,Opener F,62,126,19:02,20:06,0.218
+48,Z04,Central Stage,2,support,Support D,155,233,20:35,21:53,0.604
+48,Z04,Central Stage,3,headliner,Headliner B,268,352,22:28,23:52,0.82
+48,Z04,Central Stage,4,support,Support B,362,444,00:02,01:24,0.729
+48,Z04,Central Stage,5,opener,Opener E,460,527,01:40,02:47,0.28
+48,Z05,Berăria,1,opener,Opener H,80,152,19:20,20:32,0.362
+48,Z05,Berăria,2,support,Support C,181,265,21:01,22:25,0.699
+48,Z05,Berăria,3,opener,Opener C,288,353,22:48,23:53,0.361
+48,Z05,Berăria,4,opener,Opener G,403,480,00:43,02:00,0.199
+48,Z06,The Fool,1,comedy,Comedian A,92,160,19:32,20:40,0.286
+48,Z06,The Fool,2,comedy,Comedian B,189,257,21:09,22:17,0.33
+48,Z06,The Fool,3,comedy,Comedian C,281,341,22:41,23:41,0.15
+48,Z07,Piațeta,1,dj,DJ C,44,259,18:44,22:19,0.191
+48,Z07,Piațeta,2,dj,DJ J,294,505,22:54,02:25,0.165
+48,Z15,Domeniile Mitroi,1,dj,DJ B,101,314,19:41,23:14,0.25
+48,Z17,The Bus,1,dj,DJ D,111,328,19:51,23:28,0.145
+48,Z17,The Bus,2,dj,DJ A,358,532,23:58,02:52,0.25
+48,Z20,Pizza Mafia,1,dj,DJ F,79,279,19:19,22:39,0.197
+48,Z30,Eclipse,1,dj,DJ I,69,274,19:09,22:34,0.111
+48,Z30,Eclipse,2,dj,DJ G,301,510,23:01,02:30,0.25
+49,Z03,Arena,1,opener,Opener B,123,185,20:03,21:05,0.438
+49,Z03,Arena,2,support,Support C,217,286,21:37,22:46,0.566
+49,Z03,Arena,3,headliner,Headliner A,333,417,23:33,00:57,1.0
+49,Z03,Arena,4,support,Support F,437,533,01:17,02:53,0.455
+49,Z04,Central Stage,1,opener,Opener H,66,124,19:06,20:04,0.272
+49,Z04,Central Stage,2,support,Support A,172,254,20:52,22:14,0.701
+49,Z04,Central Stage,3,headliner,Headliner B,278,360,22:38,00:00,0.951
+49,Z04,Central Stage,4,support,Support E,378,449,00:18,01:29,0.632
+49,Z04,Central Stage,5,opener,Opener C,485,563,02:05,03:23,0.45
+49,Z05,Berăria,1,opener,Opener E,100,172,19:40,20:52,0.446
+49,Z05,Berăria,2,support,Support B,204,288,21:24,22:48,0.637
+49,Z05,Berăria,3,opener,Opener D,311,382,23:11,00:22,0.432
+49,Z05,Berăria,4,opener,Opener A,404,487,00:44,02:07,0.413
+49,Z06,The Fool,1,comedy,Comedian C,117,177,19:57,20:57,0.221
+49,Z06,The Fool,2,comedy,Comedian B,202,265,21:22,22:25,0.327
+49,Z06,The Fool,3,comedy,Comedian A,296,355,22:56,23:55,0.263
+49,Z07,Piațeta,1,dj,DJ I,56,274,18:56,22:34,0.082
+49,Z07,Piațeta,2,dj,DJ D,307,524,23:07,02:44,0.103
+49,Z15,Domeniile Mitroi,1,dj,DJ C,80,288,19:20,22:48,0.177
+49,Z17,The Bus,1,dj,DJ F,124,342,20:04,23:42,0.169
+49,Z17,The Bus,2,dj,DJ E,367,555,00:07,03:15,0.228
+49,Z20,Pizza Mafia,1,dj,DJ G,102,303,19:42,23:03,0.158
+49,Z30,Eclipse,1,dj,DJ B,37,246,18:37,22:06,0.188
+49,Z30,Eclipse,2,dj,DJ A,285,493,22:45,02:13,0.25
+50,Z03,Arena,1,opener,Opener E,106,162,19:46,20:42,0.295
+50,Z03,Arena,2,support,Support B,195,275,21:15,22:35,0.681
+50,Z03,Arena,3,headliner,Headliner A,313,401,23:13,00:41,0.95
+50,Z03,Arena,4,support,Support F,422,519,01:02,02:39,0.45
+50,Z04,Central Stage,1,opener,Opener D,61,121,19:01,20:01,0.256
+50,Z04,Central Stage,2,support,Support C,144,218,20:24,21:38,0.594
+50,Z04,Central Stage,3,headliner,Headliner C,259,331,22:19,23:31,0.8
+50,Z04,Central Stage,4,support,Support D,348,426,23:48,01:06,0.482
+50,Z04,Central Stage,5,opener,Opener A,455,535,01:35,02:55,0.175
+50,Z05,Berăria,1,opener,Opener C,86,152,19:26,20:32,0.289
+50,Z05,Berăria,2,support,Support A,197,277,21:17,22:37,0.697
+50,Z05,Berăria,3,opener,Opener B,287,370,22:47,00:10,0.317
+50,Z05,Berăria,4,opener,Opener H,411,478,00:51,01:58,0.196
+50,Z06,The Fool,1,comedy,Comedian C,126,184,20:06,21:04,0.294
+50,Z06,The Fool,2,comedy,Comedian B,212,274,21:32,22:34,0.28
+50,Z06,The Fool,3,comedy,Comedian A,307,366,23:07,00:06,0.35
+50,Z07,Piațeta,1,dj,DJ G,67,272,19:07,22:32,0.082
+50,Z07,Piațeta,2,dj,DJ J,311,526,23:11,02:46,0.05
+50,Z15,Domeniile Mitroi,1,dj,DJ A,66,267,19:06,22:27,0.25
+50,Z17,The Bus,1,dj,DJ F,98,307,19:38,23:07,0.113
+50,Z17,The Bus,2,dj,DJ B,333,503,23:33,02:23,0.174
+50,Z20,Pizza Mafia,1,dj,DJ D,98,308,19:38,23:08,0.175
+50,Z30,Eclipse,1,dj,DJ E,63,277,19:03,22:37,0.25
+50,Z30,Eclipse,2,dj,DJ C,287,504,22:47,02:24,0.105
+51,Z03,Arena,1,opener,Opener A,134,198,20:14,21:18,0.299
+51,Z03,Arena,2,support,Support A,222,289,21:42,22:49,0.75
+51,Z03,Arena,3,headliner,Headliner B,310,393,23:10,00:33,0.865
+51,Z03,Arena,4,support,Support B,434,517,01:14,02:37,0.683
+51,Z04,Central Stage,1,opener,Opener H,80,150,19:20,20:30,0.326
+51,Z04,Central Stage,2,support,Support C,169,254,20:49,22:14,0.634
+51,Z04,Central Stage,3,headliner,Headliner C,272,343,22:32,23:43,0.8
+51,Z04,Central Stage,4,support,Support F,375,460,00:15,01:40,0.606
+51,Z04,Central Stage,5,opener,Opener E,491,570,02:11,03:30,0.296
+51,Z05,Berăria,1,opener,Opener G,87,158,19:27,20:38,0.257
+51,Z05,Berăria,2,support,Support D,182,247,21:02,22:07,0.516
+51,Z05,Berăria,3,opener,Opener B,299,371,22:59,00:11,0.33
+51,Z05,Berăria,4,opener,Opener D,412,485,00:52,02:05,0.425
+51,Z06,The Fool,1,comedy,Comedian A,123,184,20:03,21:04,0.243
+51,Z06,The Fool,2,comedy,Comedian C,214,280,21:34,22:40,0.242
+51,Z06,The Fool,3,comedy,Comedian B,313,370,23:13,00:10,0.189
+51,Z07,Piațeta,1,dj,DJ H,66,277,19:06,22:37,0.131
+51,Z07,Piațeta,2,dj,DJ B,311,529,23:11,02:49,0.099
+51,Z15,Domeniile Mitroi,1,dj,DJ A,80,284,19:20,22:44,0.239
+51,Z17,The Bus,1,dj,DJ I,118,322,19:58,23:22,0.245
+51,Z17,The Bus,2,dj,DJ D,350,538,23:50,02:58,0.148
+51,Z20,Pizza Mafia,1,dj,DJ C,63,263,19:03,22:23,0.119
+51,Z30,Eclipse,1,dj,DJ G,66,270,19:06,22:30,0.154
+51,Z30,Eclipse,2,dj,DJ E,305,520,23:05,02:40,0.199
+52,Z03,Arena,1,opener,Opener B,102,157,19:42,20:37,0.41
+52,Z03,Arena,2,support,Support D,195,272,21:15,22:32,0.651
+52,Z03,Arena,3,headliner,Headliner B,302,389,23:02,00:29,0.986
+52,Z03,Arena,4,support,Support F,425,518,01:05,02:38,0.45
+52,Z04,Central Stage,1,opener,Opener E,33,94,18:33,19:34,0.252
+52,Z04,Central Stage,2,support,Support B,122,205,20:02,21:25,0.641
+52,Z04,Central Stage,3,headliner,Headliner A,239,304,21:59,23:04,0.819
+52,Z04,Central Stage,4,support,Support E,333,402,23:33,00:42,0.746
+52,Z04,Central Stage,5,opener,Opener F,454,524,01:34,02:44,0.238
+52,Z05,Berăria,1,opener,Opener A,96,171,19:36,20:51,0.391
+52,Z05,Berăria,2,support,Support C,208,286,21:28,22:46,0.634
+52,Z05,Berăria,3,opener,Opener C,302,386,23:02,00:26,0.307
+52,Z05,Berăria,4,opener,Opener G,409,476,00:49,01:56,0.231
+52,Z06,The Fool,1,comedy,Comedian C,116,166,19:56,20:46,0.274
+52,Z06,The Fool,2,comedy,Comedian B,190,250,21:10,22:10,0.277
+52,Z06,The Fool,3,comedy,Comedian A,285,342,22:45,23:42,0.35
+52,Z07,Piațeta,1,dj,DJ F,73,291,19:13,22:51,0.122
+52,Z07,Piațeta,2,dj,DJ G,327,533,23:27,02:53,0.076
+52,Z15,Domeniile Mitroi,1,dj,DJ A,84,288,19:24,22:48,0.138
+52,Z17,The Bus,1,dj,DJ I,114,327,19:54,23:27,0.162
+52,Z17,The Bus,2,dj,DJ C,355,534,23:55,02:54,0.232
+52,Z20,Pizza Mafia,1,dj,DJ H,98,308,19:38,23:08,0.071
+52,Z30,Eclipse,1,dj,DJ D,67,278,19:07,22:38,0.179
+52,Z30,Eclipse,2,dj,DJ E,292,512,22:52,02:32,0.186
+53,Z03,Arena,1,opener,Opener D,118,175,19:58,20:55,0.266
+53,Z03,Arena,2,support,Support F,197,263,21:17,22:23,0.537
+53,Z03,Arena,3,headliner,Headliner A,316,405,23:16,00:45,0.955
+53,Z03,Arena,4,support,Support C,434,519,01:14,02:39,0.581
+53,Z04,Central Stage,1,opener,Opener C,45,114,18:45,19:54,0.364
+53,Z04,Central Stage,2,support,Support B,135,219,20:15,21:39,0.568
+53,Z04,Central Stage,3,headliner,Headliner B,255,336,22:15,23:36,0.824
+53,Z04,Central Stage,4,support,Support A,346,421,23:46,01:01,0.741
+53,Z04,Central Stage,5,opener,Opener A,449,515,01:29,02:35,0.409
+53,Z05,Berăria,1,opener,Opener F,75,144,19:15,20:24,0.229
+53,Z05,Berăria,2,support,Support E,193,266,21:13,22:26,0.662
+53,Z05,Berăria,3,opener,Opener B,297,371,22:57,00:11,0.45
+53,Z05,Berăria,4,opener,Opener G,384,456,00:24,01:36,0.45
+53,Z06,The Fool,1,comedy,Comedian C,95,145,19:35,20:25,0.15
+53,Z06,The Fool,2,comedy,Comedian B,191,246,21:11,22:06,0.321
+53,Z06,The Fool,3,comedy,Comedian A,275,332,22:35,23:32,0.15
+53,Z07,Piațeta,1,dj,DJ C,55,261,18:55,22:21,0.099
+53,Z07,Piațeta,2,dj,DJ F,283,499,22:43,02:19,0.05
+53,Z15,Domeniile Mitroi,1,dj,DJ B,93,297,19:33,22:57,0.25
+53,Z17,The Bus,1,dj,DJ G,117,331,19:57,23:31,0.159
+53,Z17,The Bus,2,dj,DJ I,356,535,23:56,02:55,0.088
+53,Z20,Pizza Mafia,1,dj,DJ A,68,285,19:08,22:45,0.108
+53,Z30,Eclipse,1,dj,DJ E,75,295,19:15,22:55,0.131
+53,Z30,Eclipse,2,dj,DJ J,327,527,23:27,02:47,0.181
+54,Z03,Arena,1,opener,Opener B,135,198,20:15,21:18,0.4
+54,Z03,Arena,2,support,Support D,213,285,21:33,22:45,0.616
+54,Z03,Arena,3,headliner,Headliner A,322,416,23:22,00:56,0.885
+54,Z03,Arena,4,support,Support A,440,524,01:20,02:44,0.591
+54,Z04,Central Stage,1,opener,Opener C,57,114,18:57,19:54,0.323
+54,Z04,Central Stage,2,support,Support E,160,230,20:40,21:50,0.598
+54,Z04,Central Stage,3,headliner,Headliner C,259,337,22:19,23:37,0.836
+54,Z04,Central Stage,4,support,Support C,355,426,23:55,01:06,0.511
+54,Z04,Central Stage,5,opener,Opener D,475,542,01:55,03:02,0.375
+54,Z05,Berăria,1,opener,Opener F,107,183,19:47,21:03,0.35
+54,Z05,Berăria,2,support,Support B,210,284,21:30,22:44,0.75
+54,Z05,Berăria,3,opener,Opener G,319,384,23:19,00:24,0.227
+54,Z05,Berăria,4,opener,Opener A,422,493,01:02,02:13,0.45
+54,Z06,The Fool,1,comedy,Comedian B,118,169,19:58,20:49,0.321
+54,Z06,The Fool,2,comedy,Comedian A,209,279,21:29,22:39,0.274
+54,Z06,The Fool,3,comedy,Comedian C,293,361,22:53,00:01,0.217
+54,Z07,Piațeta,1,dj,DJ F,35,252,18:35,22:12,0.05
+54,Z07,Piațeta,2,dj,DJ D,286,497,22:46,02:17,0.089
+54,Z15,Domeniile Mitroi,1,dj,DJ E,98,306,19:38,23:06,0.16
+54,Z17,The Bus,1,dj,DJ C,135,336,20:15,23:36,0.091
+54,Z17,The Bus,2,dj,DJ J,380,563,00:20,03:23,0.05
+54,Z20,Pizza Mafia,1,dj,DJ G,69,269,19:09,22:29,0.05
+54,Z30,Eclipse,1,dj,DJ B,45,257,18:45,22:17,0.134
+54,Z30,Eclipse,2,dj,DJ A,300,506,23:00,02:26,0.176
+55,Z03,Arena,1,opener,Opener E,117,185,19:57,21:05,0.373
+55,Z03,Arena,2,support,Support F,212,282,21:32,22:42,0.454
+55,Z03,Arena,3,headliner,Headliner A,316,407,23:16,00:47,0.916
+55,Z03,Arena,4,support,Support D,425,518,01:05,02:38,0.661
+55,Z04,Central Stage,1,opener,Opener H,55,121,18:55,20:01,0.189
+55,Z04,Central Stage,2,support,Support A,142,217,20:22,21:37,0.75
+55,Z04,Central Stage,3,headliner,Headliner B,232,300,21:52,23:00,0.917
+55,Z04,Central Stage,4,support,Support B,344,425,23:44,01:05,0.664
+55,Z04,Central Stage,5,opener,Opener D,449,521,01:29,02:41,0.218
+55,Z05,Berăria,1,opener,Opener B,92,169,19:32,20:49,0.41
+55,Z05,Berăria,2,support,Support E,197,275,21:17,22:35,0.574
+55,Z05,Berăria,3,opener,Opener A,300,374,23:00,00:14,0.37
+55,Z05,Berăria,4,opener,Opener G,400,485,00:40,02:05,0.301
+55,Z06,The Fool,1,comedy,Comedian C,111,177,19:51,20:57,0.313
+55,Z06,The Fool,2,comedy,Comedian A,195,255,21:15,22:15,0.35
+55,Z06,The Fool,3,comedy,Comedian B,276,335,22:36,23:35,0.18
+55,Z07,Piațeta,1,dj,DJ B,55,269,18:55,22:29,0.25
+55,Z07,Piațeta,2,dj,DJ H,291,501,22:51,02:21,0.182
+55,Z15,Domeniile Mitroi,1,dj,DJ A,95,307,19:35,23:07,0.25
+55,Z17,The Bus,1,dj,DJ C,105,308,19:45,23:08,0.25
+55,Z17,The Bus,2,dj,DJ F,350,526,23:50,02:46,0.25
+55,Z20,Pizza Mafia,1,dj,DJ J,90,306,19:30,23:06,0.227
+55,Z30,Eclipse,1,dj,DJ G,57,266,18:57,22:26,0.215
+55,Z30,Eclipse,2,dj,DJ E,300,504,23:00,02:24,0.143
+56,Z03,Arena,1,opener,Opener C,107,164,19:47,20:44,0.444
+56,Z03,Arena,2,support,Support C,199,273,21:19,22:33,0.577
+56,Z03,Arena,3,headliner,Headliner C,305,399,23:05,00:39,0.928
+56,Z03,Arena,4,support,Support E,439,532,01:19,02:52,0.598
+56,Z04,Central Stage,1,opener,Opener E,62,129,19:02,20:09,0.3
+56,Z04,Central Stage,2,support,Support B,157,222,20:37,21:42,0.535
+56,Z04,Central Stage,3,headliner,Headliner A,251,332,22:11,23:32,0.865
+56,Z04,Central Stage,4,support,Support A,357,436,23:57,01:16,0.528
+56,Z04,Central Stage,5,opener,Opener D,455,520,01:35,02:40,0.402
+56,Z05,Berăria,1,opener,Opener G,107,189,19:47,21:09,0.27
+56,Z05,Berăria,2,support,Support D,209,276,21:29,22:36,0.49
+56,Z05,Berăria,3,opener,Opener B,306,374,23:06,00:14,0.45
+56,Z05,Berăria,4,opener,Opener A,419,484,00:59,02:04,0.441
+56,Z06,The Fool,1,comedy,Comedian B,133,200,20:13,21:20,0.274
+56,Z06,The Fool,2,comedy,Comedian A,234,299,21:54,22:59,0.349
+56,Z06,The Fool,3,comedy,Comedian C,323,381,23:23,00:21,0.253
+56,Z07,Piațeta,1,dj,DJ I,58,265,18:58,22:25,0.073
+56,Z07,Piațeta,2,dj,DJ D,297,511,22:57,02:31,0.128
+56,Z15,Domeniile Mitroi,1,dj,DJ F,95,302,19:35,23:02,0.121
+56,Z17,The Bus,1,dj,DJ E,120,337,20:00,23:37,0.19
+56,Z17,The Bus,2,dj,DJ A,366,549,00:06,03:09,0.25
+56,Z20,Pizza Mafia,1,dj,DJ J,76,277,19:16,22:37,0.111
+56,Z30,Eclipse,1,dj,DJ H,46,265,18:46,22:25,0.167
+56,Z30,Eclipse,2,dj,DJ B,291,502,22:51,02:22,0.25
+57,Z03,Arena,1,opener,Opener D,143,204,20:23,21:24,0.363
+57,Z03,Arena,2,support,Support A,217,294,21:37,22:54,0.75
+57,Z03,Arena,3,headliner,Headliner A,336,418,23:36,00:58,1.0
+57,Z03,Arena,4,support,Support D,454,536,01:34,02:56,0.653
+57,Z04,Central Stage,1,opener,Opener H,54,117,18:54,19:57,0.168
+57,Z04,Central Stage,2,support,Support C,133,213,20:13,21:33,0.682
+57,Z04,Central Stage,3,headliner,Headliner C,239,318,21:59,23:18,0.856
+57,Z04,Central Stage,4,support,Support F,340,422,23:40,01:02,0.45
+57,Z04,Central Stage,5,opener,Opener B,461,537,01:41,02:57,0.288
+57,Z05,Berăria,1,opener,Opener E,102,177,19:42,20:57,0.312
+57,Z05,Berăria,2,support,Support B,209,277,21:29,22:37,0.661
+57,Z05,Berăria,3,opener,Opener C,317,394,23:17,00:34,0.334
+57,Z05,Berăria,4,opener,Opener A,409,479,00:49,01:59,0.313
+57,Z06,The Fool,1,comedy,Comedian B,125,176,20:05,20:56,0.289
+57,Z06,The Fool,2,comedy,Comedian A,222,287,21:42,22:47,0.35
+57,Z06,The Fool,3,comedy,Comedian C,321,380,23:21,00:20,0.253
+57,Z07,Piațeta,1,dj,DJ I,75,294,19:15,22:54,0.108
+57,Z07,Piațeta,2,dj,DJ J,323,539,23:23,02:59,0.05
+57,Z15,Domeniile Mitroi,1,dj,DJ E,105,308,19:45,23:08,0.23
+57,Z17,The Bus,1,dj,DJ F,113,333,19:53,23:33,0.073
+57,Z17,The Bus,2,dj,DJ G,369,549,00:09,03:09,0.143
+57,Z20,Pizza Mafia,1,dj,DJ C,98,314,19:38,23:14,0.156
+57,Z30,Eclipse,1,dj,DJ B,69,273,19:09,22:33,0.25
+57,Z30,Eclipse,2,dj,DJ A,312,514,23:12,02:34,0.25
+58,Z03,Arena,1,opener,Opener G,99,156,19:39,20:36,0.232
+58,Z03,Arena,2,support,Support E,190,262,21:10,22:22,0.488
+58,Z03,Arena,3,headliner,Headliner C,304,394,23:04,00:34,0.808
+58,Z03,Arena,4,support,Support C,414,502,00:54,02:22,0.632
+58,Z04,Central Stage,1,opener,Opener B,48,110,18:48,19:50,0.265
+58,Z04,Central Stage,2,support,Support B,132,217,20:12,21:37,0.673
+58,Z04,Central Stage,3,headliner,Headliner A,231,312,21:51,23:12,0.892
+58,Z04,Central Stage,4,support,Support A,341,414,23:41,00:54,0.641
+58,Z04,Central Stage,5,opener,Opener H,456,534,01:36,02:54,0.164
+58,Z05,Berăria,1,opener,Opener D,110,184,19:50,21:04,0.45
+58,Z05,Berăria,2,support,Support F,213,281,21:33,22:41,0.485
+58,Z05,Berăria,3,opener,Opener C,312,392,23:12,00:32,0.323
+58,Z05,Berăria,4,opener,Opener A,411,490,00:51,02:10,0.45
+58,Z06,The Fool,1,comedy,Comedian B,145,211,20:25,21:31,0.27
+58,Z06,The Fool,2,comedy,Comedian A,224,286,21:44,22:46,0.35
+58,Z06,The Fool,3,comedy,Comedian C,314,380,23:14,00:20,0.186
+58,Z07,Piațeta,1,dj,DJ G,72,286,19:12,22:46,0.089
+58,Z07,Piațeta,2,dj,DJ J,312,523,23:12,02:43,0.05
+58,Z15,Domeniile Mitroi,1,dj,DJ H,114,319,19:54,23:19,0.207
+58,Z17,The Bus,1,dj,DJ E,95,314,19:35,23:14,0.201
+58,Z17,The Bus,2,dj,DJ I,341,528,23:41,02:48,0.094
+58,Z20,Pizza Mafia,1,dj,DJ C,98,308,19:38,23:08,0.105
+58,Z30,Eclipse,1,dj,DJ A,64,281,19:04,22:41,0.25
+58,Z30,Eclipse,2,dj,DJ B,291,505,22:51,02:25,0.142
+59,Z03,Arena,1,opener,Opener A,110,167,19:50,20:47,0.45
+59,Z03,Arena,2,support,Support C,191,264,21:11,22:24,0.696
+59,Z03,Arena,3,headliner,Headliner A,301,401,23:01,00:41,0.953
+59,Z03,Arena,4,support,Support E,419,513,00:59,02:33,0.45
+59,Z04,Central Stage,1,opener,Opener F,74,137,19:14,20:17,0.263
+59,Z04,Central Stage,2,support,Support A,154,232,20:34,21:52,0.678
+59,Z04,Central Stage,3,headliner,Headliner B,251,333,22:11,23:33,0.825
+59,Z04,Central Stage,4,support,Support B,363,448,00:03,01:28,0.591
+59,Z04,Central Stage,5,opener,Opener G,474,549,01:54,03:09,0.277
+59,Z05,Berăria,1,opener,Opener B,75,149,19:15,20:29,0.345
+59,Z05,Berăria,2,support,Support F,194,259,21:14,22:19,0.605
+59,Z05,Berăria,3,opener,Opener E,290,362,22:50,00:02,0.361
+59,Z05,Berăria,4,opener,Opener D,385,452,00:25,01:32,0.199
+59,Z06,The Fool,1,comedy,Comedian B,117,177,19:57,20:57,0.35
+59,Z06,The Fool,2,comedy,Comedian A,206,269,21:26,22:29,0.279
+59,Z06,The Fool,3,comedy,Comedian C,296,353,22:56,23:53,0.244
+59,Z07,Piațeta,1,dj,DJ E,69,271,19:09,22:31,0.086
+59,Z07,Piațeta,2,dj,DJ H,309,511,23:09,02:31,0.065
+59,Z15,Domeniile Mitroi,1,dj,DJ A,93,296,19:33,22:56,0.25
+59,Z17,The Bus,1,dj,DJ F,137,348,20:17,23:48,0.114
+59,Z17,The Bus,2,dj,DJ J,387,567,00:27,03:27,0.05
+59,Z20,Pizza Mafia,1,dj,DJ B,107,321,19:47,23:21,0.065
+59,Z30,Eclipse,1,dj,DJ D,77,287,19:17,22:47,0.127
+59,Z30,Eclipse,2,dj,DJ C,297,497,22:57,02:17,0.225
+60,Z03,Arena,1,opener,Opener E,122,184,20:02,21:04,0.384
+60,Z03,Arena,2,support,Support C,207,274,21:27,22:34,0.685
+60,Z03,Arena,3,headliner,Headliner C,310,401,23:10,00:41,0.886
+60,Z03,Arena,4,support,Support A,445,531,01:25,02:51,0.681
+60,Z04,Central Stage,1,opener,Opener C,58,119,18:58,19:59,0.25
+60,Z04,Central Stage,2,support,Support E,163,247,20:43,22:07,0.547
+60,Z04,Central Stage,3,headliner,Headliner B,257,335,22:17,23:35,1.0
+60,Z04,Central Stage,4,support,Support D,365,446,00:05,01:26,0.45
+60,Z04,Central Stage,5,opener,Opener F,481,559,02:01,03:19,0.363
+60,Z05,Berăria,1,opener,Opener D,84,158,19:24,20:38,0.415
+60,Z05,Berăria,2,support,Support B,198,281,21:18,22:41,0.726
+60,Z05,Berăria,3,opener,Opener A,300,369,23:00,00:09,0.42
+60,Z05,Berăria,4,opener,Opener B,396,466,00:36,01:46,0.29
+60,Z06,The Fool,1,comedy,Comedian A,104,163,19:44,20:43,0.301
+60,Z06,The Fool,2,comedy,Comedian B,203,271,21:23,22:31,0.304
+60,Z06,The Fool,3,comedy,Comedian C,289,352,22:49,23:52,0.286
+60,Z07,Piațeta,1,dj,DJ I,44,245,18:44,22:05,0.05
+60,Z07,Piațeta,2,dj,DJ D,302,518,23:02,02:38,0.111
+60,Z15,Domeniile Mitroi,1,dj,DJ B,106,307,19:46,23:07,0.22
+60,Z17,The Bus,1,dj,DJ G,129,336,20:09,23:36,0.236
+60,Z17,The Bus,2,dj,DJ C,364,550,00:04,03:10,0.169
+60,Z20,Pizza Mafia,1,dj,DJ J,88,288,19:28,22:48,0.094
+60,Z30,Eclipse,1,dj,DJ E,84,304,19:24,23:04,0.196
+60,Z30,Eclipse,2,dj,DJ A,327,538,23:27,02:58,0.25
+61,Z03,Arena,1,opener,Opener A,120,183,20:00,21:03,0.45
+61,Z03,Arena,2,support,Support D,211,294,21:31,22:54,0.634
+61,Z03,Arena,3,headliner,Headliner C,314,403,23:14,00:43,0.895
+61,Z03,Arena,4,support,Support E,420,517,01:00,02:37,0.561
+61,Z04,Central Stage,1,opener,Opener H,54,105,18:54,19:45,0.15
+61,Z04,Central Stage,2,support,Support A,146,220,20:26,21:40,0.687
+61,Z04,Central Stage,3,headliner,Headliner B,247,327,22:07,23:27,1.0
+61,Z04,Central Stage,4,support,Support F,345,420,23:45,01:00,0.45
+61,Z04,Central Stage,5,opener,Opener B,464,547,01:44,03:07,0.314
+61,Z05,Berăria,1,opener,Opener D,107,179,19:47,20:59,0.28
+61,Z05,Berăria,2,support,Support B,201,281,21:21,22:41,0.669
+61,Z05,Berăria,3,opener,Opener C,318,383,23:18,00:23,0.356
+61,Z05,Berăria,4,opener,Opener G,412,484,00:52,02:04,0.236
+61,Z06,The Fool,1,comedy,Comedian C,90,141,19:30,20:21,0.169
+61,Z06,The Fool,2,comedy,Comedian B,188,255,21:08,22:15,0.165
+61,Z06,The Fool,3,comedy,Comedian A,276,338,22:36,23:38,0.35
+61,Z07,Piațeta,1,dj,DJ A,62,265,19:02,22:25,0.163
+61,Z07,Piațeta,2,dj,DJ F,291,509,22:51,02:29,0.123
+61,Z15,Domeniile Mitroi,1,dj,DJ C,79,280,19:19,22:40,0.25
+61,Z17,The Bus,1,dj,DJ B,109,325,19:49,23:25,0.211
+61,Z17,The Bus,2,dj,DJ G,335,518,23:35,02:38,0.092
+61,Z20,Pizza Mafia,1,dj,DJ D,106,315,19:46,23:15,0.167
+61,Z30,Eclipse,1,dj,DJ E,43,244,18:43,22:04,0.128
+61,Z30,Eclipse,2,dj,DJ H,286,503,22:46,02:23,0.094
+62,Z03,Arena,1,opener,Opener D,95,145,19:35,20:25,0.346
+62,Z03,Arena,2,support,Support A,198,271,21:18,22:31,0.715
+62,Z03,Arena,3,headliner,Headliner B,294,380,22:54,00:20,0.988
+62,Z03,Arena,4,support,Support C,425,516,01:05,02:36,0.578
+62,Z04,Central Stage,1,opener,Opener C,52,105,18:52,19:45,0.408
+62,Z04,Central Stage,2,support,Support F,141,210,20:21,21:30,0.45
+62,Z04,Central Stage,3,headliner,Headliner C,247,325,22:07,23:25,0.8
+62,Z04,Central Stage,4,support,Support D,356,421,23:56,01:01,0.56
+62,Z04,Central Stage,5,opener,Opener F,453,519,01:33,02:39,0.286
+62,Z05,Berăria,1,opener,Opener B,62,141,19:02,20:21,0.405
+62,Z05,Berăria,2,support,Support B,172,241,20:52,22:01,0.698
+62,Z05,Berăria,3,opener,Opener A,276,344,22:36,23:44,0.45
+62,Z05,Berăria,4,opener,Opener E,379,454,00:19,01:34,0.15
+62,Z06,The Fool,1,comedy,Comedian A,138,195,20:18,21:15,0.35
+62,Z06,The Fool,2,comedy,Comedian C,228,283,21:48,22:43,0.15
+62,Z06,The Fool,3,comedy,Comedian B,319,389,23:19,00:29,0.298
+62,Z07,Piațeta,1,dj,DJ G,65,282,19:05,22:42,0.131
+62,Z07,Piațeta,2,dj,DJ A,314,533,23:14,02:53,0.174
+62,Z15,Domeniile Mitroi,1,dj,DJ B,75,288,19:15,22:48,0.167
+62,Z17,The Bus,1,dj,DJ E,115,330,19:55,23:30,0.231
+62,Z17,The Bus,2,dj,DJ C,362,552,00:02,03:12,0.188
+62,Z20,Pizza Mafia,1,dj,DJ D,83,296,19:23,22:56,0.168
+62,Z30,Eclipse,1,dj,DJ H,53,273,18:53,22:33,0.211
+62,Z30,Eclipse,2,dj,DJ J,289,504,22:49,02:24,0.231
+63,Z03,Arena,1,opener,Opener D,146,206,20:26,21:26,0.392
+63,Z03,Arena,2,support,Support A,220,296,21:40,22:56,0.75
+63,Z03,Arena,3,headliner,Headliner C,339,426,23:39,01:06,0.825
+63,Z03,Arena,4,support,Support C,453,553,01:33,03:13,0.619
+63,Z04,Central Stage,1,opener,Opener C,71,121,19:11,20:01,0.379
+63,Z04,Central Stage,2,support,Support B,165,242,20:45,22:02,0.63
+63,Z04,Central Stage,3,headliner,Headliner A,267,341,22:27,23:41,0.8
+63,Z04,Central Stage,4,support,Support E,371,439,00:11,01:19,0.655
+63,Z04,Central Stage,5,opener,Opener H,469,547,01:49,03:07,0.23
+63,Z05,Berăria,1,opener,Opener F,110,177,19:50,20:57,0.381
+63,Z05,Berăria,2,support,Support D,198,266,21:18,22:26,0.575
+63,Z05,Berăria,3,opener,Opener A,303,384,23:03,00:24,0.4
+63,Z05,Berăria,4,opener,Opener B,420,497,01:00,02:17,0.393
+63,Z06,The Fool,1,comedy,Comedian A,105,165,19:45,20:45,0.35
+63,Z06,The Fool,2,comedy,Comedian B,207,267,21:27,22:27,0.256
+63,Z06,The Fool,3,comedy,Comedian C,288,353,22:48,23:53,0.15
+63,Z07,Piațeta,1,dj,DJ D,45,259,18:45,22:19,0.079
+63,Z07,Piațeta,2,dj,DJ I,298,508,22:58,02:28,0.091
+63,Z15,Domeniile Mitroi,1,dj,DJ C,109,309,19:49,23:09,0.25
+63,Z17,The Bus,1,dj,DJ J,116,325,19:56,23:25,0.171
+63,Z17,The Bus,2,dj,DJ E,342,521,23:42,02:41,0.155
+63,Z20,Pizza Mafia,1,dj,DJ B,84,297,19:24,22:57,0.137
+63,Z30,Eclipse,1,dj,DJ A,60,266,19:00,22:26,0.186
+63,Z30,Eclipse,2,dj,DJ F,302,521,23:02,02:41,0.153
+64,Z03,Arena,1,opener,Opener D,103,161,19:43,20:41,0.356
+64,Z03,Arena,2,support,Support E,189,262,21:09,22:22,0.45
+64,Z03,Arena,3,headliner,Headliner A,307,398,23:07,00:38,0.894
+64,Z03,Arena,4,support,Support B,429,512,01:09,02:32,0.728
+64,Z04,Central Stage,1,opener,Opener G,78,144,19:18,20:24,0.346
+64,Z04,Central Stage,2,support,Support C,166,236,20:46,21:56,0.649
+64,Z04,Central Stage,3,headliner,Headliner B,275,357,22:35,23:57,0.803
+64,Z04,Central Stage,4,support,Support D,381,447,00:21,01:27,0.534
+64,Z04,Central Stage,5,opener,Opener E,488,561,02:08,03:21,0.255
+64,Z05,Berăria,1,opener,Opener C,68,136,19:08,20:16,0.336
+64,Z05,Berăria,2,support,Support A,178,253,20:58,22:13,0.715
+64,Z05,Berăria,3,opener,Opener B,285,367,22:45,00:07,0.432
+64,Z05,Berăria,4,opener,Opener A,395,463,00:35,01:43,0.45
+64,Z06,The Fool,1,comedy,Comedian C,111,180,19:51,21:00,0.286
+64,Z06,The Fool,2,comedy,Comedian B,207,264,21:27,22:24,0.15
+64,Z06,The Fool,3,comedy,Comedian A,285,352,22:45,23:52,0.245
+64,Z07,Piațeta,1,dj,DJ G,71,288,19:11,22:48,0.118
+64,Z07,Piațeta,2,dj,DJ J,315,517,23:15,02:37,0.082
+64,Z15,Domeniile Mitroi,1,dj,DJ D,91,291,19:31,22:51,0.25
+64,Z17,The Bus,1,dj,DJ C,115,325,19:55,23:25,0.25
+64,Z17,The Bus,2,dj,DJ I,362,552,00:02,03:12,0.186
+64,Z20,Pizza Mafia,1,dj,DJ A,80,282,19:20,22:42,0.237
+64,Z30,Eclipse,1,dj,DJ F,63,273,19:03,22:33,0.21
+64,Z30,Eclipse,2,dj,DJ B,297,497,22:57,02:17,0.243
+65,Z03,Arena,1,opener,Opener A,142,202,20:22,21:22,0.45
+65,Z03,Arena,2,support,Support C,231,302,21:51,23:02,0.654
+65,Z03,Arena,3,headliner,Headliner A,338,436,23:38,01:16,1.0
+65,Z03,Arena,4,support,Support E,448,542,01:28,03:02,0.566
+65,Z04,Central Stage,1,opener,Opener G,70,140,19:10,20:20,0.185
+65,Z04,Central Stage,2,support,Support B,163,242,20:43,22:02,0.555
+65,Z04,Central Stage,3,headliner,Headliner B,265,347,22:25,23:47,0.873
+65,Z04,Central Stage,4,support,Support F,369,446,00:09,01:26,0.519
+65,Z04,Central Stage,5,opener,Opener D,474,541,01:54,03:01,0.291
+65,Z05,Berăria,1,opener,Opener E,84,164,19:24,20:44,0.349
+65,Z05,Berăria,2,support,Support A,190,259,21:10,22:19,0.7
+65,Z05,Berăria,3,opener,Opener B,295,362,22:55,00:02,0.308
+65,Z05,Berăria,4,opener,Opener C,396,474,00:36,01:54,0.362
+65,Z06,The Fool,1,comedy,Comedian A,136,203,20:16,21:23,0.255
+65,Z06,The Fool,2,comedy,Comedian C,227,282,21:47,22:42,0.15
+65,Z06,The Fool,3,comedy,Comedian B,322,387,23:22,00:27,0.251
+65,Z07,Piațeta,1,dj,DJ E,55,259,18:55,22:19,0.161
+65,Z07,Piațeta,2,dj,DJ C,300,510,23:00,02:30,0.13
+65,Z15,Domeniile Mitroi,1,dj,DJ B,85,301,19:25,23:01,0.25
+65,Z17,The Bus,1,dj,DJ A,124,325,20:04,23:25,0.25
+65,Z17,The Bus,2,dj,DJ F,367,555,00:07,03:15,0.205
+65,Z20,Pizza Mafia,1,dj,DJ D,90,293,19:30,22:53,0.222
+65,Z30,Eclipse,1,dj,DJ G,81,291,19:21,22:51,0.234
+65,Z30,Eclipse,2,dj,DJ I,322,541,23:22,03:01,0.199
+66,Z03,Arena,1,opener,Opener D,123,178,20:03,20:58,0.393
+66,Z03,Arena,2,support,Support D,218,293,21:38,22:53,0.576
+66,Z03,Arena,3,headliner,Headliner A,319,417,23:19,00:57,1.0
+66,Z03,Arena,4,support,Support A,451,540,01:31,03:00,0.707
+66,Z04,Central Stage,1,opener,Opener A,69,119,19:09,19:59,0.388
+66,Z04,Central Stage,2,support,Support C,156,234,20:36,21:54,0.512
+66,Z04,Central Stage,3,headliner,Headliner B,260,340,22:20,23:40,0.818
+66,Z04,Central Stage,4,support,Support E,361,428,00:01,01:08,0.718
+66,Z04,Central Stage,5,opener,Opener E,468,546,01:48,03:06,0.214
+66,Z05,Berăria,1,opener,Opener B,67,144,19:07,20:24,0.411
+66,Z05,Berăria,2,support,Support B,172,245,20:52,22:05,0.656
+66,Z05,Berăria,3,opener,Opener C,289,355,22:49,23:55,0.429
+66,Z05,Berăria,4,opener,Opener F,388,460,00:28,01:40,0.15
+66,Z06,The Fool,1,comedy,Comedian C,134,197,20:14,21:17,0.156
+66,Z06,The Fool,2,comedy,Comedian B,229,282,21:49,22:42,0.35
+66,Z06,The Fool,3,comedy,Comedian A,302,360,23:02,00:00,0.159
+66,Z07,Piațeta,1,dj,DJ E,65,267,19:05,22:27,0.076
+66,Z07,Piațeta,2,dj,DJ I,297,514,22:57,02:34,0.05
+66,Z15,Domeniile Mitroi,1,dj,DJ A,99,305,19:39,23:05,0.202
+66,Z17,The Bus,1,dj,DJ H,135,353,20:15,23:53,0.111
+66,Z17,The Bus,2,dj,DJ J,377,563,00:17,03:23,0.139
+66,Z20,Pizza Mafia,1,dj,DJ D,113,324,19:53,23:24,0.15
+66,Z30,Eclipse,1,dj,DJ B,62,276,19:02,22:36,0.25
+66,Z30,Eclipse,2,dj,DJ F,296,497,22:56,02:17,0.157
+67,Z03,Arena,1,opener,Opener A,113,175,19:53,20:55,0.45
+67,Z03,Arena,2,support,Support D,188,262,21:08,22:22,0.53
+67,Z03,Arena,3,headliner,Headliner A,294,376,22:54,00:16,0.846
+67,Z03,Arena,4,support,Support A,427,527,01:07,02:47,0.75
+67,Z04,Central Stage,1,opener,Opener C,58,127,18:58,20:07,0.405
+67,Z04,Central Stage,2,support,Support C,168,245,20:48,22:05,0.671
+67,Z04,Central Stage,3,headliner,Headliner B,266,341,22:26,23:41,0.8
+67,Z04,Central Stage,4,support,Support E,369,450,00:09,01:30,0.45
+67,Z04,Central Stage,5,opener,Opener E,471,538,01:51,02:58,0.322
+67,Z05,Berăria,1,opener,Opener B,76,141,19:16,20:21,0.361
+67,Z05,Berăria,2,support,Support B,197,268,21:17,22:28,0.658
+67,Z05,Berăria,3,opener,Opener D,285,366,22:45,00:06,0.244
+67,Z05,Berăria,4,opener,Opener F,401,470,00:41,01:50,0.304
+67,Z06,The Fool,1,comedy,Comedian A,127,190,20:07,21:10,0.298
+67,Z06,The Fool,2,comedy,Comedian C,218,273,21:38,22:33,0.228
+67,Z06,The Fool,3,comedy,Comedian B,316,384,23:16,00:24,0.15
+67,Z07,Piațeta,1,dj,DJ E,49,261,18:49,22:21,0.056
+67,Z07,Piațeta,2,dj,DJ J,293,512,22:53,02:32,0.093
+67,Z15,Domeniile Mitroi,1,dj,DJ I,107,313,19:47,23:13,0.05
+67,Z17,The Bus,1,dj,DJ B,124,343,20:04,23:43,0.17
+67,Z17,The Bus,2,dj,DJ C,354,537,23:54,02:57,0.146
+67,Z20,Pizza Mafia,1,dj,DJ D,97,305,19:37,23:05,0.05
+67,Z30,Eclipse,1,dj,DJ G,49,259,18:49,22:19,0.176
+67,Z30,Eclipse,2,dj,DJ A,296,499,22:56,02:19,0.189
+68,Z03,Arena,1,opener,Opener H,113,164,19:53,20:44,0.181
+68,Z03,Arena,2,support,Support B,196,275,21:16,22:35,0.703
+68,Z03,Arena,3,headliner,Headliner A,295,385,22:55,00:25,1.0
+68,Z03,Arena,4,support,Support A,425,519,01:05,02:39,0.75
+68,Z04,Central Stage,1,opener,Opener C,72,125,19:12,20:05,0.423
+68,Z04,Central Stage,2,support,Support F,148,229,20:28,21:49,0.502
+68,Z04,Central Stage,3,headliner,Headliner B,256,329,22:16,23:29,0.876
+68,Z04,Central Stage,4,support,Support C,356,421,23:56,01:01,0.654
+68,Z04,Central Stage,5,opener,Opener G,472,557,01:52,03:17,0.18
+68,Z05,Berăria,1,opener,Opener A,84,169,19:24,20:49,0.45
+68,Z05,Berăria,2,support,Support D,181,258,21:01,22:18,0.563
+68,Z05,Berăria,3,opener,Opener F,298,369,22:58,00:09,0.254
+68,Z05,Berăria,4,opener,Opener B,396,474,00:36,01:54,0.339
+68,Z06,The Fool,1,comedy,Comedian A,117,182,19:57,21:02,0.35
+68,Z06,The Fool,2,comedy,Comedian C,226,285,21:46,22:45,0.176
+68,Z06,The Fool,3,comedy,Comedian B,313,380,23:13,00:20,0.15
+68,Z07,Piațeta,1,dj,DJ I,72,274,19:12,22:34,0.083
+68,Z07,Piațeta,2,dj,DJ G,312,528,23:12,02:48,0.092
+68,Z15,Domeniile Mitroi,1,dj,DJ B,71,285,19:11,22:45,0.25
+68,Z17,The Bus,1,dj,DJ D,112,322,19:52,23:22,0.18
+68,Z17,The Bus,2,dj,DJ H,346,523,23:46,02:43,0.17
+68,Z20,Pizza Mafia,1,dj,DJ C,88,296,19:28,22:56,0.159
+68,Z30,Eclipse,1,dj,DJ A,74,281,19:14,22:41,0.226
+68,Z30,Eclipse,2,dj,DJ F,300,504,23:00,02:24,0.244
+69,Z03,Arena,1,opener,Opener B,129,183,20:09,21:03,0.428
+69,Z03,Arena,2,support,Support B,225,305,21:45,23:05,0.698
+69,Z03,Arena,3,headliner,Headliner B,339,419,23:39,00:59,0.867
+69,Z03,Arena,4,support,Support E,451,540,01:31,03:00,0.53
+69,Z04,Central Stage,1,opener,Opener A,53,110,18:53,19:50,0.442
+69,Z04,Central Stage,2,support,Support C,144,220,20:24,21:40,0.745
+69,Z04,Central Stage,3,headliner,Headliner C,248,332,22:08,23:32,0.8
+69,Z04,Central Stage,4,support,Support F,364,434,00:04,01:14,0.45
+69,Z04,Central Stage,5,opener,Opener F,471,543,01:51,03:03,0.28
+69,Z05,Berăria,1,opener,Opener C,87,156,19:27,20:36,0.338
+69,Z05,Berăria,2,support,Support A,178,257,20:58,22:17,0.75
+69,Z05,Berăria,3,opener,Opener E,293,372,22:53,00:12,0.332
+69,Z05,Berăria,4,opener,Opener D,397,480,00:37,02:00,0.367
+69,Z06,The Fool,1,comedy,Comedian A,95,154,19:35,20:34,0.332
+69,Z06,The Fool,2,comedy,Comedian C,188,255,21:08,22:15,0.247
+69,Z06,The Fool,3,comedy,Comedian B,283,335,22:43,23:35,0.269
+69,Z07,Piațeta,1,dj,DJ J,60,276,19:00,22:36,0.104
+69,Z07,Piațeta,2,dj,DJ F,318,537,23:18,02:57,0.07
+69,Z15,Domeniile Mitroi,1,dj,DJ H,96,309,19:36,23:09,0.25
+69,Z17,The Bus,1,dj,DJ C,132,345,20:12,23:45,0.219
+69,Z17,The Bus,2,dj,DJ B,383,554,00:23,03:14,0.176
+69,Z20,Pizza Mafia,1,dj,DJ G,73,277,19:13,22:37,0.05
+69,Z30,Eclipse,1,dj,DJ A,36,236,18:36,21:56,0.25
+69,Z30,Eclipse,2,dj,DJ I,286,502,22:46,02:22,0.145
+70,Z03,Arena,1,opener,Opener A,111,162,19:51,20:42,0.45
+70,Z03,Arena,2,support,Support B,203,279,21:23,22:39,0.62
+70,Z03,Arena,3,headliner,Headliner A,302,391,23:02,00:31,0.917
+70,Z03,Arena,4,support,Support F,424,524,01:04,02:44,0.569
+70,Z04,Central Stage,1,opener,Opener D,62,124,19:02,20:04,0.363
+70,Z04,Central Stage,2,support,Support C,152,236,20:32,21:56,0.582
+70,Z04,Central Stage,3,headliner,Headliner C,267,351,22:27,23:51,0.8
+70,Z04,Central Stage,4,support,Support A,372,451,00:12,01:31,0.75
+70,Z04,Central Stage,5,opener,Opener B,486,563,02:06,03:23,0.315
+70,Z05,Berăria,1,opener,Opener C,99,164,19:39,20:44,0.45
+70,Z05,Berăria,2,support,Support D,214,287,21:34,22:47,0.65
+70,Z05,Berăria,3,opener,Opener E,316,392,23:16,00:32,0.335
+70,Z05,Berăria,4,opener,Opener G,432,517,01:12,02:37,0.15
+70,Z06,The Fool,1,comedy,Comedian A,116,167,19:56,20:47,0.35
+70,Z06,The Fool,2,comedy,Comedian C,200,255,21:20,22:15,0.15
+70,Z06,The Fool,3,comedy,Comedian B,304,366,23:04,00:06,0.175
+70,Z07,Piațeta,1,dj,DJ F,87,301,19:27,23:01,0.164
+70,Z07,Piațeta,2,dj,DJ G,318,524,23:18,02:44,0.119
+70,Z15,Domeniile Mitroi,1,dj,DJ C,87,294,19:27,22:54,0.25
+70,Z17,The Bus,1,dj,DJ A,117,334,19:57,23:34,0.214
+70,Z17,The Bus,2,dj,DJ I,358,531,23:58,02:51,0.187
+70,Z20,Pizza Mafia,1,dj,DJ D,98,309,19:38,23:09,0.205
+70,Z30,Eclipse,1,dj,DJ B,78,281,19:18,22:41,0.231
+70,Z30,Eclipse,2,dj,DJ E,321,521,23:21,02:41,0.138
+71,Z03,Arena,1,opener,Opener C,112,166,19:52,20:46,0.401
+71,Z03,Arena,2,support,Support F,203,275,21:23,22:35,0.577
+71,Z03,Arena,3,headliner,Headliner C,305,397,23:05,00:37,0.8
+71,Z03,Arena,4,support,Support C,427,510,01:07,02:30,0.627
+71,Z04,Central Stage,1,opener,Opener D,30,86,18:30,19:26,0.296
+71,Z04,Central Stage,2,support,Support B,129,211,20:09,21:31,0.626
+71,Z04,Central Stage,3,headliner,Headliner A,231,304,21:51,23:04,0.98
+71,Z04,Central Stage,4,support,Support E,350,427,23:50,01:07,0.45
+71,Z04,Central Stage,5,opener,Opener A,451,527,01:31,02:47,0.339
+71,Z05,Berăria,1,opener,Opener G,92,170,19:32,20:50,0.15
+71,Z05,Berăria,2,support,Support A,195,267,21:15,22:27,0.75
+71,Z05,Berăria,3,opener,Opener B,304,374,23:04,00:14,0.449
+71,Z05,Berăria,4,opener,Opener E,419,497,00:59,02:17,0.368
+71,Z06,The Fool,1,comedy,Comedian B,131,195,20:11,21:15,0.254
+71,Z06,The Fool,2,comedy,Comedian C,234,304,21:54,23:04,0.231
+71,Z06,The Fool,3,comedy,Comedian A,315,370,23:15,00:10,0.245
+71,Z07,Piațeta,1,dj,DJ F,88,289,19:28,22:49,0.101
+71,Z07,Piațeta,2,dj,DJ J,325,543,23:25,03:03,0.05
+71,Z15,Domeniile Mitroi,1,dj,DJ D,74,294,19:14,22:54,0.203
+71,Z17,The Bus,1,dj,DJ C,107,317,19:47,23:17,0.178
+71,Z17,The Bus,2,dj,DJ B,349,534,23:49,02:54,0.172
+71,Z20,Pizza Mafia,1,dj,DJ G,76,278,19:16,22:38,0.172
+71,Z30,Eclipse,1,dj,DJ E,58,274,18:58,22:34,0.194
+71,Z30,Eclipse,2,dj,DJ A,288,508,22:48,02:28,0.25
+72,Z03,Arena,1,opener,Opener C,106,159,19:46,20:39,0.392
+72,Z03,Arena,2,support,Support B,185,265,21:05,22:25,0.67
+72,Z03,Arena,3,headliner,Headliner B,298,383,22:58,00:23,0.873
+72,Z03,Arena,4,support,Support E,410,506,00:50,02:26,0.635
+72,Z04,Central Stage,1,opener,Opener H,64,130,19:04,20:10,0.25
+72,Z04,Central Stage,2,support,Support A,157,237,20:37,21:57,0.741
+72,Z04,Central Stage,3,headliner,Headliner A,264,343,22:24,23:43,1.0
+72,Z04,Central Stage,4,support,Support C,372,453,00:12,01:33,0.549
+72,Z04,Central Stage,5,opener,Opener G,474,552,01:54,03:12,0.206
+72,Z05,Berăria,1,opener,Opener E,114,180,19:54,21:00,0.337
+72,Z05,Berăria,2,support,Support D,211,276,21:31,22:36,0.633
+72,Z05,Berăria,3,opener,Opener F,311,393,23:11,00:33,0.3
+72,Z05,Berăria,4,opener,Opener A,432,511,01:12,02:31,0.43
+72,Z06,The Fool,1,comedy,Comedian C,117,184,19:57,21:04,0.249
+72,Z06,The Fool,2,comedy,Comedian B,204,265,21:24,22:25,0.325
+72,Z06,The Fool,3,comedy,Comedian A,287,339,22:47,23:39,0.281
+72,Z07,Piațeta,1,dj,DJ J,71,282,19:11,22:42,0.114
+72,Z07,Piațeta,2,dj,DJ C,309,516,23:09,02:36,0.117
+72,Z15,Domeniile Mitroi,1,dj,DJ A,107,309,19:47,23:09,0.215
+72,Z17,The Bus,1,dj,DJ F,120,331,20:00,23:31,0.115
+72,Z17,The Bus,2,dj,DJ I,352,541,23:52,03:01,0.114
+72,Z20,Pizza Mafia,1,dj,DJ G,88,304,19:28,23:04,0.148
+72,Z30,Eclipse,1,dj,DJ H,49,262,18:49,22:22,0.146
+72,Z30,Eclipse,2,dj,DJ B,308,514,23:08,02:34,0.249
+73,Z03,Arena,1,opener,Opener H,115,180,19:55,21:00,0.284
+73,Z03,Arena,2,support,Support F,210,286,21:30,22:46,0.497
+73,Z03,Arena,3,headliner,Headliner A,305,396,23:05,00:36,0.883
+73,Z03,Arena,4,support,Support B,425,521,01:05,02:41,0.75
+73,Z04,Central Stage,1,opener,Opener F,50,101,18:50,19:41,0.283
+73,Z04,Central Stage,2,support,Support E,147,223,20:27,21:43,0.574
+73,Z04,Central Stage,3,headliner,Headliner B,233,311,21:53,23:11,0.992
+73,Z04,Central Stage,4,support,Support C,350,419,23:50,00:59,0.549
+73,Z04,Central Stage,5,opener,Opener B,463,548,01:43,03:08,0.292
+73,Z05,Berăria,1,opener,Opener A,86,170,19:26,20:50,0.448
+73,Z05,Berăria,2,support,Support A,196,273,21:16,22:33,0.707
+73,Z05,Berăria,3,opener,Opener C,288,365,22:48,00:05,0.395
+73,Z05,Berăria,4,opener,Opener D,403,475,00:43,01:55,0.335
+73,Z06,The Fool,1,comedy,Comedian C,140,195,20:20,21:15,0.284
+73,Z06,The Fool,2,comedy,Comedian B,221,289,21:41,22:49,0.28
+73,Z06,The Fool,3,comedy,Comedian A,318,384,23:18,00:24,0.288
+73,Z07,Piațeta,1,dj,DJ B,69,280,19:09,22:40,0.148
+73,Z07,Piațeta,2,dj,DJ I,314,520,23:14,02:40,0.124
+73,Z15,Domeniile Mitroi,1,dj,DJ E,88,295,19:28,22:55,0.238
+73,Z17,The Bus,1,dj,DJ F,137,349,20:17,23:49,0.166
+73,Z17,The Bus,2,dj,DJ J,376,561,00:16,03:21,0.174
+73,Z20,Pizza Mafia,1,dj,DJ D,92,297,19:32,22:57,0.106
+73,Z30,Eclipse,1,dj,DJ A,74,281,19:14,22:41,0.122
+73,Z30,Eclipse,2,dj,DJ G,305,518,23:05,02:38,0.133
+74,Z03,Arena,1,opener,Opener B,134,189,20:14,21:09,0.449
+74,Z03,Arena,2,support,Support A,222,289,21:42,22:49,0.748
+74,Z03,Arena,3,headliner,Headliner A,312,395,23:12,00:35,1.0
+74,Z03,Arena,4,support,Support B,436,536,01:16,02:56,0.68
+74,Z04,Central Stage,1,opener,Opener H,44,103,18:44,19:43,0.2
+74,Z04,Central Stage,2,support,Support F,147,220,20:27,21:40,0.597
+74,Z04,Central Stage,3,headliner,Headliner C,259,338,22:19,23:38,0.836
+74,Z04,Central Stage,4,support,Support E,356,432,23:56,01:12,0.528
+74,Z04,Central Stage,5,opener,Opener E,456,523,01:36,02:43,0.191
+74,Z05,Berăria,1,opener,Opener C,84,154,19:24,20:34,0.366
+74,Z05,Berăria,2,support,Support C,194,273,21:14,22:33,0.525
+74,Z05,Berăria,3,opener,Opener F,306,387,23:06,00:27,0.344
+74,Z05,Berăria,4,opener,Opener A,405,473,00:45,01:53,0.442
+74,Z06,The Fool,1,comedy,Comedian B,110,177,19:50,20:57,0.159
+74,Z06,The Fool,2,comedy,Comedian A,204,270,21:24,22:30,0.334
+74,Z06,The Fool,3,comedy,Comedian C,300,363,23:00,00:03,0.247
+74,Z07,Piațeta,1,dj,DJ G,73,292,19:13,22:52,0.159
+74,Z07,Piațeta,2,dj,DJ H,322,533,23:22,02:53,0.086
+74,Z15,Domeniile Mitroi,1,dj,DJ C,86,296,19:26,22:56,0.235
+74,Z17,The Bus,1,dj,DJ B,135,351,20:15,23:51,0.25
+74,Z17,The Bus,2,dj,DJ F,368,538,00:08,02:58,0.1
+74,Z20,Pizza Mafia,1,dj,DJ D,101,305,19:41,23:05,0.131
+74,Z30,Eclipse,1,dj,DJ I,49,268,18:49,22:28,0.245
+74,Z30,Eclipse,2,dj,DJ A,296,505,22:56,02:25,0.156
+75,Z03,Arena,1,opener,Opener C,119,187,19:59,21:07,0.398
+75,Z03,Arena,2,support,Support A,214,280,21:34,22:40,0.679
+75,Z03,Arena,3,headliner,Headliner B,321,410,23:21,00:50,1.0
+75,Z03,Arena,4,support,Support C,436,526,01:16,02:46,0.625
+75,Z04,Central Stage,1,opener,Opener G,72,131,19:12,20:11,0.199
+75,Z04,Central Stage,2,support,Support D,165,239,20:45,21:59,0.555
+75,Z04,Central Stage,3,headliner,Headliner A,262,336,22:22,23:36,0.937
+75,Z04,Central Stage,4,support,Support B,367,452,00:07,01:32,0.589
+75,Z04,Central Stage,5,opener,Opener A,476,561,01:56,03:21,0.45
+75,Z05,Berăria,1,opener,Opener D,92,163,19:32,20:43,0.363
+75,Z05,Berăria,2,support,Support E,189,261,21:09,22:21,0.453
+75,Z05,Berăria,3,opener,Opener B,292,376,22:52,00:16,0.45
+75,Z05,Berăria,4,opener,Opener E,407,482,00:47,02:02,0.32
+75,Z06,The Fool,1,comedy,Comedian A,104,156,19:44,20:36,0.35
+75,Z06,The Fool,2,comedy,Comedian B,195,264,21:15,22:24,0.216
+75,Z06,The Fool,3,comedy,Comedian C,274,333,22:34,23:33,0.168
+75,Z07,Piațeta,1,dj,DJ I,63,279,19:03,22:39,0.057
+75,Z07,Piațeta,2,dj,DJ E,300,504,23:00,02:24,0.071
+75,Z15,Domeniile Mitroi,1,dj,DJ A,65,271,19:05,22:31,0.249
+75,Z17,The Bus,1,dj,DJ G,138,339,20:18,23:39,0.114
+75,Z17,The Bus,2,dj,DJ J,371,560,00:11,03:20,0.099
+75,Z20,Pizza Mafia,1,dj,DJ C,85,286,19:25,22:46,0.144
+75,Z30,Eclipse,1,dj,DJ B,76,286,19:16,22:46,0.22
+75,Z30,Eclipse,2,dj,DJ H,310,514,23:10,02:34,0.14
+76,Z03,Arena,1,opener,Opener F,121,174,20:01,20:54,0.327
+76,Z03,Arena,2,support,Support C,200,275,21:20,22:35,0.728
+76,Z03,Arena,3,headliner,Headliner C,300,384,23:00,00:24,0.827
+76,Z03,Arena,4,support,Support E,429,517,01:09,02:37,0.642
+76,Z04,Central Stage,1,opener,Opener G,62,128,19:02,20:08,0.279
+76,Z04,Central Stage,2,support,Support B,141,209,20:21,21:29,0.625
+76,Z04,Central Stage,3,headliner,Headliner B,247,329,22:07,23:29,0.979
+76,Z04,Central Stage,4,support,Support F,353,433,23:53,01:13,0.455
+76,Z04,Central Stage,5,opener,Opener A,457,529,01:37,02:49,0.394
+76,Z05,Berăria,1,opener,Opener B,98,170,19:38,20:50,0.355
+76,Z05,Berăria,2,support,Support A,202,275,21:22,22:35,0.709
+76,Z05,Berăria,3,opener,Opener D,315,383,23:15,00:23,0.293
+76,Z05,Berăria,4,opener,Opener C,413,482,00:53,02:02,0.38
+76,Z06,The Fool,1,comedy,Comedian B,118,184,19:58,21:04,0.35
+76,Z06,The Fool,2,comedy,Comedian A,200,252,21:20,22:12,0.309
+76,Z06,The Fool,3,comedy,Comedian C,286,339,22:46,23:39,0.188
+76,Z07,Piațeta,1,dj,DJ D,51,257,18:51,22:17,0.064
+76,Z07,Piațeta,2,dj,DJ B,296,507,22:56,02:27,0.083
+76,Z15,Domeniile Mitroi,1,dj,DJ A,75,286,19:15,22:46,0.25
+76,Z17,The Bus,1,dj,DJ J,121,337,20:01,23:37,0.215
+76,Z17,The Bus,2,dj,DJ C,357,532,23:57,02:52,0.129
+76,Z20,Pizza Mafia,1,dj,DJ E,117,327,19:57,23:27,0.107
+76,Z30,Eclipse,1,dj,DJ G,43,262,18:43,22:22,0.193
+76,Z30,Eclipse,2,dj,DJ F,282,497,22:42,02:17,0.122
+77,Z03,Arena,1,opener,Opener G,144,197,20:24,21:17,0.203
+77,Z03,Arena,2,support,Support D,235,316,21:55,23:16,0.628
+77,Z03,Arena,3,headliner,Headliner A,331,430,23:31,01:10,1.0
+77,Z03,Arena,4,support,Support A,465,550,01:45,03:10,0.75
+77,Z04,Central Stage,1,opener,Opener A,84,150,19:24,20:30,0.412
+77,Z04,Central Stage,2,support,Support B,175,253,20:55,22:13,0.61
+77,Z04,Central Stage,3,headliner,Headliner B,263,332,22:23,23:32,0.8
+77,Z04,Central Stage,4,support,Support E,373,454,00:13,01:34,0.45
+77,Z04,Central Stage,5,opener,Opener C,479,562,01:59,03:22,0.293
+77,Z05,Berăria,1,opener,Opener D,99,176,19:39,20:56,0.307
+77,Z05,Berăria,2,support,Support C,197,272,21:17,22:32,0.605
+77,Z05,Berăria,3,opener,Opener B,305,371,23:05,00:11,0.256
+77,Z05,Berăria,4,opener,Opener H,406,483,00:46,02:03,0.276
+77,Z06,The Fool,1,comedy,Comedian A,137,204,20:17,21:24,0.35
+77,Z06,The Fool,2,comedy,Comedian C,227,283,21:47,22:43,0.15
+77,Z06,The Fool,3,comedy,Comedian B,319,373,23:19,00:13,0.228
+77,Z07,Piațeta,1,dj,DJ H,67,280,19:07,22:40,0.171
+77,Z07,Piațeta,2,dj,DJ I,308,524,23:08,02:44,0.074
+77,Z15,Domeniile Mitroi,1,dj,DJ C,110,328,19:50,23:28,0.19
+77,Z17,The Bus,1,dj,DJ E,139,350,20:19,23:50,0.182
+77,Z17,The Bus,2,dj,DJ B,364,547,00:04,03:07,0.231
+77,Z20,Pizza Mafia,1,dj,DJ D,70,277,19:10,22:37,0.077
+77,Z30,Eclipse,1,dj,DJ F,49,254,18:49,22:14,0.18
+77,Z30,Eclipse,2,dj,DJ A,288,492,22:48,02:12,0.25
+78,Z03,Arena,1,opener,Opener D,136,204,20:16,21:24,0.398
+78,Z03,Arena,2,support,Support C,228,302,21:48,23:02,0.646
+78,Z03,Arena,3,headliner,Headliner A,326,406,23:26,00:46,1.0
+78,Z03,Arena,4,support,Support F,438,538,01:18,02:58,0.539
+78,Z04,Central Stage,1,opener,Opener A,46,104,18:46,19:44,0.421
+78,Z04,Central Stage,2,support,Support B,148,231,20:28,21:51,0.75
+78,Z04,Central Stage,3,headliner,Headliner C,241,309,22:01,23:09,0.911
+78,Z04,Central Stage,4,support,Support D,357,436,23:57,01:16,0.615
+78,Z04,Central Stage,5,opener,Opener G,456,531,01:36,02:51,0.156
+78,Z05,Berăria,1,opener,Opener B,75,156,19:15,20:36,0.45
+78,Z05,Berăria,2,support,Support A,182,267,21:02,22:27,0.75
+78,Z05,Berăria,3,opener,Opener C,298,372,22:58,00:12,0.354
+78,Z05,Berăria,4,opener,Opener E,388,459,00:28,01:39,0.28
+78,Z06,The Fool,1,comedy,Comedian B,92,153,19:32,20:33,0.329
+78,Z06,The Fool,2,comedy,Comedian A,200,266,21:20,22:26,0.293
+78,Z06,The Fool,3,comedy,Comedian C,278,343,22:38,23:43,0.276
+78,Z07,Piațeta,1,dj,DJ B,36,241,18:36,22:01,0.166
+78,Z07,Piațeta,2,dj,DJ H,279,480,22:39,02:00,0.062
+78,Z15,Domeniile Mitroi,1,dj,DJ C,73,290,19:13,22:50,0.182
+78,Z17,The Bus,1,dj,DJ E,127,335,20:07,23:35,0.153
+78,Z17,The Bus,2,dj,DJ D,364,551,00:04,03:11,0.103
+78,Z20,Pizza Mafia,1,dj,DJ A,99,301,19:39,23:01,0.154
+78,Z30,Eclipse,1,dj,DJ I,64,267,19:04,22:27,0.231
+78,Z30,Eclipse,2,dj,DJ G,288,494,22:48,02:14,0.141
+79,Z03,Arena,1,opener,Opener A,117,175,19:57,20:55,0.398
+79,Z03,Arena,2,support,Support B,208,289,21:28,22:49,0.724
+79,Z03,Arena,3,headliner,Headliner A,324,409,23:24,00:49,0.995
+79,Z03,Arena,4,support,Support C,437,522,01:17,02:42,0.63
+79,Z04,Central Stage,1,opener,Opener H,59,111,18:59,19:51,0.307
+79,Z04,Central Stage,2,support,Support F,144,228,20:24,21:48,0.45
+79,Z04,Central Stage,3,headliner,Headliner C,239,305,21:59,23:05,0.887
+79,Z04,Central Stage,4,support,Support E,345,418,23:45,00:58,0.521
+79,Z04,Central Stage,5,opener,Opener G,458,531,01:38,02:51,0.195
+79,Z05,Berăria,1,opener,Opener D,73,157,19:13,20:37,0.45
+79,Z05,Berăria,2,support,Support A,171,250,20:51,22:10,0.721
+79,Z05,Berăria,3,opener,Opener C,283,356,22:43,23:56,0.287
+79,Z05,Berăria,4,opener,Opener B,393,472,00:33,01:52,0.425
+79,Z06,The Fool,1,comedy,Comedian B,145,214,20:25,21:34,0.225
+79,Z06,The Fool,2,comedy,Comedian C,238,303,21:58,23:03,0.235
+79,Z06,The Fool,3,comedy,Comedian A,323,382,23:23,00:22,0.338
+79,Z07,Piațeta,1,dj,DJ E,68,286,19:08,22:46,0.172
+79,Z07,Piațeta,2,dj,DJ J,309,512,23:09,02:32,0.127
+79,Z15,Domeniile Mitroi,1,dj,DJ C,74,294,19:14,22:54,0.194
+79,Z17,The Bus,1,dj,DJ H,107,312,19:47,23:12,0.152
+79,Z17,The Bus,2,dj,DJ B,340,514,23:40,02:34,0.204
+79,Z20,Pizza Mafia,1,dj,DJ D,89,298,19:29,22:58,0.218
+79,Z30,Eclipse,1,dj,DJ I,60,273,19:00,22:33,0.05
+79,Z30,Eclipse,2,dj,DJ A,292,494,22:52,02:14,0.239
+80,Z03,Arena,1,opener,Opener A,117,167,19:57,20:47,0.45
+80,Z03,Arena,2,support,Support B,200,285,21:20,22:45,0.64
+80,Z03,Arena,3,headliner,Headliner C,305,399,23:05,00:39,0.8
+80,Z03,Arena,4,support,Support D,437,523,01:17,02:43,0.566
+80,Z04,Central Stage,1,opener,Opener B,73,134,19:13,20:14,0.346
+80,Z04,Central Stage,2,support,Support A,162,238,20:42,21:58,0.647
+80,Z04,Central Stage,3,headliner,Headliner B,272,352,22:32,23:52,0.954
+80,Z04,Central Stage,4,support,Support C,371,436,00:11,01:16,0.544
+80,Z04,Central Stage,5,opener,Opener F,485,558,02:05,03:18,0.312
+80,Z05,Berăria,1,opener,Opener D,73,143,19:13,20:23,0.45
+80,Z05,Berăria,2,support,Support F,188,256,21:08,22:16,0.45
+80,Z05,Berăria,3,opener,Opener E,302,378,23:02,00:18,0.233
+80,Z05,Berăria,4,opener,Opener C,402,485,00:42,02:05,0.45
+80,Z06,The Fool,1,comedy,Comedian C,135,193,20:15,21:13,0.278
+80,Z06,The Fool,2,comedy,Comedian B,216,278,21:36,22:38,0.289
+80,Z06,The Fool,3,comedy,Comedian A,316,377,23:16,00:17,0.252
+80,Z07,Piațeta,1,dj,DJ H,40,248,18:40,22:08,0.151
+80,Z07,Piațeta,2,dj,DJ D,294,511,22:54,02:31,0.131
+80,Z15,Domeniile Mitroi,1,dj,DJ E,82,286,19:22,22:46,0.154
+80,Z17,The Bus,1,dj,DJ F,110,325,19:50,23:25,0.13
+80,Z17,The Bus,2,dj,DJ C,362,532,00:02,02:52,0.105
+80,Z20,Pizza Mafia,1,dj,DJ I,90,302,19:30,23:02,0.192
+80,Z30,Eclipse,1,dj,DJ A,57,271,18:57,22:31,0.25
+80,Z30,Eclipse,2,dj,DJ B,297,504,22:57,02:24,0.214
+81,Z03,Arena,1,opener,Opener A,116,175,19:56,20:55,0.377
+81,Z03,Arena,2,support,Support A,223,290,21:43,22:50,0.734
+81,Z03,Arena,3,headliner,Headliner C,320,415,23:20,00:55,0.886
+81,Z03,Arena,4,support,Support B,451,546,01:31,03:06,0.705
+81,Z04,Central Stage,1,opener,Opener F,42,110,18:42,19:50,0.203
+81,Z04,Central Stage,2,support,Support F,128,208,20:08,21:28,0.45
+81,Z04,Central Stage,3,headliner,Headliner B,243,322,22:03,23:22,0.912
+81,Z04,Central Stage,4,support,Support C,332,417,23:32,00:57,0.52
+81,Z04,Central Stage,5,opener,Opener D,438,519,01:18,02:39,0.263
+81,Z05,Berăria,1,opener,Opener B,69,142,19:09,20:22,0.377
+81,Z05,Berăria,2,support,Support D,172,248,20:52,22:08,0.678
+81,Z05,Berăria,3,opener,Opener C,295,367,22:55,00:07,0.395
+81,Z05,Berăria,4,opener,Opener E,387,471,00:27,01:51,0.427
+81,Z06,The Fool,1,comedy,Comedian C,113,178,19:53,20:58,0.164
+81,Z06,The Fool,2,comedy,Comedian B,188,253,21:08,22:13,0.35
+81,Z06,The Fool,3,comedy,Comedian A,282,341,22:42,23:41,0.315
+81,Z07,Piațeta,1,dj,DJ F,69,280,19:09,22:40,0.186
+81,Z07,Piațeta,2,dj,DJ I,304,505,23:04,02:25,0.097
+81,Z15,Domeniile Mitroi,1,dj,DJ B,76,281,19:16,22:41,0.228
+81,Z17,The Bus,1,dj,DJ H,102,319,19:42,23:19,0.155
+81,Z17,The Bus,2,dj,DJ A,346,530,23:46,02:50,0.197
+81,Z20,Pizza Mafia,1,dj,DJ G,99,300,19:39,23:00,0.177
+81,Z30,Eclipse,1,dj,DJ E,69,270,19:09,22:30,0.176
+81,Z30,Eclipse,2,dj,DJ D,311,511,23:11,02:31,0.204
+82,Z03,Arena,1,opener,Opener A,127,177,20:07,20:57,0.422
+82,Z03,Arena,2,support,Support C,227,306,21:47,23:06,0.555
+82,Z03,Arena,3,headliner,Headliner A,316,411,23:16,00:51,1.0
+82,Z03,Arena,4,support,Support F,443,531,01:23,02:51,0.471
+82,Z04,Central Stage,1,opener,Opener G,46,96,18:46,19:36,0.374
+82,Z04,Central Stage,2,support,Support B,137,211,20:17,21:31,0.592
+82,Z04,Central Stage,3,headliner,Headliner B,253,328,22:13,23:28,0.815
+82,Z04,Central Stage,4,support,Support E,347,430,23:47,01:10,0.45
+82,Z04,Central Stage,5,opener,Opener F,446,513,01:26,02:33,0.225
+82,Z05,Berăria,1,opener,Opener B,76,141,19:16,20:21,0.434
+82,Z05,Berăria,2,support,Support A,180,252,21:00,22:12,0.728
+82,Z05,Berăria,3,opener,Opener E,280,348,22:40,23:48,0.247
+82,Z05,Berăria,4,opener,Opener C,395,460,00:35,01:40,0.45
+82,Z06,The Fool,1,comedy,Comedian B,100,152,19:40,20:32,0.329
+82,Z06,The Fool,2,comedy,Comedian A,189,246,21:09,22:06,0.346
+82,Z06,The Fool,3,comedy,Comedian C,289,355,22:49,23:55,0.215
+82,Z07,Piațeta,1,dj,DJ H,85,296,19:25,22:56,0.151
+82,Z07,Piațeta,2,dj,DJ E,306,507,23:06,02:27,0.05
+82,Z15,Domeniile Mitroi,1,dj,DJ B,106,326,19:46,23:26,0.181
+82,Z17,The Bus,1,dj,DJ F,121,337,20:01,23:37,0.192
+82,Z17,The Bus,2,dj,DJ D,370,554,00:10,03:14,0.143
+82,Z20,Pizza Mafia,1,dj,DJ A,97,303,19:37,23:03,0.156
+82,Z30,Eclipse,1,dj,DJ C,63,265,19:03,22:25,0.206
+82,Z30,Eclipse,2,dj,DJ J,311,513,23:11,02:33,0.241
+83,Z03,Arena,1,opener,Opener B,109,169,19:49,20:49,0.35
+83,Z03,Arena,2,support,Support A,202,275,21:22,22:35,0.75
+83,Z03,Arena,3,headliner,Headliner B,316,402,23:16,00:42,0.941
+83,Z03,Arena,4,support,Support B,426,514,01:06,02:34,0.668
+83,Z04,Central Stage,1,opener,Opener A,73,131,19:13,20:11,0.45
+83,Z04,Central Stage,2,support,Support F,158,242,20:38,22:02,0.506
+83,Z04,Central Stage,3,headliner,Headliner A,265,331,22:25,23:31,0.909
+83,Z04,Central Stage,4,support,Support D,375,448,00:15,01:28,0.545
+83,Z04,Central Stage,5,opener,Opener G,487,570,02:07,03:30,0.258
+83,Z05,Berăria,1,opener,Opener D,91,171,19:31,20:51,0.404
+83,Z05,Berăria,2,support,Support C,184,254,21:04,22:14,0.53
+83,Z05,Berăria,3,opener,Opener C,294,360,22:54,00:00,0.366
+83,Z05,Berăria,4,opener,Opener E,404,478,00:44,01:58,0.355
+83,Z06,The Fool,1,comedy,Comedian B,108,165,19:48,20:45,0.268
+83,Z06,The Fool,2,comedy,Comedian A,191,249,21:11,22:09,0.342
+83,Z06,The Fool,3,comedy,Comedian C,294,355,22:54,23:55,0.183
+83,Z07,Piațeta,1,dj,DJ G,60,261,19:00,22:21,0.168
+83,Z07,Piațeta,2,dj,DJ J,302,511,23:02,02:31,0.05
+83,Z15,Domeniile Mitroi,1,dj,DJ E,90,304,19:30,23:04,0.105
+83,Z17,The Bus,1,dj,DJ C,141,352,20:21,23:52,0.154
+83,Z17,The Bus,2,dj,DJ D,380,566,00:20,03:26,0.176
+83,Z20,Pizza Mafia,1,dj,DJ B,80,294,19:20,22:54,0.143
+83,Z30,Eclipse,1,dj,DJ A,50,255,18:50,22:15,0.239
+83,Z30,Eclipse,2,dj,DJ F,303,508,23:03,02:28,0.127
+84,Z03,Arena,1,opener,Opener D,132,198,20:12,21:18,0.45
+84,Z03,Arena,2,support,Support E,221,306,21:41,23:06,0.662
+84,Z03,Arena,3,headliner,Headliner C,328,410,23:28,00:50,0.912
+84,Z03,Arena,4,support,Support B,449,540,01:29,03:00,0.654
+84,Z04,Central Stage,1,opener,Opener F,78,135,19:18,20:15,0.15
+84,Z04,Central Stage,2,support,Support F,161,246,20:41,22:06,0.45
+84,Z04,Central Stage,3,headliner,Headliner B,281,357,22:41,23:57,0.8
+84,Z04,Central Stage,4,support,Support A,384,464,00:24,01:44,0.651
+84,Z04,Central Stage,5,opener,Opener H,487,570,02:07,03:30,0.15
+84,Z05,Berăria,1,opener,Opener B,82,161,19:22,20:41,0.317
+84,Z05,Berăria,2,support,Support C,172,254,20:52,22:14,0.484
+84,Z05,Berăria,3,opener,Opener A,278,354,22:38,23:54,0.428
+84,Z05,Berăria,4,opener,Opener E,388,472,00:28,01:52,0.396
+84,Z06,The Fool,1,comedy,Comedian B,110,170,19:50,20:50,0.281
+84,Z06,The Fool,2,comedy,Comedian A,209,277,21:29,22:37,0.209
+84,Z06,The Fool,3,comedy,Comedian C,297,355,22:57,23:55,0.237
+84,Z07,Piațeta,1,dj,DJ J,45,258,18:45,22:18,0.05
+84,Z07,Piațeta,2,dj,DJ I,291,508,22:51,02:28,0.146
+84,Z15,Domeniile Mitroi,1,dj,DJ A,98,312,19:38,23:12,0.208
+84,Z17,The Bus,1,dj,DJ E,112,325,19:52,23:25,0.18
+84,Z17,The Bus,2,dj,DJ B,354,532,23:54,02:52,0.199
+84,Z20,Pizza Mafia,1,dj,DJ C,94,312,19:34,23:12,0.21
+84,Z30,Eclipse,1,dj,DJ G,56,269,18:56,22:29,0.12
+84,Z30,Eclipse,2,dj,DJ H,290,506,22:50,02:26,0.179
+85,Z03,Arena,1,opener,Opener E,146,212,20:26,21:32,0.386
+85,Z03,Arena,2,support,Support A,222,296,21:42,22:56,0.652
+85,Z03,Arena,3,headliner,Headliner A,332,427,23:32,01:07,1.0
+85,Z03,Arena,4,support,Support D,450,549,01:30,03:09,0.587
+85,Z04,Central Stage,1,opener,Opener B,59,109,18:59,19:49,0.392
+85,Z04,Central Stage,2,support,Support E,158,231,20:38,21:51,0.586
+85,Z04,Central Stage,3,headliner,Headliner C,267,352,22:27,23:52,0.8
+85,Z04,Central Stage,4,support,Support F,377,456,00:17,01:36,0.45
+85,Z04,Central Stage,5,opener,Opener A,477,557,01:57,03:17,0.402
+85,Z05,Berăria,1,opener,Opener C,81,146,19:21,20:26,0.435
+85,Z05,Berăria,2,support,Support B,187,268,21:07,22:28,0.573
+85,Z05,Berăria,3,opener,Opener H,291,367,22:51,00:07,0.15
+85,Z05,Berăria,4,opener,Opener D,407,475,00:47,01:55,0.272
+85,Z06,The Fool,1,comedy,Comedian C,133,199,20:13,21:19,0.25
+85,Z06,The Fool,2,comedy,Comedian A,235,290,21:55,22:50,0.35
+85,Z06,The Fool,3,comedy,Comedian B,322,379,23:22,00:19,0.273
+85,Z07,Piațeta,1,dj,DJ D,41,256,18:41,22:16,0.155
+85,Z07,Piațeta,2,dj,DJ J,290,505,22:50,02:25,0.081
+85,Z15,Domeniile Mitroi,1,dj,DJ B,89,293,19:29,22:53,0.158
+85,Z17,The Bus,1,dj,DJ C,115,327,19:55,23:27,0.122
+85,Z17,The Bus,2,dj,DJ A,361,531,00:01,02:51,0.159
+85,Z20,Pizza Mafia,1,dj,DJ E,81,282,19:21,22:42,0.13
+85,Z30,Eclipse,1,dj,DJ I,74,294,19:14,22:54,0.13
+85,Z30,Eclipse,2,dj,DJ F,321,527,23:21,02:47,0.109
+86,Z03,Arena,1,opener,Opener C,132,182,20:12,21:02,0.368
+86,Z03,Arena,2,support,Support F,236,319,21:56,23:19,0.45
+86,Z03,Arena,3,headliner,Headliner C,334,417,23:34,00:57,0.925
+86,Z03,Arena,4,support,Support C,456,553,01:36,03:13,0.749
+86,Z04,Central Stage,1,opener,Opener H,49,114,18:49,19:54,0.284
+86,Z04,Central Stage,2,support,Support A,146,215,20:26,21:35,0.75
+86,Z04,Central Stage,3,headliner,Headliner A,251,319,22:11,23:19,0.957
+86,Z04,Central Stage,4,support,Support B,348,432,23:48,01:12,0.657
+86,Z04,Central Stage,5,opener,Opener E,454,523,01:34,02:43,0.194
+86,Z05,Berăria,1,opener,Opener D,90,166,19:30,20:46,0.313
+86,Z05,Berăria,2,support,Support D,180,262,21:00,22:22,0.643
+86,Z05,Berăria,3,opener,Opener A,281,347,22:41,23:47,0.336
+86,Z05,Berăria,4,opener,Opener B,405,470,00:45,01:50,0.382
+86,Z06,The Fool,1,comedy,Comedian A,99,169,19:39,20:49,0.35
+86,Z06,The Fool,2,comedy,Comedian C,193,250,21:13,22:10,0.267
+86,Z06,The Fool,3,comedy,Comedian B,291,353,22:51,23:53,0.214
+86,Z07,Piațeta,1,dj,DJ F,58,265,18:58,22:25,0.15
+86,Z07,Piațeta,2,dj,DJ E,305,525,23:05,02:45,0.101
+86,Z15,Domeniile Mitroi,1,dj,DJ B,80,296,19:20,22:56,0.171
+86,Z17,The Bus,1,dj,DJ C,109,325,19:49,23:25,0.236
+86,Z17,The Bus,2,dj,DJ A,355,541,23:55,03:01,0.248
+86,Z20,Pizza Mafia,1,dj,DJ I,114,316,19:54,23:16,0.187
+86,Z30,Eclipse,1,dj,DJ H,84,292,19:24,22:52,0.25
+86,Z30,Eclipse,2,dj,DJ J,324,527,23:24,02:47,0.173
+87,Z03,Arena,1,opener,Opener E,131,181,20:11,21:01,0.341
+87,Z03,Arena,2,support,Support F,215,288,21:35,22:48,0.453
+87,Z03,Arena,3,headliner,Headliner B,328,415,23:28,00:55,0.886
+87,Z03,Arena,4,support,Support C,439,538,01:19,02:58,0.667
+87,Z04,Central Stage,1,opener,Opener F,46,103,18:46,19:43,0.15
+87,Z04,Central Stage,2,support,Support A,152,227,20:32,21:47,0.75
+87,Z04,Central Stage,3,headliner,Headliner A,249,332,22:09,23:32,1.0
+87,Z04,Central Stage,4,support,Support B,349,424,23:49,01:04,0.55
+87,Z04,Central Stage,5,opener,Opener C,463,536,01:43,02:56,0.262
+87,Z05,Berăria,1,opener,Opener D,94,162,19:34,20:42,0.37
+87,Z05,Berăria,2,support,Support D,188,254,21:08,22:14,0.537
+87,Z05,Berăria,3,opener,Opener A,295,370,22:55,00:10,0.313
+87,Z05,Berăria,4,opener,Opener B,409,485,00:49,02:05,0.311
+87,Z06,The Fool,1,comedy,Comedian A,120,177,20:00,20:57,0.35
+87,Z06,The Fool,2,comedy,Comedian B,206,270,21:26,22:30,0.258
+87,Z06,The Fool,3,comedy,Comedian C,302,365,23:02,00:05,0.204
+87,Z07,Piațeta,1,dj,DJ J,82,282,19:22,22:42,0.134
+87,Z07,Piațeta,2,dj,DJ E,321,524,23:21,02:44,0.098
+87,Z15,Domeniile Mitroi,1,dj,DJ D,109,311,19:49,23:11,0.165
+87,Z17,The Bus,1,dj,DJ A,130,343,20:10,23:43,0.196
+87,Z17,The Bus,2,dj,DJ I,380,558,00:20,03:18,0.135
+87,Z20,Pizza Mafia,1,dj,DJ B,71,275,19:11,22:35,0.092
+87,Z30,Eclipse,1,dj,DJ C,57,276,18:57,22:36,0.166
+87,Z30,Eclipse,2,dj,DJ G,306,509,23:06,02:29,0.181
+88,Z03,Arena,1,opener,Opener B,99,168,19:39,20:48,0.353
+88,Z03,Arena,2,support,Support C,192,275,21:12,22:35,0.669
+88,Z03,Arena,3,headliner,Headliner B,305,404,23:05,00:44,1.0
+88,Z03,Arena,4,support,Support E,428,508,01:08,02:28,0.594
+88,Z04,Central Stage,1,opener,Opener E,56,121,18:56,20:01,0.234
+88,Z04,Central Stage,2,support,Support D,158,237,20:38,21:57,0.603
+88,Z04,Central Stage,3,headliner,Headliner A,263,338,22:23,23:38,1.0
+88,Z04,Central Stage,4,support,Support B,355,436,23:55,01:16,0.708
+88,Z04,Central Stage,5,opener,Opener D,472,551,01:52,03:11,0.212
+88,Z05,Berăria,1,opener,Opener C,83,168,19:23,20:48,0.443
+88,Z05,Berăria,2,support,Support A,180,255,21:00,22:15,0.75
+88,Z05,Berăria,3,opener,Opener G,293,366,22:53,00:06,0.15
+88,Z05,Berăria,4,opener,Opener A,385,455,00:25,01:35,0.413
+88,Z06,The Fool,1,comedy,Comedian A,118,185,19:58,21:05,0.35
+88,Z06,The Fool,2,comedy,Comedian C,208,265,21:28,22:25,0.324
+88,Z06,The Fool,3,comedy,Comedian B,296,363,22:56,00:03,0.19
+88,Z07,Piațeta,1,dj,DJ J,50,257,18:50,22:17,0.05
+88,Z07,Piațeta,2,dj,DJ H,284,489,22:44,02:09,0.071
+88,Z15,Domeniile Mitroi,1,dj,DJ B,78,296,19:18,22:56,0.25
+88,Z17,The Bus,1,dj,DJ C,104,322,19:44,23:22,0.25
+88,Z17,The Bus,2,dj,DJ D,356,539,23:56,02:59,0.132
+88,Z20,Pizza Mafia,1,dj,DJ I,110,320,19:50,23:20,0.099
+88,Z30,Eclipse,1,dj,DJ E,56,275,18:56,22:35,0.246
+88,Z30,Eclipse,2,dj,DJ A,306,521,23:06,02:41,0.167
+89,Z03,Arena,1,opener,Opener F,125,190,20:05,21:10,0.288
+89,Z03,Arena,2,support,Support B,222,297,21:42,22:57,0.582
+89,Z03,Arena,3,headliner,Headliner A,320,414,23:20,00:54,0.951
+89,Z03,Arena,4,support,Support E,438,527,01:18,02:47,0.594
+89,Z04,Central Stage,1,opener,Opener D,43,98,18:43,19:38,0.375
+89,Z04,Central Stage,2,support,Support D,134,206,20:14,21:26,0.63
+89,Z04,Central Stage,3,headliner,Headliner B,239,324,21:59,23:24,0.832
+89,Z04,Central Stage,4,support,Support F,345,427,23:45,01:07,0.45
+89,Z04,Central Stage,5,opener,Opener G,459,543,01:39,03:03,0.162
+89,Z05,Berăria,1,opener,Opener C,77,145,19:17,20:25,0.435
+89,Z05,Berăria,2,support,Support A,173,252,20:53,22:12,0.551
+89,Z05,Berăria,3,opener,Opener A,283,350,22:43,23:50,0.358
+89,Z05,Berăria,4,opener,Opener B,379,445,00:19,01:25,0.374
+89,Z06,The Fool,1,comedy,Comedian A,107,168,19:47,20:48,0.306
+89,Z06,The Fool,2,comedy,Comedian C,197,256,21:17,22:16,0.15
+89,Z06,The Fool,3,comedy,Comedian B,285,341,22:45,23:41,0.215
+89,Z07,Piațeta,1,dj,DJ I,77,292,19:17,22:52,0.061
+89,Z07,Piațeta,2,dj,DJ A,322,523,23:22,02:43,0.05
+89,Z15,Domeniile Mitroi,1,dj,DJ H,98,315,19:38,23:15,0.214
+89,Z17,The Bus,1,dj,DJ C,125,334,20:05,23:34,0.225
+89,Z17,The Bus,2,dj,DJ D,375,562,00:15,03:22,0.11
+89,Z20,Pizza Mafia,1,dj,DJ J,88,299,19:28,22:59,0.05
+89,Z30,Eclipse,1,dj,DJ E,79,290,19:19,22:50,0.167
+89,Z30,Eclipse,2,dj,DJ B,307,521,23:07,02:41,0.167
+90,Z03,Arena,1,opener,Opener C,102,165,19:42,20:45,0.37
+90,Z03,Arena,2,support,Support B,200,277,21:20,22:37,0.671
+90,Z03,Arena,3,headliner,Headliner B,307,400,23:07,00:40,0.832
+90,Z03,Arena,4,support,Support A,422,507,01:02,02:27,0.656
+90,Z04,Central Stage,1,opener,Opener A,48,114,18:48,19:54,0.265
+90,Z04,Central Stage,2,support,Support C,140,219,20:20,21:39,0.45
+90,Z04,Central Stage,3,headliner,Headliner C,241,318,22:01,23:18,0.937
+90,Z04,Central Stage,4,support,Support E,349,418,23:49,00:58,0.569
+90,Z04,Central Stage,5,opener,Opener D,451,519,01:31,02:39,0.265
+90,Z05,Berăria,1,opener,Opener G,78,151,19:18,20:31,0.298
+90,Z05,Berăria,2,support,Support D,191,265,21:11,22:25,0.68
+90,Z05,Berăria,3,opener,Opener B,298,374,22:58,00:14,0.413
+90,Z05,Berăria,4,opener,Opener F,390,465,00:30,01:45,0.352
+90,Z06,The Fool,1,comedy,Comedian A,120,185,20:00,21:05,0.22
+90,Z06,The Fool,2,comedy,Comedian B,218,288,21:38,22:48,0.221
+90,Z06,The Fool,3,comedy,Comedian C,309,376,23:09,00:16,0.249
+90,Z07,Piațeta,1,dj,DJ E,53,269,18:53,22:29,0.103
+90,Z07,Piațeta,2,dj,DJ J,279,498,22:39,02:18,0.05
+90,Z15,Domeniile Mitroi,1,dj,DJ C,102,306,19:42,23:06,0.236
+90,Z17,The Bus,1,dj,DJ A,103,307,19:43,23:07,0.109
+90,Z17,The Bus,2,dj,DJ D,341,528,23:41,02:48,0.116
+90,Z20,Pizza Mafia,1,dj,DJ I,92,295,19:32,22:55,0.146
+90,Z30,Eclipse,1,dj,DJ B,42,242,18:42,22:02,0.167
+90,Z30,Eclipse,2,dj,DJ F,291,510,22:51,02:30,0.196
+91,Z03,Arena,1,opener,Opener C,146,213,20:26,21:33,0.37
+91,Z03,Arena,2,support,Support F,230,309,21:50,23:09,0.486
+91,Z03,Arena,3,headliner,Headliner C,334,424,23:34,01:04,0.878
+91,Z03,Arena,4,support,Support B,460,550,01:40,03:10,0.75
+91,Z04,Central Stage,1,opener,Opener G,56,110,18:56,19:50,0.163
+91,Z04,Central Stage,2,support,Support C,145,211,20:25,21:31,0.651
+91,Z04,Central Stage,3,headliner,Headliner A,231,308,21:51,23:08,1.0
+91,Z04,Central Stage,4,support,Support A,352,436,23:52,01:16,0.75
+91,Z04,Central Stage,5,opener,Opener E,453,518,01:33,02:38,0.308
+91,Z05,Berăria,1,opener,Opener A,84,155,19:24,20:35,0.45
+91,Z05,Berăria,2,support,Support D,181,254,21:01,22:14,0.558
+91,Z05,Berăria,3,opener,Opener D,294,373,22:54,00:13,0.31
+91,Z05,Berăria,4,opener,Opener B,388,468,00:28,01:48,0.45
+91,Z06,The Fool,1,comedy,Comedian A,115,167,19:55,20:47,0.35
+91,Z06,The Fool,2,comedy,Comedian B,198,258,21:18,22:18,0.325
+91,Z06,The Fool,3,comedy,Comedian C,297,366,22:57,00:06,0.254
+91,Z07,Piațeta,1,dj,DJ C,58,260,18:58,22:20,0.209
+91,Z07,Piațeta,2,dj,DJ D,299,511,22:59,02:31,0.13
+91,Z15,Domeniile Mitroi,1,dj,DJ A,75,287,19:15,22:47,0.25
+91,Z17,The Bus,1,dj,DJ E,115,332,19:55,23:32,0.214
+91,Z17,The Bus,2,dj,DJ B,358,530,23:58,02:50,0.25
+91,Z20,Pizza Mafia,1,dj,DJ G,77,293,19:17,22:53,0.215
+91,Z30,Eclipse,1,dj,DJ H,66,286,19:06,22:46,0.209
+91,Z30,Eclipse,2,dj,DJ F,317,537,23:17,02:57,0.17
+92,Z03,Arena,1,opener,Opener B,141,211,20:21,21:31,0.424
+92,Z03,Arena,2,support,Support C,232,309,21:52,23:09,0.606
+92,Z03,Arena,3,headliner,Headliner B,334,414,23:34,00:54,0.8
+92,Z03,Arena,4,support,Support A,461,549,01:41,03:09,0.686
+92,Z04,Central Stage,1,opener,Opener A,42,95,18:42,19:35,0.377
+92,Z04,Central Stage,2,support,Support D,123,194,20:03,21:14,0.6
+92,Z04,Central Stage,3,headliner,Headliner A,233,308,21:53,23:08,0.934
+92,Z04,Central Stage,4,support,Support F,344,425,23:44,01:05,0.593
+92,Z04,Central Stage,5,opener,Opener H,450,533,01:30,02:53,0.331
+92,Z05,Berăria,1,opener,Opener G,102,182,19:42,21:02,0.37
+92,Z05,Berăria,2,support,Support B,215,284,21:35,22:44,0.629
+92,Z05,Berăria,3,opener,Opener C,314,387,23:14,00:27,0.344
+92,Z05,Berăria,4,opener,Opener F,406,489,00:46,02:09,0.249
+92,Z06,The Fool,1,comedy,Comedian B,127,194,20:07,21:14,0.277
+92,Z06,The Fool,2,comedy,Comedian A,215,265,21:35,22:25,0.342
+92,Z06,The Fool,3,comedy,Comedian C,308,375,23:08,00:15,0.209
+92,Z07,Piațeta,1,dj,DJ G,83,286,19:23,22:46,0.146
+92,Z07,Piațeta,2,dj,DJ H,316,533,23:16,02:53,0.156
+92,Z15,Domeniile Mitroi,1,dj,DJ C,85,286,19:25,22:46,0.092
+92,Z17,The Bus,1,dj,DJ J,126,335,20:06,23:35,0.05
+92,Z17,The Bus,2,dj,DJ A,369,552,00:09,03:12,0.25
+92,Z20,Pizza Mafia,1,dj,DJ F,104,324,19:44,23:24,0.05
+92,Z30,Eclipse,1,dj,DJ D,39,257,18:39,22:17,0.25
+92,Z30,Eclipse,2,dj,DJ B,274,477,22:34,01:57,0.149
+93,Z03,Arena,1,opener,Opener A,97,161,19:37,20:41,0.429
+93,Z03,Arena,2,support,Support D,188,262,21:08,22:22,0.598
+93,Z03,Arena,3,headliner,Headliner A,288,378,22:48,00:18,1.0
+93,Z03,Arena,4,support,Support C,408,500,00:48,02:20,0.704
+93,Z04,Central Stage,1,opener,Opener G,61,131,19:01,20:11,0.186
+93,Z04,Central Stage,2,support,Support A,162,229,20:42,21:49,0.75
+93,Z04,Central Stage,3,headliner,Headliner B,262,342,22:22,23:42,0.802
+93,Z04,Central Stage,4,support,Support E,365,439,00:05,01:19,0.456
+93,Z04,Central Stage,5,opener,Opener E,466,537,01:46,02:57,0.318
+93,Z05,Berăria,1,opener,Opener C,92,158,19:32,20:38,0.45
+93,Z05,Berăria,2,support,Support B,202,286,21:22,22:46,0.75
+93,Z05,Berăria,3,opener,Opener B,317,397,23:17,00:37,0.345
+93,Z05,Berăria,4,opener,Opener F,407,484,00:47,02:04,0.217
+93,Z06,The Fool,1,comedy,Comedian C,113,181,19:53,21:01,0.335
+93,Z06,The Fool,2,comedy,Comedian A,206,265,21:26,22:25,0.35
+93,Z06,The Fool,3,comedy,Comedian B,287,353,22:47,23:53,0.207
+93,Z07,Piațeta,1,dj,DJ E,45,253,18:45,22:13,0.152
+93,Z07,Piațeta,2,dj,DJ F,295,503,22:55,02:23,0.104
+93,Z15,Domeniile Mitroi,1,dj,DJ B,73,291,19:13,22:51,0.238
+93,Z17,The Bus,1,dj,DJ A,126,341,20:06,23:41,0.231
+93,Z17,The Bus,2,dj,DJ H,377,549,00:17,03:09,0.094
+93,Z20,Pizza Mafia,1,dj,DJ J,74,281,19:14,22:41,0.104
+93,Z30,Eclipse,1,dj,DJ D,58,270,18:58,22:30,0.148
+93,Z30,Eclipse,2,dj,DJ C,294,504,22:54,02:24,0.217
+94,Z03,Arena,1,opener,Opener F,140,203,20:20,21:23,0.26
+94,Z03,Arena,2,support,Support B,223,304,21:43,23:04,0.637
+94,Z03,Arena,3,headliner,Headliner B,338,431,23:38,01:11,0.908
+94,Z03,Arena,4,support,Support A,457,555,01:37,03:15,0.71
+94,Z04,Central Stage,1,opener,Opener G,41,94,18:41,19:34,0.25
+94,Z04,Central Stage,2,support,Support C,122,193,20:02,21:13,0.526
+94,Z04,Central Stage,3,headliner,Headliner C,239,307,21:59,23:07,0.8
+94,Z04,Central Stage,4,support,Support F,350,427,23:50,01:07,0.489
+94,Z04,Central Stage,5,opener,Opener D,455,527,01:35,02:47,0.175
+94,Z05,Berăria,1,opener,Opener E,115,188,19:55,21:08,0.225
+94,Z05,Berăria,2,support,Support E,217,284,21:37,22:44,0.665
+94,Z05,Berăria,3,opener,Opener A,327,412,23:27,00:52,0.391
+94,Z05,Berăria,4,opener,Opener B,429,513,01:09,02:33,0.385
+94,Z06,The Fool,1,comedy,Comedian B,127,185,20:07,21:05,0.35
+94,Z06,The Fool,2,comedy,Comedian A,199,252,21:19,22:12,0.35
+94,Z06,The Fool,3,comedy,Comedian C,293,347,22:53,23:47,0.239
+94,Z07,Piațeta,1,dj,DJ G,49,255,18:49,22:15,0.13
+94,Z07,Piațeta,2,dj,DJ C,288,488,22:48,02:08,0.132
+94,Z15,Domeniile Mitroi,1,dj,DJ F,100,317,19:40,23:17,0.15
+94,Z17,The Bus,1,dj,DJ H,107,327,19:47,23:27,0.177
+94,Z17,The Bus,2,dj,DJ B,358,545,23:58,03:05,0.191
+94,Z20,Pizza Mafia,1,dj,DJ E,101,314,19:41,23:14,0.147
+94,Z30,Eclipse,1,dj,DJ A,54,272,18:54,22:32,0.25
+94,Z30,Eclipse,2,dj,DJ D,298,506,22:58,02:26,0.175
+95,Z03,Arena,1,opener,Opener A,118,182,19:58,21:02,0.45
+95,Z03,Arena,2,support,Support B,203,285,21:23,22:45,0.677
+95,Z03,Arena,3,headliner,Headliner C,306,399,23:06,00:39,0.918
+95,Z03,Arena,4,support,Support A,442,540,01:22,03:00,0.75
+95,Z04,Central Stage,1,opener,Opener H,62,132,19:02,20:12,0.204
+95,Z04,Central Stage,2,support,Support F,172,241,20:52,22:01,0.45
+95,Z04,Central Stage,3,headliner,Headliner A,257,342,22:17,23:42,0.943
+95,Z04,Central Stage,4,support,Support E,368,437,00:08,01:17,0.55
+95,Z04,Central Stage,5,opener,Opener D,482,560,02:02,03:20,0.329
+95,Z05,Berăria,1,opener,Opener B,106,176,19:46,20:56,0.37
+95,Z05,Berăria,2,support,Support D,204,275,21:24,22:35,0.512
+95,Z05,Berăria,3,opener,Opener C,310,381,23:10,00:21,0.385
+95,Z05,Berăria,4,opener,Opener F,418,495,00:58,02:15,0.15
+95,Z06,The Fool,1,comedy,Comedian B,111,170,19:51,20:50,0.212
+95,Z06,The Fool,2,comedy,Comedian A,221,280,21:41,22:40,0.291
+95,Z06,The Fool,3,comedy,Comedian C,303,372,23:03,00:12,0.15
+95,Z07,Piațeta,1,dj,DJ D,66,285,19:06,22:45,0.089
+95,Z07,Piațeta,2,dj,DJ G,302,518,23:02,02:38,0.081
+95,Z15,Domeniile Mitroi,1,dj,DJ C,87,293,19:27,22:53,0.24
+95,Z17,The Bus,1,dj,DJ E,103,315,19:43,23:15,0.196
+95,Z17,The Bus,2,dj,DJ A,355,530,23:55,02:50,0.177
+95,Z20,Pizza Mafia,1,dj,DJ H,95,302,19:35,23:02,0.05
+95,Z30,Eclipse,1,dj,DJ B,88,294,19:28,22:54,0.186
+95,Z30,Eclipse,2,dj,DJ I,319,526,23:19,02:46,0.16
+96,Z03,Arena,1,opener,Opener C,123,188,20:03,21:08,0.45
+96,Z03,Arena,2,support,Support B,210,294,21:30,22:54,0.644
+96,Z03,Arena,3,headliner,Headliner C,310,407,23:10,00:47,0.92
+96,Z03,Arena,4,support,Support D,441,539,01:21,02:59,0.612
+96,Z04,Central Stage,1,opener,Opener H,51,120,18:51,20:00,0.325
+96,Z04,Central Stage,2,support,Support E,145,219,20:25,21:39,0.45
+96,Z04,Central Stage,3,headliner,Headliner A,254,324,22:14,23:24,0.976
+96,Z04,Central Stage,4,support,Support A,360,436,00:00,01:16,0.75
+96,Z04,Central Stage,5,opener,Opener D,446,516,01:26,02:36,0.39
+96,Z05,Berăria,1,opener,Opener E,119,192,19:59,21:12,0.245
+96,Z05,Berăria,2,support,Support C,224,297,21:44,22:57,0.683
+96,Z05,Berăria,3,opener,Opener A,326,405,23:26,00:45,0.409
+96,Z05,Berăria,4,opener,Opener B,415,495,00:55,02:15,0.425
+96,Z06,The Fool,1,comedy,Comedian A,135,196,20:15,21:16,0.35
+96,Z06,The Fool,2,comedy,Comedian B,210,271,21:30,22:31,0.278
+96,Z06,The Fool,3,comedy,Comedian C,307,359,23:07,23:59,0.242
+96,Z07,Piațeta,1,dj,DJ D,80,284,19:20,22:44,0.158
+96,Z07,Piațeta,2,dj,DJ E,313,526,23:13,02:46,0.114
+96,Z15,Domeniile Mitroi,1,dj,DJ A,111,320,19:51,23:20,0.202
+96,Z17,The Bus,1,dj,DJ J,110,327,19:50,23:27,0.115
+96,Z17,The Bus,2,dj,DJ C,344,519,23:44,02:39,0.096
+96,Z20,Pizza Mafia,1,dj,DJ G,107,314,19:47,23:14,0.113
+96,Z30,Eclipse,1,dj,DJ F,67,275,19:07,22:35,0.138
+96,Z30,Eclipse,2,dj,DJ B,305,505,23:05,02:25,0.144
+97,Z03,Arena,1,opener,Opener A,129,197,20:09,21:17,0.45
+97,Z03,Arena,2,support,Support B,230,306,21:50,23:06,0.65
+97,Z03,Arena,3,headliner,Headliner B,316,400,23:16,00:40,0.904
+97,Z03,Arena,4,support,Support A,456,556,01:36,03:16,0.726
+97,Z04,Central Stage,1,opener,Opener G,79,143,19:19,20:23,0.15
+97,Z04,Central Stage,2,support,Support C,175,247,20:55,22:07,0.591
+97,Z04,Central Stage,3,headliner,Headliner C,265,348,22:25,23:48,0.89
+97,Z04,Central Stage,4,support,Support D,383,461,00:23,01:41,0.572
+97,Z04,Central Stage,5,opener,Opener H,488,564,02:08,03:24,0.15
+97,Z05,Berăria,1,opener,Opener F,86,161,19:26,20:41,0.282
+97,Z05,Berăria,2,support,Support F,178,261,20:58,22:21,0.524
+97,Z05,Berăria,3,opener,Opener B,297,377,22:57,00:17,0.45
+97,Z05,Berăria,4,opener,Opener D,394,461,00:34,01:41,0.251
+97,Z06,The Fool,1,comedy,Comedian C,105,162,19:45,20:42,0.318
+97,Z06,The Fool,2,comedy,Comedian A,204,260,21:24,22:20,0.332
+97,Z06,The Fool,3,comedy,Comedian B,292,343,22:52,23:43,0.15
+97,Z07,Piațeta,1,dj,DJ C,40,257,18:40,22:17,0.144
+97,Z07,Piațeta,2,dj,DJ E,279,486,22:39,02:06,0.083
+97,Z15,Domeniile Mitroi,1,dj,DJ H,87,303,19:27,23:03,0.121
+97,Z17,The Bus,1,dj,DJ A,118,337,19:58,23:37,0.25
+97,Z17,The Bus,2,dj,DJ B,353,523,23:53,02:43,0.114
+97,Z20,Pizza Mafia,1,dj,DJ F,80,292,19:20,22:52,0.05
+97,Z30,Eclipse,1,dj,DJ D,58,278,18:58,22:38,0.121
+97,Z30,Eclipse,2,dj,DJ G,298,514,22:58,02:34,0.245
+98,Z03,Arena,1,opener,Opener E,127,178,20:07,20:58,0.29
+98,Z03,Arena,2,support,Support C,216,293,21:36,22:53,0.598
+98,Z03,Arena,3,headliner,Headliner B,325,420,23:25,01:00,0.808
+98,Z03,Arena,4,support,Support D,435,531,01:15,02:51,0.534
+98,Z04,Central Stage,1,opener,Opener D,56,123,18:56,20:03,0.348
+98,Z04,Central Stage,2,support,Support B,140,224,20:20,21:44,0.75
+98,Z04,Central Stage,3,headliner,Headliner A,254,320,22:14,23:20,0.945
+98,Z04,Central Stage,4,support,Support F,357,434,23:57,01:14,0.465
+98,Z04,Central Stage,5,opener,Opener H,456,527,01:36,02:47,0.15
+98,Z05,Berăria,1,opener,Opener C,88,172,19:28,20:52,0.397
+98,Z05,Berăria,2,support,Support A,203,280,21:23,22:40,0.66
+98,Z05,Berăria,3,opener,Opener B,290,359,22:50,23:59,0.45
+98,Z05,Berăria,4,opener,Opener A,395,479,00:35,01:59,0.374
+98,Z06,The Fool,1,comedy,Comedian A,119,179,19:59,20:59,0.289
+98,Z06,The Fool,2,comedy,Comedian B,203,269,21:23,22:29,0.206
+98,Z06,The Fool,3,comedy,Comedian C,283,352,22:43,23:52,0.189
+98,Z07,Piațeta,1,dj,DJ D,65,272,19:05,22:32,0.149
+98,Z07,Piațeta,2,dj,DJ H,308,524,23:08,02:44,0.16
+98,Z15,Domeniile Mitroi,1,dj,DJ F,117,337,19:57,23:37,0.156
+98,Z17,The Bus,1,dj,DJ C,98,308,19:38,23:08,0.133
+98,Z17,The Bus,2,dj,DJ G,349,538,23:49,02:58,0.077
+98,Z20,Pizza Mafia,1,dj,DJ E,93,297,19:33,22:57,0.163
+98,Z30,Eclipse,1,dj,DJ A,48,262,18:48,22:22,0.25
+98,Z30,Eclipse,2,dj,DJ B,277,491,22:37,02:11,0.106
+99,Z03,Arena,1,opener,Opener C,113,167,19:53,20:47,0.387
+99,Z03,Arena,2,support,Support C,215,300,21:35,23:00,0.641
+99,Z03,Arena,3,headliner,Headliner B,317,407,23:17,00:47,0.906
+99,Z03,Arena,4,support,Support B,435,523,01:15,02:43,0.656
+99,Z04,Central Stage,1,opener,Opener D,57,109,18:57,19:49,0.189
+99,Z04,Central Stage,2,support,Support D,144,219,20:24,21:39,0.534
+99,Z04,Central Stage,3,headliner,Headliner C,255,327,22:15,23:27,0.905
+99,Z04,Central Stage,4,support,Support E,363,434,00:03,01:14,0.578
+99,Z04,Central Stage,5,opener,Opener G,453,536,01:33,02:56,0.214
+99,Z05,Berăria,1,opener,Opener F,100,173,19:40,20:53,0.348
+99,Z05,Berăria,2,support,Support F,214,279,21:34,22:39,0.452
+99,Z05,Berăria,3,opener,Opener B,315,397,23:15,00:37,0.391
+99,Z05,Berăria,4,opener,Opener A,433,506,01:13,02:26,0.45
+99,Z06,The Fool,1,comedy,Comedian B,124,179,20:04,20:59,0.32
+99,Z06,The Fool,2,comedy,Comedian A,228,297,21:48,22:57,0.35
+99,Z06,The Fool,3,comedy,Comedian C,309,368,23:09,00:08,0.206
+99,Z07,Piațeta,1,dj,DJ G,57,265,18:57,22:25,0.165
+99,Z07,Piațeta,2,dj,DJ D,302,516,23:02,02:36,0.05
+99,Z15,Domeniile Mitroi,1,dj,DJ E,85,286,19:25,22:46,0.197
+99,Z17,The Bus,1,dj,DJ A,110,323,19:50,23:23,0.169
+99,Z17,The Bus,2,dj,DJ C,333,518,23:33,02:38,0.225
+99,Z20,Pizza Mafia,1,dj,DJ I,67,271,19:07,22:31,0.198
+99,Z30,Eclipse,1,dj,DJ F,65,271,19:05,22:31,0.171
+99,Z30,Eclipse,2,dj,DJ B,297,506,22:57,02:26,0.25
+100,Z03,Arena,1,opener,Opener C,133,201,20:13,21:21,0.45
+100,Z03,Arena,2,support,Support B,219,298,21:39,22:58,0.658
+100,Z03,Arena,3,headliner,Headliner C,328,414,23:28,00:54,0.856
+100,Z03,Arena,4,support,Support A,440,527,01:20,02:47,0.665
+100,Z04,Central Stage,1,opener,Opener F,64,126,19:04,20:06,0.208
+100,Z04,Central Stage,2,support,Support C,149,232,20:29,21:52,0.648
+100,Z04,Central Stage,3,headliner,Headliner A,245,322,22:05,23:22,1.0
+100,Z04,Central Stage,4,support,Support E,358,442,23:58,01:22,0.45
+100,Z04,Central Stage,5,opener,Opener B,466,545,01:46,03:05,0.325
+100,Z05,Berăria,1,opener,Opener A,105,189,19:45,21:09,0.402
+100,Z05,Berăria,2,support,Support F,203,272,21:23,22:32,0.45
+100,Z05,Berăria,3,opener,Opener E,304,387,23:04,00:27,0.407
+100,Z05,Berăria,4,opener,Opener D,416,492,00:56,02:12,0.262
+100,Z06,The Fool,1,comedy,Comedian B,133,193,20:13,21:13,0.17
+100,Z06,The Fool,2,comedy,Comedian A,218,273,21:38,22:33,0.321
+100,Z06,The Fool,3,comedy,Comedian C,301,355,23:01,23:55,0.237
+100,Z07,Piațeta,1,dj,DJ E,60,270,19:00,22:30,0.106
+100,Z07,Piațeta,2,dj,DJ G,298,513,22:58,02:33,0.05
+100,Z15,Domeniile Mitroi,1,dj,DJ A,111,321,19:51,23:21,0.25
+100,Z17,The Bus,1,dj,DJ F,118,332,19:58,23:32,0.057
+100,Z17,The Bus,2,dj,DJ D,345,517,23:45,02:37,0.084
+100,Z20,Pizza Mafia,1,dj,DJ H,85,301,19:25,23:01,0.119
+100,Z30,Eclipse,1,dj,DJ C,51,264,18:51,22:24,0.22
+100,Z30,Eclipse,2,dj,DJ B,294,501,22:54,02:21,0.209
+501,Z03,Arena,1,opener,Opener B,117,182,19:57,21:02,0.403
+501,Z03,Arena,2,support,Support E,211,290,21:31,22:50,0.57
+501,Z03,Arena,3,headliner,Headliner C,300,391,23:00,00:31,0.8
+501,Z03,Arena,4,support,Support C,419,506,00:59,02:26,0.688
+501,Z04,Central Stage,1,opener,Opener G,84,148,19:24,20:28,0.224
+501,Z04,Central Stage,2,support,Support D,176,243,20:56,22:03,0.552
+501,Z04,Central Stage,3,headliner,Headliner B,271,336,22:31,23:36,0.894
+501,Z04,Central Stage,4,support,Support B,371,442,00:11,01:22,0.656
+501,Z04,Central Stage,5,opener,Opener H,476,553,01:56,03:13,0.151
+501,Z05,Berăria,1,opener,Opener A,84,165,19:24,20:45,0.275
+501,Z05,Berăria,2,support,Support A,179,264,20:59,22:24,0.75
+501,Z05,Berăria,3,opener,Opener D,298,381,22:58,00:21,0.15
+501,Z05,Berăria,4,opener,Opener C,401,482,00:41,02:02,0.389
+501,Z06,The Fool,1,comedy,Comedian B,129,193,20:09,21:13,0.35
+501,Z06,The Fool,2,comedy,Comedian A,232,283,21:52,22:43,0.344
+501,Z06,The Fool,3,comedy,Comedian C,305,366,23:05,00:06,0.263
+501,Z07,Piațeta,1,dj,DJ I,76,281,19:16,22:41,0.05
+501,Z07,Piațeta,2,dj,DJ J,311,519,23:11,02:39,0.05
+501,Z15,Domeniile Mitroi,1,dj,DJ E,73,275,19:13,22:35,0.165
+501,Z17,The Bus,1,dj,DJ C,128,338,20:08,23:38,0.25
+501,Z17,The Bus,2,dj,DJ B,381,560,00:21,03:20,0.154
+501,Z20,Pizza Mafia,1,dj,DJ D,111,320,19:51,23:20,0.11
+501,Z30,Eclipse,1,dj,DJ G,58,264,18:58,22:24,0.25
+501,Z30,Eclipse,2,dj,DJ A,306,508,23:06,02:28,0.159
+502,Z03,Arena,1,opener,Opener C,134,199,20:14,21:19,0.45
+502,Z03,Arena,3,headliner,Headliner A,264,362,22:24,00:02,0.913
+502,Z03,Arena,4,support,Support E,465,554,01:45,03:14,0.509
+502,Z04,Central Stage,1,opener,Opener B,56,126,18:56,20:06,0.397
+502,Z04,Central Stage,2,support,Support A,152,224,20:32,21:44,0.554
+502,Z04,Central Stage,3,headliner,Headliner C,264,333,22:24,23:33,0.8
+502,Z04,Central Stage,4,support,Support F,361,439,00:01,01:19,0.45
+502,Z04,Central Stage,5,opener,Opener F,468,541,01:48,03:01,0.223
+502,Z05,Berăria,1,opener,Opener E,85,161,19:25,20:41,0.374
+502,Z05,Berăria,2,support,Support B,181,253,21:01,22:13,0.621
+502,Z05,Berăria,3,opener,Opener D,299,371,22:59,00:11,0.344
+502,Z05,Berăria,4,opener,Opener H,399,474,00:39,01:54,0.216
+502,Z06,The Fool,1,comedy,Comedian B,134,187,20:14,21:07,0.272
+502,Z06,The Fool,2,comedy,Comedian A,235,285,21:55,22:45,0.35
+502,Z06,The Fool,3,comedy,Comedian C,321,373,23:21,00:13,0.198
+502,Z07,Piațeta,1,dj,DJ H,49,264,18:49,22:24,0.102
+502,Z07,Piațeta,2,dj,DJ J,298,503,22:58,02:23,0.05
+502,Z15,Domeniile Mitroi,1,dj,DJ I,99,311,19:39,23:11,0.189
+502,Z17,The Bus,1,dj,DJ F,128,337,20:08,23:37,0.139
+502,Z17,The Bus,2,dj,DJ E,377,560,00:17,03:20,0.183
+502,Z20,Pizza Mafia,1,dj,DJ C,79,293,19:19,22:53,0.054
+502,Z30,Eclipse,1,dj,DJ A,56,265,18:56,22:25,0.25
+502,Z30,Eclipse,2,dj,DJ G,292,508,22:52,02:28,0.183

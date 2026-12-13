@@ -1,0 +1,109 @@
+item,horizon,mean,ci95,splits,name,group
+act_impact,10,0.001244740594622632,0.00032859886716893306,5,act's pull (stages only),Line-up
+act_impact,20,0.0005766590712493254,0.0001819283386980222,5,act's pull (stages only),Line-up
+act_impact,30,0.0006057129711520037,0.00026176660174277716,5,act's pull (stages only),Line-up
+amber_recent,10,0.00014638305325509764,5.294931698045106e-05,5,amber in the last 10 min,"Zone, last 15 min"
+amber_recent,20,4.794870783932474e-05,1.6760684220382428e-05,5,amber in the last 10 min,"Zone, last 15 min"
+amber_recent,30,6.996735107765202e-06,6.2864229720901755e-06,5,amber in the last 10 min,"Zone, last 15 min"
+area_m2,10,0.0413318228399643,0.00567295571994671,5,zone area,Clock and site
+area_m2,20,0.05312990295095894,0.005844510358778591,5,zone area,Clock and site
+area_m2,30,0.05386066637322627,0.00674052372468871,5,zone area,Clock and site
+arena_act_impact,10,0.009504775802398713,0.0011344529830569139,5,Arena act's pull,Line-up
+arena_act_impact,20,0.019997431651499788,0.002048328277277683,5,Arena act's pull,Line-up
+arena_act_impact,30,0.028640847776370954,0.004732165646377775,5,Arena act's pull,Line-up
+arena_min_to_set_end,10,0.04711424612201463,0.0027246345147913836,5,minutes to the Arena set's end,Line-up
+arena_min_to_set_end,20,0.09027037749497893,0.005217235318784809,5,minutes to the Arena set's end,Line-up
+arena_min_to_set_end,30,0.12117816025153397,0.0074540930614760284,5,minutes to the Arena set's end,Line-up
+attendance_expected,10,0.005100795479866479,0.0003257428055611525,5,expected attendance,Clock and site
+attendance_expected,20,0.009086875945500438,0.0007547965340256251,5,expected attendance,Clock and site
+attendance_expected,30,0.012343192536371696,0.0010588885719413253,5,expected attendance,Clock and site
+density,10,0.019344046289816938,0.004977668528523103,5,density now,Zone now
+density,20,0.15858249251836729,0.04541604804061073,5,density now,Zone now
+density,30,0.24227219604041564,0.030221464998380736,5,density now,Zone now
+entered_so_far,10,0.0070517789233293425,0.0011920182162475784,5,people entered so far,Clock and site
+entered_so_far,20,0.011570202717724316,0.0019136921967058652,5,people entered so far,Clock and site
+entered_so_far,30,0.01682325842053125,0.002297946704229641,5,people entered so far,Clock and site
+inflow,10,0.00744372522202035,0.0007433184892329746,5,people coming in now,Zone now
+inflow,20,0.004827049641131113,0.0006195314110545529,5,people coming in now,Zone now
+inflow,30,0.0044406914550836046,0.0009897563198275274,5,people coming in now,Zone now
+inflow_sum15,10,0.008156560097835004,0.0007548122458927479,5,"people in, last 15 min","Zone, last 15 min"
+inflow_sum15,20,0.015215882769791574,0.0018530433188817504,5,"people in, last 15 min","Zone, last 15 min"
+inflow_sum15,30,0.015254135059427723,0.001564000304616503,5,"people in, last 15 min","Zone, last 15 min"
+inflow_sum5,10,0.0053300342328290356,0.0009083674848798714,5,"people in, last 5 min","Zone, last 15 min"
+inflow_sum5,20,0.006503453620424983,0.0012918473461449808,5,"people in, last 5 min","Zone, last 15 min"
+inflow_sum5,30,0.008972925440578802,0.0006156184427547845,5,"people in, last 5 min","Zone, last 15 min"
+level,10,0.42220163174884356,0.04943052459551436,5,hotspot level now,Zone now
+level,20,0.19241022558388726,0.0331537418832686,5,hotspot level now,Zone now
+level,30,0.04410964684035177,0.012302038100069685,5,hotspot level now,Zone now
+level_lag1,10,0.011013212860178364,0.024879302716610263,5,level 1 min ago,"Zone, last 15 min"
+level_lag1,20,0.002796365099412275,0.0045681772709760034,5,level 1 min ago,"Zone, last 15 min"
+level_lag1,30,0.0027943733311663463,0.0031562213685473314,5,level 1 min ago,"Zone, last 15 min"
+level_lag10,10,0.004958318354964524,0.0008180622647989247,5,level 10 min ago,"Zone, last 15 min"
+level_lag10,20,0.003568019249253185,0.00035447156698026176,5,level 10 min ago,"Zone, last 15 min"
+level_lag10,30,0.0028932761281493012,0.0007217817626320827,5,level 10 min ago,"Zone, last 15 min"
+level_lag15,10,0.004570905838278735,0.0005274990922526967,5,level 15 min ago,"Zone, last 15 min"
+level_lag15,20,0.008161723561528965,0.0009418035633411192,5,level 15 min ago,"Zone, last 15 min"
+level_lag15,30,0.01419333065274699,0.0026773678655989297,5,level 15 min ago,"Zone, last 15 min"
+level_lag2,10,0.0015334920552925687,0.000239694118470735,5,level 2 min ago,"Zone, last 15 min"
+level_lag2,20,0.0008450113677383058,0.00025583649401858077,5,level 2 min ago,"Zone, last 15 min"
+level_lag2,30,0.0010598127532327843,0.00015847087228207146,5,level 2 min ago,"Zone, last 15 min"
+level_lag5,10,0.0022873810268772506,0.00020939485781764426,5,level 5 min ago,"Zone, last 15 min"
+level_lag5,20,0.0017838837108782406,0.0003946657072882385,5,level 5 min ago,"Zone, last 15 min"
+level_lag5,30,0.0011571767106182142,0.0003274594137255665,5,level 5 min ago,"Zone, last 15 min"
+level_max15,10,0.004944597281872279,0.0009004378207485557,5,"peak level, last 15 min","Zone, last 15 min"
+level_max15,20,0.0066415563165728815,0.0013569952706717987,5,"peak level, last 15 min","Zone, last 15 min"
+level_max15,30,0.009666240740131374,0.0015680605026653844,5,"peak level, last 15 min","Zone, last 15 min"
+level_max5,10,0.0028204105558734447,0.0009478467349859025,5,"peak level, last 5 min","Zone, last 15 min"
+level_max5,20,0.0035886011657598736,0.0009555070857517236,5,"peak level, last 5 min","Zone, last 15 min"
+level_max5,30,0.005123282695729875,0.001556551143529869,5,"peak level, last 5 min","Zone, last 15 min"
+level_mean15,10,0.003952948974610527,0.0003674549299844561,5,"mean level, last 15 min","Zone, last 15 min"
+level_mean15,20,0.0050094759214133,0.002612813773717719,5,"mean level, last 15 min","Zone, last 15 min"
+level_mean15,30,0.009943656033486471,0.0040025901501432965,5,"mean level, last 15 min","Zone, last 15 min"
+level_mean5,10,0.001306491718612168,0.0003615417185282247,5,"mean level, last 5 min","Zone, last 15 min"
+level_mean5,20,0.001929878769123819,0.0005378802913817434,5,"mean level, last 5 min","Zone, last 15 min"
+level_mean5,30,0.0041054950571083266,0.002357168650917399,5,"mean level, last 5 min","Zone, last 15 min"
+level_slope15,10,0.004058173176506373,0.0006320614004694936,5,"level trend, last 15 min","Zone, last 15 min"
+level_slope15,20,0.0077457586348793515,0.00068938933197511,5,"level trend, last 15 min","Zone, last 15 min"
+level_slope15,30,0.008973925000738394,0.0009443017608568754,5,"level trend, last 15 min","Zone, last 15 min"
+level_slope5,10,0.010271553685504193,0.000691869971084199,5,"level trend, last 5 min","Zone, last 15 min"
+level_slope5,20,0.006913294446643273,0.0008479512092972568,5,"level trend, last 5 min","Zone, last 15 min"
+level_slope5,30,0.007734181423307269,0.001989684710427386,5,"level trend, last 5 min","Zone, last 15 min"
+min_to_set_end,10,0.0009640373400474223,0.00034519752195436666,5,minutes to set end (stages only),Line-up
+min_to_set_end,20,0.00096338545417502,0.00034108071217973837,5,minutes to set end (stages only),Line-up
+min_to_set_end,30,0.0007697737642450564,0.0003837575549639564,5,minutes to set end (stages only),Line-up
+min_to_set_start,10,0.00014954180562866873,3.0380506554839067e-05,5,minutes to set start (stages only),Line-up
+min_to_set_start,20,0.000171466863788491,4.495044850055306e-05,5,minutes to set start (stages only),Line-up
+min_to_set_start,30,0.00016984157336239129,3.125229766890621e-05,5,minutes to set start (stages only),Line-up
+nbr_density_max,10,0.019561663439233438,0.0027597178788322293,5,busiest neighbour now,Neighbouring zones
+nbr_density_max,20,0.020373003737184796,0.002669162675555582,5,busiest neighbour now,Neighbouring zones
+nbr_density_max,30,0.013104526038563718,0.0016070783424721132,5,busiest neighbour now,Neighbouring zones
+nbr_inflow_sum5,10,0.01355221011542529,0.0006081549585247492,5,"people into neighbours, 5 min",Neighbouring zones
+nbr_inflow_sum5,20,0.01854273512875637,0.001839167894597442,5,"people into neighbours, 5 min",Neighbouring zones
+nbr_inflow_sum5,30,0.018996539097214035,0.003561712281592142,5,"people into neighbours, 5 min",Neighbouring zones
+night_minute,10,0.021890868817000336,0.0018732497393828221,5,minute of the night,Clock and site
+night_minute,20,0.04741736474808314,0.006744239887490576,5,minute of the night,Clock and site
+night_minute,30,0.06635987735216423,0.0085489685138799,5,minute of the night,Clock and site
+outflow,10,0.006313914735934398,0.0005250848090636458,5,people leaving now,Zone now
+outflow,20,0.008468582596286228,0.0010249532819437035,5,people leaving now,Zone now
+outflow,30,0.006612771672955582,0.0007004860966327126,5,people leaving now,Zone now
+people,10,0.0073360075100876165,0.0015963027480048028,5,people now,Zone now
+people,20,0.007030595897810221,0.0007337324701516102,5,people now,Zone now
+people,30,0.007394788913390947,0.000404611822477547,5,people now,Zone now
+queue,10,0.04664953732015297,0.007371194060893973,5,queue now,Zone now
+queue,20,0.08645803106764369,0.027497716806432267,5,queue now,Zone now
+queue,30,0.09397557679700633,0.02982588382514881,5,queue now,Zone now
+site_people,10,0.026764065190036095,0.003135237213572513,5,people on site,Clock and site
+site_people,20,0.04426570341986867,0.005372944428357119,5,people on site,Clock and site
+site_people,30,0.04702465678595572,0.009175457934166145,5,people on site,Clock and site
+stage_on,10,0.002907285060234288,0.000378508664198099,5,set playing (stages only),Line-up
+stage_on,20,0.004846734652426034,0.00047183439848611105,5,set playing (stages only),Line-up
+stage_on,30,0.003369583403387319,0.0005194291856935231,5,set playing (stages only),Line-up
+wait_min,10,0.07886230094645874,0.02630504143411864,5,queue wait now,Zone now
+wait_min,20,0.045139216011846395,0.007550618272274323,5,queue wait now,Zone now
+wait_min,30,0.031620942431589395,0.0067206675426428756,5,queue wait now,Zone now
+walk_density,10,0.14369461824905297,0.050014700291055696,5,busiest walkway now,Zone now
+walk_density,20,0.08702169887431796,0.02004377920413023,5,busiest walkway now,Zone now
+walk_density,30,0.06307434789211525,0.02063674865311344,5,busiest walkway now,Zone now
+zone_type,10,0.00566592353534129,0.000988998425602736,5,zone type,Clock and site
+zone_type,20,0.018099410631256235,0.0019942710807279375,5,zone type,Clock and site
+zone_type,30,0.031373593851483236,0.006933457343607728,5,zone type,Clock and site

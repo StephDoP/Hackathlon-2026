@@ -1,0 +1,51 @@
+node_id,name,kind,x_m,y_m,zone_id
+0,Gate 1 · railway,gate,90.0,62.1,Z01
+1,Gate 2 · Henri Coandă,gate,504.0,378.0,Z02
+2,Nibiru Arena,venue,333.0,330.0,Z03
+3,Central Stage,venue,507.6,124.8,Z04
+4,Berăria Nibiru,venue,93.3,114.0,Z05
+5,The Fool,venue,440.1,274.2,Z06
+6,Piațeta Nibiru,venue,417.0,233.7,Z07
+7,North food court,venue,338.1,93.9,Z08
+8,Food & Fashion Street,venue,338.4,156.9,Z09
+9,WC · Berăria,venue,61.5,105.3,Z10
+10,WC · Central Stage,venue,432.0,95.7,Z11
+11,WC · Arena,venue,391.5,330.0,Z12
+12,Museum of the Planets,venue,111.3,292.5,Z13
+13,Hype Play,venue,460.5,330.0,Z14
+14,West check-in,junction,120.9,62.1,Z01
+15,West promenade,junction,131.1,105.0,Z15
+16,Berăria turn,junction,93.3,93.9,Z16
+17,West circle,junction,129.0,175.5,Z17
+18,Amusement park,junction,192.0,105.0,Z15
+19,Sports crossing,junction,300.0,105.0,Z15
+20,North arcade,junction,363.0,105.0,Z18
+21,North-east arcade,junction,432.0,117.0,Z18
+22,Central forecourt,junction,471.0,128.7,Z18
+23,Supermarket,junction,500.4,171.0,Z19
+24,East promenade,junction,505.5,245.1,Z19
+25,East check-in,junction,503.4,307.8,Z02
+26,Padel bend,junction,300.0,148.5,Z20
+27,Market west,junction,290.4,178.5,Z20
+28,Market north-west,junction,355.5,135.3,Z21
+29,Market north-east,junction,416.4,134.7,Z21
+30,Fashion Street,junction,421.2,178.5,Z22
+31,Piațeta north,junction,445.2,210.3,Z22
+32,Market centre,junction,338.4,178.5,Z30
+33,Comedy turn,junction,458.1,278.7,Z22
+34,Hype Play turn,junction,460.5,307.8,Z23
+35,South market,junction,299.7,214.2,Z24
+36,Garden north,junction,351.6,218.7,Z24
+37,Theatre turn,junction,404.7,209.4,Z24
+38,Arena east,junction,391.5,307.8,Z23
+39,Arena entrance,junction,333.0,307.8,Z23
+40,Arena west,junction,300.0,307.8,Z23
+41,West bar,junction,258.9,307.8,Z23
+42,Bar promenade,junction,300.0,264.0,Z25
+43,Garden circle,junction,330.0,264.0,Z26
+44,Comedy west,junction,384.3,264.0,Z26
+45,Planet circle,junction,146.7,283.8,Z27
+46,Planet walk,junction,193.2,324.6,Z27
+47,VIP west,junction,258.9,347.1,Z27
+48,Lawn bend,junction,251.7,226.5,Z28
+49,Bus turn,junction,262.2,178.5,Z28
