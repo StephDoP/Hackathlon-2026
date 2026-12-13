@@ -55,6 +55,9 @@ function zoneCandidates(z, { replay, kb, kbById, zonesById, recs }) {
       add(r.kb_id, r.fallback ? 'matcher' : 'playbook', { rank: r.rank, action_zone_name: r.action_zone_name ?? null, tested: !r.fallback && r.tested_in_twin !== false })
     }
   }
+  // With a real playbook (recommendations.json from scripts/build_playbook.py) only its plans are shown; the matcher's
+  // rows are the fallback when there is no valid playbook (the recs are then computed by the rule-based fallback).
+  if (recs.some((r) => !r.fallback)) return out
   for (const s of matcherRows(kb, zonesById, z.zone_id, level, ahead)) add(s.id, 'matcher')
   if (level === 'red') for (const s of matcherRows(kb, zonesById, z.zone_id, 'amber', ahead)) add(s.id, 'support')
   return out
