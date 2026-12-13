@@ -52,6 +52,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import params
 from pednstream_workshop.tools import run
 from twin import network
 from twin.schedule import N_MIN, Scenario, load_template, stage_zones
@@ -154,7 +155,7 @@ class Behaviour:
         self.door_open = np.zeros(nv, bool)  # the door lets everyone through, and those over the limit turn away
         self.crowd = np.zeros(Z)             # density a minute ago; venues include their queue
         self.wait = np.zeros(nv)             # expected wait in front of each venue a minute ago, minutes
-        self.out = {k: np.zeros((Z, N_MIN)) for k in ("people", "inflow", "outflow", "queue", "walk_density", "wait_min")}
+        self.out = {k: np.zeros((Z, N_MIN)) for k in ("people", "inflow", "outflow", "queue", "walk_density", "wait_min", "over_amber")}
         self.residual = np.full(N_MIN, np.nan)   # entered - (left + on walkways + inside), per minute
         self.recorded = 0
         self._prev = None
@@ -289,14 +290,31 @@ class Behaviour:
 
     # --- deals in a roll-out (twin/deals.py) ---------------------------------------------------
     def _deals(self, kind: str, m: int) -> list[dict]:
-        """Deals of this kind running in minute m whose items are not all claimed."""
-        return [d for d in self.deals if d["kind"] == kind and d["start"] <= m < d["end"] and d["claimed"] < d["cap"]]
+        """Changes of this kind (twin/deals.py, twin/solutions.py) running in minute m: items not all
+        claimed, and the target below its stop density (KB: stop at 80% of its amber people)."""
+        return [d for d in self.deals if d["kind"] == kind and d["start"] <= m < d["end"] and d["claimed"] < d["cap"]
+                and self.crowd[self.L.venue_z[d["venue_k"]]] < d.get("stop_density", np.inf)]
 
     def _go(self, o: int, u: np.ndarray, p: np.ndarray, d: dict) -> np.ndarray:
-        """People choosing at o who hear of a "go" deal (a share `reach` of them) value its spot
-        `bonus_min` minutes of walking more; the others choose as before."""
-        if o not in d["heard_at"]:
+        """A "go" change for people choosing at o (only at nodes in `heard_at`, if given), mode:
+        bonus (a deal): a share `reach` of them value its spot `bonus_min` minutes of walking more;
+        switch (KB pull): a share `reach` change destination to the spot;
+        redirect (KB info): a share `reach` of those heading to `from_k` go to the spot instead."""
+        if d.get("heard_at") is not None and o not in d["heard_at"]:
             return p
+        k, mode = d["venue_k"], d.get("mode", "bonus")
+        if mode == "redirect":
+            q = p.copy()
+            moved = d["reach"] * p[d["from_k"]]
+            q[d["from_k"]] -= moved
+            q[k] += moved
+            return q
+        if mode == "switch":
+            if not np.isfinite(u[k]):          # the spot is where they are
+                return p
+            q = np.zeros_like(p)
+            q[k] = 1.0
+            return (1 - d["reach"]) * p + d["reach"] * q
         v = u.copy()
         v[d["venue_k"]] += d["bonus_min"] * self.util_per_walk_min
         q = np.exp(v - v.max())
@@ -349,9 +367,25 @@ class Behaviour:
         self.residual[m] = entered - left - on_links - self.stock.sum() - wait_v.sum() - self.turned.sum()
         on = np.array([net.links[c].num_pedestrians[i] + net.links[c[::-1]].num_pedestrians[i] for c in L.corridors])
         self.jammed[m] = on[dens >= JAMMED].sum()
+        o["over_amber"][:, m] = self._over_amber(people, on, queue)
         self.crowd = people / L.area
         self.crowd[L.venue_z] = (self.stock + wait_v + queue[L.venue_z]) / L.area[L.venue_z]
         self.recorded = m + 1
+
+    def _over_amber(self, people: np.ndarray, on: np.ndarray, queue: np.ndarray) -> np.ndarray:
+        """People over the amber limit per zone, judged as D-019 judges a zone (ml/hotspots.py), for
+        roll-outs (not written to the night table): the most of (a) people over amber x area on the
+        zone's walkways, summed over them, (b) people over amber x area in the zone, and (c) people
+        queuing beyond wait_amber_min minutes of service (venues: service rate; gates: scan rate)."""
+        L, p = self.L, params.load()
+        amber, wait_amber = p.density.amber, p.hotspots.wait_amber_min
+        walk = np.zeros(len(L.zid))
+        np.add.at(walk, L.corridor_zone, np.maximum(on - amber * L.corridor_area, 0))
+        zone = np.maximum(people - amber * L.area, 0)
+        waiting = np.zeros(len(L.zid))
+        waiting[L.venue_z] = np.maximum(queue[L.venue_z] - wait_amber * L.rate, 0)
+        waiting[L.gate_z] = np.maximum(queue[L.gate_z] - wait_amber * self.gate_rate, 0)
+        return np.maximum(np.maximum(walk, zone), waiting)
 
     def _walkways(self, net, m: int, i: int) -> None:
         """Per walkway and direction, for minute m (steps i-5 to i): did it hold 1 person or more at

@@ -75,3 +75,49 @@ Optional if time allows: P(amber) and SHAP reasons (M1's C8, C9) for the card's 
 - **Tests:** 12 passed (5 new, 7 night tests). Nights 1 and 101 regenerated after the change: identical to the stored tables. Two replays of one snapshot identical.
 - **Result:** measure changed from "people in zones at amber" (±15,000 people-min by chance, because a 9,000-person zone flips at 4.0/m2) to "people over the amber limit" (±1,000). Finding: a stay deal that works too well backfires (holds the crowd, lets it go into the peak), so the ranking uses the worst case over the three appeal levels.
 - **Remains:** T20 dataset, T21 evaluation, T10 cards for the demo night, organiser fixes (T07).
+
+## Roadmap R (assessment 13 Dec 03:45): dataset → forecaster → pre-event recommendations
+
+| # | Status | Task |
+|---|---|---|
+| R1 | [DONE] | M1's D-019 nights and official run from branch `data` |
+| R2 | [DONE] | Mac rebuilds of M1's nights: close, not bit-identical |
+| R4 | [DONE] | Hotspot pattern catalogue |
+| R5 | [DONE] | Effect measure on the D-019 level |
+| R6a-b, R8 | [DONE] | S01 pull, S02 info in the twin; Python matcher |
+| R9 | [DONE] | Pre-event nudge plan → `app/public/data/recommendations.json` (rule-based; not yet tested in the twin) |
+| R6c, R7 | [PENDING] | S04/S05 gates; deals as boosters |
+
+### R1 · M1's data on this Mac · [DONE] 03:45
+- **Changed:** `git archive origin/data nights runs/20261212-234738_seeds` → `~/hack-data/inbox/m1_data/`; `check_data --accept --overwrite` (old nights moved to `~/hack-data/nights_replaced_20261213-034429/`); run folder → `~/hack-data/runs/20261212-234738_seeds/`.
+- **Tests:** FORMAT PASS (102 nights, 1,744,200 rows); 325 D-019 episodes (walkways 268, gates 24, food 18, WCs 11, fun 4); test episodes per split seed [51, 33, 46, 46, 53]: the same as M1's report. `fired_alerts.csv`: 731 alerts.
+
+### R2 · Mac rebuilds of M1's nights · [DONE] 03:55
+- **Changed:** `twin/rollout.py` compares the zones file and template whatever the line endings (M1's Windows checkout hashed them with CRLF; content identical).
+- **Tests:** nights 1, 57, 101 rebuilt here: not bit-identical (first difference at minute 6, 61, 39; up to 415 / 236 / 1,876 people in one zone-minute), but 10 of 12 D-019 hotspots reappear in the same zone within 1 min with nearly the same peak; the 2 missing were borderline (4.05, 4.99).
+- **Result:** roll-out effects are measured against a Mac replay (consistent); pattern counts come from M1's nights; only hotspots that also appear in the Mac replay are tested.
+
+### R4 · Hotspot pattern catalogue · [DONE] 04:00
+- **Changed:** new `scripts/hotspot_patterns.py` → `HACK_DATA/recs/patterns.csv`, `patterns.json`, `pattern_episodes.csv` (episodes of a zone within 45 min of each other, pooled over nights, form a pattern; driver at the peak; the set ending 0-30 min before, from the public line-up).
+- **Tests:** 325 episodes, types and nights per zone equal `check_data` (Z16 63, Z27 36, Z15 34, Z23 31, Z18 20); every episode in one pattern.
+- **Result:** 26 patterns, 16 recurring (5+ nights). After the Arena headliner ends, walkways jam 18-25 min later (01:05-01:15): Berăria approach 52 nights (red), Planet walk 34, West promenade 30 (red); Gate 1 arrival rush 16 nights (red).
+
+### R5 · Effect measure on the D-019 level · [DONE] 04:10
+- **Changed:** `twin/night.py` records `over_amber` per zone and minute for roll-outs (people over 4/m2 x area on each walkway, in the zone, or queuing beyond 10 min of service; not written to the night table); `twin/rollout.py` `levels` (D-019 level, stages NaN), `measures`/`compare` on scored zones only (peak level, amber and red minutes, new hotspots).
+- **Tests:** 20 passed (rollout, night, walk_wait); new: hand-made D-019 case (stage never counts, new hotspot counted against), and over_amber > 0 only where the level is at amber or above in a real replay.
+
+### R6a-b, R8 · Matcher and S01/S02 in the twin · [DONE] 04:00 (S01/S02 not yet tried on a real hotspot)
+- **Changed:** new `twin/solutions.py` (load_kb, Site, candidates = the plan's matcher rule as in `app/src/lib/matcher.js`, targets and changes for S01 pull and S02 info as kb.csv target_rule says); `twin/night.py` `_go` modes switch (KB pull) and redirect (KB info), stop at 80% of the target's amber people.
+- **Tests:** matcher on the recurring zones (e.g. Berăria approach: S01-S04 amber, S05 red; Planet walk: S03 only); twin tests 20 passed.
+
+### R9 · Pre-event nudge plan · [DONE] 04:07
+- **Decision (user, 04:00):** quickest system for the demo; rewards that cost the festival nothing (free, sponsor- or partner-paid, revenue-positive, future revenue); hints free.
+- **Changed:** new `twin/rewards.csv` (14 rewards with cost type and messages), new `scripts/build_playbook.py`: each recurring pattern → KB measure (matcher, preferred by category), a stay reward at the stage whose set ends, a go reward at the quietest spot off the jammed route (mean level over the 100 nights), a free hint (quietest neighbouring walkway, other gate, shorter queue), a timeline. Writes `app/public/data/recommendations.json` (+ copy in `HACK_DATA/recs/`).
+- **Tests:** the dashboard's own validator (`validateRecommendations`, run with node): ok, 16 of 16 kept; Python check: every reward has a non-cost type, every clock HH:MM.
+- **Result:** 16 recommendations; top: Berăria approach red 52/100 nights at 01:13 after the Arena set: S03 + crowd photo (free) + jersey drop sold at Museum of the Planets (revenue) + hint. Rule-based; `tested_in_twin: false`.
+- **Remains:** do not run `npm run make-sample` (it overwrites the file); M3 displays the extra fields (rewards, hint, timeline, cost).
+
+### R9b · 32 recommendations: plan A and plan B per hotspot · [DONE] 04:20
+- **Decision (user):** double the recommendations. Not by adding rare patterns (1-4 nights of 100: weak), but a main plan (A) and an alternative (B) per recurring hotspot.
+- **Changed:** `twin/rewards.csv` + 6 rewards (W15-W20: arrival slot with fast-lane QR, sponsor welcome stand, sponsor refresh station, app pre-order, closing set +20 min, partner after-party discount; all free, sponsor/partner-paid or revenue). `scripts/build_playbook.py`: plan B = the next matched KB row (S05 hold for red hotspots when no other row fits), the other stay reward and the next go reward; ranks 1-16 = plans A, 17-32 = plans B (`plan`, `alternative_to_rank`).
+- **Tests:** dashboard validator (node): ok, 32 of 32 kept; every reward is free, sponsor, partner, revenue or future.

@@ -13,6 +13,7 @@ original night closely, not to the last person (see tests/test_m2_night.py).
 from __future__ import annotations
 
 import copy
+import functools
 import hashlib
 import json
 from dataclasses import dataclass
@@ -23,6 +24,8 @@ import pandas as pd
 
 import params
 from ml.data import hack_data
+from ml.hotspots import scored_zones, wait_level
+from ml.zones import load_zones
 from twin import schedule
 from twin.night import STEPS_PER_MIN, Behaviour, run_night
 from twin.schedule import N_MIN, Scenario
@@ -40,8 +43,11 @@ class _Done(Exception):
     """Stops a night once its last snapshot is taken."""
 
 
-def _sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+def _same_file(path: Path, sha: str) -> bool:
+    """Whether the file matches the 16-character sha recorded by make_nights, whatever the line
+    endings (a Windows checkout writes CRLF, so the same file hashes differently there)."""
+    text = path.read_bytes().replace(b"\r\n", b"\n")
+    return sha in {hashlib.sha256(text).hexdigest()[:16], hashlib.sha256(text.replace(b"\n", b"\r\n")).hexdigest()[:16]}
 
 
 def night_scenario(night_id: int, folder: Path | None = None) -> tuple[Scenario, pd.DataFrame, dict]:
@@ -51,7 +57,7 @@ def night_scenario(night_id: int, folder: Path | None = None) -> tuple[Scenario,
     folder = Path(folder or hack_data() / "nights")
     gen = json.loads((folder / "generation.json").read_text(encoding="utf-8"))
     zones_path = schedule.TWIN / gen["zones_file"]
-    if _sha(zones_path) != gen["zones_sha"] or _sha(schedule.TEMPLATE) != gen["template_sha"]:
+    if not (_same_file(zones_path, gen["zones_sha"]) and _same_file(schedule.TEMPLATE, gen["template_sha"])):
         raise ValueError(f"{zones_path.name} or the template changed since {folder} was made")
     n, seed = gen["nights"], gen["base_seed"] * 1_000_000 + night_id
     kind = {n + 1: "demo", n + 2: "stress"}.get(night_id, "pool")
@@ -102,32 +108,50 @@ def replay(snap: Snapshot, minutes: int, change=None, seed: int | None = None) -
     return beh
 
 
-def window(beh: Behaviour, m0: int, minutes: int) -> tuple[np.ndarray, np.ndarray]:
-    """People and density per zone (rows) and minute (columns) from m0, as in the night table."""
+@functools.lru_cache(maxsize=1)
+def _scored_ids() -> frozenset:
+    """Zone ids D-019 scores (stage zones are never hotspots), from contracts/zones.csv."""
+    return frozenset(scored_zones(load_zones()))
+
+
+def scored(beh: Behaviour) -> np.ndarray:
+    """Per zone of the twin: whether D-019 scores it."""
+    ids = _scored_ids()
+    return np.array([z in ids for z in beh.L.zid])
+
+
+def levels(beh: Behaviour, m0: int, minutes: int) -> np.ndarray:
+    """D-019 hotspot level per zone (rows) and minute (columns) from m0, as ml/hotspots.py computes
+    it from the night table; NaN for zones that are not scored."""
     m1 = min(m0 + minutes, beh.recorded)
-    people = beh.out["people"][:, m0:m1].round()
-    return people, people / beh.L.area[:, None]
+    o = beh.out
+    density = o["people"][:, m0:m1].round() / beh.L.area[:, None]
+    walk = np.maximum(o["walk_density"][:, m0:m1].round(4), density)
+    level = np.maximum(walk, wait_level(o["wait_min"][:, m0:m1].round(2)))
+    return np.where(scored(beh)[:, None], level, np.nan)
 
 
 def measures(beh: Behaviour, m0: int, minutes: int, zone_k: int) -> dict:
-    """Crowding over the replayed minutes.
-    over_pm: people over the amber limit (people - amber x area, where positive), summed over
-    every zone and minute, so a hotspot moved elsewhere still counts; over_red_pm the same over
-    the red limit; at the target zone: its own over_pm, peak density and minutes at amber or above."""
+    """Crowding over the replayed minutes, judged as D-019 does (stage zones are not scored).
+    over_pm: people over the amber limit (night.Behaviour._over_amber), summed over the scored zones
+    and minutes, so a hotspot moved elsewhere still counts; at the target zone: its own over_pm,
+    peak hotspot level, and minutes at amber or above and at red."""
     d = params.load().density
-    p, rho = window(beh, m0, minutes)
-    area = beh.L.area[:, None]
-    over, over_red = np.maximum(p - d.amber * area, 0), np.maximum(p - d.red * area, 0)
-    return {"over_pm": float(over.sum()), "over_red_pm": float(over_red.sum()), "zone_over_pm": float(over[zone_k].sum()),
-            "peak": float(rho[zone_k].max()), "amber_min": int((rho[zone_k] >= d.amber).sum()),
-            "hot_zones": set(np.flatnonzero((rho >= d.amber).any(axis=1)).tolist())}
+    m1 = min(m0 + minutes, beh.recorded)
+    level = levels(beh, m0, minutes)
+    over = beh.out["over_amber"][:, m0:m1] * scored(beh)[:, None]
+    lv = np.nan_to_num(level, nan=0.0)
+    return {"over_pm": float(over.sum()), "zone_over_pm": float(over[zone_k].sum()),
+            "peak": float(lv[zone_k].max()) if lv.shape[1] else 0.0,
+            "amber_min": int((lv[zone_k] >= d.amber).sum()), "red_min": int((lv[zone_k] >= d.red).sum()),
+            "hot_zones": set(np.flatnonzero((lv >= d.amber).any(axis=1)).tolist())}
 
 
 def compare(base: Behaviour, other: Behaviour, m0: int, minutes: int, zone_k: int) -> dict:
     """What a change did over the replayed minutes, against the replay without it (see measures).
-    new_hot: zones at amber or above with the change that were not without it."""
+    new_hot: scored zones at amber or above with the change that were not without it."""
     b, w = measures(base, m0, minutes, zone_k), measures(other, m0, minutes, zone_k)
-    out = {f"{k}_{n}": v[k] for k in ("over_pm", "over_red_pm", "zone_over_pm", "peak", "amber_min")
+    out = {f"{k}_{n}": v[k] for k in ("over_pm", "zone_over_pm", "peak", "amber_min", "red_min")
            for n, v in (("base", b), ("deal", w))}
     out["over_pm_cut"] = b["over_pm"] - w["over_pm"]
     out["new_hot"] = ",".join(base.L.zid[z] for z in sorted(w["hot_zones"] - b["hot_zones"]))

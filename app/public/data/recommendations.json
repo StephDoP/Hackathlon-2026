@@ -1,0 +1,3249 @@
+{
+  "label": "SIMULATED · AI recommendation: staff decide",
+  "source": "twin_playbook",
+  "generated_at": "2026-12-13T04:10:32+02:00",
+  "nights_analysed": 100,
+  "summary": "Pre-event nudge plans, a main plan (A) and an alternative (B), for the 16 hotspots that came back in 5 or more of 100 simulated nights: an organiser measure from the knowledge base, rewards that cost the festival nothing (free, sponsor-paid or revenue), and a free hint. SIMULATED; patterns from the twin, plans rule-based and not yet tested in the twin.",
+  "recommendations": [
+    {
+      "rank": 1,
+      "kb_id": "S03",
+      "zone_id": "Z16",
+      "zone_name": "Berăria approach",
+      "start_clock": "00:58",
+      "end_clock": "01:34",
+      "action_zone_id": "Z16",
+      "action_zone_name": "Berăria approach",
+      "pattern": {
+        "nights_with_hotspot": 52,
+        "nights_total": 100,
+        "typical_start": "01:13",
+        "typical_end": "01:22",
+        "level": "red",
+        "main_reasons": [
+          "Nibiru Arena set ends about 25 min before (87% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 52 of 100 nights Berăria approach passed red 01:13–01:22, about 25 min after the Nibiru Arena set ends. Plan A: S03 from 00:58, crowd photo from the stage after the last song and numbered NIBIRU jersey drop, sold only there for 20 minutes, and a free hint.",
+      "confidence": "high",
+      "plan": "A",
+      "pattern_id": "Z16-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:48"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:48",
+          "end_clock": "00:53",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W03",
+          "reward": "Numbered NIBIRU jersey drop, sold only there for 20 minutes",
+          "role": "go",
+          "cost_type": "revenue",
+          "cost_note": "+ merch margin: sold, not given away",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "00:50",
+          "end_clock": "01:10",
+          "cap": 150,
+          "who_acts": "merch team",
+          "organiser": "Open jersey drop #1 at Museum of the Planets at 00:50: 150 numbered jerseys, sold only there until 01:10.",
+          "attendee": "Drop #1: 150 numbered NIBIRU jerseys, only at Museum of the Planets, 00:50 to 01:10. 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Berăria approach will be busy 01:13 to 01:24: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:51",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:48",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:50",
+          "who": "merch team",
+          "action": "Open jersey drop #1 at Museum of the Planets at 00:50: 150 numbered jerseys, sold only there until 01:10.",
+          "cost_type": "revenue"
+        },
+        {
+          "clock": "00:51",
+          "who": "app team and LED screens",
+          "action": "Hint: Berăria approach will be busy 01:13 to 01:24: wait a few minutes before you set off.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:58",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "revenue"
+        ],
+        "summary": "No cost to the festival: free, revenue (+ revenue)"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 2,
+      "kb_id": "S03",
+      "zone_id": "Z15",
+      "zone_name": "West promenade",
+      "start_clock": "00:53",
+      "end_clock": "01:24",
+      "action_zone_id": "Z15",
+      "action_zone_name": "West promenade",
+      "pattern": {
+        "nights_with_hotspot": 30,
+        "nights_total": 100,
+        "typical_start": "01:08",
+        "typical_end": "01:13",
+        "level": "red",
+        "main_reasons": [
+          "Nibiru Arena set ends about 22 min before (87% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 30 of 100 nights West promenade passed red 01:08–01:13, about 22 min after the Nibiru Arena set ends. Plan A: S03 from 00:53, crowd photo from the stage after the last song and secret set by a resident DJ, and a free hint.",
+      "confidence": "high",
+      "plan": "A",
+      "pattern_id": "Z15-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:46"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:46",
+          "end_clock": "00:51",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W05",
+          "reward": "Secret set by a resident DJ",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "~0: a DJ already on the schedule",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "00:48",
+          "end_clock": "01:08",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ starts a surprise set at Museum of the Planets at 00:48; reveal it on the screens and in the app.",
+          "attendee": "Secret set at Museum of the Planets from 00:48. Keep dancing! 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "West promenade will be busy 01:08 to 01:14: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:49",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:46",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:48",
+          "who": "stage manager",
+          "action": "Resident DJ starts a surprise set at Museum of the Planets at 00:48; reveal it on the screens and in the app.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:49",
+          "who": "app team and LED screens",
+          "action": "Hint: West promenade will be busy 01:08 to 01:14: wait a few minutes before you set off.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:53",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 3,
+      "kb_id": "S03",
+      "zone_id": "Z27",
+      "zone_name": "Planet walk",
+      "start_clock": "00:50",
+      "end_clock": "01:24",
+      "action_zone_id": "Z27",
+      "action_zone_name": "Planet walk",
+      "pattern": {
+        "nights_with_hotspot": 34,
+        "nights_total": 100,
+        "typical_start": "01:05",
+        "typical_end": "01:13",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 18 min before (85% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 34 of 100 nights Planet walk passed amber 01:05–01:13, about 18 min after the Nibiru Arena set ends. Plan A: S03 from 00:50, outro DJ for 10 minutes after the set and NIBIRU quest: double stamps at a quiet spot, and a free hint.",
+      "confidence": "high",
+      "plan": "A",
+      "pattern_id": "Z27-3",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:47"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:47",
+          "end_clock": "00:57",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Nibiru Arena right after the set."
+        },
+        {
+          "id": "W07",
+          "reward": "NIBIRU quest: double stamps at a quiet spot",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "one prize draw (backstage or next year's ticket) for all players",
+          "spot_zone_id": "Z08",
+          "spot": "North food court",
+          "start_clock": "00:49",
+          "end_clock": "01:09",
+          "cap": null,
+          "who_acts": "app team",
+          "organiser": "Double quest stamps at North food court from 00:49 to 01:09.",
+          "attendee": "Double NIBIRU quest stamps at North food court until 01:09: 3 stamps = a draw for backstage. 6 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Planet walk will be busy 01:05 to 01:14: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:50",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:47",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:49",
+          "who": "app team",
+          "action": "Double quest stamps at North food court from 00:49 to 01:09.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:50",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "00:50",
+          "who": "app team and LED screens",
+          "action": "Hint: Planet walk will be busy 01:05 to 01:14: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 4,
+      "kb_id": "S04",
+      "zone_id": "Z01",
+      "zone_name": "Gate 1 · railway",
+      "start_clock": "21:27",
+      "end_clock": "23:54",
+      "action_zone_id": "Z01",
+      "action_zone_name": "Gate 1 · railway",
+      "pattern": {
+        "nights_with_hotspot": 16,
+        "nights_total": 100,
+        "typical_start": "21:57",
+        "typical_end": "23:47",
+        "level": "red",
+        "main_reasons": [
+          "Central Stage set ends about 8 min before (38% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 16 of 100 nights Gate 1 · railway passed red 21:57–23:47. Plan A: S04 from 21:27, fast lane at the other gate and presale code for next year when arriving early or via the other gate, and a free hint.",
+      "confidence": "medium",
+      "plan": "A",
+      "pattern_id": "Z01-1",
+      "category": "arrival",
+      "trigger": null,
+      "rewards": [
+        {
+          "id": "W08",
+          "reward": "Fast lane at the other gate",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "0: lane allocation",
+          "spot_zone_id": "Z02",
+          "spot": "Gate 2 · Henri Coandă",
+          "start_clock": "21:27",
+          "end_clock": "22:27",
+          "cap": null,
+          "who_acts": "security and access control",
+          "organiser": "Fast lane at Gate 2 · Henri Coandă from 21:27; announce it on the app and at the train station.",
+          "attendee": "Gate 2 · Henri Coandă has a fast lane right now: no queue. 8 min walk."
+        },
+        {
+          "id": "W09",
+          "reward": "Presale code for next year when arriving early or via the other gate",
+          "role": "go",
+          "cost_type": "future",
+          "cost_note": "discount on a future sale (marketing budget)",
+          "spot_zone_id": "Z02",
+          "spot": "Gate 2 · Henri Coandă",
+          "start_clock": "21:27",
+          "end_clock": "22:27",
+          "cap": null,
+          "who_acts": "ticketing and app team",
+          "organiser": "Send a next-year presale code to everyone who enters via Gate 2 · Henri Coandă or before 21:12.",
+          "attendee": "Enter via Gate 2 · Henri Coandă or before 21:12 and get a NIBIRU 2027 presale code."
+        }
+      ],
+      "hint": {
+        "text": "Long queue expected at Gate 1 · railway from 21:57: Gate 2 · Henri Coandă is quicker.",
+        "alt_zone_id": "Z02",
+        "push_clock": "21:27",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "21:27",
+          "who": "Security and access-control team (reserve lanes and scanners), stewards on the approach; NIBIRU app notification, if available",
+          "action": "S04: Open the reserve lanes at the busy gate (all lanes outward during egress) and steer new arrivals to the other gate",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "21:27",
+          "who": "security and access control",
+          "action": "Fast lane at Gate 2 · Henri Coandă from 21:27; announce it on the app and at the train station.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "21:27",
+          "who": "ticketing and app team",
+          "action": "Send a next-year presale code to everyone who enters via Gate 2 · Henri Coandă or before 21:12.",
+          "cost_type": "future"
+        },
+        {
+          "clock": "21:27",
+          "who": "app team and LED screens",
+          "action": "Hint: Long queue expected at Gate 1 · railway from 21:57: Gate 2 · Henri Coandă is quicker.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "future"
+        ],
+        "summary": "No cost to the festival: free, future"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 5,
+      "kb_id": "S03",
+      "zone_id": "Z16",
+      "zone_name": "Berăria approach",
+      "start_clock": "22:35",
+      "end_clock": "23:08",
+      "action_zone_id": "Z16",
+      "action_zone_name": "Berăria approach",
+      "pattern": {
+        "nights_with_hotspot": 30,
+        "nights_total": 100,
+        "typical_start": "22:50",
+        "typical_end": "22:57",
+        "level": "amber",
+        "main_reasons": [
+          "Berăria Nibiru set ends about 2 min before (50% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 30 of 100 nights Berăria approach passed amber 22:50–22:57, about 2 min after the Berăria Nibiru set ends. Plan A: S03 from 22:35, outro DJ for 10 minutes after the set and front-pit pass for the next big act, and a free hint.",
+      "confidence": "high",
+      "plan": "A",
+      "pattern_id": "Z16-1",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z05",
+        "name": "Berăria Nibiru",
+        "event": "set ends",
+        "clock": "22:48"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z05",
+          "spot": "Berăria Nibiru",
+          "start_clock": "22:48",
+          "end_clock": "22:58",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Berăria Nibiru after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Berăria Nibiru right after the set."
+        },
+        {
+          "id": "W04",
+          "reward": "Front-pit pass for the next big act",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "0: front-pit places exist anyway",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "22:50",
+          "end_clock": "23:10",
+          "cap": 300,
+          "who_acts": "stage manager",
+          "organiser": "Open front-pit check-in at Museum of the Planets from 22:50 (first 300) for the next big act.",
+          "attendee": "Want the front row for the next big act? Check in at Museum of the Planets from 22:50, first 300."
+        }
+      ],
+      "hint": {
+        "text": "Berăria approach will be busy 22:50 to 22:58: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "22:51",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:35",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:48",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Berăria Nibiru after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:50",
+          "who": "stage manager",
+          "action": "Open front-pit check-in at Museum of the Planets from 22:50 (first 300) for the next big act.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:51",
+          "who": "app team and LED screens",
+          "action": "Hint: Berăria approach will be busy 22:50 to 22:58: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 6,
+      "kb_id": "S03",
+      "zone_id": "Z23",
+      "zone_name": "Arena approach",
+      "start_clock": "00:34",
+      "end_clock": "01:04",
+      "action_zone_id": "Z23",
+      "action_zone_name": "Arena approach",
+      "pattern": {
+        "nights_with_hotspot": 21,
+        "nights_total": 100,
+        "typical_start": "00:49",
+        "typical_end": "00:53",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 5 min before (100% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 21 of 100 nights Arena approach passed amber 00:49–00:53, about 5 min after the Nibiru Arena set ends. Plan A: S03 from 00:34, outro DJ for 10 minutes after the set and sponsor sampling or charging lounge, and a free hint.",
+      "confidence": "medium",
+      "plan": "A",
+      "pattern_id": "Z23-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:44"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:44",
+          "end_clock": "00:54",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Nibiru Arena right after the set."
+        },
+        {
+          "id": "W06",
+          "reward": "Sponsor sampling or charging lounge",
+          "role": "go",
+          "cost_type": "sponsor",
+          "cost_note": "0 or income: the sponsor pays for the activation slot",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "00:46",
+          "end_clock": "01:06",
+          "cap": null,
+          "who_acts": "partnerships team and sponsor",
+          "organiser": "Sponsor activation at Museum of the Planets from 00:46 to 01:06 (sampling or phone charging), sold to the sponsor as a crowd moment.",
+          "attendee": "Free sampling and phone charging at Museum of the Planets until 01:06. 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Arena approach will be busy 00:49 to 00:54: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:47",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:34",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "00:44",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:46",
+          "who": "partnerships team and sponsor",
+          "action": "Sponsor activation at Museum of the Planets from 00:46 to 01:06 (sampling or phone charging), sold to the sponsor as a crowd moment.",
+          "cost_type": "sponsor"
+        },
+        {
+          "clock": "00:47",
+          "who": "app team and LED screens",
+          "action": "Hint: Arena approach will be busy 00:49 to 00:54: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "sponsor"
+        ],
+        "summary": "No cost to the festival: free, sponsor"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 7,
+      "kb_id": "S03",
+      "zone_id": "Z09",
+      "zone_name": "Market food court",
+      "start_clock": "00:55",
+      "end_clock": "01:25",
+      "action_zone_id": "Z09",
+      "action_zone_name": "Market food court",
+      "pattern": {
+        "nights_with_hotspot": 14,
+        "nights_total": 100,
+        "typical_start": "01:10",
+        "typical_end": "01:11",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 25 min before (73% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 14 of 100 nights Market food court passed amber 01:10–01:11, about 25 min after the Nibiru Arena set ends. Plan A: S03 from 00:55, outro DJ for 10 minutes after the set and numbered NIBIRU jersey drop, sold only there for 20 minutes, and a free hint.",
+      "confidence": "medium",
+      "plan": "A",
+      "pattern_id": "Z09-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:45"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:45",
+          "end_clock": "00:55",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Nibiru Arena right after the set."
+        },
+        {
+          "id": "W03",
+          "reward": "Numbered NIBIRU jersey drop, sold only there for 20 minutes",
+          "role": "go",
+          "cost_type": "revenue",
+          "cost_note": "+ merch margin: sold, not given away",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "00:47",
+          "end_clock": "01:07",
+          "cap": 150,
+          "who_acts": "merch team",
+          "organiser": "Open jersey drop #7 at Museum of the Planets at 00:47: 150 numbered jerseys, sold only there until 01:07.",
+          "attendee": "Drop #7: 150 numbered NIBIRU jerseys, only at Museum of the Planets, 00:47 to 01:07. 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Market food court will be busy 01:10 to 01:15: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:48",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:45",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:47",
+          "who": "merch team",
+          "action": "Open jersey drop #7 at Museum of the Planets at 00:47: 150 numbered jerseys, sold only there until 01:07.",
+          "cost_type": "revenue"
+        },
+        {
+          "clock": "00:48",
+          "who": "app team and LED screens",
+          "action": "Hint: Market food court will be busy 01:10 to 01:15: wait a few minutes before you set off.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:55",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "revenue"
+        ],
+        "summary": "No cost to the festival: free, revenue (+ revenue)"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 8,
+      "kb_id": "S03",
+      "zone_id": "Z27",
+      "zone_name": "Planet walk",
+      "start_clock": "22:48",
+      "end_clock": "23:20",
+      "action_zone_id": "Z27",
+      "action_zone_name": "Planet walk",
+      "pattern": {
+        "nights_with_hotspot": 13,
+        "nights_total": 100,
+        "typical_start": "23:03",
+        "typical_end": "23:09",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 17 min before (47% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 13 of 100 nights Planet walk passed amber 23:03–23:09, about 17 min after the Nibiru Arena set ends. Plan A: S03 from 22:48, outro DJ for 10 minutes after the set and secret set by a resident DJ, and a free hint.",
+      "confidence": "medium",
+      "plan": "A",
+      "pattern_id": "Z27-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "22:46"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "22:46",
+          "end_clock": "22:56",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Nibiru Arena right after the set."
+        },
+        {
+          "id": "W05",
+          "reward": "Secret set by a resident DJ",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "~0: a DJ already on the schedule",
+          "spot_zone_id": "Z08",
+          "spot": "North food court",
+          "start_clock": "22:48",
+          "end_clock": "23:08",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ starts a surprise set at North food court at 22:48; reveal it on the screens and in the app.",
+          "attendee": "Secret set at North food court from 22:48. Keep dancing! 6 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Planet walk will be busy 23:03 to 23:10: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "22:49",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:46",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:48",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:48",
+          "who": "stage manager",
+          "action": "Resident DJ starts a surprise set at North food court at 22:48; reveal it on the screens and in the app.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:49",
+          "who": "app team and LED screens",
+          "action": "Hint: Planet walk will be busy 23:03 to 23:10: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 9,
+      "kb_id": "S03",
+      "zone_id": "Z18",
+      "zone_name": "North promenade",
+      "start_clock": "00:36",
+      "end_clock": "01:07",
+      "action_zone_id": "Z18",
+      "action_zone_name": "North promenade",
+      "pattern": {
+        "nights_with_hotspot": 12,
+        "nights_total": 100,
+        "typical_start": "00:51",
+        "typical_end": "01:00",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 14 min before (100% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 12 of 100 nights North promenade passed amber 00:51–01:00, about 14 min after the Nibiru Arena set ends. Plan A: S03 from 00:36, outro DJ for 10 minutes after the set and NIBIRU quest: double stamps at a quiet spot, and a free hint.",
+      "confidence": "medium",
+      "plan": "A",
+      "pattern_id": "Z18-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:37"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:37",
+          "end_clock": "00:47",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Nibiru Arena right after the set."
+        },
+        {
+          "id": "W07",
+          "reward": "NIBIRU quest: double stamps at a quiet spot",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "one prize draw (backstage or next year's ticket) for all players",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "00:39",
+          "end_clock": "00:59",
+          "cap": null,
+          "who_acts": "app team",
+          "organiser": "Double quest stamps at Museum of the Planets from 00:39 to 00:59.",
+          "attendee": "Double NIBIRU quest stamps at Museum of the Planets until 00:59: 3 stamps = a draw for backstage. 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "North promenade will be busy 00:51 to 00:57: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:40",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:36",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "00:37",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:39",
+          "who": "app team",
+          "action": "Double quest stamps at Museum of the Planets from 00:39 to 00:59.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:40",
+          "who": "app team and LED screens",
+          "action": "Hint: North promenade will be busy 00:51 to 00:57: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 10,
+      "kb_id": "S03",
+      "zone_id": "Z18",
+      "zone_name": "North promenade",
+      "start_clock": "22:28",
+      "end_clock": "22:59",
+      "action_zone_id": "Z18",
+      "action_zone_name": "North promenade",
+      "pattern": {
+        "nights_with_hotspot": 11,
+        "nights_total": 100,
+        "typical_start": "22:43",
+        "typical_end": "22:47",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 12 min before (64% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 11 of 100 nights North promenade passed amber 22:43–22:47, about 12 min after the Nibiru Arena set ends. Plan A: S03 from 22:28, outro DJ for 10 minutes after the set and front-pit pass for the next big act, and a free hint.",
+      "confidence": "medium",
+      "plan": "A",
+      "pattern_id": "Z18-1",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "22:31"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "22:31",
+          "end_clock": "22:41",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Nibiru Arena right after the set."
+        },
+        {
+          "id": "W04",
+          "reward": "Front-pit pass for the next big act",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "0: front-pit places exist anyway",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "22:33",
+          "end_clock": "22:53",
+          "cap": 300,
+          "who_acts": "stage manager",
+          "organiser": "Open front-pit check-in at Museum of the Planets from 22:33 (first 300) for the next big act.",
+          "attendee": "Want the front row for the next big act? Check in at Museum of the Planets from 22:33, first 300."
+        }
+      ],
+      "hint": {
+        "text": "North promenade will be busy 22:43 to 22:49: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "22:34",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:28",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:31",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:33",
+          "who": "stage manager",
+          "action": "Open front-pit check-in at Museum of the Planets from 22:33 (first 300) for the next big act.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:34",
+          "who": "app team and LED screens",
+          "action": "Hint: North promenade will be busy 22:43 to 22:49: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 11,
+      "kb_id": "S02",
+      "zone_id": "Z10",
+      "zone_name": "WC · west",
+      "start_clock": "00:47",
+      "end_clock": "01:12",
+      "pattern": {
+        "nights_with_hotspot": 10,
+        "nights_total": 100,
+        "typical_start": "00:57",
+        "typical_end": "00:57",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 24 min before (91% of these nights)",
+          "the queue wait passes 10 min"
+        ]
+      },
+      "why": "In 10 of 100 nights WC · west passed amber 00:57–00:57, about 24 min after the Nibiru Arena set ends. Plan A: S02 from 00:47, NIBIRU quest stamp at the quiet toilet block, and a free hint.",
+      "confidence": "medium",
+      "plan": "A",
+      "pattern_id": "Z10-1",
+      "category": "queue",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:33"
+      },
+      "rewards": [
+        {
+          "id": "W11",
+          "reward": "NIBIRU quest stamp at the quiet toilet block",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "0: an app stamp",
+          "spot_zone_id": "Z11",
+          "spot": "WC · north",
+          "start_clock": "00:47",
+          "end_clock": "01:07",
+          "cap": null,
+          "who_acts": "app team",
+          "organiser": "Quest stamp at WC · north from 00:47 to 01:07.",
+          "attendee": "No queue at WC · north, and a NIBIRU quest stamp too. 8 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Queue expected at WC · west from 00:57: no queue at WC · north.",
+        "alt_zone_id": "Z11",
+        "push_clock": "00:47",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:47",
+          "who": "Bar staff and stewards; NIBIRU app notification and LED screens, if available",
+          "action": "S02: Point people to a short queue: bar staff and stewards send them to the nearest bar, food court or toilet block with a short queue",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "00:47",
+          "who": "app team",
+          "action": "Quest stamp at WC · north from 00:47 to 01:07.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:47",
+          "who": "app team and LED screens",
+          "action": "Hint: Queue expected at WC · west from 00:57: no queue at WC · north.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 12,
+      "kb_id": "S03",
+      "zone_id": "Z23",
+      "zone_name": "Arena approach",
+      "start_clock": "22:39",
+      "end_clock": "23:09",
+      "action_zone_id": "Z23",
+      "action_zone_name": "Arena approach",
+      "pattern": {
+        "nights_with_hotspot": 10,
+        "nights_total": 100,
+        "typical_start": "22:54",
+        "typical_end": "22:58",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 3 min before (100% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 10 of 100 nights Arena approach passed amber 22:54–22:58, about 3 min after the Nibiru Arena set ends. Plan A: S03 from 22:39, outro DJ for 10 minutes after the set and sponsor sampling or charging lounge, and a free hint.",
+      "confidence": "medium",
+      "plan": "A",
+      "pattern_id": "Z23-1",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "22:51"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "22:51",
+          "end_clock": "23:01",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Nibiru Arena right after the set."
+        },
+        {
+          "id": "W06",
+          "reward": "Sponsor sampling or charging lounge",
+          "role": "go",
+          "cost_type": "sponsor",
+          "cost_note": "0 or income: the sponsor pays for the activation slot",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "22:53",
+          "end_clock": "23:13",
+          "cap": null,
+          "who_acts": "partnerships team and sponsor",
+          "organiser": "Sponsor activation at Museum of the Planets from 22:53 to 23:13 (sampling or phone charging), sold to the sponsor as a crowd moment.",
+          "attendee": "Free sampling and phone charging at Museum of the Planets until 23:13. 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Arena approach will be busy 22:54 to 22:59: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "22:54",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:39",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:51",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:53",
+          "who": "partnerships team and sponsor",
+          "action": "Sponsor activation at Museum of the Planets from 22:53 to 23:13 (sampling or phone charging), sold to the sponsor as a crowd moment.",
+          "cost_type": "sponsor"
+        },
+        {
+          "clock": "22:54",
+          "who": "app team and LED screens",
+          "action": "Hint: Arena approach will be busy 22:54 to 22:59: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "sponsor"
+        ],
+        "summary": "No cost to the festival: free, sponsor"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 13,
+      "kb_id": "S03",
+      "zone_id": "Z25",
+      "zone_name": "Bar promenade",
+      "start_clock": "22:36",
+      "end_clock": "23:08",
+      "action_zone_id": "Z25",
+      "action_zone_name": "Bar promenade",
+      "pattern": {
+        "nights_with_hotspot": 10,
+        "nights_total": 100,
+        "typical_start": "22:51",
+        "typical_end": "22:58",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 4 min before (60% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 10 of 100 nights Bar promenade passed amber 22:51–22:58, about 4 min after the Nibiru Arena set ends. Plan A: S03 from 22:36, outro DJ for 10 minutes after the set and numbered NIBIRU jersey drop, sold only there for 20 minutes, and a free hint.",
+      "confidence": "medium",
+      "plan": "A",
+      "pattern_id": "Z25-1",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "22:48"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "22:48",
+          "end_clock": "22:58",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Nibiru Arena right after the set."
+        },
+        {
+          "id": "W03",
+          "reward": "Numbered NIBIRU jersey drop, sold only there for 20 minutes",
+          "role": "go",
+          "cost_type": "revenue",
+          "cost_note": "+ merch margin: sold, not given away",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "22:50",
+          "end_clock": "23:10",
+          "cap": 150,
+          "who_acts": "merch team",
+          "organiser": "Open jersey drop #13 at Museum of the Planets at 22:50: 150 numbered jerseys, sold only there until 23:10.",
+          "attendee": "Drop #13: 150 numbered NIBIRU jerseys, only at Museum of the Planets, 22:50 to 23:10. 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Bar promenade will be busy 22:51 to 22:58: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "22:51",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:36",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:48",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:50",
+          "who": "merch team",
+          "action": "Open jersey drop #13 at Museum of the Planets at 22:50: 150 numbered jerseys, sold only there until 23:10.",
+          "cost_type": "revenue"
+        },
+        {
+          "clock": "22:51",
+          "who": "app team and LED screens",
+          "action": "Hint: Bar promenade will be busy 22:51 to 22:58: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "revenue"
+        ],
+        "summary": "No cost to the festival: free, revenue (+ revenue)"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 14,
+      "kb_id": "S03",
+      "zone_id": "Z15",
+      "zone_name": "West promenade",
+      "start_clock": "22:58",
+      "end_clock": "23:28",
+      "action_zone_id": "Z15",
+      "action_zone_name": "West promenade",
+      "pattern": {
+        "nights_with_hotspot": 8,
+        "nights_total": 100,
+        "typical_start": "23:13",
+        "typical_end": "23:18",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 15 min before (38% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 8 of 100 nights West promenade passed amber 23:13–23:18, about 15 min after the Nibiru Arena set ends. Plan A: S03 from 22:58, outro DJ for 10 minutes after the set and secret set by a resident DJ, and a free hint.",
+      "confidence": "low",
+      "plan": "A",
+      "pattern_id": "Z15-1",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "22:58"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "22:58",
+          "end_clock": "23:08",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Nibiru Arena right after the set."
+        },
+        {
+          "id": "W05",
+          "reward": "Secret set by a resident DJ",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "~0: a DJ already on the schedule",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "23:00",
+          "end_clock": "23:20",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ starts a surprise set at Museum of the Planets at 23:00; reveal it on the screens and in the app.",
+          "attendee": "Secret set at Museum of the Planets from 23:00. Keep dancing! 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "West promenade will be busy 23:13 to 23:18: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "23:01",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:58",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:58",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "23:00",
+          "who": "stage manager",
+          "action": "Resident DJ starts a surprise set at Museum of the Planets at 23:00; reveal it on the screens and in the app.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "23:01",
+          "who": "app team and LED screens",
+          "action": "Hint: West promenade will be busy 23:13 to 23:18: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 15,
+      "kb_id": "S04",
+      "zone_id": "Z02",
+      "zone_name": "Gate 2 · Henri Coandă",
+      "start_clock": "22:00",
+      "end_clock": "23:43",
+      "action_zone_id": "Z02",
+      "action_zone_name": "Gate 2 · Henri Coandă",
+      "pattern": {
+        "nights_with_hotspot": 7,
+        "nights_total": 100,
+        "typical_start": "22:30",
+        "typical_end": "23:31",
+        "level": "amber",
+        "main_reasons": [
+          "Berăria Nibiru set ends about 4 min before (43% of these nights)",
+          "the queue wait passes 10 min"
+        ]
+      },
+      "why": "In 7 of 100 nights Gate 2 · Henri Coandă passed amber 22:30–23:31. Plan A: S04 from 22:00, fast lane at the other gate and presale code for next year when arriving early or via the other gate, and a free hint.",
+      "confidence": "low",
+      "plan": "A",
+      "pattern_id": "Z02-2",
+      "category": "arrival",
+      "trigger": null,
+      "rewards": [
+        {
+          "id": "W08",
+          "reward": "Fast lane at the other gate",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "0: lane allocation",
+          "spot_zone_id": "Z01",
+          "spot": "Gate 1 · railway",
+          "start_clock": "22:00",
+          "end_clock": "23:00",
+          "cap": null,
+          "who_acts": "security and access control",
+          "organiser": "Fast lane at Gate 1 · railway from 22:00; announce it on the app and at the train station.",
+          "attendee": "Gate 1 · railway has a fast lane right now: no queue. 8 min walk."
+        },
+        {
+          "id": "W09",
+          "reward": "Presale code for next year when arriving early or via the other gate",
+          "role": "go",
+          "cost_type": "future",
+          "cost_note": "discount on a future sale (marketing budget)",
+          "spot_zone_id": "Z01",
+          "spot": "Gate 1 · railway",
+          "start_clock": "22:00",
+          "end_clock": "23:00",
+          "cap": null,
+          "who_acts": "ticketing and app team",
+          "organiser": "Send a next-year presale code to everyone who enters via Gate 1 · railway or before 21:45.",
+          "attendee": "Enter via Gate 1 · railway or before 21:45 and get a NIBIRU 2027 presale code."
+        }
+      ],
+      "hint": {
+        "text": "Long queue expected at Gate 2 · Henri Coandă from 22:30: Gate 1 · railway is quicker.",
+        "alt_zone_id": "Z01",
+        "push_clock": "22:00",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:00",
+          "who": "Security and access-control team (reserve lanes and scanners), stewards on the approach; NIBIRU app notification, if available",
+          "action": "S04: Open the reserve lanes at the busy gate (all lanes outward during egress) and steer new arrivals to the other gate",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:00",
+          "who": "security and access control",
+          "action": "Fast lane at Gate 1 · railway from 22:00; announce it on the app and at the train station.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:00",
+          "who": "ticketing and app team",
+          "action": "Send a next-year presale code to everyone who enters via Gate 1 · railway or before 21:45.",
+          "cost_type": "future"
+        },
+        {
+          "clock": "22:00",
+          "who": "app team and LED screens",
+          "action": "Hint: Long queue expected at Gate 2 · Henri Coandă from 22:30: Gate 1 · railway is quicker.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "future"
+        ],
+        "summary": "No cost to the festival: free, future"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 16,
+      "kb_id": "S04",
+      "zone_id": "Z19",
+      "zone_name": "East promenade",
+      "start_clock": "02:41",
+      "end_clock": "03:26",
+      "action_zone_id": "Z19",
+      "action_zone_name": "East promenade",
+      "pattern": {
+        "nights_with_hotspot": 7,
+        "nights_total": 100,
+        "typical_start": "03:11",
+        "typical_end": "03:12",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 0 min before (100% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "In 7 of 100 nights East promenade passed amber 03:11–03:12. Plan A: S04 from 02:41, ride-partner code for leaving via the quieter gate and presale code for next year for leaving early, and a free hint.",
+      "confidence": "low",
+      "plan": "A",
+      "pattern_id": "Z19-1",
+      "category": "exit_night",
+      "trigger": null,
+      "rewards": [
+        {
+          "id": "W13",
+          "reward": "Ride-partner code for leaving via the quieter gate",
+          "role": "go",
+          "cost_type": "partner",
+          "cost_note": "0: the ride partner pays the discount (commission deal)",
+          "spot_zone_id": "Z01",
+          "spot": "Gate 1 · railway",
+          "start_clock": "02:41",
+          "end_clock": "03:11",
+          "cap": null,
+          "who_acts": "partnerships team and app team",
+          "organiser": "Ride-partner discount for leaving via Gate 1 · railway from 02:41 to 03:11.",
+          "attendee": "Heading home? Leave via Gate 1 · railway before 03:11: discount on your ride home."
+        },
+        {
+          "id": "W14",
+          "reward": "Presale code for next year for leaving early",
+          "role": "go",
+          "cost_type": "future",
+          "cost_note": "discount on a future sale (marketing budget)",
+          "spot_zone_id": "Z01",
+          "spot": "Gate 1 · railway",
+          "start_clock": "02:41",
+          "end_clock": "03:11",
+          "cap": null,
+          "who_acts": "ticketing and app team",
+          "organiser": "Presale code for everyone leaving via Gate 1 · railway between 02:41 and 03:11.",
+          "attendee": "Leave via Gate 1 · railway before 03:11 and get a NIBIRU 2027 presale code."
+        }
+      ],
+      "hint": {
+        "text": "East promenade will be packed from 03:11: leave via Gate 1 · railway, it's quicker.",
+        "alt_zone_id": "Z01",
+        "push_clock": "02:41",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "02:41",
+          "who": "Security and access-control team (reserve lanes and scanners), stewards on the approach; NIBIRU app notification, if available",
+          "action": "S04: Open the reserve lanes at the busy gate (all lanes outward during egress) and steer new arrivals to the other gate",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "02:41",
+          "who": "partnerships team and app team",
+          "action": "Ride-partner discount for leaving via Gate 1 · railway from 02:41 to 03:11.",
+          "cost_type": "partner"
+        },
+        {
+          "clock": "02:41",
+          "who": "ticketing and app team",
+          "action": "Presale code for everyone leaving via Gate 1 · railway between 02:41 and 03:11.",
+          "cost_type": "future"
+        },
+        {
+          "clock": "02:41",
+          "who": "app team and LED screens",
+          "action": "Hint: East promenade will be packed from 03:11: leave via Gate 1 · railway, it's quicker.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "future",
+          "partner"
+        ],
+        "summary": "No cost to the festival: future, partner"
+      },
+      "tested_in_twin": false
+    },
+    {
+      "rank": 17,
+      "kb_id": "S01",
+      "zone_id": "Z16",
+      "zone_name": "Berăria approach",
+      "start_clock": "00:58",
+      "end_clock": "01:34",
+      "pattern": {
+        "nights_with_hotspot": 52,
+        "nights_total": 100,
+        "typical_start": "01:13",
+        "typical_end": "01:22",
+        "level": "red",
+        "main_reasons": [
+          "Nibiru Arena set ends about 25 min before (87% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 52 of 100 nights Berăria approach passed red 01:13–01:22, about 25 min after the Nibiru Arena set ends. Plan B: S01 from 00:58, outro DJ for 10 minutes after the set and front-pit pass for the next big act, and a free hint.",
+      "confidence": "high",
+      "plan": "B",
+      "pattern_id": "Z16-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:48"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:48",
+          "end_clock": "00:58",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Nibiru Arena right after the set."
+        },
+        {
+          "id": "W04",
+          "reward": "Front-pit pass for the next big act",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "0: front-pit places exist anyway",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "00:50",
+          "end_clock": "01:10",
+          "cap": 300,
+          "who_acts": "stage manager",
+          "organiser": "Open front-pit check-in at Museum of the Planets from 00:50 (first 300) for the next big act.",
+          "attendee": "Want the front row for the next big act? Check in at Museum of the Planets from 00:50, first 300."
+        }
+      ],
+      "hint": {
+        "text": "Berăria approach will be busy 01:13 to 01:24: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:51",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:48",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:50",
+          "who": "stage manager",
+          "action": "Open front-pit check-in at Museum of the Planets from 00:50 (first 300) for the next big act.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:51",
+          "who": "app team and LED screens",
+          "action": "Hint: Berăria approach will be busy 01:13 to 01:24: wait a few minutes before you set off.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:58",
+          "who": "Stage manager and production (screen relay or standby DJ), MC; NIBIRU app notification and LED screens, if available",
+          "action": "S01: Open a second spot: relay the packed set on a screen at a quieter stage, or start a short DJ set there, announced by the MC",
+          "cost_type": "operations"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 1
+    },
+    {
+      "rank": 18,
+      "kb_id": "S04",
+      "zone_id": "Z15",
+      "zone_name": "West promenade",
+      "start_clock": "00:53",
+      "end_clock": "01:24",
+      "action_zone_id": "Z15",
+      "action_zone_name": "West promenade",
+      "pattern": {
+        "nights_with_hotspot": 30,
+        "nights_total": 100,
+        "typical_start": "01:08",
+        "typical_end": "01:13",
+        "level": "red",
+        "main_reasons": [
+          "Nibiru Arena set ends about 22 min before (87% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 30 of 100 nights West promenade passed red 01:08–01:13, about 22 min after the Nibiru Arena set ends. Plan B: S04 from 00:53, outro DJ for 10 minutes after the set and sponsor sampling or charging lounge, and a free hint.",
+      "confidence": "high",
+      "plan": "B",
+      "pattern_id": "Z15-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:46"
+      },
+      "rewards": [
+        {
+          "id": "W02",
+          "reward": "Outro DJ for 10 minutes after the set",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the resident DJ already on the schedule",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:46",
+          "end_clock": "00:56",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "attendee": "Don't rush out: a 10-min outro at Nibiru Arena right after the set."
+        },
+        {
+          "id": "W06",
+          "reward": "Sponsor sampling or charging lounge",
+          "role": "go",
+          "cost_type": "sponsor",
+          "cost_note": "0 or income: the sponsor pays for the activation slot",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "00:48",
+          "end_clock": "01:08",
+          "cap": null,
+          "who_acts": "partnerships team and sponsor",
+          "organiser": "Sponsor activation at Museum of the Planets from 00:48 to 01:08 (sampling or phone charging), sold to the sponsor as a crowd moment.",
+          "attendee": "Free sampling and phone charging at Museum of the Planets until 01:08. 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "West promenade will be busy 01:08 to 01:14: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:49",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:46",
+          "who": "stage manager",
+          "action": "Resident DJ plays a 10-min outro at Nibiru Arena after the set, so the crowd leaves in a trickle.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:48",
+          "who": "partnerships team and sponsor",
+          "action": "Sponsor activation at Museum of the Planets from 00:48 to 01:08 (sampling or phone charging), sold to the sponsor as a crowd moment.",
+          "cost_type": "sponsor"
+        },
+        {
+          "clock": "00:49",
+          "who": "app team and LED screens",
+          "action": "Hint: West promenade will be busy 01:08 to 01:14: wait a few minutes before you set off.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:53",
+          "who": "Security and access-control team (reserve lanes and scanners), stewards on the approach; NIBIRU app notification, if available",
+          "action": "S04: Open the reserve lanes at the busy gate (all lanes outward during egress) and steer new arrivals to the other gate",
+          "cost_type": "operations"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "sponsor"
+        ],
+        "summary": "No cost to the festival: free, sponsor"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 2
+    },
+    {
+      "rank": 19,
+      "kb_id": "S03",
+      "zone_id": "Z27",
+      "zone_name": "Planet walk",
+      "start_clock": "00:50",
+      "end_clock": "01:24",
+      "action_zone_id": "Z27",
+      "action_zone_name": "Planet walk",
+      "pattern": {
+        "nights_with_hotspot": 34,
+        "nights_total": 100,
+        "typical_start": "01:05",
+        "typical_end": "01:13",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 18 min before (85% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 34 of 100 nights Planet walk passed amber 01:05–01:13, about 18 min after the Nibiru Arena set ends. Plan B: S03 from 00:50, crowd photo from the stage after the last song and numbered NIBIRU jersey drop, sold only there for 20 minutes, and a free hint.",
+      "confidence": "high",
+      "plan": "B",
+      "pattern_id": "Z27-3",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:47"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:47",
+          "end_clock": "00:52",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W03",
+          "reward": "Numbered NIBIRU jersey drop, sold only there for 20 minutes",
+          "role": "go",
+          "cost_type": "revenue",
+          "cost_note": "+ merch margin: sold, not given away",
+          "spot_zone_id": "Z08",
+          "spot": "North food court",
+          "start_clock": "00:49",
+          "end_clock": "01:09",
+          "cap": 150,
+          "who_acts": "merch team",
+          "organiser": "Open jersey drop #19 at North food court at 00:49: 150 numbered jerseys, sold only there until 01:09.",
+          "attendee": "Drop #19: 150 numbered NIBIRU jerseys, only at North food court, 00:49 to 01:09. 6 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Planet walk will be busy 01:05 to 01:14: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:50",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:47",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:49",
+          "who": "merch team",
+          "action": "Open jersey drop #19 at North food court at 00:49: 150 numbered jerseys, sold only there until 01:09.",
+          "cost_type": "revenue"
+        },
+        {
+          "clock": "00:50",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "00:50",
+          "who": "app team and LED screens",
+          "action": "Hint: Planet walk will be busy 01:05 to 01:14: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "revenue"
+        ],
+        "summary": "No cost to the festival: free, revenue (+ revenue)"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 3
+    },
+    {
+      "rank": 20,
+      "kb_id": "S03",
+      "zone_id": "Z01",
+      "zone_name": "Gate 1 · railway",
+      "start_clock": "21:27",
+      "end_clock": "23:54",
+      "action_zone_id": "Z01",
+      "action_zone_name": "Gate 1 · railway",
+      "pattern": {
+        "nights_with_hotspot": 16,
+        "nights_total": 100,
+        "typical_start": "21:57",
+        "typical_end": "23:47",
+        "level": "red",
+        "main_reasons": [
+          "Central Stage set ends about 8 min before (38% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 16 of 100 nights Gate 1 · railway passed red 21:57–23:47. Plan B: S03 from 21:27, arrival slot in the app the day before, with a fast-lane QR for that slot and sponsor welcome stand at the quieter gate, and a free hint.",
+      "confidence": "medium",
+      "plan": "B",
+      "pattern_id": "Z01-1",
+      "category": "arrival",
+      "trigger": null,
+      "rewards": [
+        {
+          "id": "W15",
+          "reward": "Arrival slot in the app the day before, with a fast-lane QR for that slot",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "0: a push notification and lane allocation",
+          "spot_zone_id": "Z02",
+          "spot": "Gate 2 · Henri Coandă",
+          "start_clock": "21:27",
+          "end_clock": "22:27",
+          "cap": null,
+          "who_acts": "app team and access control",
+          "organiser": "Push arrival slots the day before; fast-lane QR at Gate 2 · Henri Coandă for slots before 21:12.",
+          "attendee": "Pick your arrival slot: come before 21:12 or via Gate 2 · Henri Coandă and skip the queue with your fast-lane QR."
+        },
+        {
+          "id": "W16",
+          "reward": "Sponsor welcome stand at the quieter gate",
+          "role": "go",
+          "cost_type": "sponsor",
+          "cost_note": "0 or income: the sponsor pays for the entrance slot",
+          "spot_zone_id": "Z02",
+          "spot": "Gate 2 · Henri Coandă",
+          "start_clock": "21:27",
+          "end_clock": "22:27",
+          "cap": null,
+          "who_acts": "partnerships team and sponsor",
+          "organiser": "Sponsor welcome stand at Gate 2 · Henri Coandă from 21:27 (sampling at entry), sold as an entrance slot.",
+          "attendee": "Welcome gift at Gate 2 · Henri Coandă from 21:27: free sample when you enter there. 8 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Long queue expected at Gate 1 · railway from 21:57: Gate 2 · Henri Coandă is quicker.",
+        "alt_zone_id": "Z02",
+        "push_clock": "21:27",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "21:27",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "21:27",
+          "who": "app team and access control",
+          "action": "Push arrival slots the day before; fast-lane QR at Gate 2 · Henri Coandă for slots before 21:12.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "21:27",
+          "who": "partnerships team and sponsor",
+          "action": "Sponsor welcome stand at Gate 2 · Henri Coandă from 21:27 (sampling at entry), sold as an entrance slot.",
+          "cost_type": "sponsor"
+        },
+        {
+          "clock": "21:27",
+          "who": "app team and LED screens",
+          "action": "Hint: Long queue expected at Gate 1 · railway from 21:57: Gate 2 · Henri Coandă is quicker.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "sponsor"
+        ],
+        "summary": "No cost to the festival: free, sponsor"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 4
+    },
+    {
+      "rank": 21,
+      "kb_id": "S01",
+      "zone_id": "Z16",
+      "zone_name": "Berăria approach",
+      "start_clock": "22:35",
+      "end_clock": "23:08",
+      "pattern": {
+        "nights_with_hotspot": 30,
+        "nights_total": 100,
+        "typical_start": "22:50",
+        "typical_end": "22:57",
+        "level": "amber",
+        "main_reasons": [
+          "Berăria Nibiru set ends about 2 min before (50% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 30 of 100 nights Berăria approach passed amber 22:50–22:57, about 2 min after the Berăria Nibiru set ends. Plan B: S01 from 22:35, crowd photo from the stage after the last song and secret set by a resident DJ, and a free hint.",
+      "confidence": "high",
+      "plan": "B",
+      "pattern_id": "Z16-1",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z05",
+        "name": "Berăria Nibiru",
+        "event": "set ends",
+        "clock": "22:48"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z05",
+          "spot": "Berăria Nibiru",
+          "start_clock": "22:48",
+          "end_clock": "22:53",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Berăria Nibiru for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W05",
+          "reward": "Secret set by a resident DJ",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "~0: a DJ already on the schedule",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "22:50",
+          "end_clock": "23:10",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ starts a surprise set at Museum of the Planets at 22:50; reveal it on the screens and in the app.",
+          "attendee": "Secret set at Museum of the Planets from 22:50. Keep dancing! 4 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Berăria approach will be busy 22:50 to 22:58: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "22:51",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:35",
+          "who": "Stage manager and production (screen relay or standby DJ), MC; NIBIRU app notification and LED screens, if available",
+          "action": "S01: Open a second spot: relay the packed set on a screen at a quieter stage, or start a short DJ set there, announced by the MC",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:48",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Berăria Nibiru for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:50",
+          "who": "stage manager",
+          "action": "Resident DJ starts a surprise set at Museum of the Planets at 22:50; reveal it on the screens and in the app.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:51",
+          "who": "app team and LED screens",
+          "action": "Hint: Berăria approach will be busy 22:50 to 22:58: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 5
+    },
+    {
+      "rank": 22,
+      "kb_id": "S01",
+      "zone_id": "Z23",
+      "zone_name": "Arena approach",
+      "start_clock": "00:34",
+      "end_clock": "01:04",
+      "pattern": {
+        "nights_with_hotspot": 21,
+        "nights_total": 100,
+        "typical_start": "00:49",
+        "typical_end": "00:53",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 5 min before (100% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 21 of 100 nights Arena approach passed amber 00:49–00:53, about 5 min after the Nibiru Arena set ends. Plan B: S01 from 00:34, crowd photo from the stage after the last song and NIBIRU quest: double stamps at a quiet spot, and a free hint.",
+      "confidence": "medium",
+      "plan": "B",
+      "pattern_id": "Z23-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:44"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:44",
+          "end_clock": "00:49",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W07",
+          "reward": "NIBIRU quest: double stamps at a quiet spot",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "one prize draw (backstage or next year's ticket) for all players",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "00:46",
+          "end_clock": "01:06",
+          "cap": null,
+          "who_acts": "app team",
+          "organiser": "Double quest stamps at Museum of the Planets from 00:46 to 01:06.",
+          "attendee": "Double NIBIRU quest stamps at Museum of the Planets until 01:06: 3 stamps = a draw for backstage. 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Arena approach will be busy 00:49 to 00:54: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:47",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:34",
+          "who": "Stage manager and production (screen relay or standby DJ), MC; NIBIRU app notification and LED screens, if available",
+          "action": "S01: Open a second spot: relay the packed set on a screen at a quieter stage, or start a short DJ set there, announced by the MC",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "00:44",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:46",
+          "who": "app team",
+          "action": "Double quest stamps at Museum of the Planets from 00:46 to 01:06.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:47",
+          "who": "app team and LED screens",
+          "action": "Hint: Arena approach will be busy 00:49 to 00:54: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 6
+    },
+    {
+      "rank": 23,
+      "kb_id": "S02",
+      "zone_id": "Z09",
+      "zone_name": "Market food court",
+      "start_clock": "00:55",
+      "end_clock": "01:25",
+      "pattern": {
+        "nights_with_hotspot": 14,
+        "nights_total": 100,
+        "typical_start": "01:10",
+        "typical_end": "01:11",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 25 min before (73% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 14 of 100 nights Market food court passed amber 01:10–01:11, about 25 min after the Nibiru Arena set ends. Plan B: S02 from 00:55, crowd photo from the stage after the last song and front-pit pass for the next big act, and a free hint.",
+      "confidence": "medium",
+      "plan": "B",
+      "pattern_id": "Z09-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:45"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:45",
+          "end_clock": "00:50",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W04",
+          "reward": "Front-pit pass for the next big act",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "0: front-pit places exist anyway",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "00:47",
+          "end_clock": "01:07",
+          "cap": 300,
+          "who_acts": "stage manager",
+          "organiser": "Open front-pit check-in at Museum of the Planets from 00:47 (first 300) for the next big act.",
+          "attendee": "Want the front row for the next big act? Check in at Museum of the Planets from 00:47, first 300."
+        }
+      ],
+      "hint": {
+        "text": "Market food court will be busy 01:10 to 01:15: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:48",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:45",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:47",
+          "who": "stage manager",
+          "action": "Open front-pit check-in at Museum of the Planets from 00:47 (first 300) for the next big act.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:48",
+          "who": "app team and LED screens",
+          "action": "Hint: Market food court will be busy 01:10 to 01:15: wait a few minutes before you set off.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:55",
+          "who": "Bar staff and stewards; NIBIRU app notification and LED screens, if available",
+          "action": "S02: Point people to a short queue: bar staff and stewards send them to the nearest bar, food court or toilet block with a short queue",
+          "cost_type": "operations"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 7
+    },
+    {
+      "rank": 24,
+      "kb_id": "S03",
+      "zone_id": "Z27",
+      "zone_name": "Planet walk",
+      "start_clock": "22:48",
+      "end_clock": "23:20",
+      "action_zone_id": "Z27",
+      "action_zone_name": "Planet walk",
+      "pattern": {
+        "nights_with_hotspot": 13,
+        "nights_total": 100,
+        "typical_start": "23:03",
+        "typical_end": "23:09",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 17 min before (47% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 13 of 100 nights Planet walk passed amber 23:03–23:09, about 17 min after the Nibiru Arena set ends. Plan B: S03 from 22:48, crowd photo from the stage after the last song and sponsor sampling or charging lounge, and a free hint.",
+      "confidence": "medium",
+      "plan": "B",
+      "pattern_id": "Z27-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "22:46"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "22:46",
+          "end_clock": "22:51",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W06",
+          "reward": "Sponsor sampling or charging lounge",
+          "role": "go",
+          "cost_type": "sponsor",
+          "cost_note": "0 or income: the sponsor pays for the activation slot",
+          "spot_zone_id": "Z08",
+          "spot": "North food court",
+          "start_clock": "22:48",
+          "end_clock": "23:08",
+          "cap": null,
+          "who_acts": "partnerships team and sponsor",
+          "organiser": "Sponsor activation at North food court from 22:48 to 23:08 (sampling or phone charging), sold to the sponsor as a crowd moment.",
+          "attendee": "Free sampling and phone charging at North food court until 23:08. 6 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Planet walk will be busy 23:03 to 23:10: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "22:49",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:46",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:48",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:48",
+          "who": "partnerships team and sponsor",
+          "action": "Sponsor activation at North food court from 22:48 to 23:08 (sampling or phone charging), sold to the sponsor as a crowd moment.",
+          "cost_type": "sponsor"
+        },
+        {
+          "clock": "22:49",
+          "who": "app team and LED screens",
+          "action": "Hint: Planet walk will be busy 23:03 to 23:10: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "sponsor"
+        ],
+        "summary": "No cost to the festival: free, sponsor"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 8
+    },
+    {
+      "rank": 25,
+      "kb_id": "S01",
+      "zone_id": "Z18",
+      "zone_name": "North promenade",
+      "start_clock": "00:36",
+      "end_clock": "01:07",
+      "pattern": {
+        "nights_with_hotspot": 12,
+        "nights_total": 100,
+        "typical_start": "00:51",
+        "typical_end": "01:00",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 14 min before (100% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 12 of 100 nights North promenade passed amber 00:51–01:00, about 14 min after the Nibiru Arena set ends. Plan B: S01 from 00:36, crowd photo from the stage after the last song and numbered NIBIRU jersey drop, sold only there for 20 minutes, and a free hint.",
+      "confidence": "medium",
+      "plan": "B",
+      "pattern_id": "Z18-2",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:37"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "00:37",
+          "end_clock": "00:42",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W03",
+          "reward": "Numbered NIBIRU jersey drop, sold only there for 20 minutes",
+          "role": "go",
+          "cost_type": "revenue",
+          "cost_note": "+ merch margin: sold, not given away",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "00:39",
+          "end_clock": "00:59",
+          "cap": 150,
+          "who_acts": "merch team",
+          "organiser": "Open jersey drop #25 at Museum of the Planets at 00:39: 150 numbered jerseys, sold only there until 00:59.",
+          "attendee": "Drop #25: 150 numbered NIBIRU jerseys, only at Museum of the Planets, 00:39 to 00:59. 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "North promenade will be busy 00:51 to 00:57: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "00:40",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:36",
+          "who": "Stage manager and production (screen relay or standby DJ), MC; NIBIRU app notification and LED screens, if available",
+          "action": "S01: Open a second spot: relay the packed set on a screen at a quieter stage, or start a short DJ set there, announced by the MC",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "00:37",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "00:39",
+          "who": "merch team",
+          "action": "Open jersey drop #25 at Museum of the Planets at 00:39: 150 numbered jerseys, sold only there until 00:59.",
+          "cost_type": "revenue"
+        },
+        {
+          "clock": "00:40",
+          "who": "app team and LED screens",
+          "action": "Hint: North promenade will be busy 00:51 to 00:57: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "revenue"
+        ],
+        "summary": "No cost to the festival: free, revenue (+ revenue)"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 9
+    },
+    {
+      "rank": 26,
+      "kb_id": "S01",
+      "zone_id": "Z18",
+      "zone_name": "North promenade",
+      "start_clock": "22:28",
+      "end_clock": "22:59",
+      "pattern": {
+        "nights_with_hotspot": 11,
+        "nights_total": 100,
+        "typical_start": "22:43",
+        "typical_end": "22:47",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 12 min before (64% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 11 of 100 nights North promenade passed amber 22:43–22:47, about 12 min after the Nibiru Arena set ends. Plan B: S01 from 22:28, crowd photo from the stage after the last song and secret set by a resident DJ, and a free hint.",
+      "confidence": "medium",
+      "plan": "B",
+      "pattern_id": "Z18-1",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "22:31"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "22:31",
+          "end_clock": "22:36",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W05",
+          "reward": "Secret set by a resident DJ",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "~0: a DJ already on the schedule",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "22:33",
+          "end_clock": "22:53",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Resident DJ starts a surprise set at Museum of the Planets at 22:33; reveal it on the screens and in the app.",
+          "attendee": "Secret set at Museum of the Planets from 22:33. Keep dancing! 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "North promenade will be busy 22:43 to 22:49: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "22:34",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:28",
+          "who": "Stage manager and production (screen relay or standby DJ), MC; NIBIRU app notification and LED screens, if available",
+          "action": "S01: Open a second spot: relay the packed set on a screen at a quieter stage, or start a short DJ set there, announced by the MC",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:31",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:33",
+          "who": "stage manager",
+          "action": "Resident DJ starts a surprise set at Museum of the Planets at 22:33; reveal it on the screens and in the app.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:34",
+          "who": "app team and LED screens",
+          "action": "Hint: North promenade will be busy 22:43 to 22:49: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 10
+    },
+    {
+      "rank": 27,
+      "kb_id": "S03",
+      "zone_id": "Z10",
+      "zone_name": "WC · west",
+      "start_clock": "00:47",
+      "end_clock": "01:12",
+      "action_zone_id": "Z10",
+      "action_zone_name": "WC · west",
+      "pattern": {
+        "nights_with_hotspot": 10,
+        "nights_total": 100,
+        "typical_start": "00:57",
+        "typical_end": "00:57",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 24 min before (91% of these nights)",
+          "the queue wait passes 10 min"
+        ]
+      },
+      "why": "Alternative plan. In 10 of 100 nights WC · west passed amber 00:57–00:57, about 24 min after the Nibiru Arena set ends. Plan B: S03 from 00:47, sponsor refresh station next to the quieter toilet block, and a free hint.",
+      "confidence": "medium",
+      "plan": "B",
+      "pattern_id": "Z10-1",
+      "category": "queue",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "00:33"
+      },
+      "rewards": [
+        {
+          "id": "W17",
+          "reward": "Sponsor refresh station next to the quieter toilet block",
+          "role": "go",
+          "cost_type": "sponsor",
+          "cost_note": "0 or income: the sponsor pays for the slot",
+          "spot_zone_id": "Z11",
+          "spot": "WC · north",
+          "start_clock": "00:47",
+          "end_clock": "01:07",
+          "cap": null,
+          "who_acts": "partnerships team and sponsor",
+          "organiser": "Sponsor refresh station at WC · north from 00:47 to 01:07.",
+          "attendee": "No queue at WC · north, and a free refresh station next to it until 01:07. 8 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Queue expected at WC · west from 00:57: no queue at WC · north.",
+        "alt_zone_id": "Z11",
+        "push_clock": "00:47",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "00:47",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "00:47",
+          "who": "partnerships team and sponsor",
+          "action": "Sponsor refresh station at WC · north from 00:47 to 01:07.",
+          "cost_type": "sponsor"
+        },
+        {
+          "clock": "00:47",
+          "who": "app team and LED screens",
+          "action": "Hint: Queue expected at WC · west from 00:57: no queue at WC · north.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "sponsor"
+        ],
+        "summary": "No cost to the festival: sponsor"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 11
+    },
+    {
+      "rank": 28,
+      "kb_id": "S01",
+      "zone_id": "Z23",
+      "zone_name": "Arena approach",
+      "start_clock": "22:39",
+      "end_clock": "23:09",
+      "pattern": {
+        "nights_with_hotspot": 10,
+        "nights_total": 100,
+        "typical_start": "22:54",
+        "typical_end": "22:58",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 3 min before (100% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 10 of 100 nights Arena approach passed amber 22:54–22:58, about 3 min after the Nibiru Arena set ends. Plan B: S01 from 22:39, crowd photo from the stage after the last song and NIBIRU quest: double stamps at a quiet spot, and a free hint.",
+      "confidence": "medium",
+      "plan": "B",
+      "pattern_id": "Z23-1",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "22:51"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "22:51",
+          "end_clock": "22:56",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W07",
+          "reward": "NIBIRU quest: double stamps at a quiet spot",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "one prize draw (backstage or next year's ticket) for all players",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "22:53",
+          "end_clock": "23:13",
+          "cap": null,
+          "who_acts": "app team",
+          "organiser": "Double quest stamps at Museum of the Planets from 22:53 to 23:13.",
+          "attendee": "Double NIBIRU quest stamps at Museum of the Planets until 23:13: 3 stamps = a draw for backstage. 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Arena approach will be busy 22:54 to 22:59: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "22:54",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:39",
+          "who": "Stage manager and production (screen relay or standby DJ), MC; NIBIRU app notification and LED screens, if available",
+          "action": "S01: Open a second spot: relay the packed set on a screen at a quieter stage, or start a short DJ set there, announced by the MC",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:51",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:53",
+          "who": "app team",
+          "action": "Double quest stamps at Museum of the Planets from 22:53 to 23:13.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:54",
+          "who": "app team and LED screens",
+          "action": "Hint: Arena approach will be busy 22:54 to 22:59: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 12
+    },
+    {
+      "rank": 29,
+      "kb_id": "S03",
+      "zone_id": "Z25",
+      "zone_name": "Bar promenade",
+      "start_clock": "22:36",
+      "end_clock": "23:08",
+      "action_zone_id": "Z25",
+      "action_zone_name": "Bar promenade",
+      "pattern": {
+        "nights_with_hotspot": 10,
+        "nights_total": 100,
+        "typical_start": "22:51",
+        "typical_end": "22:58",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 4 min before (60% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 10 of 100 nights Bar promenade passed amber 22:51–22:58, about 4 min after the Nibiru Arena set ends. Plan B: S03 from 22:36, crowd photo from the stage after the last song and front-pit pass for the next big act, and a free hint.",
+      "confidence": "medium",
+      "plan": "B",
+      "pattern_id": "Z25-1",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "22:48"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "22:48",
+          "end_clock": "22:53",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W04",
+          "reward": "Front-pit pass for the next big act",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "0: front-pit places exist anyway",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "22:50",
+          "end_clock": "23:10",
+          "cap": 300,
+          "who_acts": "stage manager",
+          "organiser": "Open front-pit check-in at Museum of the Planets from 22:50 (first 300) for the next big act.",
+          "attendee": "Want the front row for the next big act? Check in at Museum of the Planets from 22:50, first 300."
+        }
+      ],
+      "hint": {
+        "text": "Bar promenade will be busy 22:51 to 22:58: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "22:51",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:36",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:48",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:50",
+          "who": "stage manager",
+          "action": "Open front-pit check-in at Museum of the Planets from 22:50 (first 300) for the next big act.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:51",
+          "who": "app team and LED screens",
+          "action": "Hint: Bar promenade will be busy 22:51 to 22:58: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free"
+        ],
+        "summary": "No cost to the festival: free"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 13
+    },
+    {
+      "rank": 30,
+      "kb_id": "S04",
+      "zone_id": "Z15",
+      "zone_name": "West promenade",
+      "start_clock": "22:58",
+      "end_clock": "23:28",
+      "action_zone_id": "Z15",
+      "action_zone_name": "West promenade",
+      "pattern": {
+        "nights_with_hotspot": 8,
+        "nights_total": 100,
+        "typical_start": "23:13",
+        "typical_end": "23:18",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 15 min before (38% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 8 of 100 nights West promenade passed amber 23:13–23:18, about 15 min after the Nibiru Arena set ends. Plan B: S04 from 22:58, crowd photo from the stage after the last song and sponsor sampling or charging lounge, and a free hint.",
+      "confidence": "low",
+      "plan": "B",
+      "pattern_id": "Z15-1",
+      "category": "exit_wave",
+      "trigger": {
+        "zone_id": "Z03",
+        "name": "Nibiru Arena",
+        "event": "set ends",
+        "clock": "22:58"
+      },
+      "rewards": [
+        {
+          "id": "W01",
+          "reward": "Crowd photo from the stage after the last song",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "0: the act and the camera crew are already there",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "22:58",
+          "end_clock": "23:03",
+          "cap": null,
+          "who_acts": "stage manager and MC",
+          "organiser": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "attendee": "Stay for the crowd photo! It goes on the big screen and in the NIBIRU app."
+        },
+        {
+          "id": "W06",
+          "reward": "Sponsor sampling or charging lounge",
+          "role": "go",
+          "cost_type": "sponsor",
+          "cost_note": "0 or income: the sponsor pays for the activation slot",
+          "spot_zone_id": "Z13",
+          "spot": "Museum of the Planets",
+          "start_clock": "23:00",
+          "end_clock": "23:20",
+          "cap": null,
+          "who_acts": "partnerships team and sponsor",
+          "organiser": "Sponsor activation at Museum of the Planets from 23:00 to 23:20 (sampling or phone charging), sold to the sponsor as a crowd moment.",
+          "attendee": "Free sampling and phone charging at Museum of the Planets until 23:20. 5 min walk."
+        }
+      ],
+      "hint": {
+        "text": "West promenade will be busy 23:13 to 23:18: wait a few minutes before you set off.",
+        "alt_zone_id": null,
+        "push_clock": "23:01",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:58",
+          "who": "Security and access-control team (reserve lanes and scanners), stewards on the approach; NIBIRU app notification, if available",
+          "action": "S04: Open the reserve lanes at the busy gate (all lanes outward during egress) and steer new arrivals to the other gate",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:58",
+          "who": "stage manager and MC",
+          "action": "Ask the act at Nibiru Arena for a crowd photo right after the last song (on the big screen, tag yourself in the app).",
+          "cost_type": "free"
+        },
+        {
+          "clock": "23:00",
+          "who": "partnerships team and sponsor",
+          "action": "Sponsor activation at Museum of the Planets from 23:00 to 23:20 (sampling or phone charging), sold to the sponsor as a crowd moment.",
+          "cost_type": "sponsor"
+        },
+        {
+          "clock": "23:01",
+          "who": "app team and LED screens",
+          "action": "Hint: West promenade will be busy 23:13 to 23:18: wait a few minutes before you set off.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "sponsor"
+        ],
+        "summary": "No cost to the festival: free, sponsor"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 14
+    },
+    {
+      "rank": 31,
+      "kb_id": "S03",
+      "zone_id": "Z02",
+      "zone_name": "Gate 2 · Henri Coandă",
+      "start_clock": "22:00",
+      "end_clock": "23:43",
+      "action_zone_id": "Z02",
+      "action_zone_name": "Gate 2 · Henri Coandă",
+      "pattern": {
+        "nights_with_hotspot": 7,
+        "nights_total": 100,
+        "typical_start": "22:30",
+        "typical_end": "23:31",
+        "level": "amber",
+        "main_reasons": [
+          "Berăria Nibiru set ends about 4 min before (43% of these nights)",
+          "the queue wait passes 10 min"
+        ]
+      },
+      "why": "Alternative plan. In 7 of 100 nights Gate 2 · Henri Coandă passed amber 22:30–23:31. Plan B: S03 from 22:00, arrival slot in the app the day before, with a fast-lane QR for that slot and sponsor welcome stand at the quieter gate, and a free hint.",
+      "confidence": "low",
+      "plan": "B",
+      "pattern_id": "Z02-2",
+      "category": "arrival",
+      "trigger": null,
+      "rewards": [
+        {
+          "id": "W15",
+          "reward": "Arrival slot in the app the day before, with a fast-lane QR for that slot",
+          "role": "go",
+          "cost_type": "free",
+          "cost_note": "0: a push notification and lane allocation",
+          "spot_zone_id": "Z01",
+          "spot": "Gate 1 · railway",
+          "start_clock": "22:00",
+          "end_clock": "23:00",
+          "cap": null,
+          "who_acts": "app team and access control",
+          "organiser": "Push arrival slots the day before; fast-lane QR at Gate 1 · railway for slots before 21:45.",
+          "attendee": "Pick your arrival slot: come before 21:45 or via Gate 1 · railway and skip the queue with your fast-lane QR."
+        },
+        {
+          "id": "W16",
+          "reward": "Sponsor welcome stand at the quieter gate",
+          "role": "go",
+          "cost_type": "sponsor",
+          "cost_note": "0 or income: the sponsor pays for the entrance slot",
+          "spot_zone_id": "Z01",
+          "spot": "Gate 1 · railway",
+          "start_clock": "22:00",
+          "end_clock": "23:00",
+          "cap": null,
+          "who_acts": "partnerships team and sponsor",
+          "organiser": "Sponsor welcome stand at Gate 1 · railway from 22:00 (sampling at entry), sold as an entrance slot.",
+          "attendee": "Welcome gift at Gate 1 · railway from 22:00: free sample when you enter there. 8 min walk."
+        }
+      ],
+      "hint": {
+        "text": "Long queue expected at Gate 2 · Henri Coandă from 22:30: Gate 1 · railway is quicker.",
+        "alt_zone_id": "Z01",
+        "push_clock": "22:00",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "22:00",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "22:00",
+          "who": "app team and access control",
+          "action": "Push arrival slots the day before; fast-lane QR at Gate 1 · railway for slots before 21:45.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "22:00",
+          "who": "partnerships team and sponsor",
+          "action": "Sponsor welcome stand at Gate 1 · railway from 22:00 (sampling at entry), sold as an entrance slot.",
+          "cost_type": "sponsor"
+        },
+        {
+          "clock": "22:00",
+          "who": "app team and LED screens",
+          "action": "Hint: Long queue expected at Gate 2 · Henri Coandă from 22:30: Gate 1 · railway is quicker.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "sponsor"
+        ],
+        "summary": "No cost to the festival: free, sponsor"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 15
+    },
+    {
+      "rank": 32,
+      "kb_id": "S03",
+      "zone_id": "Z19",
+      "zone_name": "East promenade",
+      "start_clock": "02:41",
+      "end_clock": "03:26",
+      "action_zone_id": "Z19",
+      "action_zone_name": "East promenade",
+      "pattern": {
+        "nights_with_hotspot": 7,
+        "nights_total": 100,
+        "typical_start": "03:11",
+        "typical_end": "03:12",
+        "level": "amber",
+        "main_reasons": [
+          "Nibiru Arena set ends about 0 min before (100% of these nights)",
+          "one walkway in the zone fills up"
+        ]
+      },
+      "why": "Alternative plan. In 7 of 100 nights East promenade passed amber 03:11–03:12. Plan B: S03 from 02:41, closing set extended by 20 minutes so people leave in waves and after-party discount at a partner club in the city, and a free hint.",
+      "confidence": "low",
+      "plan": "B",
+      "pattern_id": "Z19-1",
+      "category": "exit_night",
+      "trigger": null,
+      "rewards": [
+        {
+          "id": "W19",
+          "reward": "Closing set extended by 20 minutes so people leave in waves",
+          "role": "stay",
+          "cost_type": "free",
+          "cost_note": "~0: the closing DJ is already on stage",
+          "spot_zone_id": "Z03",
+          "spot": "Nibiru Arena",
+          "start_clock": "02:41",
+          "end_clock": "03:01",
+          "cap": null,
+          "who_acts": "stage manager",
+          "organiser": "Closing DJ plays 20 more minutes at Nibiru Arena, so the exit comes in waves.",
+          "attendee": "Not ready to go? The closing set runs 20 more minutes at Nibiru Arena."
+        },
+        {
+          "id": "W20",
+          "reward": "After-party discount at a partner club in the city",
+          "role": "go",
+          "cost_type": "partner",
+          "cost_note": "0: the partner club pays the discount",
+          "spot_zone_id": "Z01",
+          "spot": "Gate 1 · railway",
+          "start_clock": "02:41",
+          "end_clock": "03:11",
+          "cap": null,
+          "who_acts": "partnerships team and app team",
+          "organiser": "Partner after-party discount for everyone leaving via Gate 1 · railway from 02:41 to 03:11.",
+          "attendee": "After-party? Leave via Gate 1 · railway before 03:11: discount at our partner club in town."
+        }
+      ],
+      "hint": {
+        "text": "East promenade will be packed from 03:11: leave via Gate 1 · railway, it's quicker.",
+        "alt_zone_id": "Z01",
+        "push_clock": "02:41",
+        "cost_type": "free"
+      },
+      "timeline": [
+        {
+          "clock": "02:41",
+          "who": "Stewards (a supervisor moves nearby stewards, with barrier tape and signs)",
+          "action": "S03: Stewards keep the walkway moving: one-way flow on its busiest link, standing groups and queues moved off the path",
+          "cost_type": "operations"
+        },
+        {
+          "clock": "02:41",
+          "who": "stage manager",
+          "action": "Closing DJ plays 20 more minutes at Nibiru Arena, so the exit comes in waves.",
+          "cost_type": "free"
+        },
+        {
+          "clock": "02:41",
+          "who": "partnerships team and app team",
+          "action": "Partner after-party discount for everyone leaving via Gate 1 · railway from 02:41 to 03:11.",
+          "cost_type": "partner"
+        },
+        {
+          "clock": "02:41",
+          "who": "app team and LED screens",
+          "action": "Hint: East promenade will be packed from 03:11: leave via Gate 1 · railway, it's quicker.",
+          "cost_type": "free"
+        }
+      ],
+      "cost": {
+        "types": [
+          "free",
+          "partner"
+        ],
+        "summary": "No cost to the festival: free, partner"
+      },
+      "tested_in_twin": false,
+      "alternative_to_rank": 16
+    }
+  ]
+}

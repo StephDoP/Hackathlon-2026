@@ -65,22 +65,35 @@ def test_a_stay_deal_lowers_the_chance_of_leaving():
     assert Behaviour._stay(beh, p, {**d, "reach": 0.0})[0] == pytest.approx(0.12)
 
 
-def test_people_over_the_amber_limit():
-    """Moving 300 people out of a zone over amber cuts over_pm by 300 a minute; a zone pushed
-    over amber elsewhere counts as a new hotspot and against the change."""
+def test_people_over_the_amber_limit_d019():
+    """D-019: only scored zones count (Z03, the Arena, is a stage: never a hotspot). Cutting the
+    people over amber on Berăria approach (Z16) from 500 to 200 a minute while the Market food
+    court (Z09) is pushed over amber (walk_density 4.2, 100 people over) gives a cut of
+    10 x (300 - 100); Z09 is a new hotspot and Z16's peak is its walk_density."""
+    mins = 10
+    area = np.array([3813.68, 9888.05, 168.19])
+    zid = ["Z16", "Z03", "Z09"]
+    def beh(over_16, walk_9, over_9):
+        out = {"people": np.tile([[3000.0], [50000.0], [500.0]], mins), "wait_min": np.zeros((3, mins)),
+               "walk_density": np.tile([[4.6], [5.0], [walk_9]], mins),
+               "over_amber": np.tile([[over_16], [1000.0], [over_9]], mins)}
+        return SimpleNamespace(out=out, L=SimpleNamespace(area=area, zid=zid), recorded=mins)
+    c = rollout.compare(beh(500.0, 3.5, 0.0), beh(200.0, 4.2, 100.0), 0, mins, 0)
+    assert c["over_pm_base"] == 5000 and c["over_pm_deal"] == 3000      # the Arena's 1,000 never counts
+    assert c["over_pm_cut"] == 2000 and c["zone_over_pm_deal"] == 2000
+    assert c["peak_base"] == pytest.approx(4.6) and c["amber_min_base"] == mins
+    assert c["new_hot"] == "Z09"
+
+
+def test_over_amber_agrees_with_the_d019_level(snap):
+    """In a real replay: people are over the amber limit only in scored zone-minutes whose
+    D-019 level is at amber or above (same rule, two views of it)."""
     amber = params.load().density.amber
-    area = np.array([1000.0, 500.0])
-    people = np.zeros((2, 10))
-    people[0] = amber * 1000 + 500
-    people[1] = amber * 500 - 100
-    moved = people.copy()
-    moved[0] -= 300
-    moved[1] += 300
-    mk = lambda p: SimpleNamespace(out={"people": p}, L=SimpleNamespace(area=area, zid=["Z1", "Z2"]), recorded=10)
-    c = rollout.compare(mk(people), mk(moved), 0, 10, 0)
-    assert c["zone_over_pm_base"] == 5000 and c["zone_over_pm_deal"] == 2000
-    assert c["over_pm_cut"] == 5000 - 2000 - 200 * 10
-    assert c["new_hot"] == "Z2"
+    b = rollout.replay(snap, MIN, seed=2)
+    level = rollout.levels(b, M0, MIN)
+    over = b.out["over_amber"][:, M0:M0 + MIN] * rollout.scored(b)[:, None]
+    assert (over >= 0).all()
+    assert (np.nan_to_num(level)[over > 0] >= amber - 1e-6).all()
 
 
 def test_the_catalogue():
