@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!--
+  CROWD PILOT: preliminary demo for the Hackstage 2026 organisers (2 A4 pages).
+  Editable source of pitch/CROWD_PILOT_Preliminary_Demo.pdf. Edit the words here; the map and the
+  chart come from pitch/assets/ (rebuild them and the PDF from the repo root):
+      python pitch/make_demo_assets.py --pdf
+  Rules: max 2 pages, max 450 words (the script counts them, numbers included), every crowd figure
+  labelled SIMULATED, nothing planned shown as built.
+  Sources of the numbers:
+    30 zones, 79 walkways, 96 buildings: hackstage-brain/05-Tech/nibiru-map/map_meta.json (geometry_validation)
+    36-45k visitors a night, 10 nights in 261 s: hackstage-brain/09-Sprint/hour-log.md, H+09 (19:47)
+    19 of 19 walkway hotspots at a set change: hour-log.md, H+10 (19:59)
+    10, 20, 30 min horizons: params.txt [forecast]; amber 4 and red 5 people/m2: params.txt [density]
+    the night on the map and in the chart (night 5, 22:52): pitch/assets/demo_night.json
+    playbook example: hackstage-brain/solutionCrowdSpread.md (S01)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CROWD PILOT · Preliminary Demo · Hackstage 2026</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #0B1736; --ink: #0F1B33; --muted: #52627D; --line: #E2E8F0; --soft: #F4F7FC;
+    --blue: #2563EB; --cyan: #06B6D4; --teal: #14B8A6;
+    --green: #22C55E; --amber: #F59E0B; --red: #EF4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', Inter, Helvetica, Arial, sans-serif;
+    color: var(--ink); font-size: 9pt; line-height: 1.38;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  h1, h2, h3, .num, .tagline { font-family: 'Segoe UI Variable Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+  .page {
+    width: 210mm; height: 297mm; padding: 10mm 12mm 9mm; position: relative; overflow: hidden;
+    page-break-after: always; break-after: page; display: flex; flex-direction: column; gap: 4.4mm;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  svg.i { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8;
+          stroke-linecap: round; stroke-linejoin: round; }
+  .kicker { font-size: 7.6pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+  h2 { font-size: 14pt; font-weight: 700; color: var(--navy); letter-spacing: -.01em; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .card { border: 0.3mm solid var(--line); border-radius: 3mm; background: #fff; }
+  .tag { display: inline-block; font-size: 6.8pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+         padding: .4mm 1.8mm; border-radius: 9mm; white-space: nowrap; }
+  .t-built { background: #DCFCE7; color: #166534; }
+  .t-prog { background: #E0F2FE; color: #075985; }
+  .t-plan { background: #EEF2F7; color: #475569; }
+
+  /* ---------- page 1 ---------- */
+  .hero {
+    background: radial-gradient(circle at 88% 30%, #123A7A 0%, rgba(18,58,122,0) 46%), linear-gradient(120deg, #081230 0%, #0B1736 55%, #0C2350 100%);
+    color: #fff; border-radius: 4mm; padding: 7.5mm 8mm 7mm; position: relative; overflow: hidden; height: 41mm; flex: none;
+  }
+  .hero .id { font-size: 7.4pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8FB4FF; }
+  .hero h1 { font-size: 36pt; font-weight: 800; letter-spacing: .05em; line-height: 1.05; margin-top: 3.4mm; }
+  .hero h1 span { color: var(--cyan); }
+  .hero .sub { font-size: 14pt; font-weight: 500; color: #CFE3FF; margin-top: 1.4mm; }
+  .hero .rings { position: absolute; right: 8mm; top: 5mm; width: 31mm; height: 31mm; color: var(--cyan); opacity: .9; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .duo .card { padding: 3.8mm 4.2mm; display: grid; grid-template-columns: 10mm 1fr; gap: 3.2mm; align-items: start; }
+  .ico { width: 9mm; height: 9mm; border-radius: 50%; display: grid; place-items: center; padding: 2mm; flex: none; }
+  .duo .ico { width: 10mm; height: 10mm; padding: 2.3mm; }
+  .ico.warn { background: #FFF4E0; color: #B45309; }
+  .ico.go { background: #E0F7FB; color: #0E7490; }
+  .duo h3 { font-size: 11.5pt; font-weight: 700; color: var(--navy); margin-bottom: .8mm; }
+  .duo p { color: #33415C; font-size: 9.6pt; line-height: 1.42; }
+  .map { padding: 2.8mm 3.2mm 2.6mm; }
+  .map img { width: 100%; display: block; }
+  .legend { display: flex; align-items: center; gap: 3.4mm; font-size: 7.8pt; padding-right: 1mm; color: var(--muted); margin-top: 1.8mm; }
+  .legend span { white-space: nowrap; }
+  .legend b { color: var(--ink); font-weight: 700; }
+  .sw { display: inline-block; width: 6mm; height: 1.7mm; border-radius: 1mm; vertical-align: middle; margin-right: 1.3mm; }
+  .sw.box { height: 3mm; width: 4.4mm; border-radius: .8mm; }
+  .legend .note { margin-left: auto; font-style: italic; font-size: 7.6pt; }
+  .journey { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; position: relative; }
+  .journey::before { content: ""; position: absolute; left: 10%; right: 10%; top: 5.8mm; height: .6mm;
+                     background: linear-gradient(90deg, var(--blue), var(--cyan), var(--teal)); }
+  .step { text-align: center; position: relative; }
+  .step .ico { margin: 0 auto 1.6mm; width: 11.6mm; height: 11.6mm; padding: 2.6mm; background: var(--navy); color: #fff;
+               border: .8mm solid #fff; box-shadow: 0 0 0 .3mm var(--line); }
+  .step .ico.hot { background: var(--red); }
+  .step .ico.ai { background: var(--blue); }
+  .step .ico.tw { background: var(--teal); }
+  .step .when { font-size: 8pt; font-weight: 700; color: var(--blue); letter-spacing: .06em; text-transform: uppercase; }
+  .step p { font-size: 9pt; color: #33415C; line-height: 1.32; margin: .6mm 0 1.2mm; }
+
+  /* ---------- page 2 ---------- */
+  .pipe { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.6mm; }
+  .node { background: var(--soft); border-radius: 2.8mm; padding: 3.6mm 2.2mm 3mm; text-align: center; position: relative;
+          display: flex; flex-direction: column; align-items: center; }
+  .node:not(:last-child)::after { content: "›"; position: absolute; right: -2.45mm; top: 6mm; font-size: 14pt; font-weight: 700;
+                                  color: var(--cyan); line-height: 1; }
+  .node .ico { width: 11mm; height: 11mm; padding: 2.4mm; background: #fff; color: var(--blue); box-shadow: 0 0 0 .3mm var(--line); margin-bottom: 1.8mm; }
+  .node h3 { font-size: 9pt; font-weight: 700; color: var(--navy); line-height: 1.15; min-height: 7.4mm; }
+  .node p { font-size: 8.1pt; color: #33415C; line-height: 1.3; margin: 1mm 0 2mm; flex: 1; }
+  .tiles { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2.8mm; }
+  .tile { border-radius: 2.8mm; padding: 3.8mm 3.4mm 3.4mm; background: linear-gradient(160deg, #0B1736, #10285A); color: #fff; }
+  .tile .num { font-size: 19pt; font-weight: 800; color: #7DE3F4; line-height: 1.05; letter-spacing: -.01em; white-space: nowrap; }
+  .tile p { font-size: 8.3pt; color: #D5E2F7; margin-top: 1.4mm; line-height: 1.28; }
+  .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4mm; }
+  .chart { padding: 3.4mm 3.8mm 2.8mm; }
+  .chart h3, .new h3, .value h3 { font-size: 10.4pt; font-weight: 700; color: var(--navy); }
+  .chart h3 span { font-weight: 500; color: var(--muted); }
+  .chart img { width: 100%; display: block; margin-top: 1.6mm; }
+  .chart .note { font-size: 7.8pt; color: var(--muted); font-style: italic; margin-top: 1mm; }
+  .new { padding: 3.4mm 4mm; display: flex; flex-direction: column; gap: 2.6mm; }
+  .chips { display: grid; grid-template-columns: 1fr; gap: 1.5mm; }
+  .chip { display: flex; align-items: center; gap: 2.2mm; font-size: 9pt; font-weight: 600; color: #0B3B66; background: #EEF8FC;
+          border-radius: 2mm; padding: 1.3mm 2.6mm; }
+  .chip svg { width: 4.4mm; height: 4.4mm; color: var(--cyan); flex: none; stroke-width: 2.4; }
+  .example { background: #F0FDFA; border-left: 1mm solid var(--teal); border-radius: 1.8mm; padding: 2.6mm 3mm; font-size: 8.9pt;
+             color: #134E4A; line-height: 1.4; margin-top: auto; }
+  .example b { color: #0F3D3A; }
+  .value { padding: 3.6mm 4mm 4mm; }
+  .vals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3.2mm; margin-top: 2.8mm; }
+  .val { display: grid; grid-template-columns: 9mm 1fr; gap: 2mm; align-items: center; font-size: 8.9pt; color: #26334D; line-height: 1.28; }
+  .val .ico { width: 9mm; height: 9mm; padding: 1.9mm; background: #EAF1FF; color: var(--blue); }
+  .closing { margin-top: auto; background: linear-gradient(120deg, #081230 0%, #0B1736 60%, #0C2350 100%); color: #fff;
+             border-radius: 4mm; padding: 6.5mm 8mm; display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; align-items: center; }
+  .closing .kicker { color: #8FB4FF; }
+  .closing p { font-size: 9.8pt; color: #D5E2F7; margin-top: 1.2mm; line-height: 1.42; }
+  .tagline { font-size: 21pt; font-weight: 800; color: var(--cyan); text-align: right; letter-spacing: -.005em; line-height: 1.12; }
+  .fine { font-size: 7.3pt; color: #6B7A93; line-height: 1.4; margin-top: -1.6mm; }
+</style>
+</head>
+<body>
+
+<!-- icon set: simple line icons drawn for this document -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 22 20H2Z"/><path d="M12 9v5"/><path d="M12 17.2v.1"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.2"/><circle cx="17" cy="8.5" r="2.6"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><path d="M15.5 14.3c2.8.1 5 2.4 5 5.2"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10"/><path d="M18 9c0 5-12 3-12 8"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.8 2.8L16.5 9"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15"/><path d="M15 6v15"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4z"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3.1-7 7-7s7 3 7 7"/><path d="M16 11l2 2 4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h12v4a6 6 0 0 1-12 0Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5v2.5M11 3.5v2.5M14 3.5v2.5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8" r="1.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+</svg>
+
+<!-- =============================== PAGE 1 =============================== -->
+<section class="page">
+  <header class="hero">
+    <div class="id">Hackstage 2026 | Live &amp; Festivals | Preliminary Demo</div>
+    <h1>CROWD <span>PILOT</span></h1>
+    <div class="sub">Predicting crowd congestion before it happens.</div>
+    <svg class="rings" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+      <circle cx="50" cy="50" r="46" stroke-opacity=".18" stroke-width="1.2"/>
+      <circle cx="50" cy="50" r="33" stroke-opacity=".3" stroke-width="1.2"/>
+      <circle cx="50" cy="50" r="20" stroke-opacity=".5" stroke-width="1.4"/>
+      <path d="M50 50 L84 22" stroke-opacity=".8" stroke-width="1.6"/>
+      <circle cx="50" cy="50" r="3" fill="currentColor" stroke="none"/>
+      <circle cx="71" cy="35" r="3.4" fill="#F59E0B" stroke="none"/>
+      <circle cx="31" cy="64" r="2.6" fill="#22C55E" stroke="none"/>
+      <circle cx="64" cy="74" r="2.6" fill="#22C55E" stroke="none"/>
+    </svg>
+  </header>
+
+  <div class="duo">
+    <div class="card">
+      <div class="ico warn"><svg class="i"><use href="#i-alert"/></svg></div>
+      <div><h3>The challenge</h3>
+        <p>Festival crowds move in waves. When a set ends, thousands cross the same walkways both ways while other areas stay quiet. Bottlenecks form in minutes, and staff can only react.</p></div>
+    </div>
+    <div class="card">
+      <div class="ico go"><svg class="i"><use href="#i-target"/></svg></div>
+      <div><h3>Our solution</h3>
+        <p>An AI digital twin of NIBIRU that forecasts congestion 10–30 minutes ahead, tests fixes in simulation and recommends the best one to the event team.</p></div>
+    </div>
+  </div>
+
+  <figure class="card map">
+    <img src="assets/map_overlay.svg" alt="NIBIRU map with simulated walkway crowding at 22:52">
+    <figcaption class="legend">
+      <span><b>Walkway crowding</b></span>
+      <span><i class="sw" style="background:var(--green)"></i>calm &lt;4 people/m²</span>
+      <span><i class="sw" style="background:var(--amber)"></i>amber 4–5</span>
+      <span><i class="sw" style="background:var(--red)"></i>red 5+</span>
+      <span><i class="sw box" style="background:#E2EAFF;border:.25mm solid #B9C8F5"></i>stage audience, not scored</span>
+      <span class="note">SIMULATED (PedNStream)</span>
+    </figcaption>
+  </figure>
+
+  <div>
+    <div class="sec-head" style="margin-bottom:2.4mm"><h2>One set change at Nibiru Arena</h2><span class="kicker">Simulated example</span></div>
+    <div class="journey">
+      <div class="step"><div class="ico"><svg class="i"><use href="#i-music"/></svg></div>
+        <div class="when">22:50</div><p>Arena support act ends; headliner due 23:37.</p></div>
+      <div class="step"><div class="ico hot"><svg class="i"><use href="#i-people"/></svg></div>
+        <div class="when">22:52</div><p>Leaving and arriving fans meet head-on.</p></div>
+      <div class="step"><div class="ico ai"><svg class="i"><use href="#i-trend"/></svg></div>
+        <div class="when">Forecast</div><p>AI warns 10–30 min before amber.</p><span class="tag t-prog">In development</span></div>
+      <div class="step"><div class="ico tw"><svg class="i"><use href="#i-branch"/></svg></div>
+        <div class="when">Test</div><p>The twin tries fixes, e.g. stewards guiding flows.</p><span class="tag t-plan">Planned</span></div>
+      <div class="step"><div class="ico"><svg class="i"><use href="#i-check"/></svg></div>
+        <div class="when">Decide</div><p>The event team approves or declines.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== PAGE 2 =============================== -->
+<section class="page">
+  <h2>How it works</h2>
+  <div class="pipe">
+    <div class="node"><div class="ico"><svg class="i"><use href="#i-map"/></svg></div><h3>Map &amp; schedule</h3>
+      <p>NIBIRU's zones, walkways and lineup.</p><span class="tag t-built">Built</span></div>
+    <div class="node"><div class="ico"><svg class="i"><use href="#i-people"/></svg></div><h3>PedNStream simulation</h3>
+      <p>Walks every visitor through the site.</p><span class="tag t-built">Built</span></div>
+    <div class="node"><div class="ico"><svg class="i"><use href="#i-data"/></svg></div><h3>Synthetic festival data</h3>
+      <p>Density, queues and flows per zone.</p><span class="tag t-prog">In progress</span></div>
+    <div class="node"><div class="ico"><svg class="i"><use href="#i-chip"/></svg></div><h3>LightGBM forecast</h3>
+      <p>Learns from simulated nights to forecast density.</p><span class="tag t-prog">Training next</span></div>
+    <div class="node"><div class="ico"><svg class="i"><use href="#i-bell"/></svg></div><h3>Congestion alert</h3>
+      <p>Flags zones heading for amber.</p><span class="tag t-built">Built</span></div>
+    <div class="node"><div class="ico"><svg class="i"><use href="#i-flask"/></svg></div><h3>Fix testing</h3>
+      <p>Tests fixes on a copy of the night.</p><span class="tag t-plan">Planned</span></div>
+    <div class="node"><div class="ico"><svg class="i"><use href="#i-user"/></svg></div><h3>Human decision</h3>
+      <p>The team approves every recommendation.</p><span class="tag t-plan">Planned</span></div>
+  </div>
+
+  <div class="sec-head"><h2>Verified so far</h2><span class="kicker">Simulation, not live data</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="num">30 · 79 · 96</div><p>zones · walkways · buildings mapped</p></div>
+    <div class="tile"><div class="num">36–45k</div><p>visitors per simulated night</p></div>
+    <div class="tile"><div class="num">10 · 20 · 30</div><p>minute forecast horizons</p></div>
+    <div class="tile"><div class="num">19 / 19</div><p>walkway hotspots started at set changes</p></div>
+    <div class="tile"><div class="num">4.5 min</div><p>10 nights simulated on a laptop</p></div>
+  </div>
+
+  <div class="split">
+    <div class="card chart">
+      <h3>Bar promenade, one simulated night <span>(people/m²)</span></h3>
+      <img src="assets/trace.svg" alt="Simulated density on the Bar promenade, 22:10 to 23:20">
+      <div class="note">Forecast accuracy: not yet measured; to be tested against baselines.</div>
+    </div>
+    <div class="card new">
+      <h3>What makes it new</h3>
+      <div class="chips">
+        <span class="chip"><svg class="i"><use href="#i-tick"/></svg>Predicts, not reacts</span>
+        <span class="chip"><svg class="i"><use href="#i-tick"/></svg>NIBIRU's own digital twin</span>
+        <span class="chip"><svg class="i"><use href="#i-tick"/></svg>AI forecasting per zone</span>
+        <span class="chip"><svg class="i"><use href="#i-tick"/></svg>Fixes tested before acting</span>
+        <span class="chip"><svg class="i"><use href="#i-tick"/></svg>People decide</span>
+        <span class="chip"><svg class="i"><use href="#i-tick"/></svg>Crowd flow meets sponsor value</span>
+      </div>
+      <div class="example"><b>Playbook example (planned):</b> free soft drinks for 10 minutes at a partner stand in a quieter area, for the first 300 people.</div>
+    </div>
+  </div>
+
+  <div class="card value">
+    <div class="sec-head"><h3>Potential value for NIBIRU</h3><span class="kicker" style="color:var(--muted)">Not yet measured</span></div>
+    <div class="vals">
+      <div class="val"><div class="ico"><svg class="i"><use href="#i-clock"/></svg></div>Shorter queues, smoother walkways</div>
+      <div class="val"><div class="ico"><svg class="i"><use href="#i-shield"/></svg></div>Earlier warnings for safety teams</div>
+      <div class="val"><div class="ico"><svg class="i"><use href="#i-cup"/></svg></div>Bars and food used across the site</div>
+      <div class="val"><div class="ico"><svg class="i"><use href="#i-tag"/></svg></div>Measurable footfall for sponsors</div>
+      <div class="val"><div class="ico"><svg class="i"><use href="#i-globe"/></svg></div>Reusable at Beach, Please!</div>
+    </div>
+  </div>
+
+  <div class="closing">
+    <div><div class="kicker">Next steps</div>
+      <p>Train on 100 simulated nights, validate against real NIBIRU gate scans and crowd counts, then pilot live with the event team.</p></div>
+    <div class="tagline">See the crowd<br>before it moves.</div>
+  </div>
+  <p class="fine">All figures are SIMULATED (synthetic data, AI-assisted map); no real visitor data yet. CROWD PILOT supports staff and does not guarantee safety. Prepared with AI assistance.</p>
+</section>
+
+</body>
+</html>

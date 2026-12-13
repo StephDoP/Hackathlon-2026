@@ -18,6 +18,11 @@ NIGHT_COLUMNS = [
     "night_id", "t_min", "clock", "zone_id", "people", "density", "inflow", "outflow",
     "queue", "stage_on", "min_to_set_start", "min_to_set_end", "act_impact",
 ]
+# Optional, after the contract columns; PedNStream nights have both (D-019). walk_density: people/m2
+# on the zone's densest single walkway, both directions together, never below density (a zone
+# without walkways: its density). wait_min: expected wait in the zone's queue in minutes (gates:
+# queue / scan rate; venues, bars, food, WCs: queue / service rate; walkways: 0).
+OPTIONAL_COLUMNS = ["walk_density", "wait_min"]
 KEYS = ["night_id", "zone_id", "t_min"]
 SPLITS = ("train", "val", "test")
 FRACTIONS = params.load().split.fractions  # params.txt [split]

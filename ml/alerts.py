@@ -1,6 +1,7 @@
 """Alerts from a score per zone and minute (PLAN, Forecaster design: Alerts).
 
-An alert says: this zone will reach amber within params.txt [alerts] lead_min minutes. It fires
+An alert says: this zone's hotspot level (ml.hotspots, D-019) will reach amber within params.txt
+[alerts] lead_min minutes. It fires
 when the zone's score reaches the threshold, unless the zone is at amber or was in the last
 [density] episode_gap_min minutes (it is still in its episode; the control room knows). While
 the score stays at or above the threshold the zone has one alert, renewed when that alert's
@@ -17,8 +18,6 @@ import pandas as pd
 import params
 from ml.data import KEYS
 from ml.features import AMBER_RECENT, AMBER_SOON
-
-CANDIDATES = 1001  # thresholds tried, spread over the quantiles of the eligible scores
 
 
 def fire(rows: pd.DataFrame, score: np.ndarray, threshold: float, extra: dict | None = None) -> pd.DataFrame:
@@ -57,15 +56,17 @@ def false_per_night(alerts: pd.DataFrame, nights: int) -> float:
 
 def tune(rows: pd.DataFrame, score: np.ndarray, budget: float | None = None) -> float:
     """A threshold whose false alerts per night on these rows stay within the budget, by
-    bisection over the candidates; the lowest such threshold when false alerts fall as the
-    threshold rises, which holds closely but not exactly. inf if even the highest score makes
-    too many."""
+    bisection over every distinct eligible score; the lowest such threshold when false alerts
+    fall as the threshold rises, which holds closely but not exactly. inf if even the highest
+    score makes too many. Every score is a candidate because the thresholds that matter sit in
+    the top 0.1% of the scores: a grid of 1,001 quantiles stepped over them (the threshold alarm
+    went from 3.61, just over the budget, to 3.99, almost silent; run 20261212-232027)."""
     budget = params.load().alerts.false_per_night if budget is None else budget
     nights = rows["night_id"].nunique()
     ok = (rows[AMBER_RECENT].to_numpy() == 0) & np.isfinite(score)
     if not ok.any():
         return float("inf")
-    cands = np.unique(np.quantile(score[ok], np.linspace(0, 1, CANDIDATES)))
+    cands = np.unique(score[ok])
     within = lambda i: false_per_night(fire(rows, score, cands[i]), nights) <= budget
     if not within(len(cands) - 1):
         return float("inf")

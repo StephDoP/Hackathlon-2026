@@ -1,11 +1,13 @@
 """Features and labels for the forecaster (PLAN, Forecaster design).
 
-One row per night, zone and minute, from params.txt [forecast] history_min into the night to the
-last minute whose furthest label exists. Every feature at minute t uses only minutes up to t of
-the same night, plus the night's published line-up and expected attendance, which organisers know
-in advance. hidden_* settings never get here. Labels: the zone's density h minutes later (y10,
-y20, y30) and amber_soon (amber within params.txt [alerts] lead_min, the truth for an alert).
-The nights come from the twin, so all of it is SIMULATED.
+One row per night, scored zone and minute, from params.txt [forecast] history_min into the night
+to the last minute whose furthest label exists. Every feature at minute t uses only minutes up to
+t of the same night, plus the night's published line-up and expected attendance, which organisers
+know in advance. hidden_* settings never get here. Labels: the zone's hotspot level (ml.hotspots,
+D-019) h minutes later (y10, y20, y30) and amber_soon (level at amber within params.txt [alerts]
+lead_min, the truth for an alert). Stage zones get no rows (they are never hotspots), but their
+crowds still feed the neighbour and Arena features. The nights come from the twin, so all of it
+is SIMULATED.
 """
 from __future__ import annotations
 
@@ -15,6 +17,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 
 import params
 from ml import data
+from ml.hotspots import LEVEL, add_level, scored_zones
 
 # Zone types of the contract, in a fixed order, so a type keeps its code on any map
 ZONE_TYPES = ("venue", "music_spot", "bar", "food", "shop", "toilets", "safety", "fun_sport",
@@ -31,7 +34,7 @@ def label(h: int) -> str:
     return f"y{h}"
 
 
-AMBER_SOON = "amber_soon"      # label: 1 if the zone is at amber at some minute in (t, t + lead_min]
+AMBER_SOON = "amber_soon"      # label: 1 if the zone's level is at amber at some minute in (t, t + lead_min]
 AMBER_RECENT = "amber_recent"  # feature: 1 if it was at amber in the last episode_gap_min minutes, now included
 
 
@@ -99,13 +102,14 @@ def cubes(df: pd.DataFrame, columns) -> tuple[dict, np.ndarray, np.ndarray, int]
 
 
 def history(c: dict) -> dict:
-    d, f = c["density"], {}
+    """The hotspot level's recent past (lags, means, peaks, slopes) and the recent inflow."""
+    d, f = c[LEVEL], {}
     for k in LAGS:
-        f[f"density_lag{k}"] = lag(d, k)
+        f[f"level_lag{k}"] = lag(d, k)
     for w in WINDOWS:
-        f[f"density_mean{w}"] = window(d, w, "mean")
-        f[f"density_max{w}"] = window(d, w, "max")
-        f[f"density_slope{w}"] = (d - lag(d, w)) / w
+        f[f"level_mean{w}"] = window(d, w, "mean")
+        f[f"level_max{w}"] = window(d, w, "max")
+        f[f"level_slope{w}"] = (d - lag(d, w)) / w
         f[f"inflow_sum{w}"] = window(c["inflow"], w, "sum")
     return f
 
@@ -146,27 +150,30 @@ def context(c: dict, meta: pd.DataFrame, zones: pd.DataFrame, nights, zone_ids) 
 
 
 def build(df: pd.DataFrame, meta: pd.DataFrame, zones: pd.DataFrame, nbrs: dict | None = None) -> pd.DataFrame:
-    """The feature table: keys, about 30 float32 features, one label per horizon and amber_soon.
-    nbrs: zone -> neighbouring zones (ml.zones.neighbours); without it the neighbour features
-    are left out."""
+    """The feature table: keys, about 35 float32 features, one label per horizon and amber_soon,
+    for the scored zones only. nbrs: zone -> neighbouring zones (ml.zones.neighbours); without it
+    the neighbour features are left out. walk_density and wait_min are features when the nights
+    have them."""
     fc = params.load().forecast
-    c, nights, zone_ids, minutes = cubes(df, NOW + LINEUP)
-    if unknown := sorted(set(zone_ids) - set(zones.index)):
-        raise ValueError(f"zones missing from zones.csv: {unknown}")
-    f = {k: c[k] for k in NOW + LINEUP}
+    df = add_level(df, zones)  # always recomputed, so the level follows params.txt and zones.csv
+    now = NOW + tuple(c for c in data.OPTIONAL_COLUMNS if c in df) + (LEVEL,)
+    c, nights, zone_ids, minutes = cubes(df, now + LINEUP)
+    f = {k: c[k] for k in now + LINEUP}
     f |= history(c)
     f |= neighbour_features(c, window(c["inflow"], 5, "sum"), zone_ids, nbrs or {})
     f |= context(c, data.drop_hidden(meta), zones, nights, zone_ids)
-    f[AMBER_RECENT] = amber_recent(c["density"])
-    f |= {label(h): lag(c["density"], -h) for h in fc.horizons}
-    f[AMBER_SOON] = amber_soon(c["density"])
+    f[AMBER_RECENT] = amber_recent(c[LEVEL])
+    f |= {label(h): lag(c[LEVEL], -h) for h in fc.horizons}
+    f[AMBER_SOON] = amber_soon(c[LEVEL])
     ahead = max(fc.horizons + [params.load().alerts.lead_min])
     rows = slice(fc.history_min, minutes - ahead)
     if rows.start >= rows.stop:
         raise ValueError(f"nights of {minutes} minutes are too short for the history and horizons")
-    n, z, t = np.meshgrid(np.arange(len(nights)), np.arange(len(zone_ids)),
-                          np.arange(minutes)[rows], indexing="ij")
+    keep = np.flatnonzero(np.isin(zone_ids, scored_zones(zones)))
+    if not len(keep):
+        raise ValueError("no zone is scored: every zone type is in params.txt [hotspots] not_scored")
+    n, z, t = np.meshgrid(np.arange(len(nights)), keep, np.arange(minutes)[rows], indexing="ij")
     out = pd.DataFrame({"night_id": nights[n.ravel()], "zone_id": zone_ids[z.ravel()], "t_min": t.ravel()})
     for name, a in f.items():
-        out[name] = np.ascontiguousarray(a[..., rows], dtype=np.float32).ravel()
+        out[name] = np.ascontiguousarray(a[:, keep][..., rows], dtype=np.float32).ravel()
     return out

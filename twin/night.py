@@ -35,6 +35,10 @@ ml/data.py loads it unchanged:
   inflow, people leaving the site through it as outflow.
 - queue: entrance = everyone waiting at the gate; venue = people on its access walkway towards
   it; walkway = 0.
+- walk_density (D-019): people/m2 on the zone's densest single walkway, both directions together,
+  so a jam on one walkway shows even in a large walkway zone; never below the zone's density.
+- wait_min (D-019): expected wait in the queue, in minutes: entrance = gate queue / the gates'
+  scan rate; venue = queue / its service rate; walkway = 0.
 
 Each link belongs to exactly one zone (contracts/links.csv), so nobody is counted twice.
 """
@@ -103,6 +107,7 @@ class Layout:
         self.corridors = [(int(a), int(b)) for a, b in zip(site.links.from_node, site.links.to_node)]
         self.corridor_area = (site.links.length_m * site.links.width_m).to_numpy(float)
         self.corridor_of = {frozenset(c): j for j, c in enumerate(self.corridors)}
+        self.corridor_zone = np.array([idx[z] for z in site.links.zone_id])    # for walk_density
         self.outside = {n: np.array([j for j, c in enumerate(self.corridors) if site.access[n][1] in c or n in c])
                         for n in self.gates + self.venues}
         self.link_zone = {k: z for z, keys in self.zone_links.items() for k in keys}
@@ -141,6 +146,7 @@ class Behaviour:
             self.needs[z] = need(L.types[z], t)
         arr = sc.arrivals.pivot(index="t_min", columns="entrance_zone_id", values="arrivals").reindex(t, fill_value=0)
         self.gate_arrivals = np.array([arr[L.zid[z]].to_numpy(float) if L.zid[z] in arr else np.zeros(N_MIN) for z in L.gate_z])
+        self.gate_rate = np.array([float(sc.gate_capacity[L.zid[z]]) for z in L.gate_z])   # people scanned per minute
         self.stock = np.zeros(nv)            # people inside each venue (not counting those waiting to leave)
         self.seen = np.zeros(nv)             # arrivals at each venue already added to its stock
         self.p_step = np.zeros(nv)           # chance a person ends their stay this step
@@ -148,7 +154,7 @@ class Behaviour:
         self.door_open = np.zeros(nv, bool)  # the door lets everyone through, and those over the limit turn away
         self.crowd = np.zeros(Z)             # density a minute ago; venues include their queue
         self.wait = np.zeros(nv)             # expected wait in front of each venue a minute ago, minutes
-        self.out = {k: np.zeros((Z, N_MIN)) for k in ("people", "inflow", "outflow", "queue")}
+        self.out = {k: np.zeros((Z, N_MIN)) for k in ("people", "inflow", "outflow", "queue", "walk_density", "wait_min")}
         self.residual = np.full(N_MIN, np.nan)   # entered - (left + on walkways + inside), per minute
         self.recorded = 0
         self._prev = None
@@ -328,17 +334,23 @@ class Behaviour:
         self._walkways(net, m, i)
         self.walkers_end = on_links
         inflow[L.gate_z] += self.gate_arrivals[:, m]
+        dens = self._corridor_density(net, i)                 # each walkway, both directions together
+        walk = np.zeros(Z)
+        np.maximum.at(walk, L.corridor_zone, dens)
+        self.wait = queue[L.venue_z] / L.rate
+        wait = np.zeros(Z)
+        wait[L.venue_z] = self.wait
+        wait[L.gate_z] = wait_g / np.maximum(self.gate_rate, 1.0)
         o = self.out
         o["people"][:, m], o["inflow"][:, m], o["outflow"][:, m], o["queue"][:, m] = people, inflow, outflow, queue
+        o["walk_density"][:, m], o["wait_min"][:, m] = walk, wait
         entered = sum(net.nodes[g].virtual_incoming_link.cumulative_outflow[i] for g in L.gates)
         left = sum(net.nodes[g].virtual_outgoing_link.cumulative_inflow[i] for g in L.gates)
         self.residual[m] = entered - left - on_links - self.stock.sum() - wait_v.sum() - self.turned.sum()
-        dens = self._corridor_density(net, i)
         on = np.array([net.links[c].num_pedestrians[i] + net.links[c[::-1]].num_pedestrians[i] for c in L.corridors])
         self.jammed[m] = on[dens >= JAMMED].sum()
         self.crowd = people / L.area
         self.crowd[L.venue_z] = (self.stock + wait_v + queue[L.venue_z]) / L.area[L.venue_z]
-        self.wait = queue[L.venue_z] / L.rate
         self.recorded = m + 1
 
     def _walkways(self, net, m: int, i: int) -> None:

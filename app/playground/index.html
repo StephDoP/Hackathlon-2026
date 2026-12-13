@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROWD PILOT · twin playground (SIMULATED)</title>
+<link rel="stylesheet" href="playground.css">
+</head>
+<body>
+<canvas id="map"></canvas>
+
+<header id="top" class="panel-ui">
+  <div id="brand">CROWD PILOT · digital twin playground</div>
+  <div id="night-title"><span id="night-no">Loading</span><span id="night-of"></span></div>
+  <div id="night-info"></div>
+</header>
+
+<div id="clock-box" class="panel-ui">
+  <div id="clock">18:00</div>
+  <div id="speed"></div>
+  <div id="keys">space pause · ← → night · ↑ ↓ speed · S skip card · A AI · M map colours · H panels · F full screen</div>
+</div>
+
+<aside id="panel" class="panel-ui glass">
+  <div class="stat"><label>on site</label><span id="s-site">0</span></div>
+  <div class="stat"><label>walking</label><span id="s-walk">0</span></div>
+  <div class="stat"><label>queuing at the gates</label><span id="s-queue">0</span></div>
+  <div class="stat"><label>hotspots now</label><span id="s-hot">0</span></div>
+  <div class="stat"><label>hotspots tonight so far</label><span id="s-night">0</span></div>
+  <div class="stat" id="ai-row"><label>of them warned by the AI</label><span id="s-ai" class="ai-text">0</span></div>
+  <div class="chart-title">people on site tonight · <span class="red-text">zones at amber</span></div>
+  <canvas id="chart"></canvas>
+  <div id="feed"></div>
+</aside>
+
+<footer id="bottom" class="panel-ui">
+  <div id="dataset"></div>
+  <div id="tiles"></div>
+  <div id="legend"></div>
+</footer>
+
+<div id="label"><b>SIMULATED</b> · PedNStream digital twin of NIBIRU on a synthetic layout (an AI-assisted trace, not the official map) ·
+  nothing here is measured at a real event · <span id="dot-note"></span></div>
+
+<div id="card" class="glass hidden"></div>
+<div id="error" class="hidden"></div>
+<script src="playground.js"></script>
+</body>
+</html>

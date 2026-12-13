@@ -26,6 +26,11 @@ amber = 4.0
 red = 5.0
 episode_gap_min = 10
 
+[hotspots]
+not_scored = ["venue", "music_spot"]
+wait_amber_min = 10.0
+wait_red_min = 20.0
+
 [forecast]
 horizons = [10, 20, 30]
 history_min = 15
@@ -88,6 +93,7 @@ def test_values_and_types(tmp_path):
     assert (p.density.green, p.density.amber, p.density.red, p.density.episode_gap_min) == (3.0, 4.0, 5.0, 10)
     assert p.forecast.horizons == [10, 20, 30] and p.forecast.history_min == 15
     assert p.alerts.false_per_night == 2.0 and p.alerts.lead_min == 30
+    assert p.hotspots.not_scored == ["venue", "music_spot"] and (p.hotspots.wait_amber_min, p.hotspots.wait_red_min) == (10.0, 20.0)
     kwargs = p.lightgbm.model_kwargs()
     assert kwargs["num_leaves"] == 63 and "early_stopping_rounds" not in kwargs
 
@@ -109,6 +115,9 @@ def test_values_and_types(tmp_path):
     ("horizons = [10, 20, 30]", "horizons = [10, 20.5]", "whole minutes"),
     ("subsample = 0.8", "subsample = 1.5", "subsample must be above 0 and at most 1"),
     ("lead_min = 30", "lead_min = 0", "lead_min must be 1 or more"),
+    ("wait_red_min = 20.0", "wait_red_min = 10.0", "wait_amber_min < wait_red_min"),
+    ('not_scored = ["venue", "music_spot"]', 'not_scored = "venue"', "not_scored must be list"),
+    ('not_scored = ["venue", "music_spot"]', "not_scored = [1]", "zone types in quotes"),
 ])
 def test_mistakes_are_refused(tmp_path, old, new, message):
     with pytest.raises(ValueError, match=message):

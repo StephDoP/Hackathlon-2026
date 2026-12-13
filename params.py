@@ -78,6 +78,19 @@ class Density:
 
 
 @dataclass(frozen=True)
+class Hotspots:
+    not_scored: list
+    wait_amber_min: float
+    wait_red_min: float
+
+    def __post_init__(self):
+        if any(type(t) is not str for t in self.not_scored):
+            raise ValueError(f"not_scored must list zone types in quotes, got {self.not_scored}")
+        if not 0 < self.wait_amber_min < self.wait_red_min:
+            raise ValueError(f"need 0 < wait_amber_min < wait_red_min, got {self.wait_amber_min} and {self.wait_red_min}")
+
+
+@dataclass(frozen=True)
 class Forecast:
     horizons: list
     history_min: int
@@ -175,6 +188,7 @@ class Params:
     night: Night
     split: Split
     density: Density
+    hotspots: Hotspots
     forecast: Forecast
     alerts: Alerts
     lightgbm: LightGBM

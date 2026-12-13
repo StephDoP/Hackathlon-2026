@@ -1,7 +1,8 @@
-"""The point forecaster: one LightGBM regressor per horizon, all zones pooled (PLAN, Forecaster
-design). Settings in params.txt [lightgbm]. Rows are weighted 1 + true density, so errors in
-crowded minutes count more; early stopping watches the validation nights. Trained on nights from
-the twin, so every result is SIMULATED.
+"""The point forecaster: one LightGBM regressor per horizon, all scored zones pooled (PLAN,
+Forecaster design). It forecasts the hotspot level (ml.hotspots, D-019). Settings in params.txt
+[lightgbm]. Rows are weighted 1 + true level, so errors in crowded minutes count more; early
+stopping watches the validation nights. Trained on nights from the twin, so every result is
+SIMULATED.
 """
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ def fit_all(train: pd.DataFrame, val: pd.DataFrame, seed: int) -> dict[int, lgb.
 
 
 def predict(models: dict, x: pd.DataFrame) -> dict[int, np.ndarray]:
-    """Forecast density per horizon, never below 0."""
+    """Forecast hotspot level per horizon, never below 0."""
     cols = feature_columns(x)
     return {h: np.clip(m.predict(x[cols]), 0, None) for h, m in models.items()}
 
