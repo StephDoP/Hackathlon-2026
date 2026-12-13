@@ -60,6 +60,19 @@ def test_the_threshold_keeps_false_alerts_within_the_budget():
     assert alerts.false_per_night(alerts.fire(r, s, alerts.tune(r, s, budget=1)), 4) == 1
 
 
+def test_the_tuner_finds_thresholds_in_the_top_tail_of_the_scores():
+    """Run 20261212-232027: the alarm's useful thresholds sat in the top 0.1% of its scores, and a
+    grid of 1,001 quantiles jumped from too many false alerts straight to an almost silent alarm.
+    Here 60 quiet zones bury three scored ones (0.08% of the rows): the tuner must still find B."""
+    quiet = {f"Q{i:02d}": {} for i in range(60)}
+    nights = []
+    for n in (1, 2, 3, 4):
+        r = rows({"A": {10: 0.9}, "B": {10: 0.5}, "C": {10: 0.3}, **quiet}, amber_soon={"A": {10: 1.0}})
+        nights.append(r.assign(night_id=n))
+    r = pd.concat(nights, ignore_index=True)
+    assert 0.3 < alerts.tune(r, r["score"].to_numpy(), budget=1) <= 0.5   # A and B; the quantile grid gave 0.9
+
+
 def test_eta_is_the_first_horizon_reaching_amber():
     got = alerts.eta({10: np.array([3, 4.5, 3]), 20: np.array([4.2, 5, 3]), 30: np.array([5, 5, 3.9])})
     assert got[:2].tolist() == [20, 10] and np.isnan(got[2])
@@ -75,17 +88,23 @@ def test_an_episode_is_caught_only_by_an_alert_up_to_30_min_before_it():
     assert m["recall"] == pytest.approx(1 / 3) and m["recall_new"] == pytest.approx(1 / 2)
     assert m["false_per_night"] == 1 and m["precision"] == 0.75
     assert m["warning_median"] == 25 and m["warning_per_episode"] == pytest.approx(25 / 3)
+    assert m["recall_10min"] == pytest.approx(1 / 3)          # A, warned 25 min ahead
+    late = evaluate.alert_metrics(al.assign(t_min=[35, 39, 5, 40]), eps, nights=1)
+    assert late["recall"] == pytest.approx(1 / 3) and late["recall_10min"] == 0   # caught 5 min ahead: too late to act
 
 
 def test_episodes_skip_the_history_and_mark_new_hotspots():
     d = {**{t: 1.0 for t in range(100)}, 10: 4.5, **{t: 4.2 for t in (50, 51)}, **{t: 3.5 for t in range(60, 81)}, 80: 4.1}
-    night = pd.DataFrame({"night_id": 1, "zone_id": "A", "t_min": range(100), "density": [d[t] for t in range(100)]})
-    eps = evaluate.episodes(night)
-    assert eps[["start", "from_green"]].values.tolist() == [[50, True], [80, False]]
+    night = pd.DataFrame({"night_id": 1, "zone_id": "A", "t_min": range(100), "level": [d[t] for t in range(100)]})
+    stage = night.assign(zone_id="S", density=6.0, level=np.nan)  # a full stage: not scored, never an episode
+    eps = evaluate.episodes(pd.concat([night.assign(density=1.0), stage], ignore_index=True))
+    assert eps[["zone_id", "start", "from_green"]].values.tolist() == [["A", 50, True], ["A", 80, False]]
+    with pytest.raises(ValueError, match="hotspot level"):
+        evaluate.episodes(night.drop(columns="level"))
 
 
 def test_forecast_metrics_score_a_perfect_forecast_as_perfect():
-    r = pd.DataFrame({"density": [1.0, 3.0, 4.5, 2.0], "y10": [1.0, 4.2, 5.0, 2.5]})
+    r = pd.DataFrame({"level": [1.0, 3.0, 4.5, 2.0], "y10": [1.0, 4.2, 5.0, 2.5]})
     m = evaluate.forecast_metrics(r, r["y10"].to_numpy(), 10)
     assert m["rmse"] == m["rmse_weighted"] == m["rmse_at_amber"] == 0 and m["ap_new"] == 1
 

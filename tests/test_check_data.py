@@ -129,9 +129,10 @@ def test_episodes_never_join_across_zones_or_nights():
     assert amber_episodes(series([1, 2, 3.99])).empty
 
 
-def test_new_hotspots_are_counted_by_the_density_20_min_before():
+def test_new_hotspots_are_counted_by_the_level_20_min_before():
     df = pd.concat([series([1.0] * 25 + [4.0] + [3.5] * 24 + [4.0]), series([4.0], "Z02")])
-    eps = amber_episodes(df)  # Z01 at 25 (from 1.0) and 50 (from 3.5); Z02 at minute 0
+    df = df.assign(level=df["density"])
+    eps = amber_episodes(df, column="level")  # Z01 at 25 (from 1.0) and 50 (from 3.5); Z02 at minute 0
     assert check_data.new_hotspot_counts(df, eps) == {"green": 1, "not green": 1, "too early": 1}
 
 

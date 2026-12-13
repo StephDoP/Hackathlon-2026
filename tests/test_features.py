@@ -1,5 +1,6 @@
 """ml/features.py and ml/zones.neighbours: features never look ahead or across nights.
-Fake nights only (SIMULATED random values)."""
+Fake nights only (SIMULATED random values). The fakes have no walk_density or wait_min, so the
+hotspot level is the density; Z01 is a venue (a stage), so it has no rows (D-019)."""
 import numpy as np
 import pandas as pd
 import pytest
@@ -37,8 +38,9 @@ def test_rows_start_after_the_history_and_lags_stay_in_the_night(nights, zones):
     assert x["t_min"].min() == 15 and x["t_min"].max() == MINUTES - 31
     first = x[x.t_min == 15].set_index(["night_id", "zone_id"])
     for (night, zone), row in first.iterrows():
-        assert row["density_lag15"] == pytest.approx(density_at(nights, night, zone, 0))
-    assert first["density_mean15"].notna().all() and first["inflow_sum15"].notna().all()
+        assert row["level_lag15"] == pytest.approx(density_at(nights, night, zone, 0))
+    assert first["level_mean15"].notna().all() and first["inflow_sum15"].notna().all()
+    assert set(x["zone_id"]) == {"Z02", "Z03"}  # the venue is a stage: never a hotspot
 
 
 def test_a_label_is_the_same_zones_density_later_that_night(nights, zones):
@@ -94,7 +96,7 @@ def test_features_are_float32_with_stable_zone_type_codes(nights, zones):
     cols = features.feature_columns(x)
     assert all(x[c].dtype == np.float32 for c in cols) and "night_minute" in cols
     codes = x.groupby("zone_id")["zone_type"].first().to_dict()
-    assert codes == {"Z01": 0.0, "Z02": 2.0, "Z03": 10.0}  # venue, bar, walkway in ZONE_TYPES
+    assert codes == {"Z02": 2.0, "Z03": 10.0}  # bar, walkway in ZONE_TYPES
 
 
 def test_neighbours_come_from_shared_nodes(tmp_path):
@@ -109,8 +111,9 @@ def test_neighbour_features_only_with_a_map(nights, zones, tmp_path):
     assert "nbr_density_max" not in plain
     nbrs = neighbours(list(zones.index), map_folder(tmp_path))
     x = features.build(nights, meta, zones, nbrs).set_index(["night_id", "zone_id", "t_min"])
-    assert x.loc[(1, "Z01", 30), "nbr_density_max"] == pytest.approx(density_at(nights, 1, "Z03", 30))
+    assert x.loc[(1, "Z02", 30), "nbr_density_max"] == pytest.approx(density_at(nights, 1, "Z03", 30))
     inflow = nights.set_index(["night_id", "zone_id", "t_min"])["inflow"]
+    # the stage's crowd still counts for its neighbour, though the stage has no rows of its own
     want = inflow.loc[(1, "Z01", slice(26, 30))].sum() + inflow.loc[(1, "Z02", slice(26, 30))].sum()
     assert x.loc[(1, "Z03", 30), "nbr_inflow_sum5"] == pytest.approx(want)
 
@@ -118,7 +121,8 @@ def test_neighbour_features_only_with_a_map(nights, zones, tmp_path):
 def test_the_arena_set_reaches_every_zone(nights, zones):
     named = zones.assign(name=["Nibiru Arena", "Bar", "Walk"])
     x = features.build(nights, fake_meta([1, 2]), named).set_index(["night_id", "zone_id", "t_min"])
-    assert x.loc[(1, "Z03", 30), "arena_min_to_set_end"] == x.loc[(1, "Z01", 30), "min_to_set_end"] == 20
+    on_stage = nights.set_index(["night_id", "zone_id", "t_min"]).loc[(1, "Z01", 30), "min_to_set_end"]
+    assert x.loc[(1, "Z03", 30), "arena_min_to_set_end"] == x.loc[(1, "Z02", 30), "arena_min_to_set_end"] == on_stage == 20
     assert "arena_act_impact" not in features.build(nights, fake_meta([1, 2]), zones)
 
 

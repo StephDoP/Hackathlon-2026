@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 import params
-from ml.data import NIGHT_COLUMNS, clock
+from ml.data import NIGHT_COLUMNS, OPTIONAL_COLUMNS, clock
 from twin.schedule import N_MIN, Scenario, stage_zones, to_min
 
 MAX_TRAVEL = 20           # minutes, longest walk plus slowdown
@@ -250,4 +250,8 @@ def to_table(sc: Scenario, zid, types, area, out: dict, la: dict) -> pd.DataFram
         vals = la[col].copy()
         vals[~music] = np.nan
         df[col] = vals.ravel()
-    return df[NIGHT_COLUMNS]
+    if "walk_density" in out:     # from twin/night.py only; never below the zone's own density
+        df["walk_density"] = np.maximum(out["walk_density"].ravel().round(4), df["density"])
+    if "wait_min" in out:
+        df["wait_min"] = out["wait_min"].ravel().round(2)
+    return df[NIGHT_COLUMNS + [c for c in OPTIONAL_COLUMNS if c in out]]

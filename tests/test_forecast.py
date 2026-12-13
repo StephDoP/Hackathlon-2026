@@ -26,7 +26,8 @@ def test_time_of_night_is_the_training_mean_at_that_zone_and_minute(x):
     row = test.index.get_loc(test[(test.zone_id == "Z02") & (test.t_min == 33)].index[0])
     want = train[(train.zone_id == "Z02") & (train.t_min == 33)]["y20"].mean()
     assert got[row] == pytest.approx(want)
-    assert np.array_equal(baselines.persistence(test), test["density"].to_numpy())
+    assert np.array_equal(baselines.persistence(test), test["level"].to_numpy())
+    assert np.array_equal(baselines.threshold_alarm_score(test), test["level"].to_numpy())
 
 
 def test_the_forecaster_is_repeatable_and_saves(x, tmp_path):
