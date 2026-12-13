@@ -1,6 +1,6 @@
 import { Fragment, memo, useState } from 'react'
 import { pickSentence } from '../lib/focus.js'
-import { patternSentence } from '../lib/recommendations.js'
+import { patternSentence, reasonsSentence, testedInTwin } from '../lib/recommendations.js'
 
 // Knowledge base of solutions, kept short: zone badge (where a line from the core lands), ID, solution, level,
 // set-up. Everything else (full text, who acts, risks, pull, playbook results, cards) opens on a click.
@@ -15,6 +15,7 @@ const sign = (v) => (Number.isFinite(v) ? `${v > 0 ? '+' : v < 0 ? '−' : '±'}
 
 function effectLine(r) {
   if (r.fallback) return 'not tested in the twin (rule-based, current night only)'
+  if (!testedInTwin(r)) return 'Not tested in the twin yet'
   const e = r.effect ?? {}
   const parts = []
   if (Number.isFinite(e.reduction_pct)) parts.push(`${e.reduction_pct >= 0 ? '−' : '+'}${Math.abs(e.reduction_pct)}% people-minutes above amber`)
@@ -22,7 +23,7 @@ function effectLine(r) {
   return parts.length ? `${parts.join(', ')} · SIMULATED` : 'no test results in the file'
 }
 
-function CardDetail({ card, state, hasBranch, onApprove, onDecline }) {
+function CardDetail({ card, state, hasBranch, levelMode, onApprove, onDecline }) {
   const e = card.effect ?? {}
   const s = card.solution ?? {}
   return (
@@ -39,7 +40,7 @@ function CardDetail({ card, state, hasBranch, onApprove, onDecline }) {
       <table className="card-effect">
         <thead><tr><th>Effect (SIMULATED)</th><th>Without</th><th>With</th><th>Change</th></tr></thead>
         <tbody>
-          <tr><td>Peak density, people/m²</td><td>{dash(e.peak_without)}</td><td>{dash(e.peak_with)}</td><td>{sign(e.peak_change_pct)}</td></tr>
+          <tr><td>{levelMode ? 'Peak hotspot level' : 'Peak density, people/m²'}</td><td>{dash(e.peak_without)}</td><td>{dash(e.peak_with)}</td><td>{sign(e.peak_change_pct)}</td></tr>
           <tr><td>People-minutes above amber</td><td>{n0(e.people_min_above_amber_without)}</td><td>{n0(e.people_min_above_amber_with)}</td><td /></tr>
           <tr><td>New hotspots elsewhere</td><td>—</td><td>{dash(e.new_hotspots)}</td><td /></tr>
         </tbody>
@@ -52,7 +53,8 @@ function CardDetail({ card, state, hasBranch, onApprove, onDecline }) {
       <div className="card-actions">
         {state === 'approved' && <span className="state ok">Approved · playing the "with" replay</span>}
         {state === 'declined' && <span className="state no">Declined</span>}
-        <button type="button" className="btn-approve" disabled={!hasBranch || state === 'approved'} onClick={() => onApprove(card)} title={hasBranch ? '' : 'No "with" replay for this card'}>Approve</button>
+        {!hasBranch && <span className="state untested">not tested in the twin</span>}
+        <button type="button" className="btn-approve" disabled={!hasBranch || state === 'approved'} onClick={() => onApprove(card)} title={hasBranch ? '' : 'Not tested in the twin: no "with" replay for this card'}>Approve</button>
         <button type="button" className="btn-decline" disabled={state === 'declined'} onClick={() => onDecline(card)}>Decline</button>
       </div>
       <div className="card-label">{card.label ?? 'SIMULATED · AI recommendation: staff decide'}</div>
@@ -60,7 +62,7 @@ function CardDetail({ card, state, hasBranch, onApprove, onDecline }) {
   )
 }
 
-function SolutionsList({ kb, recs, picks, cards, branches, cardState, onApprove, onDecline, registerRow, registerBadge, listRef, flashKb, liveKb, disclosure, dropped }) {
+function SolutionsList({ kb, recs, picks, cards, branches, levelMode, cardState, onApprove, onDecline, registerRow, registerBadge, listRef, flashKb, liveKb, disclosure, dropped }) {
   const [open, setOpen] = useState({})
   const [openCard, setOpenCard] = useState({})
   const by = (list, key) => {
@@ -123,7 +125,7 @@ function SolutionsList({ kb, recs, picks, cards, branches, cardState, onApprove,
               </div>
               {cs.filter((c) => openCard[c.id]).map((c) => (
                 <Fragment key={c.id}>
-                  <CardDetail card={c} state={cardState[c.id]} hasBranch={Boolean(branches[c.id])} onApprove={onApprove} onDecline={onDecline} />
+                  <CardDetail card={c} state={cardState[c.id]} hasBranch={Boolean(branches[c.id])} levelMode={levelMode} onApprove={onApprove} onDecline={onDecline} />
                 </Fragment>
               ))}
               {isOpen && (
@@ -135,7 +137,9 @@ function SolutionsList({ kb, recs, picks, cards, branches, cardState, onApprove,
                   <p><b>Pull:</b> {dash(s.pull)}{s.cap ? <> · <b>cap:</b> {s.cap}</> : null} · <b>risks:</b> {dash(s.risks)}</p>
                   {rr.map((r) => (
                     <p key={r.rank} className="d-playbook">
-                      <b>Playbook:</b> {r.zone_name} {r.start_clock}–{r.end_clock}{r.action_zone_name ? ` at ${r.action_zone_name}` : ''}. {patternSentence(r)} Effect: {effectLine(r)}.
+                      <b>Playbook:</b> {r.zone_name} {r.start_clock}–{r.end_clock}{r.action_zone_name ? ` at ${r.action_zone_name}` : ''}.{' '}
+                      <b>Pattern:</b> {patternSentence(r) || '—'} {reasonsSentence(r)}{' '}
+                      <b>Effect:</b> {testedInTwin(r) || r.fallback ? `${effectLine(r)}.` : <span className="untested">{effectLine(r)}</span>}
                     </p>
                   ))}
                 </div>

@@ -18,8 +18,11 @@ export const byAlertPriority = (a, b) =>
 
 export const primaryAlert = (alerts) => [...alerts].sort(byAlertPriority)[0] ?? null
 
-/** "Gate 1 · railway" → "Gate 1". */
-export const zoneShort = (name) => String(name ?? '').split(' · ')[0]
+/** "Gate 1 · railway" → "Gate 1"; a very short first part keeps the rest ("WC · north" → "WC north"), so zones stay apart. */
+export const zoneShort = (name) => {
+  const [head, rest] = String(name ?? '').split(' · ')
+  return head.length <= 3 && rest ? `${head} ${rest}` : head
+}
 
 /** Rows that fit a zone, a level and a warning time: the zone's own type first, then the shortest set-up. */
 function matcherRows(kb, zonesById, zoneId, level, ahead) {
@@ -47,7 +50,9 @@ function zoneCandidates(z, { replay, kb, kbById, zonesById, recs }) {
   for (const r of recs.filter((x) => x.zone_id === z.zone_id).sort((a, b) => a.rank - b.rank)) {
     const row = kbById[r.kb_id]
     const levelOk = row && (row.alert_level === level || (level === 'red' && row.alert_level === 'amber'))
-    if (levelOk && (!z.alert || setupFit(row, ahead) !== 'too_long')) add(r.kb_id, r.fallback ? 'matcher' : 'playbook', { rank: r.rank, action_zone_name: r.action_zone_name ?? null })
+    if (levelOk && (!z.alert || setupFit(row, ahead) !== 'too_long')) {
+      add(r.kb_id, r.fallback ? 'matcher' : 'playbook', { rank: r.rank, action_zone_name: r.action_zone_name ?? null, tested: !r.fallback && r.tested_in_twin !== false })
+    }
   }
   for (const s of matcherRows(kb, zonesById, z.zone_id, level, ahead)) add(s.id, 'matcher')
   if (level === 'red') for (const s of matcherRows(kb, zonesById, z.zone_id, 'amber', ahead)) add(s.id, 'support')
@@ -71,8 +76,9 @@ function hotspotZones({ replay, minute, alertsNow, recs, approved, zoneName }) {
     zones.sort((a, b) => (LEVEL_ORDER[a.level] ?? 2) - (LEVEL_ORDER[b.level] ?? 2) || Number(Boolean(b.approvedCard)) - Number(Boolean(a.approvedCard)))
   }
   if (!zones.length) {
+    const unscored = new Set(replay.zones.filter((z) => z.scored === false).map((z) => z.id)) // D-019: never a hotspot
     const windows = recs
-      .filter((r) => r.kb_id)
+      .filter((r) => r.kb_id && !unscored.has(r.zone_id))
       .map((r) => ({ r, s: tOfClock(replay.start, r.start_clock), e: tOfClock(replay.start, r.end_clock) }))
       .filter((x) => x.s !== null && x.e !== null)
     const now = windows.filter((x) => x.s <= minute && minute <= x.e).sort((a, b) => a.r.rank - b.r.rank)
@@ -111,6 +117,7 @@ export function focusPicks({ replay, minute, alertsNow, kb, kbById, zonesById, r
       eta_clock: z.alert?.eta_clock ?? z.approvedCard?.eta_clock ?? null, alert_clock: z.alert ? replay.clock(z.alert.t) : z.approvedCard?.clock ?? null,
       start_clock: z.start_clock ?? null, end_clock: z.end_clock ?? null, typical_start: z.typical_start ?? null,
       kb_id: c.kb_id, basis: c.basis, card_id: c.card_id ?? null, rank: c.rank ?? null, action_zone_name: c.action_zone_name ?? null, shared,
+      tested: c.tested ?? null,
     })
   }
   zones.forEach((_z, k) => {
@@ -138,7 +145,7 @@ export function focusPicks({ replay, minute, alertsNow, kb, kbById, zonesById, r
 const BASIS = {
   approved: (p) => `approved by staff (card ${p.card_id}), in action`,
   card: (p) => `best in the roll-outs for this alert (card ${p.card_id})`,
-  playbook: () => 'tested in the playbook for this zone',
+  playbook: (p) => (p.tested === false ? 'in the playbook for this zone; not tested in the twin yet' : 'tested in the playbook for this zone'),
   matcher: () => 'fits the zone, the level and the warning time; not tested',
   support: () => 'amber measure that helps while the red one acts; not tested',
 }

@@ -24,6 +24,9 @@ build/
 # --- Data, media, weights (keep in C:\Users\s419784\hack-data, outside OneDrive) ---
 data/
 !hackstage-brain/05-Tech/data/
+# the dashboard's own small files (site, knowledge base, playbook, demo replay; SIMULATED)
+!app/public/data/
+!app/public/replays/
 outputs/
 .cache/
 renders/

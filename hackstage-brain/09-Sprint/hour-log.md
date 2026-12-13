@@ -158,3 +158,11 @@ One entry per checkpoint or notable event, as `### H+NN (HH:MM) - who`, then 1 t
 - `ml/report.py`: training and interpretation charts in `HACK_DATA\runs\20261212-234738_seeds\charts\` (PNG plus CSV, stamped SIMULATED, baselines on the same axes, 95% CI over 5 splits). The saved models give the run's alerts again in 5 of 5 splits. 2 new tests pass.
 - Reading: at +10 min the forecast rides on the zone's state now (73% of gain); at +30, the clock, the site and the Arena line-up carry 38%. LightGBM warns 10+ min ahead on 30% of hotspots against the alarm's 4%, and gives more warning than the alarm at every false-alert budget. Details in [[EXP-01-hotspot-forecaster-v1]] (Charts).
 - Next: the user runs `python -m ml.report --learning` (about 10 min) for the learning curve and the training curves.
+
+### H+17 (03:20) - M1
+- Pushed to GitHub: `Stefan` with this night's work in 5 commits, merged with M3's dashboard (no conflicts; 218 tests pass).
+- The organisers want everything: HACK_DATA goes to the new branch `data` (D-020; 767 files, data card labelled SIMULATED). `sealed/` and the official map stay local until M1 decides.
+
+### H+18 (03:40) - M1
+- Stage 1: `scripts/build_demo.py` writes `app/public/replays/demo.json` (1.2 MB) for unseen night 101 (D-021). The re-run equals the stored table; no look-ahead; 5 models vote 3 of 5. SIMULATED result: 1 alert (Arena approach 00:48, warned 30 min ahead), 0 false, 2 of 3 hotspots missed. `npm run prepare-data` lists it.
+- Stage 2: `ml/playbook.py` writes `app/public/data/recommendations.json` from the 100 ordinary nights: Berăria approach (63 nights, red, S05), Market food court (17, S02), Gate 1 (16, red, S05), WC west (10, S02), Planet walk (36, S03). `tested_in_twin: false`. Stage 3 not started (M1's call).

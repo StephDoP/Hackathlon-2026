@@ -34,7 +34,7 @@ export function validateRecommendations(json, kbById, zonesById) {
     sample: json.source === 'sample',
     generated_at: json.generated_at ?? null,
     nights_analysed: int(json.nights_analysed),
-    rollouts: recs.reduce((a, r) => a + (int(r.effect?.rollouts) ?? 0), 0),
+    rollouts: recs.reduce((a, r) => a + (testedInTwin(r) ? int(r.effect?.rollouts) ?? 0 : 0), 0),
     summary: typeof json.summary === 'string' ? json.summary : null,
   }
   return { ok: recs.length > 0, recs, dropped: json.recommendations.length - recs.length, meta, reason: recs.length ? null : 'no valid recommendation' }
@@ -52,11 +52,21 @@ export function patternSentence(r) {
   return ''
 }
 
+/** The recommendation's main reasons ("Main reasons: the Arena set ends at 23:30; arrivals peak."), or ''. */
+export function reasonsSentence(r) {
+  const rs = Array.isArray(r.pattern?.main_reasons) ? r.pattern.main_reasons.map((x) => String(x).trim().replace(/\.$/, '')).filter(Boolean) : []
+  return rs.length ? `Main reasons: ${rs.join('; ')}.` : ''
+}
+
+/** false when the file says the recommendation was not tested in the twin (tested_in_twin: false) or it is rule-based. */
+export const testedInTwin = (r) => !r.fallback && r.tested_in_twin !== false
+
 /** Second half: what to do and the tested effect ("S01 at Piațeta from 22:05: −64% people-minutes above amber, …"). */
 export function actionSentence(r) {
   if (r.fallback) return r.kb_id ? `${r.kb_id} from ${r.start_clock}: rule-based, not tested in the twin.` : 'No amber solution in the knowledge base matches this zone.'
   const e = r.effect ?? {}
   const head = `${r.kb_id}${r.action_zone_name ? ` at ${r.action_zone_name}` : ''} from ${r.start_clock}`
+  if (!testedInTwin(r)) return `${head}: not tested in the twin yet.`
   const eff = []
   if (Number.isFinite(e.reduction_pct)) eff.push(`${pct(e.reduction_pct)} people-minutes above amber`)
   if (int(e.success_nights) !== null && int(e.test_nights)) eff.push(`worked in ${e.success_nights} of ${e.test_nights} test nights`)
@@ -67,13 +77,14 @@ export function actionSentence(r) {
 }
 
 /** The one sentence per recommendation, built only from fields in the file. */
-export const recommendationSentence = (r) => [patternSentence(r), actionSentence(r)].filter(Boolean).join(' ')
+export const recommendationSentence = (r) => [patternSentence(r), reasonsSentence(r), actionSentence(r)].filter(Boolean).join(' ')
 
 /** Disclosure for the Solutions footer. info: { mode: 'file' | 'fallback', meta }. */
 export function recDisclosure(info) {
   if (info.mode === 'fallback') return 'CROWD PILOT BRAIN · Rule-based, current night only, not tested in the twin'
   const m = info.meta
   if (m.sample) return 'CROWD PILOT BRAIN · SAMPLE · SIMULATED · sample generator, not the twin'
+  if (m.source === 'twin_playbook') return `CROWD PILOT BRAIN · computed from ${m.nights_analysed ?? '—'} simulated nights · SIMULATED`
   return `CROWD PILOT BRAIN · computed from ${m.nights_analysed ?? '—'} simulated nights and ${m.rollouts} twin tests · SIMULATED`
 }
 
@@ -87,6 +98,7 @@ export function recSummary(info) {
 
 /** "worked in 9 of 10 test nights", or null when the file has no test numbers. */
 export function successText(r) {
+  if (!testedInTwin(r)) return null
   const e = r.effect ?? {}
   return int(e.success_nights) !== null && int(e.test_nights) ? `worked in ${e.success_nights} of ${e.test_nights} test nights` : null
 }
@@ -99,6 +111,7 @@ export function successText(r) {
 export function fallbackRecommendations(replay, kb, zonesById) {
   const last = replay.cum[replay.T - 1]
   const ranked = replay.zones
+    .filter((z) => z.scored)
     .map((z) => ({ z, minutes: last[z.i] }))
     .filter((x) => x.minutes > 0)
     .sort((a, b) => b.minutes - a.minutes || a.z.id.localeCompare(b.z.id))
@@ -110,7 +123,7 @@ export function fallbackRecommendations(replay, kb, zonesById) {
     let end = first
     let below = 0
     for (let t = first; t < replay.T; t++) {
-      below = (replay.frames[t].density?.[z.i] ?? 0) < AMBER ? below + 1 : 0
+      below = (replay.hot[t][z.i] ?? 0) < AMBER ? below + 1 : 0
       if (below >= 10) break
       if (!below) end = t
     }
