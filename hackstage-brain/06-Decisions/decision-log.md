@@ -27,6 +27,7 @@ date: 2026-12-05
 | D-017 | 2026-12-12 | Hotspot focus: circulation (walkways, junctions, gates, queues), not stage audiences; a full stage during a set is expected and alerts only above its safe limit or when its door queue spills onto walkways | **Decided by M2**; M1 and M3 to confirm |
 | D-018 | 2026-12-12 | Realistic nights: 34,000 to 50,000 people (mean 42,000, sd 4,000); stress night 55,000; the 90,000 to 100,000 nights are a separate, labelled scenario (`--scenario high_attendance`), never mixed into training | **Decided by M2**; M1 to confirm the training set |
 | D-019 | 2026-12-12 | The night table gains two optional columns, `walk_density` (densest single walkway in the zone) and `wait_min` (expected queue wait); stage areas are never hotspots; every other zone is judged on one hotspot level, the highest of its busiest walkway's density, its density and its wait (10 min amber, 20 min red); the 100 nights are regenerated on M1's laptop | **Decided** (M1, 21:06; thresholds 10/20 min and `ml/` rule 23:10) |
+| D-020 | 2026-12-13 | The organisers get all the data: HACK_DATA goes to GitHub on its own branch `data` (an exception to CLAUDE.md rule 4), without `sealed/` and the official map | **Decided** (M1, 03:20; `sealed/` and the official map wait for M1) |
 
 ---
 
@@ -212,4 +213,12 @@ date: 2026-12-05
 - **Consequences:** M2's delivered nights lack the columns, so the 100 nights are regenerated on M1's laptop (pinned to the performance cores), which also gives the exact nights that roll-outs need. The zone model still writes only the contract columns. `check_data` checks the new columns when they are there (no gaps, not negative, `walk_density` not below density) and reports walkway episodes and longest waits. With amber at 10 min, few nights will hold wait hotspots: WCs and food peak around 6 min on the 4 nights checked.
 - **Thresholds (23:10):** 10 and 20 min, M1's choice among 5/10 (717 episodes: North food court and the WCs nearly every night), 8/15 (342) and 10/20 (325) on the 100 new nights.
 - **In `ml/` (23:10):** `ml/hotspots.py` computes the level, the highest of `walk_density`, density and the wait on the density scale (0 → 0, 10 min → 4, 20 min → 5, linear). Entrance zones also hold walkway links, the gate approaches, so their `walk_density` counts too. Stage zones get no rows; their crowds still feed the neighbour and Arena features. Labels, `amber_soon`, `amber_recent`, the history features, persistence, the threshold alarm, the episodes and the metrics all use the level. `train_eval` runs a preflight before fitting and stops on any leak or gap; `--check` runs it alone. On the 102 nights: 25 scored zones, 1,338,750 rows, 36 features, and 51, 33, 46, 46 and 53 test episodes for split seeds 0 to 4.
+
+## D-020: All the data to GitHub for the organisers, on its own branch
+
+- **Date:** 2026-12-13, 03:20 · **Status:** decided by M1
+- **Context:** the organisers want everything. CLAUDE.md rule 4 keeps data, media and weights out of git and out of OneDrive, so the code branches stay light.
+- **Decision:** a snapshot of HACK_DATA goes to the private repo as the orphan branch `data` (767 files, about 147 MB compressed): `nights/`, both `nights_replaced_*`, `inbox/`, `runs/` with the models and charts, `replays/`, the map tracing in `map/`, `check_setup.py`, and the presentation recording as `media/`. Its `README.md` is the data card, labelled SIMULATED. It was built in a temporary repo outside OneDrive, so nothing was copied into the repo folder and `Stefan` and `main` are unchanged.
+- **Left out:** `sealed/` (the hidden settings of demo night 101 and stress night 102, until the final demos are over) and `map/source/` (the organisers' official map and a road reference image). M1 decides whether they go too. Machine state stays local: `.claude/settings.local.json`, `.vscode/`, `.cache/`, the Obsidian workspace and the logs.
+- **Consequences:** a plain `git pull` downloads the branch once (about 150 MB); `git pull origin Stefan` fetches only `Stefan`. The data on GitHub is a snapshot: HACK_DATA stays the working copy, and a later change needs a new commit on `data`.
 
