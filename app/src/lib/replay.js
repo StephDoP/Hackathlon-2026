@@ -27,22 +27,29 @@ const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 // After its ETA an alert stays on the map at least this long, so its outcome ("✓ warned 12 min ahead") can be read.
 const OUTCOME_SHOW_MIN = 10
 
-/** "✓ warned 12 min ahead", "✗ false alert", or null: the replay's outcome text for an alert, with a mark. */
+/**
+ * "✓ warned 12 min ahead", "✗ false alert", or null: an alert's outcome with a mark. outcome is a keyword
+ * ("warned" with warned_min, or "false"; scripts/build_demo.py) or, in older replays, the text itself.
+ */
 export function outcomeLabel(a) {
   const o = typeof a?.outcome === 'string' ? a.outcome.trim() : ''
   if (!o) return null
-  if (/false/i.test(o)) return { kind: 'false', text: `✗ ${o}` }
-  if (/warn/i.test(o)) return { kind: 'warned', text: `✓ ${o}` }
+  if (/false/i.test(o)) return { kind: 'false', text: '✗ false alert' }
+  if (/warn/i.test(o)) {
+    const w = num(a.warned_min)
+    return { kind: 'warned', text: w !== null ? `✓ warned ${w} min ahead` : `✓ ${o}` }
+  }
   return { kind: 'other', text: o }
 }
 
 /**
- * meta.models → { n, vote, family, run, text } for the header line, or null. Accepts seeds as a count or a list,
- * and vote as a number (3), "3 of 5" or "3/5".
+ * meta.models (or meta.generator from scripts/build_demo.py) → { n, vote, family, run, band, text } for the header
+ * line, or null. Accepts the model count as seeds (a count or a list) or models (a count), and vote as a number (3),
+ * "3 of 5" or "3/5".
  */
 export function describeModels(models, unseen) {
   if (!models || typeof models !== 'object') return null
-  const seeds = Array.isArray(models.seeds) ? models.seeds.length : num(Number(models.seeds))
+  const seeds = Array.isArray(models.seeds) ? models.seeds.length : num(Number(models.seeds)) ?? num(Number(models.models))
   const m = String(models.vote ?? '').match(/(\d+)\s*(?:of|\/)\s*(\d+)/)
   const vote = m ? Number(m[1]) : num(Number(models.vote))
   const n = seeds ?? (m ? Number(m[2]) : null)
@@ -50,8 +57,18 @@ export function describeModels(models, unseen) {
   const head = n ? `${n} ${family} model${n === 1 ? '' : 's'}` : `${family} models`
   const parts = [`Forecasts: ${head}${vote && n ? `, vote ${vote} of ${n}` : vote ? `, vote ${vote}` : ''}`]
   if (unseen) parts.push('never trained on this night')
-  return { n, vote, family, run: models.run ?? null, text: parts.join(' · ') }
+  return { n, vote, family, run: models.run ?? null, band: n ? `spread of ${n} models` : null, text: parts.join(' · ') }
 }
+
+/** The models block of a replay: meta.models, else meta.generator when it names models or a vote (build_demo.py). */
+function modelsMeta(meta) {
+  if (meta.models) return meta.models
+  const g = meta.generator
+  return g && typeof g === 'object' && (g.models !== undefined || g.vote !== undefined || g.seeds !== undefined) ? g : null
+}
+
+// A false alert's outcome is shown this long after the alert when it has no ETA (an alert claims amber within 30 min).
+const FALSE_AFTER_MIN = 30
 
 const clampT = (t, T) => (Number.isFinite(t) ? Math.max(0, Math.min(T - 1, Math.floor(t))) : 0)
 
@@ -68,9 +85,11 @@ export function prepareReplay(raw, site, file) {
   const noLevel = (i) => hasLevel && frames.every((f) => num(f.level?.[i]) === null)
   const zones = (raw.zones ?? []).map((z, i) => {
     const s = siteZones[z.id]
-    const [cx, cy] = s ? [s.x_m, s.y_m] : centroid(z.polygon)
+    // A replay may leave a zone's polygon out (null): the map's own polygon for that zone id is used instead.
+    const polygon = Array.isArray(z.polygon) && z.polygon.length ? z.polygon : Array.isArray(s?.polygon) && s.polygon.length ? s.polygon : null
+    const [cx, cy] = s ? [s.x_m, s.y_m] : polygon ? centroid(polygon) : [0, 0]
     return {
-      ...z, i, x_m: cx, y_m: cy, neighbours: s?.neighbours ?? [], link_ids: s?.link_ids ?? null, amber_people: s?.amber_people ?? AMBER * z.area_m2,
+      ...z, polygon, i, x_m: cx, y_m: cy, neighbours: s?.neighbours ?? [], link_ids: s?.link_ids ?? null, amber_people: s?.amber_people ?? AMBER * z.area_m2,
       scored: z.scored === false ? false : z.scored === true ? true : !noLevel(i),
     }
   })
@@ -100,11 +119,14 @@ export function prepareReplay(raw, site, file) {
       const cardId = typeof a.card === 'string' ? a.card : a.card?.id ?? null
       const card = cardId ? cardsById[cardId] : null
       const eta = a.eta_clock ?? card?.eta_clock ?? null
-      const ahead = a.minutes_ahead ?? card?.minutes_ahead ?? null
+      const ahead = num(a.minutes_ahead ?? card?.minutes_ahead ?? null)
       const etaT = eta ? tOfClock(start, eta) : ahead !== null ? a.t + ahead : null
+      const label = outcomeLabel(a)
+      // The outcome is revealed at the ETA; without one, when the hotspot came (warned) or 30 min after the alert (false).
+      const revealT = etaT ?? (label?.kind === 'warned' && num(a.warned_min) !== null ? a.t + num(a.warned_min) : label?.kind === 'false' ? a.t + FALSE_AFTER_MIN : null)
       return {
         ...a, card: cardId, level: a.level ?? card?.level ?? 'amber', eta_clock: eta ?? (etaT !== null ? clockAt(start, etaT) : null), eta_t: etaT,
-        i: zoneIndex[a.zone_id], outcome_label: outcomeLabel(a),
+        i: zoneIndex[a.zone_id], outcome_label: label, reveal_t: revealT,
       }
     })
     .filter((a) => a.i !== undefined && zones[a.i].scored && Number.isFinite(a.t))
@@ -119,10 +141,24 @@ export function prepareReplay(raw, site, file) {
       below = (hot[t][a.i] ?? 0) < AMBER ? below + 1 : 0
       if (below >= 10) { end = t - 9; break }
     }
-    if (a.outcome_label && a.eta_t !== null) end = Math.max(end, a.eta_t + OUTCOME_SHOW_MIN)
+    if (a.outcome_label && a.reveal_t !== null) end = Math.max(end, a.reveal_t + OUTCOME_SHOW_MIN)
     const next = alerts.find((b) => b.zone_id === a.zone_id && b.t > a.t)
     a.end_t = Math.max(a.t + 1, Math.min(end, next ? next.t : T))
   }
+
+  // The night's hotspots with the warning each got (hotspots[]; warning_min null = missed). Older replays have none.
+  const hotspots = (Array.isArray(raw.hotspots) ? raw.hotspots : [])
+    .map((h) => {
+      const startT = num(h.start) ?? (h.start_clock ? tOfClock(start, h.start_clock) : null)
+      const endT = num(h.end) ?? (h.end_clock ? tOfClock(start, h.end_clock) : startT)
+      const w = num(h.warning_min)
+      return { ...h, i: zoneIndex[h.zone_id], start_t: startT, end_t: endT, warning_min: w, missed: w === null }
+    })
+    .filter((h) => h.i !== undefined && h.start_t !== null)
+    .sort((a, b) => a.start_t - b.start_t)
+
+  // "Wait N min" only for zones whose wait is above 0 at some minute (a file may hold zeros where the twin has no wait).
+  const hasWait = zones.map((_z, i) => frames.some((f) => (num(f.wait?.[i]) ?? 0) > 0))
 
   let maxLink = []
   let maxZone = new Array(Z).fill(0)
@@ -132,13 +168,13 @@ export function prepareReplay(raw, site, file) {
   }
 
   return {
-    file, raw, meta, start, frames, T, zones, zoneIndex, Z, cum, firstAmber, alerts, maxZone, maxLink, hot, hasLevel,
+    file, raw, meta, start, frames, T, zones, zoneIndex, Z, cum, firstAmber, alerts, hotspots, maxZone, maxLink, hot, hasLevel,
     unscored: zones.some((z) => !z.scored),
     // What the colours and the hotspot charts measure: the D-019 level (amber 4, red 5) or, in older replays, density.
     metric: hasLevel
       ? { key: 'level', name: 'hotspot level', legend: 'Hotspot level (D-019)', unit: '' }
       : { key: 'density', name: 'density', legend: 'Density, people/m²', unit: ' people/m²' },
-    models: describeModels(meta.models, Boolean(meta.unseen)),
+    models: describeModels(modelsMeta(meta), Boolean(meta.unseen)),
     links: raw.links ?? [], cards: raw.cards ?? [], cardsById, branches: raw.branches ?? {},
     lineup: (meta.lineup ?? []).map((a) => ({ ...a, start_t: tOfClock(start, a.start), end_t: tOfClock(start, a.end) })),
     clock: (t) => clockAt(start, t),
@@ -147,7 +183,25 @@ export function prepareReplay(raw, site, file) {
     horizons: FORECAST_HORIZONS,
     // Hotspot value of zone i at minute t (null: not scored); wait in minutes (null: none in the file).
     hotAt: (t, i) => hot[clampT(t, T)][i] ?? null,
-    waitAt: (t, i) => num(frames[clampT(t, T)].wait?.[i]),
+    waitAt: (t, i) => (hasWait[i] ? num(frames[clampT(t, T)].wait?.[i]) : null),
+  }
+}
+
+/**
+ * What is known at minute t, never the future: alerts raised so far (with the outcomes revealed so far) and hotspots
+ * started so far (warned before they started, or missed).
+ */
+export function tallyAt(replay, t) {
+  const raised = replay.alerts.filter((a) => a.t <= t)
+  const shown = (a) => a.reveal_t !== null && a.reveal_t !== undefined && a.reveal_t <= t
+  const started = replay.hotspots.filter((h) => h.start_t <= t)
+  return {
+    alerts: raised.length,
+    warned: raised.filter((a) => shown(a) && a.outcome_label?.kind === 'warned').length,
+    false: raised.filter((a) => shown(a) && a.outcome_label?.kind === 'false').length,
+    hotspots: started.length,
+    hotWarned: started.filter((h) => !h.missed).length,
+    missed: started.filter((h) => h.missed).length,
   }
 }
 

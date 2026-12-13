@@ -5,7 +5,8 @@
       "file": "demo.json",
       "night": "101 · unseen demo night",
       "date": "2026-12-13",
-      "sample": false
+      "sample": false,
+      "unseen": true
     }
   ]
 }

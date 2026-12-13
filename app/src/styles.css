@@ -116,6 +116,7 @@ h1, h2, p { margin: 0; }
 .key-base { border-top: 2px dashed var(--muted); }
 .chart-body { flex: 1; min-height: 0; }
 .chart-empty { color: var(--muted); padding: 1rem 0; }
+.chart-tally { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.25rem; }
 .chart-tip { background: #0f1522; border: 1px solid #33415c; border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.85rem; line-height: 1.4; }
 .recharts-surface:focus, .recharts-wrapper:focus { outline: none; }
 
@@ -275,6 +276,21 @@ h1, h2, p { margin: 0; }
 .state.ok { color: var(--green); }
 .state.no { color: var(--muted); }
 .state.untested, .untested { color: var(--muted); font-style: italic; font-weight: 600; }
+/* Pre-event nudges under a playbook line: rewards with their cost to the festival, the hint, the plan's timeline. */
+.d-nudge { margin: 0.1rem 0 0.7rem 1.2rem; padding-left: 0.7rem; border-left: 2px solid #3a4a6b; }
+.d-plan { margin: 0.15rem 0; color: var(--muted); }
+.d-reward { margin: 0.2rem 0; }
+.d-msg { margin-left: 0.4rem; color: #c9d6ee; font-style: italic; }
+.d-timeline { margin: 0.25rem 0 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.9em; }
+.cost { display: inline-block; padding: 0 0.45rem; border-radius: 999px; font-size: 0.78em; font-weight: 700; letter-spacing: 0.02em; color: #0f1522; }
+.cost-free { background: #5fd38d; }
+.cost-revenue { background: #f2c14e; }
+.cost-sponsor, .cost-partner { background: #7fb2ff; }
+.cost-future { background: #c49cff; }
+.cost-sum { color: #5fd38d; font-weight: 600; }
+.now-tag { display: inline-block; padding: 0 0.45rem; border-radius: 4px; background: #b79cff; color: #0f1522 !important; font-size: 0.85em; }
+.other-zones { align-self: flex-start; margin: 0.2rem 0 0.4rem; background: none; border: 1px solid #3a4a6b; border-radius: 6px; color: var(--muted); font: inherit; padding: 0.1rem 0.5rem; cursor: pointer; }
+.sol-earlier { margin: 0 0.9rem 0.25rem; color: var(--muted); font-size: 0.85rem; }
 .card-actions button { border: 0; border-radius: 6px; padding: 0.3rem 1rem; font-weight: 800; cursor: pointer; }
 .card-actions button:disabled { opacity: 0.45; cursor: default; }
 .btn-approve { background: var(--green); color: #062512; margin-left: auto; }

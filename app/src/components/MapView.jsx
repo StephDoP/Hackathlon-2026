@@ -12,6 +12,7 @@ const LEVEL_RGB = { amber: BANDS[2].rgb, red: BANDS[3].rgb }
 const PACE = { 1: 7, 5: 11, 20: 16 } // visual walking speed in metres per real second
 const STAGE_LINE = [150, 162, 182, 150] // D-019: a stage area is drawn as a thin grey outline, never as a hotspot
 const FALSE_RGB = [150, 162, 182]
+const MISSED_AFTER_MIN = 10 // a missed hotspot keeps its grey ring this long after it ends
 // Characters of the alert labels ("amber · ETA 23:45", "✓ warned 12 min ahead", "✗ false alert"): printable ASCII and a few marks.
 const LABEL_CHARS = `${Array.from({ length: 95 }, (_, k) => String.fromCharCode(32 + k)).join('')}·–✓✗`
 
@@ -38,8 +39,13 @@ function tooltip(info, replay, frame, minute, classes) {
     const h = replay.hotAt(minute, o.i) ?? 0
     const w = replay.waitAt(minute, o.i)
     const level = replay.hasLevel ? `Hotspot level ${h.toFixed(2)} · <b>${bandOf(h).key}</b>` : `Band: <b>${bandOf(h).key}</b>`
+    // The latest alert of this zone so far: its outcome once it is known (never before), else when it came.
+    const a = replay.alerts.filter((x) => x.i === o.i && x.t <= minute).at(-1)
+    const known = a && a.reveal_t !== null && a.reveal_t !== undefined && minute >= a.reveal_t
+    const alertLine = !a ? '' : known ? `<br/>Alert ${replay.clock(a.t)}: ${a.outcome_text ?? a.outcome_label?.text ?? a.outcome ?? ''}` : `<br/>Alert ${replay.clock(a.t)} · ${a.level}${a.eta_clock ? ` · ETA ${a.eta_clock}` : ' · no ETA'}`
+    const missed = replay.hotspots.find((x) => x.i === o.i && x.missed && minute >= x.start_t && minute <= x.end_t + MISSED_AFTER_MIN)
     return {
-      html: `<b>${o.name}</b><br/>${o.type.replace('_', ' ')}<br/>${crowd}${w !== null ? `<br/>Wait ${Math.round(w)} min` : ''}<br/>${level}<br/><i>SIMULATED</i>`,
+      html: `<b>${o.name}</b><br/>${o.type.replace('_', ' ')}<br/>${crowd}${w !== null ? `<br/>Wait ${Math.round(w)} min` : ''}<br/>${level}${alertLine}${missed ? `<br/>Hotspot ${missed.start_clock ?? replay.clock(missed.start_t)}: missed · no warning` : ''}<br/><i>SIMULATED</i>`,
       style: TIP_STYLE,
     }
   }
@@ -95,14 +101,20 @@ function MapView({ site, mapMeta, mapImage, replay, tfRef, minute, playing, spee
 
   const frame = replay.frameAt(minute)
   const selected = replay.zones.find((z) => z.id === selectedZone)
-  // After the ETA a label shows the outcome from the replay ("✓ warned 12 min ahead" / "✗ false alert"), or "now".
+  // A label shows the outcome from the replay ("✓ warned 12 min ahead" / "✗ false alert") once it is revealed (at the
+  // ETA; without one, when the hotspot came or 30 min after the alert), "now" after the ETA, else the ETA or "no ETA".
   const ringData = alerts.map((a) => {
-    const past = a.eta_t !== null && a.eta_t !== undefined && minute >= a.eta_t
-    const out = past ? a.outcome_label : null
+    const etaPast = a.eta_t !== null && a.eta_t !== undefined && minute >= a.eta_t
+    const out = a.reveal_t !== null && a.reveal_t !== undefined && minute >= a.reveal_t ? a.outcome_label : null
     const rgb = out?.kind === 'false' ? FALSE_RGB : LEVEL_RGB[a.level] ?? LEVEL_RGB.amber
-    const text = out ? out.text : past ? `${a.level} now` : `${a.level} · ETA ${a.eta_clock ?? '—'}`
+    const text = out ? out.text : etaPast ? `${a.level} now` : a.eta_clock ? `${a.level} · ETA ${a.eta_clock}` : `${a.level} · no ETA`
     return { ...a, zone: replay.zones[a.i], rgb, text }
   })
+  // Hotspots no alert warned about: a grey ring from their start to MISSED_AFTER_MIN after their end.
+  const missedData = replay.hotspots
+    .filter((h) => h.missed && minute >= h.start_t && minute <= h.end_t + MISSED_AFTER_MIN)
+    .map((h) => ({ ...h, zone: replay.zones[h.i], text: 'missed · no warning' }))
+  const zoneData = useMemo(() => replay.zones.filter((z) => z.polygon), [replay])
 
   const layers = [
     new BitmapLayer({
@@ -110,7 +122,7 @@ function MapView({ site, mapMeta, mapImage, replay, tfRef, minute, playing, spee
       tintColor: [66, 78, 102], desaturate: 0.1, opacity: 1,
     }),
     new PolygonLayer({
-      id: 'zones', data: replay.zones, getPolygon: (z) => z.polygon, pickable: true, autoHighlight: true,
+      id: 'zones', data: zoneData, getPolygon: (z) => z.polygon, pickable: true, autoHighlight: true,
       highlightColor: [255, 255, 255, 50], stroked: true, filled: true, lineWidthUnits: 'pixels',
       getFillColor: (z) => { if (!z.scored) return [0, 0, 0, 0]; const b = bandIndex(replay.hotAt(minute, z.i) ?? 0); return [...BANDS[b].rgb, FILL_ALPHA[b]] },
       getLineColor: (z) => { if (!z.scored) return STAGE_LINE; const b = bandIndex(replay.hotAt(minute, z.i) ?? 0); return [...BANDS[b].rgb, b ? 230 : 90] }, getLineWidth: 1,
@@ -122,7 +134,7 @@ function MapView({ site, mapMeta, mapImage, replay, tfRef, minute, playing, spee
       highlightColor: [255, 255, 255, 90], stroked: false, getFillColor: [0, 0, 0, 1],
       onClick: ({ object }) => object?.zone_id && onSelectZone(object.zone_id),
     }),
-    selected && new PolygonLayer({
+    selected?.polygon && new PolygonLayer({
       id: 'selected', data: [selected], getPolygon: (z) => z.polygon, filled: false, stroked: true,
       getLineColor: [255, 255, 255, 255], lineWidthUnits: 'pixels', getLineWidth: 4, lineJointRounded: true,
     }),
@@ -136,6 +148,17 @@ function MapView({ site, mapMeta, mapImage, replay, tfRef, minute, playing, spee
       radiusUnits: 'pixels', getRadius: 18 + 12 * pulse, lineWidthUnits: 'pixels', getLineWidth: 3,
       getLineColor: (a) => [...a.rgb, 120 + 135 * (1 - pulse)],
       updateTriggers: { getRadius: tick, getLineColor: tick },
+    }),
+    missedData.length > 0 && new ScatterplotLayer({
+      id: 'missed-rings', data: missedData, getPosition: (h) => [h.zone.x_m, h.zone.y_m], stroked: true, filled: false,
+      radiusUnits: 'pixels', getRadius: 18, lineWidthUnits: 'pixels', getLineWidth: 3, getLineColor: [...FALSE_RGB, 220],
+      updateTriggers: { getPosition: minute },
+    }),
+    missedData.length > 0 && new TextLayer({
+      id: 'missed-labels', data: missedData, getPosition: (h) => [h.zone.x_m, h.zone.y_m], characterSet: LABEL_CHARS,
+      getText: (h) => h.text, getSize: 15, getPixelOffset: [0, -36], getColor: [15, 18, 26, 255], background: true,
+      getBackgroundColor: [...FALSE_RGB, 240], backgroundPadding: [5, 2], fontFamily: 'Segoe UI, system-ui, sans-serif', fontWeight: 700,
+      updateTriggers: { getPosition: minute },
     }),
     new TextLayer({
       updateTriggers: { getText: minute, getBackgroundColor: minute },

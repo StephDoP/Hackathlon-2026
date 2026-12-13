@@ -4,7 +4,7 @@ import {
 } from 'recharts'
 import { AMBER, BANDS, RED } from '../config.js'
 import { bandOf, rgbCss } from '../lib/bands.js'
-import { fcOf } from '../lib/replay.js'
+import { fcOf, tallyAt } from '../lib/replay.js'
 
 const INK = '#e8edf5'
 const MUTED = '#9aa7bd'
@@ -37,7 +37,7 @@ export const ZoneChart = memo(function ZoneChart({ replay, baseline, zoneId, min
   const minute = Math.max(0, Math.min(replay.T - 1, Number.isFinite(rawMinute) ? rawMinute : 0)) // a throttled minute can lag a replay switch
   const z = replay.zones.find((x) => x.id === zoneId) ?? replay.zones.find((x) => x.scored) ?? replay.zones[0]
   const scored = z.scored
-  const spread = replay.models?.n ? `spread of ${replay.models.n} models` : '80% band'
+  const spread = replay.models?.band ?? '80% band'
   const { data, pAmber, yMax } = useMemo(() => {
     const rows = new Map()
     const put = (t, o) => rows.set(t, { ...(rows.get(t) ?? { t }), ...o })
@@ -123,6 +123,8 @@ export const HotspotChart = memo(function HotspotChart({ replay, minute: rawMinu
       .slice(0, 8)
       .map((r) => ({ ...r, band: bandOf(r.d).key, fill: rgbCss(bandOf(r.d).rgb) }))
   }, [replay, minute])
+  // Alerts and hotspots so far: only what is known at this minute (outcomes once revealed, hotspots once started).
+  const tally = replay.alerts.length || replay.hotspots.length ? tallyAt(replay, minute) : null
   return (
     <section className="chart" aria-label="Hotspot overview">
       <h2>
@@ -130,6 +132,12 @@ export const HotspotChart = memo(function HotspotChart({ replay, minute: rawMinu
         <span className="chart-sub">minutes at or above amber{replay.hasLevel ? ' (hotspot level)' : ''} · colour = band now{replay.unscored ? ' · stage areas excluded (D-019)' : ''} · click a bar</span>
         <span className="tag-sim">SIMULATED</span>
       </h2>
+      {tally && (
+        <p className="chart-tally">
+          So far: {tally.alerts} alert{tally.alerts === 1 ? '' : 's'} ({tally.warned} warned, {tally.false} false)
+          {replay.hotspots.length > 0 && <> · {tally.hotspots} hotspot{tally.hotspots === 1 ? '' : 's'} ({tally.hotWarned} warned, {tally.missed} missed)</>}
+        </p>
+      )}
       <div className="chart-body">
         {data.length === 0 ? (
           <p className="chart-empty">No zone has reached amber yet tonight.</p>

@@ -43,7 +43,8 @@ function zoneCandidates(z, { replay, kb, kbById, zonesById, recs }) {
   const out = []
   const add = (kbId, basis, extra = {}) => { if (kbId && kbById[kbId] && !out.some((c) => c.kb_id === kbId)) out.push({ kb_id: kbId, basis, ...extra }) }
   const level = z.level ?? 'amber'
-  const ahead = z.alert ? Math.max(0, (z.alert.eta_t ?? z.alert.t) - z.alert.t) : PLAYBOOK_LEAD_MIN
+  // An alert without an ETA (minutes_ahead null) still gets candidates: its warning time counts as 30 min.
+  const ahead = z.alert ? Math.max(0, z.alert.eta_t !== null && z.alert.eta_t !== undefined ? z.alert.eta_t - z.alert.t : z.alert.minutes_ahead ?? 30) : PLAYBOOK_LEAD_MIN
   if (z.approvedCard) add(z.approvedCard.solution?.kb_id, 'approved', { card_id: z.approvedCard.id, action_zone_name: z.approvedCard.solution?.zone_name ?? null })
   const card = z.alert?.card ? replay.cardsById?.[z.alert.card] : null
   if (card) add(card.solution?.kb_id, 'card', { card_id: card.id, action_zone_name: card.solution?.zone_name ?? null })
