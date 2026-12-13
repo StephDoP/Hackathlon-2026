@@ -1,0 +1,133 @@
+{
+  "label": "SIMULATED",
+  "source": "sample",
+  "generated_at": "2026-07-18T12:00:00Z",
+  "nights_analysed": 20,
+  "summary": "SAMPLE from the toy generator in app/scripts (not the twin; \"tested\" means tested on the toy's sample nights): 4 hotspots recur in the 20 sample nights (D-019: stage areas are not scored). 3 recommendations were tested with and without on 10 more sample nights (60 runs); one is not tested yet. The team's pipeline replaces this file.",
+  "recommendations": [
+    {
+      "rank": 1,
+      "kb_id": "S04",
+      "zone_id": "Z02",
+      "zone_name": "Gate 2 · Henri Coandă",
+      "start_clock": "21:45",
+      "end_clock": "23:02",
+      "action_zone_id": null,
+      "action_zone_name": null,
+      "pattern": {
+        "nights_with_hotspot": 19,
+        "nights_total": 20,
+        "typical_start": "22:00",
+        "typical_end": "23:02",
+        "level": "amber",
+        "main_reasons": [
+          "Arrivals peak faster than the gate can scan"
+        ]
+      },
+      "effect": {
+        "test_nights": 10,
+        "rollouts": 20,
+        "people_min_above_amber_without": 26030,
+        "people_min_above_amber_with": 0,
+        "reduction_pct": 100,
+        "success_nights": 8,
+        "new_hotspot_nights": 1
+      },
+      "tested_in_twin": true,
+      "why": "Matches the entrance zone and the amber level; best of 2 matching solutions over 10 sample test nights.",
+      "confidence": "high"
+    },
+    {
+      "rank": 2,
+      "kb_id": "S05",
+      "zone_id": "Z23",
+      "zone_name": "Arena approach",
+      "start_clock": "23:22",
+      "end_clock": "23:43",
+      "action_zone_id": null,
+      "action_zone_name": null,
+      "pattern": {
+        "nights_with_hotspot": 19,
+        "nights_total": 20,
+        "typical_start": "23:37",
+        "typical_end": "23:43",
+        "level": "red",
+        "main_reasons": [
+          "Headliner A ends at Nibiru Arena around 23:30: the crowd leaves along Arena approach",
+          "Act C starts at Nibiru Arena around 23:45: arrivals walk in along Arena approach"
+        ]
+      },
+      "effect": {
+        "test_nights": 10,
+        "rollouts": 20,
+        "people_min_above_amber_without": 5080,
+        "people_min_above_amber_with": 0,
+        "reduction_pct": 100,
+        "success_nights": 10,
+        "new_hotspot_nights": 0
+      },
+      "tested_in_twin": true,
+      "why": "Matches the walkway zone and the red level; best of 1 matching solutions over 10 sample test nights.",
+      "confidence": "high"
+    },
+    {
+      "rank": 3,
+      "kb_id": "S02",
+      "zone_id": "Z11",
+      "zone_name": "WC · north",
+      "start_clock": "00:54",
+      "end_clock": "01:46",
+      "action_zone_id": "Z10",
+      "action_zone_name": "WC · west",
+      "pattern": {
+        "nights_with_hotspot": 18,
+        "nights_total": 20,
+        "typical_start": "01:09",
+        "typical_end": "01:46",
+        "level": "amber",
+        "main_reasons": [
+          "The Nibiru Arena set ends around 01:00: many go for food or the WCs at once",
+          "The Central Stage set ends around 00:50: many go for food or the WCs at once",
+          "The Berăria Nibiru set ends around 01:30: many go for food or the WCs at once"
+        ]
+      },
+      "effect": {
+        "test_nights": 10,
+        "rollouts": 20,
+        "people_min_above_amber_without": 290,
+        "people_min_above_amber_with": 0,
+        "reduction_pct": 99,
+        "success_nights": 6,
+        "new_hotspot_nights": 1
+      },
+      "tested_in_twin": true,
+      "why": "Matches the toilets zone and the amber level; best of 2 matching solutions over 10 sample test nights.",
+      "confidence": "medium"
+    },
+    {
+      "rank": 4,
+      "kb_id": "S05",
+      "zone_id": "Z09",
+      "zone_name": "Market food court",
+      "start_clock": "00:51",
+      "end_clock": "02:00",
+      "action_zone_id": null,
+      "action_zone_name": null,
+      "pattern": {
+        "nights_with_hotspot": 20,
+        "nights_total": 20,
+        "typical_start": "01:06",
+        "typical_end": "02:00",
+        "level": "red",
+        "main_reasons": [
+          "The Nibiru Arena set ends around 01:00: many go for food or the WCs at once",
+          "The Central Stage set ends around 00:50: many go for food or the WCs at once",
+          "The Berăria Nibiru set ends around 01:30: many go for food or the WCs at once"
+        ]
+      },
+      "tested_in_twin": false,
+      "why": "Matches the food zone and the red level; no matching solution was tested for it yet.",
+      "confidence": "low"
+    }
+  ]
+}

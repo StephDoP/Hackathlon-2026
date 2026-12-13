@@ -1,5 +1,6 @@
 // npm run prepare-data [-- --map-dir <folder>] [-- --csv-dir <folder>]
-// 1. Copies map_clean.png, map_clean.svg and map_meta.json from the map folder to app/public/<MAP_DIR>/.
+// 1. Copies map_clean.png, map_clean.svg, map_meta.json and map.svg (the dashboard's base map; map_clean.png is its
+//    fallback) from the map folder to app/public/<MAP_DIR>/.
 // 2. Converts zones.csv, nodes.csv, links.csv and buildings.csv to app/public/data/site.json: from contracts/ when it
 //    holds all four (the project's source of truth), otherwise from the map folder. Prints where each file came from
 //    and what changed in the zones since the previous site.json.
@@ -22,6 +23,7 @@ const CSV_SRC = arg('csv-dir', null)
 const KB_CSV = join(REPO_DIR, 'contracts', 'kb.csv')
 const KB_MD = join(REPO_DIR, 'hackstage-brain', 'solutionCrowdSpread.md')
 const MAP_FILES = ['map_clean.png', 'map_clean.svg', 'map_meta.json']
+const MAP_OPTIONAL = ['map.svg'] // without it the dashboard draws map_clean.png
 const NULLS = new Set(['', '?', '—', '–', '-', 'n/a'])
 
 const rel = (p) => relative(REPO_DIR, p).replaceAll('\\', '/')
@@ -35,6 +37,11 @@ function copyMap() {
   mkdirSync(out, { recursive: true })
   for (const f of MAP_FILES) {
     copyFileSync(mustExist(join(MAP_SRC, f)), join(out, f))
+    console.log(`  ${rel(join(MAP_SRC, f))} → app/public/${MAP_DIR}/${f}`)
+  }
+  for (const f of MAP_OPTIONAL) {
+    if (!existsSync(join(MAP_SRC, f))) { console.warn(`  WARNING: ${rel(join(MAP_SRC, f))} not found: the dashboard falls back to map_clean.png`); continue }
+    copyFileSync(join(MAP_SRC, f), join(out, f))
     console.log(`  ${rel(join(MAP_SRC, f))} → app/public/${MAP_DIR}/${f}`)
   }
   const gitignore = join(REPO_DIR, '.gitignore')

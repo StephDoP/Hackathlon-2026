@@ -28,7 +28,6 @@ export function loadImage(path) {
 export const loadSite = () => fetchJson(`${DATA_DIR}/site.json`)
 export const loadKb = () => fetchJson(`${DATA_DIR}/kb.json`).then((k) => k.solutions ?? [])
 export const loadMapMeta = () => fetchJson(`${MAP_DIR}/map_meta.json`)
-export const loadMapImage = (meta) => loadImage(`${MAP_DIR}/${meta.file}`)
 export const loadReplay = (file) => fetchJson(`${REPLAY_DIR}/${file}`)
 
 /** Recommendations, or { __error } when the file is missing or not JSON (the bubble then computes its fallback). */

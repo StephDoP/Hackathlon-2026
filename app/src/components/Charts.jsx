@@ -4,13 +4,16 @@ import {
 } from 'recharts'
 import { AMBER, BANDS, RED } from '../config.js'
 import { bandOf, rgbCss } from '../lib/bands.js'
-import { fcOf } from '../lib/replay.js'
+import { fcOf, tallyAt } from '../lib/replay.js'
+import { theme } from '../lib/theme.js'
+import Title from './Title.jsx'
 
-const INK = '#e8edf5'
-const MUTED = '#9aa7bd'
-const GRID = '#263043'
-const FC = '#7cc7ff'
-const AXIS = { stroke: GRID, tick: { fill: MUTED, fontSize: 13 } }
+// Chart colours come from the palette in styles.css (lib/theme.js): white lines, pink forecast, mauve grid.
+function palette() {
+  const t = theme()
+  const tick = { fill: t.muted, fontSize: 13, fontFamily: "'Inter Tight', 'Segoe UI', sans-serif" }
+  return { INK: t.ink, MUTED: t.muted, GRID: t.grid, FC: t.pink, BG: t.black, AXIS: { stroke: t.grid, tick }, TICK: tick }
+}
 
 function ZoneTooltip({ active, payload, label, replay, spread }) {
   if (!active || !payload?.length) return null
@@ -34,10 +37,11 @@ function ZoneTooltip({ active, payload, label, replay, spread }) {
  * (the spread of the models when meta.models says so), amber and red lines, "now". A stage area shows its density only.
  */
 export const ZoneChart = memo(function ZoneChart({ replay, baseline, zoneId, minute: rawMinute }) {
+  const { INK, MUTED, GRID, FC, BG, AXIS } = palette()
   const minute = Math.max(0, Math.min(replay.T - 1, Number.isFinite(rawMinute) ? rawMinute : 0)) // a throttled minute can lag a replay switch
   const z = replay.zones.find((x) => x.id === zoneId) ?? replay.zones.find((x) => x.scored) ?? replay.zones[0]
   const scored = z.scored
-  const spread = replay.models?.n ? `spread of ${replay.models.n} models` : '80% band'
+  const spread = replay.models?.band ?? '80% band'
   const { data, pAmber, yMax } = useMemo(() => {
     const rows = new Map()
     const put = (t, o) => rows.set(t, { ...(rows.get(t) ?? { t }), ...o })
@@ -71,7 +75,7 @@ export const ZoneChart = memo(function ZoneChart({ replay, baseline, zoneId, min
   return (
     <section className="chart" aria-label="Selected zone">
       <h2>
-        <span className="chart-zone">{z.name}</span>
+        <Title text={z.name} className="chart-zone" />
         <span className="chart-sub">{sub}</span>
         {scored && <span className="chart-p">P(amber) {pAmber === null ? '—' : `${Math.round(pAmber * 100)}%`}</span>}
         <span className="tag-sim">SIMULATED</span>
@@ -92,7 +96,7 @@ export const ZoneChart = memo(function ZoneChart({ replay, baseline, zoneId, min
             <Area dataKey="band" stroke="none" fill={FC} fillOpacity={0.22} isAnimationActive={false} connectNulls />
             {baseline && <Line dataKey="b" stroke={MUTED} strokeWidth={2} strokeDasharray="5 4" dot={false} isAnimationActive={false} />}
             <Line dataKey="d" stroke={INK} strokeWidth={2} dot={false} isAnimationActive={false} />
-            <Line dataKey="f" stroke={FC} strokeWidth={2} strokeDasharray="6 4" dot={{ r: 4, fill: FC, stroke: '#0b0f17', strokeWidth: 2 }} isAnimationActive={false} connectNulls />
+            <Line dataKey="f" stroke={FC} strokeWidth={2} strokeDasharray="6 4" dot={{ r: 4, fill: FC, stroke: BG, strokeWidth: 2 }} isAnimationActive={false} connectNulls />
             {scored && <ReferenceLine y={AMBER} stroke={rgbCss(BANDS[2].rgb)} strokeDasharray="4 3" label={{ value: 'amber 4', position: 'right', fill: INK, fontSize: 13 }} />}
             {scored && <ReferenceLine y={RED} stroke={rgbCss(BANDS[3].rgb)} strokeDasharray="4 3" label={{ value: 'red 5', position: 'right', fill: INK, fontSize: 13 }} />}
             <ReferenceLine x={minute} stroke={INK} label={{ value: `now ${replay.clock(minute)}`, position: 'insideTopLeft', fill: INK, fontSize: 13 }} />
@@ -111,6 +115,7 @@ function BarTip({ active, payload, metric }) {
 
 /** The 8 scored zones with the most minutes at or above amber so far tonight, coloured by their current band. Stage areas never appear (D-019). */
 export const HotspotChart = memo(function HotspotChart({ replay, minute: rawMinute, selected, onSelect }) {
+  const { INK, GRID, AXIS, TICK, FC: FC_SEL } = palette()
   const minute = Math.max(0, Math.min(replay.T - 1, Number.isFinite(rawMinute) ? rawMinute : 0))
   const data = useMemo(() => {
     const cum = replay.cum[minute]
@@ -123,13 +128,21 @@ export const HotspotChart = memo(function HotspotChart({ replay, minute: rawMinu
       .slice(0, 8)
       .map((r) => ({ ...r, band: bandOf(r.d).key, fill: rgbCss(bandOf(r.d).rgb) }))
   }, [replay, minute])
+  // Alerts and hotspots so far: only what is known at this minute (outcomes once revealed, hotspots once started).
+  const tally = replay.alerts.length || replay.hotspots.length ? tallyAt(replay, minute) : null
   return (
     <section className="chart" aria-label="Hotspot overview">
       <h2>
-        <span className="chart-zone">Hotspots so far tonight</span>
+        <Title text="Hotspots so far tonight" className="chart-zone" />
         <span className="chart-sub">minutes at or above amber{replay.hasLevel ? ' (hotspot level)' : ''} · colour = band now{replay.unscored ? ' · stage areas excluded (D-019)' : ''} · click a bar</span>
         <span className="tag-sim">SIMULATED</span>
       </h2>
+      {tally && (
+        <p className="chart-tally">
+          So far: {tally.alerts} alert{tally.alerts === 1 ? '' : 's'} ({tally.warned} warned, {tally.false} false)
+          {replay.hotspots.length > 0 && <> · {tally.hotspots} hotspot{tally.hotspots === 1 ? '' : 's'} ({tally.hotWarned} warned, {tally.missed} missed)</>}
+        </p>
+      )}
       <div className="chart-body">
         {data.length === 0 ? (
           <p className="chart-empty">No zone has reached amber yet tonight.</p>
@@ -138,10 +151,10 @@ export const HotspotChart = memo(function HotspotChart({ replay, minute: rawMinu
             <BarChart data={data} layout="vertical" margin={{ top: 4, right: 44, bottom: 0, left: 4 }} barCategoryGap={4}>
               <CartesianGrid stroke={GRID} strokeDasharray="2 4" horizontal={false} />
               <XAxis type="number" allowDecimals={false} {...AXIS} />
-              <YAxis type="category" dataKey="name" width={170} interval={0} {...AXIS} tick={{ fill: INK, fontSize: 13 }} />
+              <YAxis type="category" dataKey="name" width={170} interval={0} {...AXIS} tick={{ ...TICK, fill: INK }} />
               <Tooltip content={<BarTip metric={replay.metric} />} cursor={{ fill: 'rgba(255,255,255,0.06)' }} isAnimationActive={false} />
-              <Bar dataKey="minutes" radius={[0, 4, 4, 0]} isAnimationActive={false} onClick={(e) => onSelect(e?.payload?.id ?? e?.id)} cursor="pointer" maxBarSize={22}>
-                {data.map((r) => <Cell key={r.id} fill={r.fill} stroke={r.id === selected ? '#ffffff' : 'none'} strokeWidth={2} />)}
+              <Bar dataKey="minutes" radius={[0, 6, 6, 0]} isAnimationActive={false} onClick={(e) => onSelect(e?.payload?.id ?? e?.id)} cursor="pointer" maxBarSize={22}>
+                {data.map((r) => <Cell key={r.id} fill={r.fill} stroke={r.id === selected ? FC_SEL : 'none'} strokeWidth={2} />)}
                 <LabelList dataKey="minutes" position="right" fill={INK} fontSize={13} />
               </Bar>
             </BarChart>

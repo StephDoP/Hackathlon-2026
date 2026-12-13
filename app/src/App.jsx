@@ -5,7 +5,8 @@ import Connectors from './components/Connectors.jsx'
 import Header from './components/Header.jsx'
 import MapView from './components/MapView.jsx'
 import SolutionsList from './components/SolutionsList.jsx'
-import { loadKb, loadMapImage, loadMapMeta, loadRecommendations, loadReplay, loadReplayIndex, loadSite } from './lib/data.js'
+import { loadBaseMap } from './lib/basemap.js'
+import { loadKb, loadMapMeta, loadRecommendations, loadReplay, loadReplayIndex, loadSite } from './lib/data.js'
 import { focusPicks, pickSentence } from './lib/focus.js'
 import { fallbackRecommendations, recDisclosure, recSummary, validateRecommendations } from './lib/recommendations.js'
 import { activeAlerts, prepareReplay } from './lib/replay.js'
@@ -21,14 +22,21 @@ function defaultZone(replay, recs) {
     ?? replay.zones[0].id
 }
 
+/** Inter Tight is bundled (src/assets/fonts); wait for the weights the map labels use. Never blocks on failure. */
+function loadFonts() {
+  if (!document.fonts?.load) return Promise.resolve()
+  return Promise.all(['400 15px "Inter Tight"', '800 15px "Inter Tight"', '900 16px "Orbitron"'].map((f) => document.fonts.load(f))).catch(() => {})
+}
+
 async function boot() {
   const [site, kb, mapMeta, recsRaw, replays] = await Promise.all([loadSite(), loadKb(), loadMapMeta(), loadRecommendations(), loadReplayIndex()])
-  const mapImage = await loadMapImage(mapMeta)
+  // The map (map.svg's night copy, else map_clean.png) and the UI font, so map labels are drawn in it from the start.
+  const [baseMap] = await Promise.all([loadBaseMap(mapMeta), loadFonts()])
   const params = new URLSearchParams(window.location.search)
   const file = params.get('replay') ?? replays[0].file
   const first = prepareReplay(await loadReplay(file), site, file)
   const t = params.get('t') ? tOfClock(first.start, params.get('t')) : 0
-  return { site, kb, mapMeta, mapImage, recsRaw, replays, first, initialMinute: Math.min(first.T - 1, t ?? 0) }
+  return { site, kb, mapMeta, baseMap, recsRaw, replays, first, initialMinute: Math.min(first.T - 1, t ?? 0) }
 }
 
 export default function App() {
@@ -50,7 +58,7 @@ export default function App() {
 }
 
 function Dashboard({ data }) {
-  const { site, kb, mapMeta, mapImage, recsRaw, replays } = data
+  const { site, kb, mapMeta, baseMap, recsRaw, replays } = data
   const [base, setBase] = useState(data.first)
   const [active, setActive] = useState(data.first)
   const [approved, setApproved] = useState(null)
@@ -99,6 +107,18 @@ function Dashboard({ data }) {
   }, [approved, base])
   const picksKey = JSON.stringify(focusPicks({ replay: active, minute, alertsNow, kb, kbById, zonesById, recs: recInfo.recs, approved: approvedFocus }))
   const picks = useMemo(() => JSON.parse(picksKey), [picksKey])
+  // When nothing is due now: the latest alert so far, its outcome once known, and the plans for its zone.
+  const lastAlert = active.alerts.filter((a) => a.t <= minute).at(-1) ?? null
+  const earlierKey = lastAlert ? `${lastAlert.t}:${lastAlert.zone_id}:${lastAlert.reveal_t !== null && lastAlert.reveal_t !== undefined && minute >= lastAlert.reveal_t}` : ''
+  const earlier = useMemo(() => {
+    if (!lastAlert) return null
+    const known = lastAlert.reveal_t !== null && lastAlert.reveal_t !== undefined && minute >= lastAlert.reveal_t
+    return {
+      clock: active.clock(lastAlert.t), zone: lastAlert.zone_name ?? active.zones[lastAlert.i]?.name ?? lastAlert.zone_id,
+      outcome: known ? lastAlert.outcome_label?.text ?? null : null,
+      kbs: [...new Set(recInfo.recs.filter((r) => r.zone_id === lastAlert.zone_id).map((r) => r.kb_id))],
+    }
+  }, [earlierKey, recInfo.recs]) // eslint-disable-line react-hooks/exhaustive-deps
   // On the core the nodes follow the rows' order (the list is sorted by id), so the lines don't cross.
   const corePicks = useMemo(() => {
     const at = Object.fromEntries(kb.map((s, k) => [s.id, k]))
@@ -250,7 +270,7 @@ function Dashboard({ data }) {
           onPickReplay={pickReplay}
         />
         <MapView
-          site={site} mapMeta={mapMeta} mapImage={mapImage} replay={active} tfRef={playback.tf} minute={minute}
+          site={site} mapMeta={mapMeta} baseMap={baseMap} replay={active} tfRef={playback.tf} minute={minute}
           playing={playing} speed={playback.speed} selectedZone={selectedZone} onSelectZone={setSelectedZone} alerts={alertsNow}
           fullscreen={mapFull} onToggleFullscreen={toggleMapFull}
         />
@@ -271,7 +291,7 @@ function Dashboard({ data }) {
         <SolutionsList
           kb={kb} recs={recInfo.recs} picks={picks} cards={visibleCards} branches={base.branches} levelMode={base.hasLevel} cardState={cardState}
           onApprove={approve} onDecline={decline} registerRow={registerRow} registerBadge={registerBadge} listRef={listRef} flashKb={flashKb}
-          liveKb={liveKb} disclosure={disclosure} dropped={recInfo.dropped}
+          liveKb={liveKb} disclosure={disclosure} dropped={recInfo.dropped} earlier={picks.length ? null : earlier} nowClock={active.clock(minute)}
         />
       </div>
       <Connectors
@@ -279,6 +299,7 @@ function Dashboard({ data }) {
         ids={pickIds} liveIds={pickIds} burst={approvePulse} version={`${visibleKey}|${flashKb}|${approved}|${picksKey}`}
       />
       {toast && <div className="toast" role="status">{toast}</div>}
+      <footer className="app-foot">Prototype for NIBIRU · SIMULATED data · not an official NIBIRU product</footer>
     </div>
   )
 }

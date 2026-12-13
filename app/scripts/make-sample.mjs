@@ -93,13 +93,38 @@ function redProb(fcZone) {
   return p
 }
 
-/** "warned N min ahead" when the zone reached the alert's level by its ETA + 10 min, else "false alert". */
+/**
+ * The alert's outcome in scripts/build_demo.py's fields: outcome "warned" with warned_min when the zone reached the
+ * alert's level by its ETA + 10 min, else "false"; outcome_text says it in words.
+ */
 function outcomeOf(level, i, t, ahead, lvl) {
   const thr = lvl === 'red' ? RED : AMBER
   for (let u = t; u <= Math.min(T - 1, t + ahead + OUTCOME_TOLERANCE); u++) {
-    if (level[u][i] >= thr) return `warned ${u - t} min ahead`
+    if (level[u][i] >= thr) return { outcome: 'warned', warned_min: u - t, outcome_text: `warned ${u - t} min ahead` }
   }
-  return 'false alert'
+  return { outcome: 'false', warned_min: null, outcome_text: 'false alert: no hotspot by the ETA + 10 min' }
+}
+
+/**
+ * The night's hotspots (amber episodes of each scored zone's level) with the warning each got, as build_demo.py writes
+ * them: warning_min = minutes between the earliest alert for that zone that covers the start (by its ETA + 10 min, the
+ * same rule as outcomeOf) and the start; null = missed.
+ */
+function hotspotsOf(L, alertList) {
+  const out = []
+  site.zones.forEach((z, i) => {
+    if (!L.scored[i]) return
+    const series = L.level.map((row) => row[i])
+    for (const e of episodes(series, AMBER)) {
+      const before = alertList.filter((a) => a.zone_id === z.id && a.t <= e.start && e.start - a.t <= (a.minutes_ahead ?? 30) + OUTCOME_TOLERANCE)
+      const w = before.length ? e.start - Math.min(...before.map((a) => a.t)) : null
+      out.push({
+        zone_id: z.id, zone_name: z.name, start: e.start, end: e.end, start_clock: clock(e.start), end_clock: clock(e.end),
+        peak: r2(Math.max(...series.slice(e.start, e.end + 1))), warning_min: w, outcome: w === null ? 'missed' : `warned ${w} min ahead`,
+      })
+    }
+  })
+  return out.sort((a, b) => a.start - b.start)
 }
 
 function alertsFrom(level, fc) {
@@ -119,7 +144,7 @@ function alertsFrom(level, fc) {
         const ahead = k >= 0 ? FORECAST_HORIZONS[k] : FORECAST_HORIZONS.at(-1)
         alerts.push({
           t, zone_id: z.id, card: null, level: lvl, p_amber: r2(pa), eta_clock: clock(t + ahead), minutes_ahead: ahead,
-          outcome: outcomeOf(level, i, t, ahead, lvl),
+          eta_basis: k >= 0 ? 'forecast reaches the level' : 'last horizon', ...outcomeOf(level, i, t, ahead, lvl),
         })
         Object.assign(s, { open: true, level: lvl, below: 0 })
       }
@@ -293,6 +318,7 @@ function buildSampleNight() {
     links: site.links.map((l) => ({ id: l.id, from: l.path[0], to: l.path.at(-1), width_m: l.width_m })),
     frames: framesOf(run, L, fcArr),
     alerts: alertList,
+    hotspots: hotspotsOf(L, alertList),
     cards: withCards ? cards : [],
     branches: withCards ? branches : {},
   })

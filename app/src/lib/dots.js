@@ -1,6 +1,7 @@
-// Moving dots: about one dot per PEOPLE_PER_DOT people, from stable pools.
-// Zones without walkway links (stages, bars, toilets, attractions) get dots scattered inside their polygon.
-// Walkway and entrance zones are drawn through their links: dots move along each link's path, slower when it is crowded.
+// Moving dots: about one dot per PEOPLE_PER_DOT people, from stable pools, in three kinds (the playground's logic):
+// - crowd: zones without walkway links (stages, bars, toilets, attractions) get dots scattered inside their polygon;
+// - walk: walkway and entrance zones are drawn through their links: dots move along each link's path, slower when crowded;
+// - queue: a gate's queue (frames[].queue of its zone) grows as a blob outside the gate, nearest places first.
 // Slot k of a pool is shown when k < count, so the same dots stay as counts rise and fall.
 import { PEOPLE_PER_DOT } from '../config.js'
 
@@ -49,18 +50,68 @@ function polyline(path) {
   return { path, cum, length: Math.max(cum.at(-1), 1e-6) }
 }
 
+/** Places outside a gate for its queue, nearest first (a sunflower blob in front of the gate, away from the site). */
+function queuePoints(gate, n) {
+  const pts = new Float32Array(n * 3)
+  const golden = Math.PI * (3 - Math.sqrt(5))
+  const [ux, uy] = gate.out
+  const cx = gate.x + ux * 6
+  const cy = gate.y + uy * 6
+  let k = 0
+  for (let j = 0; k < n && j < n * 4 + 40; j++) {
+    const r = 1.5 * Math.sqrt(j + 0.5)
+    const x = cx + r * Math.cos(j * golden)
+    const y = cy + r * Math.sin(j * golden)
+    if ((x - gate.x) * ux + (y - gate.y) * uy <= 1.5) continue
+    pts[k * 3] = x
+    pts[k * 3 + 1] = y
+    pts[k * 3 + 2] = j * 0.7
+    k++
+  }
+  return pts.subarray(0, k * 3)
+}
+
+/** Gate zone id → { x, y, out: unit vector away from the site }, from site.json's gate nodes and their links. */
+function gatesOf(site) {
+  const nodes = Object.fromEntries((site?.nodes ?? []).map((n) => [n.id, n]))
+  const out = {}
+  for (const n of site?.nodes ?? []) {
+    if (n.kind !== 'gate' || !n.zone_id) continue
+    const l = (site.links ?? []).find((x) => x.from === n.id || x.to === n.id)
+    const o = l && nodes[l.from === n.id ? l.to : l.from]
+    if (!o) continue
+    const dx = n.x_m - o.x_m
+    const dy = n.y_m - o.y_m
+    const d = Math.hypot(dx, dy) || 1
+    out[n.zone_id] = { x: n.x_m, y: n.y_m, out: [dx / d, dy / d] }
+  }
+  return out
+}
+
+const pool = (cap) => ({ positions: new Float32Array(Math.max(1, cap) * 2), count: 0 })
+
 export class DotField {
   constructor(replay, site) {
     const rand = rng(20260718)
     const siteLinks = Object.fromEntries((site?.links ?? []).map((l) => [l.id, l]))
     this.replay = replay
-    // Zone pools: only zones that have no links (their people are not on the walkway network).
+    // Crowd pools: only zones that have no links (their people are not on the walkway network).
     this.zones = replay.zones
-      .filter((z) => !(z.link_ids && z.link_ids.length))
+      .filter((z) => !(z.link_ids && z.link_ids.length) && z.polygon)
       .map((z) => {
         const cap = Math.ceil((replay.maxZone[z.i] ?? 0) / PEOPLE_PER_DOT) + 1
         return { i: z.i, cap, pts: scatter(z.polygon, cap, rand) }
       })
+    // Queue pools: gate zones with a queue at some minute.
+    const gates = gatesOf(site)
+    this.queues = replay.zones
+      .filter((z) => gates[z.id])
+      .map((z) => {
+        const max = replay.frames.reduce((m, f) => Math.max(m, f.queue?.[z.i] ?? 0), 0)
+        const pts = queuePoints(gates[z.id], Math.ceil(max / PEOPLE_PER_DOT) + 1)
+        return { i: z.i, cap: pts.length / 3, pts }
+      })
+      .filter((q) => q.cap > 0)
     this.links = replay.links.map((l, li) => {
       const s = siteLinks[l.id]
       const pl = polyline(s?.path ?? [l.from, l.to])
@@ -75,8 +126,10 @@ export class DotField {
       }
       return { li, pl, width, cap, slots, phase: 0 }
     })
-    const total = this.zones.reduce((a, z) => a + z.cap, 0) + this.links.reduce((a, l) => a + l.cap, 0)
-    this.positions = new Float32Array(total * 2)
+    const sum = (xs) => xs.reduce((a, x) => a + x.cap, 0)
+    this.crowd = pool(sum(this.zones))
+    this.queue = pool(sum(this.queues))
+    this.walk = pool(sum(this.links))
     this.count = 0
   }
 
@@ -88,18 +141,25 @@ export class DotField {
     const a = tf - t0
     const f0 = frames[t0]
     const f1 = frames[t1]
-    const pos = this.positions
-    let n = 0
-    for (const z of this.zones) {
-      const people = (f0.people?.[z.i] ?? 0) * (1 - a) + (f1.people?.[z.i] ?? 0) * a
-      const c = Math.min(z.cap, Math.round(people / PEOPLE_PER_DOT))
-      for (let k = 0; k < c; k++) {
-        const ph = z.pts[k * 3 + 2]
-        pos[n * 2] = z.pts[k * 3] + 0.5 * Math.sin(wobbleTime * 0.9 + ph)
-        pos[n * 2 + 1] = z.pts[k * 3 + 1] + 0.5 * Math.cos(wobbleTime * 0.7 + ph * 1.3)
-        n++
+    const scatterPool = (pools, key, out) => {
+      const pos = out.positions
+      let n = 0
+      for (const z of pools) {
+        const people = (f0[key]?.[z.i] ?? 0) * (1 - a) + (f1[key]?.[z.i] ?? 0) * a
+        const c = Math.min(z.cap, Math.round(people / PEOPLE_PER_DOT))
+        for (let k = 0; k < c; k++) {
+          const ph = z.pts[k * 3 + 2]
+          pos[n * 2] = z.pts[k * 3] + 0.5 * Math.sin(wobbleTime * 0.9 + ph)
+          pos[n * 2 + 1] = z.pts[k * 3 + 1] + 0.5 * Math.cos(wobbleTime * 0.7 + ph * 1.3)
+          n++
+        }
       }
+      out.count = n
     }
+    scatterPool(this.zones, 'people', this.crowd)
+    scatterPool(this.queues, 'queue', this.queue)
+    const pos = this.walk.positions
+    let n = 0
     for (const l of this.links) {
       const people = (f0.link_people?.[l.li] ?? 0) * (1 - a) + (f1.link_people?.[l.li] ?? 0) * a
       const c = Math.min(l.cap, Math.round(people / PEOPLE_PER_DOT))
@@ -123,7 +183,8 @@ export class DotField {
         n++
       }
     }
-    this.count = n
-    return n
+    this.walk.count = n
+    this.count = this.crowd.count + this.queue.count + n
+    return this.count
   }
 }
