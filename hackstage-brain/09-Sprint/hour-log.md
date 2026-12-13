@@ -94,3 +94,67 @@ One entry per checkpoint or notable event, as `### H+NN (HH:MM) - who`, then 1 t
 - Work split (D-016): the engine is fixed only on M1's machine; M2's machine does the twin and runs the 100 nights only after M1's green light (checklist in [[plan-core-machine]]).
 - P8 (crowds meeting head-on share each walkway end by demand, opt-in, on in `params.txt`) and P9 (decimal departures and OD weights) built into the engine. 6 new tests, 125 pass; PedNStream's suite and the workshop check unchanged. On M2's 8 nights (`36dd4d4`, SIMULATED): 91,700 to 99,300 people through the gates, 41 to 147 left walking at 03:30 (32,700 to 62,600 frozen before), conservation within 0.001 people, M2's residual under 0.001, 60 to 77 s a night. Not pushed yet.
 - A frozen-walkway measure needs care. Counting "people on it and nobody out in the last 10 min" flagged crowds that had just stepped onto an empty walkway; requiring people for the whole 10 min still flagged 3 standstills (10 to 12.3 min) of people walking against a dense crowd, whom PedNStream's speed model slows to 0.02 to 0.16 m/s until the crowd thins. Frozen now means a 30-minute standstill: none on the 8 nights.
+
+### H+09 (19:47) - M1
+- Green-light check of M2's `d81ef3a` (merged with `Stefan` `32bf605`), in a scratch folder: merge clean (engine and `params.txt` identical; only an attribution `NOTICE.md` added in the workshop); 190 tests pass; Arena zone 9,888 m2; M2's generator made nights 1 to 8 plus demo and stress here in 261 s on 4 workers; `check_data` FORMAT PASS (171,000 rows). SIMULATED, realistic attendance (D-018): 36,400 to 44,900 people through the gates, no frozen walkway and no standstill over 3 min, conservation within 0.0002 people, 17 to 46 people on walkways at 03:30 (stress night 1,222, moving).
+- Not green yet, for the data's content: zone-minutes at amber 0.3 to 1.0%, and the 16 walkway zones and the toilets never reach amber. 27 of 33 episodes are stage audiences (Central Stage 15), which D-017 says are expected, not the target. Single walkways do reach amber on every night (1 to 5 walkways, 5 to 43 min a night, up to 5.2/m2), but a zone's density spreads them over its whole area. Needed first: a `walk_density` column from M2 (`check_data` and the features accept an extra column), and M1's decision on attendance (D-018: 34k to 50k for training; the organisers' figures: 42k a day on average, peaks about 50k, 120k on 15 Aug).
+
+### H+10 (19:59) - M1
+- M1 confirms D-017 with one change: stage areas are never hotspots (people stand shoulder to shoulder there by design). Hotspots are everywhere else: walkways, entrances, WCs, food courts and so on. The realistic lineup is in M2's `csv_view`, which isn't on GitHub yet.
+- Checked on M2's 8 test nights (SIMULATED): the stages empty between sets (Arena about 9,800 during a set and about 1,400 in the gap, half gone 10 min after the set ends). All 19 single-walkway amber episodes on nights 1, 3, 5 and 7 start within 30 min of a set ending or starting; they recur on Berăria approach 4-15, Planet walk 12-45 and Bar promenade 40-42. Outside the stages, only Entrance NW (up to 6/m2), Market food court (4.0) and Hype Play (4.1) reach amber by zone density. WCs peak at 2.1/m2: their queues (up to 741 people, a 12-min wait) stand on the access walkway, where people give up at 2.5/m2.
+
+### H+10 (20:26) - M1
+- Preliminary demo for the organisers: `pitch/CROWD_PILOT_Preliminary_Demo.pdf` (2 A4 pages, 439 words), editable source `pitch/CROWD_PILOT_Preliminary_Demo.html`, figures from `pitch/make_demo_assets.py`. The map shows SIMULATED walkway crowding on test night 5 at 22:52: the Bar promenade reaches 5.0/m2 (1,540 people, both directions) two minutes after the Arena's support act ends. There are no forecast scores in it: the only one so far (zone-model nights, one seed) is marked not for the pitch. Not committed.
+
+### H+10 (20:47) - M1
+- Data generation moves to this laptop (user). Local `Stefan` fast-forwarded to M2's `2d8c4af` (not pushed). M2's 100 PedNStream nights (`crowdpilot_nights_100.zip`, no `sealed/`) moved from Downloads to `hack-data\inbox\`; `check_data` FORMAT PASS (102 nights, 1,744,200 rows); accepted into `hack-data\nights\`, and the zone-model nights moved to `nights_replaced_20261212-204651\`. M2's quality: no frozen walkway, residual under 0.0003, standstills of 9 min at most, attendance 35,000 to 49,300.
+- On this laptop: 190 tests pass, and runs are deterministic (the same night twice gives identical tables). M2's night settings are reproduced exactly (lineup, arrivals, 12 hidden settings). The crowd outcomes match in statistics, not to the person (night 1: 61 against 60 amber zone-minutes): rounding differs between the two CPUs and the random draws amplify it. Roll-outs therefore need nights made on this laptop.
+- Speed: Windows runs background Python on the efficiency cores. The first 90 minutes of night 1 take 32.5 s there against 11.6 s on the performance cores, so runs must be pinned to the performance cores (affinity mask FFF).
+- Under M1's hotspot rule (no stage areas), the 100 nights hold only 39 amber episodes (Entrance NW 15, Market food court 20, Hype Play 4; 7 in the test nights) and none on walkways or WCs. Not green for that goal until `walk_density` and `wait_min` exist (M2's T16).
+
+### H+11 (21:06) - M1
+- `walk_density` and `wait_min` added to the night table (D-019): `twin/night.py` records them every minute, `twin/zone_model.to_table` writes them after the contract columns, `ml.data.OPTIONAL_COLUMNS` names them, and `scripts/check_data.py` checks and reports them. New `tests/test_walk_wait.py` (7 tests); the full suite has 197 passing tests. Not committed.
+- Check on 4 full ordinary nights (scratch, SIMULATED): 12 single-walkway amber episodes where the zone densities showed none; longest waits 6.5 min at WCs and 6.2 min for food. 4 nights pinned to the performance cores, run in parallel, took 105 s.
+- Generation of the 100 nights is left to the user (cmd commands in chat), not started by Claude.
+
+### H+11 (21:45) - M1
+- 100 + 2 PedNStream nights generated on this laptop (user, pinned to the performance cores): 31 min, in `hack-data\inbox\nights_m1\`; `check_data` FORMAT PASS (1,744,200 rows). No walkway froze, residual under 0.0004, longest standstill 17 min. Not yet accepted into `hack-data\nights\`.
+- By zone density alone, 389 of 426 amber episodes are stage audiences, so `ml/` must not train on them as labels. Under D-019 (stages out, walkways on `walk_density`, other zones on density or wait), a 10/20-min wait threshold gives 325 episodes: walkways 268, gates 24, food 18, WCs 11, fun 4; 20 calm nights; 33 to 53 in the test nights per split seed. An 8/15 threshold gives 342 (WCs 24). A 5/10 threshold gives 717, because North food court and the WCs reach it nearly every night.
+- Gate 1 · railway: a wait of 20 minutes or more on 11 nights, peaking at 45.6 min (night 90, 23:11, a queue of 5,356 people).
+
+### H+13 (23:10) - M1
+- Nights accepted into `hack-data\nights\`; M2's moved to `nights_replaced_20261212-220759\`. Wait thresholds 10 and 20 min (D-019).
+- Hotspot rule in `ml/` (D-019). New `ml/hotspots.py`; `params.txt [hotspots]`. Labels, history features, baselines, episodes and metrics use the hotspot level; stage zones get no rows. `check_data` reports on the same rule.
+- `train_eval` preflight, run before anything is fitted (`--check` alone). On the real 102 nights it passes: 1,338,750 rows, 36 features, 33 to 53 test episodes per split seed; labels match the level on every row; no feature looks ahead; 8 s. 207 tests pass, and pyflakes is clean. Not committed.
+- Timing probe (20 and 80 trees, nothing kept): 14 ms a tree and 0.6 s of setup a fit, so `--quick` takes about 1 to 2 min and 5 seeds about 3 to 9 min. Training left to the user.
+
+### H+13 (23:41) - M1
+- First training (user, 23:19 to 23:26, SIMULATED): `train_eval` over 5 seeds in 6.0 min, report GO. Interpretation in [[EXP-01-hotspot-forecaster-v1]].
+- The report's threshold alarm was mis-tuned: `ml.alerts.tune` tried 1,001 quantiles and jumped from 3.61 (just over the budget) to 3.99 (almost silent), so the report's "2% recall" understated the alarm. Fixed (every distinct score is a candidate, with a regression test); `recall_10min` added (episodes warned 10+ min ahead).
+- Re-scored from the saved models (nothing refit): GO still holds, 5 of 5 seeds. LightGBM gives 7.4 ± 1.8 warning minutes per episode against 1.8 ± 1.0 for the alarm, and warns 10+ min ahead on 30% of episodes against 4%. The alarm catches 58% against 49%, but only 1 to 2 min ahead. RMSE is 48 to 52% below persistence. Gates are caught 16 of 16 (24 min ahead) and walkways 46%; WCs 0 of 11.
+- Label-shuffle check: the model collapses (0 recall, RMSE worse than persistence). Next: the user re-runs `train_eval` for the official report with the fixed tuner.
+
+### H+13 (23:55) - M1
+- Official rerun (Claude, at the user's request, performance cores): quick in 0.7 min, 5 seeds in 5.8 min, `hack-data\runs\20261212-234738_seeds`. **GO, 5 of 5:** 7.4 against 1.8 warning minutes per episode; 30% against 4% warned 10+ min ahead; the same numbers as the re-scoring predicted (SIMULATED).
+- Robust across budgets: from 0.5 to 10 false alerts a night, LightGBM gives more warning minutes than the alarm in 5 of 5 seeds; at 0.5 a night it gives 4.1 min, against 1.9 for the alarm at 2 a night. Gates 16 of 16 (23.5 min ahead), walkways 48%, food 50%, WCs 0 of 11. Write-up: [[EXP-01-hotspot-forecaster-v1]].
+
+### H+14 (00:16) - M1
+- Improvement probe, [[EXP-02-forecaster-improvement-levers]] (SIMULATED, 7 min, nothing official touched). Learning curve: the alert metrics plateau at about 50 training nights (warning 7.4 → 7.5 from 52 to 70), so no more nights. Direct classifier on "amber within 30 min": better ranking (AP 0.41 against 0.31) but not reliably more warning (3 of 5 seeds), and miscalibrated. Hybrid (forecast or level): more catches but less early warning at matched false alerts.
+- Decision: v1 stays the headline. New evidence for the pitch: of the hotspots that reach red, LightGBM catches 78% against 59% and warns 10+ min ahead on 37% against 4%; the alarm's extra catches are brief blips below red.
+
+### H+15 (01:15) - M1
+- Twin playground for the organisers, [[playground]]: the SIMULATED nights play one after another on the 2D map. It shows walkers on the walkways, crowds at the stages, gate queues, hotspots and the AI's alerts with their outcome ("✓ warned N min ahead" or "✗ false alert"). The map clears between nights, and a counter shows the dataset growing by 17,100 rows a night. Plain JS and Canvas, with a standard-library server on 127.0.0.1; no new dependencies.
+- Each replay re-runs its night from its seed and is checked against the stored night table: nights 1 and 30 are identical (difference 0.0). AI alerts appear only on nights a model never saw (52 of 100). 7 new tests pass; 60 fps in headless Edge.
+- Next: the user runs the export of all 100 nights (about 25 to 30 min on 4 workers); tell M3 about `app/playground/` (M3's folder).
+
+### H+15 (01:46) - M1
+- The playground now draws the team's own map, `05-Tech/nibiru-map/map.svg`, unchanged instead of a redrawn one; light theme to match it. Every zone and building shape in the SVG equals the twin's polygon (0.0000 m), so crowds and hotspots land exactly on it (new test; 8 of 8 pass).
+- The full export was stopped by the user at 7 nights (1 to 5, 7, 30). New `--tested` flag exports only the nights with AI alerts (47 left, about 13 min). Commands in [[playground]].
+
+### H+15 (01:55) - M1
+- Playground in a dark theme: a dark copy of map.svg made in the browser (the repo file is unchanged). Only the light neutrals change; the building class colours and the labels on buildings stay. M (or `&map=original`) shows the map's own colours. A colour-inversion filter was tried first and dropped: it made the walkways almost invisible and turned food & bars brown.
+
+### H+16 (02:50) - M1
+- `ml/report.py`: training and interpretation charts in `HACK_DATA\runs\20261212-234738_seeds\charts\` (PNG plus CSV, stamped SIMULATED, baselines on the same axes, 95% CI over 5 splits). The saved models give the run's alerts again in 5 of 5 splits. 2 new tests pass.
+- Reading: at +10 min the forecast rides on the zone's state now (73% of gain); at +30, the clock, the site and the Arena line-up carry 38%. LightGBM warns 10+ min ahead on 30% of hotspots against the alarm's 4%, and gives more warning than the alarm at every false-alert budget. Details in [[EXP-01-hotspot-forecaster-v1]] (Charts).
+- Next: the user runs `python -m ml.report --learning` (about 10 min) for the learning curve and the training curves.
